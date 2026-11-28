@@ -774,6 +774,20 @@ remove one** — and its door is `Rattatee/Core/API.swift`.
   as that way always was, in the last place. An installed app shows it as
   the *Ridden* button it already knows — **Ways people have ridden** in
   `docs/handbook.md`.
+- Its rider's own rules, written on 2026-11-28 and in no release yet:
+  `GET /api/v1/route` by bike with `avoid`, the words of the switches the
+  rider has on — `mainroads`, `cobbles`, `stairs` — sent whole every time,
+  so `avoid=mainroads` is the defaults and `avoid=` nothing avoided; with
+  no `avoid`, every build before, the defaults. A word the site does not
+  know is left out, never refused, and these three words are a promise:
+  renaming one turns a rider's switch off for good. It reads `prefer`
+  beside the ways — `avoid`, the words the site read, and `kept`, true where
+  BRouter found the ways under them — and says the usual way is shown where
+  `kept` is false and the rider is off the defaults. The same day BRouter
+  was asked for two ways where it was three, so `others` holds one more
+  at the most where a door or the ridden way does not add one; an
+  installed app read `others` as up to two, mostly none, and meets nothing
+  new. **A rider's own rules** in `docs/handbook.md`.
 - Its lists, signed in: `GET /api/v1/me/lists`, reading `lists` with `id`, `title`
   and `n`; and `POST /api/v1/me/lists` with `create` (`title`, answered `id` and
   `title`), `place` (`name`, `address`, `lat`, `lng`, answered `place.id`)

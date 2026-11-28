@@ -39,7 +39,7 @@
  *
  * WHAT A WAY IS
  *
- * { meters, seconds, line, steps, loud, totals }. `line` is every point
+ * { meters, seconds, line, steps, loud, avoided, totals }. `line` is every point
  * BRouter answered, as [lat, lng]. `steps` is where it turns, in the words
  * ./route.js answers — THE TURNS in its header — out of BRouter's own turn
  * hints: a sharp turn and a turn are a turn, a slight one and a fork are
@@ -52,6 +52,8 @@
  * metres, seconds, cost under the rules and metres beside traffic up to
  * it, which ./route.js prices one way's stretch against another's by and
  * never answers either; null where BRouter's rows did not fit the line.
+ * `avoided` is the metres of the way on each of AVOID's words that has
+ * `tags` — A RIDER'S OWN RULES above — and is never answered either.
  *
  * WHEN IT HAS NO ANSWER
  *
@@ -63,16 +65,58 @@
  * fast. On 2026-11-23 it took twenty-nine requests sent two a second and
  * refused the thirtieth, and a run of tools/doors.mjs paced a second apart
  * got about four a minute out of it once those were spent. A ride asks
- * three at once, or a handful more with a door or a train, so some ten
+ * two at once, or a handful more with a door or a train, so some fifteen
  * rides in a burst and about one a minute after are what one address of
  * Cloudflare's can ask; an answer kept at the edge asks nothing. Past that
  * a rider gets the router's way for a minute. A way BRouter cannot find
  * between two points — one of them on a path it cannot reach — is that
  * trip's alone and rests nothing.
  *
+ * A RIDER'S OWN RULES
+ *
+ * The owner's rules are everybody's until a rider says otherwise. Since
+ * 2026-11-28 Rattatee can send `avoid`, a list of words out of AVOID below,
+ * and ./route.js puts what it read on the context as `prefer`. A word whose
+ * state is the one in AVOID changes nothing, so a rider on the defaults is
+ * asked for under exactly the address and the rules file every rider was
+ * before, and shares their answers kept at the edge. A word that differs is
+ * asked one of two ways. Most are a switch the file already has, set on the
+ * address — `profile:<switch>=0`, BRouter's override of a `%switch%`, which
+ * takes 0 and 1 and answers a 500 to `false`. One is a rule the file has no
+ * switch for, written into the text before it is posted, so the rules of a
+ * rider who avoids cobbles are a profile of their own, kept under its own
+ * mark beside the owner's. Doing it that way, rather than putting a switch
+ * in data/bike.brf, keeps the owner's file — and every question
+ * tools/routecheck.mjs recorded under it — byte for byte what it was.
+ *
+ *   mainroads   on by default: the owner's rules. Off, BRouter stops
+ *               counting noise and green, which is what keeps a way off a
+ *               main road's shoulder; Mustamäe to Vabaduse väljak was 5.0 km
+ *               where it had been 5.5. The streets in KEEP_OFF and the walls
+ *               in ./route.js are kept whatever this says.
+ *   cobbles     off by default. On, sett and cobblestone cost COBBLE_COST
+ *               more a metre on top of whatever else they cost: from the Viru
+ *               gate to Balti jaam, 719 m of cobbles became none, and the way
+ *               1.7 km where it was 1.1.
+ *   stairs      off by default, when a flight costs forty times a cycleway
+ *               and is taken only where going round is far longer. On, a
+ *               flight is not taken at all, and a trip whose only way is up
+ *               one is BRouter's 400, no way, and the router's answer.
+ *
+ * A switch changes the way BRouter likes best and not the ways after it,
+ * which it finds by being different from the first: from the Viru gate the
+ * second way was the cobbled 1.1 km the first had gone round. So a word
+ * that names something on the ground carries `tags`, the stretches of a
+ * way that are it, and a way says how many metres of each it rides as
+ * `avoided`; ./route.js offers a rider only the ways with the least of what
+ * they avoid.
+ *
+ * A new word is a row in AVOID, and a switch or a rule beside it: nothing
+ * else here or in ./route.js changes for it.
+ *
  * WHAT IT COSTS
  *
- * No row of the database. One request for each way asked for, three for a
+ * No row of the database. One request for each way asked for, two for a
  * ride across town where OSRM's refinements took eight to thirty, each kept
  * a day at the edge by its address; the rules file read out of the
  * deployment once an isolate, twenty kilobytes; and the file posted when
@@ -121,17 +165,65 @@ const WORDS = {
   17: 'keep-left', 18: 'keep-right'
 };
 
+/* A RIDER'S OWN RULES: each word, whether a rider avoids it until they
+   say otherwise, and what is asked where they say otherwise — `ask`, a
+   switch of data/bike.brf's set on the address, or `rule`, a line written
+   into the file's text after the one line that is `after`. */
+const COBBLE_COST = 1.5;
+
+export const AVOID = {
+  mainroads: { byDefault: true, unlike: { ask: '&profile:consider_noise=0&profile:consider_forest=0' } },
+  cobbles: {
+    byDefault: false,
+    unlike: { rule: { after: '  add traffic_penalty\n', add: '  add ( if surface=sett|cobblestone then ' + COBBLE_COST + ' else 0 )\n' } },
+    tags: /(^| )surface=(sett|cobblestone)( |$)/
+  },
+  stairs: { byDefault: false, unlike: { ask: '&profile:allow_steps=0' }, tags: /(^| )highway=steps( |$)/ }
+};
+
+/* Whether `prefer` avoids anything on the ground, which a way through a
+   door cannot say it keeps off. */
+export function grounded(prefer) {
+  return Boolean(prefer) && prefer.avoid.some((word) => AVOID[word].tags);
+}
+
+/* The metres of `way` on what `prefer` avoids, of the words that name
+   something on the ground: nought on the defaults, and for a way that
+   says nothing, as a way through a door does. */
+export function rough(way, prefer) {
+  const avoided = (way && way.avoided) || {};
+  return prefer ? prefer.avoid.reduce((sum, word) => sum + (avoided[word] || 0), 0) : 0;
+}
+
+/* A rider's `avoid` as ./route.js reads it: `avoid`, the words avoided in
+   AVOID's order, and `unlike`, those whose state is not the default. No
+   `avoid` at all is the defaults, which is every request from before it;
+   an empty one is nothing avoided; a word not in AVOID is left out, so a
+   newer app asking an older site, or the other way round, is answered a
+   way and not refused. */
+export function preference(raw) {
+  const words = Object.keys(AVOID);
+  const said = raw === null || raw === undefined
+    ? words.filter((word) => AVOID[word].byDefault)
+    : String(raw).split(',').map((word) => word.trim());
+  const avoid = words.filter((word) => said.includes(word));
+  return { avoid: avoid, unlike: words.filter((word) => avoid.includes(word) !== AVOID[word].byDefault) };
+}
+
+const DEFAULTS = preference(null);
+
 const metres = (a, b) => km({ lat: a[0], lng: a[1] }, { lat: b[0], lng: b[1] }) * 1000;
 
 /* The address of one of BRouter's ways through [lat, lng] points under a
    profile: `which` is 0 for the way it likes best and 1 to 3 for the ones
    after it, and `out` what to stay out of, as it takes them — `areas`, its
    polygons, each with the weight that makes riding through it dear, and
-   `bars`, lines with none, which no way crosses. */
+   `bars`, lines with none, which no way crosses. `ask` is a rider's own
+   switches, as AVOID has them, and nothing on the defaults. */
 export function brouterUrl(profile, points, which = 0, out = {}) {
   return BROUTER + '?lonlats=' + points.map((p) => p[1] + ',' + p[0]).join('|') +
     '&profile=' + profile + '&alternativeidx=' + which + '&format=geojson&timode=2' +
-    (out.areas ? '&polygons=' + out.areas : '') + (out.bars ? '&polylines=' + out.bars : '');
+    (out.areas ? '&polygons=' + out.areas : '') + (out.bars ? '&polylines=' + out.bars : '') + (out.ask || '');
 }
 
 /* One of BRouter's answers as a way — WHAT A WAY IS — or null for one with
@@ -174,6 +266,7 @@ export function brouterWay(body) {
      DETOURS there. A stretch that ends on no point of the line leaves the
      way with no totals, and it is then priced by nobody. */
   let loud = 0;
+  const avoided = {};
   let cost = 0;
   let gone = 0;
   let tunnel = -Infinity;
@@ -184,6 +277,9 @@ export function brouterWay(body) {
     const tags = String(row[9] || '');
     const noise = /estimated_noise_class=(\d)/.exec(tags);
     if (noise && Number(noise[1]) >= LOUD_FROM) loud += far;
+    for (const word in AVOID) {
+      if (AVOID[word].tags && AVOID[word].tags.test(tags)) avoided[word] = (avoided[word] || 0) + far;
+    }
     cost += (Number(row[4]) * far / 1000 + Number(row[5]) + Number(row[6]) + Number(row[7]) + Number(row[8])) || 0;
     if (/(^| )tunnel=yes( |$)/.test(tags)) {
       if (gone - tunnel > TUNNEL_GAP) steps.push({ at: at(before), meters: Math.round(gone), turn: 'tunnel', name: '' });
@@ -197,7 +293,7 @@ export function brouterWay(body) {
   steps.sort((a, b) => a.meters - b.meters);
   steps.push({ at: at(line[line.length - 1]), meters: Math.round(meters), turn: 'arrive', name: '' });
   return {
-    meters: Math.round(meters), seconds: Math.round(seconds), line: line, steps: steps, loud: Math.round(loud),
+    meters: Math.round(meters), seconds: Math.round(seconds), line: line, steps: steps, loud: Math.round(loud), avoided: avoided,
     totals: totals && totals.length === line.length ? totals : null
   };
 }
@@ -248,22 +344,35 @@ function coloKey(text) {
 }
 
 /* The id BRouter has the rules under — THE RULES ARE KEPT AT BROUTER — or
-   null where they cannot be sent. `again` sends them whatever is kept. The
-   tools in tools/ load this module in Node, where there is no Cache API. */
-let kept = null;
+   null where they cannot be sent. `again` sends them whatever is kept.
+   `rules` are a rider's own lines, AVOID's, written into the text first; a
+   line whose place in the file is not there once is left out and said on
+   the context as `unkept`, so a file changed under it costs that rider
+   their rule and not every rider BRouter. The tools in tools/ load this
+   module in Node, where there is no Cache API. */
+const kept = new Map();
+let owners = null;
 
-async function rulesId(context, again) {
-  if (kept && !again) return kept;
-  const text = await (await deployed(context, RULES)).text();
-  const colo = typeof caches === 'undefined' ? null : caches.default;
+async function rulesId(context, again, rules = []) {
+  if (owners === null) owners = await (await deployed(context, RULES)).text();
+  let text = owners;
+  for (const rule of rules) {
+    if (text.split(rule.after).length === 2) text = text.replace(rule.after, rule.after + rule.add);
+    else context.unkept = true;
+  }
   const key = coloKey(text);
+  if (kept.has(key.url) && !again) return kept.get(key.url);
+  const colo = typeof caches === 'undefined' ? null : caches.default;
   if (colo && !again) {
     const hit = await colo.match(key);
-    if (hit) return (kept = await hit.text());
+    if (hit) {
+      kept.set(key.url, await hit.text());
+      return kept.get(key.url);
+    }
   }
   const id = await sendRules(text);
   if (!id) return null;
-  kept = id;
+  kept.set(key.url, id);
   if (colo) await colo.put(key, new Response(id, { headers: { 'cache-control': 'max-age=' + KEPT } }));
   return id;
 }
@@ -285,18 +394,28 @@ async function one(id, points, which, out) {
 
 /* BRouter's ways by bike through [lat, lng] points, the one it likes best
    first and `count` in all where it has that many, staying out of `out` as
-   brouterUrl() has it, or null — WHEN IT HAS NO ANSWER. */
+   brouterUrl() has it, under the rider's own rules on `context.prefer` —
+   A RIDER'S OWN RULES — or null: WHEN IT HAS NO ANSWER. A way found says
+   so on the context as `brouter`, which ./route.js answers as whether the
+   rider's rules were kept. */
 let resting = 0;
 
 export async function brouterWays(context, points, count = 1, out = {}) {
   if (Date.now() < resting) return null;
+  const unlike = (context.prefer || DEFAULTS).unlike.map((word) => AVOID[word].unlike);
+  const ask = unlike.map((what) => what.ask || '').join('');
+  const rules = unlike.map((what) => what.rule).filter(Boolean);
+  const asked = ask ? Object.assign({}, out, { ask: ask }) : out;
   let status = 0;
   try {
     for (const again of [false, true]) {
-      const id = await rulesId(context, again);
+      const id = await rulesId(context, again, rules);
       if (!id) break;
-      const got = await Promise.all(Array.from({ length: count }, (_, which) => one(id, points, which, out)));
-      if (got[0].way) return got.map((g) => g.way).filter(Boolean);
+      const got = await Promise.all(Array.from({ length: count }, (_, which) => one(id, points, which, asked)));
+      if (got[0].way) {
+        context.brouter = true;
+        return got.map((g) => g.way).filter(Boolean);
+      }
       status = got[0].status || 0;
       if (status !== 500) break;
     }
