@@ -2,11 +2,12 @@
  * Tallinn Tastebuds — the way from here to a place: on foot, by bike, by bus
  * or by car.
  *
- * GET /api/v1/route?from=59.4370,24.7536&to=59.4389,24.7291[&mode=foot|bike|car|bus][&heading=250]
+ * GET /api/v1/route?from=59.4370,24.7536&to=59.4389,24.7291[&mode=foot|bike|car|bus][&heading=250][&avoid=mainroads,cobbles]
  *
  *   mode is foot when it is left out. heading is the way the asker is
  *   already moving, in degrees from north — SETTING OFF THE WAY THEY ARE
- *   GOING below.
+ *   GOING below. avoid, by bike, is the rider's own rules — A RIDER'S OWN
+ *   RULES below — and the owner's when it is left out.
  *
  *   Every answer, refusals included, says `"version": 1` and carries an
  *   `API-Version: 1` header — A VERSION ON EVERY ANSWER below.
@@ -24,6 +25,10 @@
  *             two points, each in the same three fields — and empty where
  *             it found the one, which on a short way is most of the time.
  *             `steps` is where that way turns — see THE TURNS below.
+ *
+ *             By bike, `prefer` beside them: { "avoid": ["mainroads"],
+ *             "kept": true } — the rules the ways were asked under, and
+ *             whether BRouter found them under those rules.
  *
  *   bus  → { "trips": [ { "seconds": 1320, "leave": "14:01",
  *                   "legs": [ { "line": [...] },
@@ -69,7 +74,8 @@
  * park is ridden, at ten kilometres an hour; a main road, its lane and the
  * path beside it are dearer for their traffic; no way is a big round trip;
  * and of the ways found the quietest is the first. ./_brouter.js asks, and
- * NICE WAYS below is what is made of the answer: up to three ways, kept off
+ * NICE WAYS below is what is made of the answer: up to three ways — two of
+ * BRouter's, and a third through a door or where people ride — kept off
  * the streets every bike way keeps off, through a door where one is still
  * a shortcut, in the same fields and the same words as ever.
  *
@@ -116,6 +122,27 @@
  * long road between them is the router's, cut at the junctions where it
  * leaves the one city and enters the other, and kept in `route_middles` so
  * the next rider is not asked for it again — LONG RIDES below.
+ *
+ * A RIDER'S OWN RULES
+ *
+ * The owner's rules are every rider's until the rider says otherwise.
+ * Rattatee has switches for three — keep off main roads' shoulders, on;
+ * keep off cobbles, off; keep off stairs, off — and from 2026-11-28 sends
+ * them as `avoid`, the words of those that are on: `avoid=mainroads` is
+ * the defaults, `avoid=` nothing avoided, and no `avoid` at all, which is
+ * every page and every app built before it, the defaults too. A word this
+ * does not know is left out rather than refused. ./_brouter.js reads the
+ * words and asks BRouter under them — A RIDER'S OWN RULES there — and an
+ * answer on the defaults is asked exactly as before, so it is the same
+ * answer kept at the edge and the same pinned trips.
+ *
+ * Only BRouter's ways can keep a rider's rules. With a heading, between
+ * cities, and wherever BRouter has no answer, the ways are the router's as
+ * they always were, and the answer says so: `prefer` carries the words it
+ * read, and `kept` is true only where BRouter found the ways. With main
+ * roads not kept off, the ways come quickest first rather than quietest.
+ * The streets in KEEP_OFF and the WALLS are kept off under every rule, the
+ * one because they are the owner's, the other because they are not there.
  *
  * And every one of those rules is held to the trips it must not move.
  * data/bike-trips.json pins trips across town, two points each and the
@@ -265,7 +292,7 @@
 
 import { json, inEstonia, cityOf, km, dataFile, wrongDatabase } from './_lib.js';
 import { riddenShare, riddenPlace } from './_sections.js';
-import { brouterWays } from './_brouter.js';
+import { brouterWays, preference, rough, grounded } from './_brouter.js';
 import { VERSION } from '../_public.js';
 import { watchWay } from './_seen.js';
 
@@ -1430,7 +1457,12 @@ function afloat(route) {
  * This is what is made of its ways. Nothing here is asked through a
  * made-up point, so nothing here needs its bend taken out.
  *
- * ASKED FOR at once: the way it likes best and the OTHERS after it, with
+ * ASKED FOR at once: the way it likes best and the one after it — NICE_WAYS,
+ * two, since 2026-11-28, where it was three. A request is what brouter.de
+ * rations, and the owner asked for two ways and a train rather than three:
+ * on the pinned trips of that day the third was dropped from twelve of
+ * eighteen, and on two of them it had been the quietest and so the first.
+ * With them, the
  * the streets in KEEP_OFF sent as areas to stay out of. An area is a band
  * along a stretch of the street, AREA_EXTRA metres wider than half the
  * street's `width` either side of its line, and has a weight rather than
@@ -1459,7 +1491,7 @@ function afloat(route) {
  *
  * OFFERED, of what comes back:
  *
- *   A way rides no stretch round for nothing where another of the three
+ *   A way rides no stretch round for nothing where the other
  *   rides it straight — DETOURS below.
  *
  *   Two ways that are one are offered once, and a way more than
@@ -1480,7 +1512,8 @@ function afloat(route) {
  *   on seeing ten trips drawn. The ways are put by how much of each is
  *   beside traffic, to the QUIET_STEP — less than that apart they are as
  *   quiet as each other — and then the shorter first. Three at the most,
- *   and a way through a door is one of the three.
+ *   and a way through a door is one of the three. A rider who does not
+ *   keep off main roads has them quickest first — A RIDER'S OWN RULES.
  *
  *   KEEPING OFF's other rule, that where any way keeps off only those are
  *   offered, is the router's and not held here. The areas keep BRouter's
@@ -1501,11 +1534,13 @@ function afloat(route) {
  * heading that is asked for here is where the router's all go through a
  * wall — WALLS above.
  *
- * It costs three requests to BRouter a ride, two more for each door that
+ * It costs two requests to BRouter a ride, two more for each door that
  * could win and one for each ride to or from a station, where the router's
  * refinements took eight to thirty; and the one read of `ride_sections` a
  * bike ride always made.
  */
+const NICE_WAYS = 2;
+const ROUGH_SPARE = 20;
 const NICE_LONGER = 1.25;
 const QUIET_STEP = 100;
 const AREA_PIECE = 300;
@@ -1687,7 +1722,7 @@ function borrow(way, other, { i, j, oi, oj }) {
 async function niceWays(context, from, to, look = true) {
   const start = [from.lat, from.lng];
   const end = [to.lat, to.lng];
-  const found = await brouterWays(context, [start, end], 1 + OTHERS, keptOut(start, end));
+  const found = await brouterWays(context, [start, end], NICE_WAYS, keptOut(start, end));
   if (!found || !found.length) return null;
 
   const once = (way, i, all) => !all.slice(0, i).some((before) => alike(way, before));
@@ -1695,26 +1730,40 @@ async function niceWays(context, from, to, look = true) {
     .map((way) => undetour(way, found))
     .map(({ totals, ...way }) => Object.assign(way, { line: thin(way.line, MAX_POINTS), steps: untie(way.steps, way.line) }))
     .filter(once);
+  /* A rider who avoids cobbles or stairs is offered the ways with the
+     least of them, and no round trip is counted against a way that
+     goes round them — A RIDER'S OWN RULES above. On the defaults every
+     way has none. Nor are they offered a door, a stretch somebody rode
+     that nothing says the ground of; nor the way through where people
+     ride where it has more of either than the ways offered. */
+  const least = Math.min(...ways.map((way) => rough(way, context.prefer)));
+  ways = ways.filter((way) => rough(way, context.prefer) <= least + ROUGH_SPARE);
   const shortest = Math.min(...ways.map((way) => way.meters));
   ways = ways.filter((way) => way.meters <= shortest * NICE_LONGER);
 
   /* Only the doors that could win are asked about: one saves at most what
      BRouter goes round it, `brouter` less `meters`, and has to save a
      tenth of the way. */
-  const could = (await doors(context)).filter((door) =>
+  const could = grounded(context.prefer) ? [] : (await doors(context)).filter((door) =>
     door.brouter - door.meters >= Math.max(DOOR_GAIN, shortest * (1 - DOOR_RATIO)));
   const through = await viaDoor(could, start, end, shortest, DOORS_DEEP,
     { leg: (a, b) => niceLeg(context, a, b), cost: (way) => way.meters });
   if (through) ways = [through].concat(ways).filter(once);
 
-  ways.sort((a, b) => Math.round(a.loud / QUIET_STEP) - Math.round(b.loud / QUIET_STEP) || a.meters - b.meters);
+  /* Quiet first, the owner's order; quickest first for a rider who does
+     not keep off main roads — A RIDER'S OWN RULES above. */
+  const quiet = !context.prefer || context.prefer.avoid.includes('mainroads');
+  ways.sort((a, b) => quiet
+    ? Math.round(a.loud / QUIET_STEP) - Math.round(b.loud / QUIET_STEP) || a.meters - b.meters
+    : a.seconds - b.seconds || a.meters - b.meters);
   const offered = ways.slice(0, 1 + OTHERS);
   if (through && !offered.includes(through)) offered[OTHERS] = through;
 
   /* And one more, through where people ride, weighed with them: where it
      is the ridden way it takes the last place, or the one before a way
      through a door, and the order of the rest stands — RIDDEN below. */
-  const more = look ? await riddenWay(context, start, end, offered, (points) => niceThrough(context, points)) : null;
+  const candidate = look ? await riddenWay(context, start, end, offered, (points) => niceThrough(context, points)) : null;
+  const more = candidate && rough(candidate, context.prefer) <= least + ROUGH_SPARE ? candidate : null;
   const weighed = more ? offered.concat(more) : offered;
   const best = await riddenBest(context, weighed, Math.min(...offered.map((way) => way.meters)));
   if (best === offered.length) {
@@ -2348,7 +2397,9 @@ async function transit(from, to) {
  * Offered only where it is quicker than the quickest bike way, and then
  * the next one that can still be caught and leaves within TRAIN_WAIT. Up to
  * TRAIN_PAIRS pairs of stations are worked out and the quickest of them is
- * offered, TRAINS in all: two trains beside the bike ways read as two
+ * offered — one since 2026-11-28, where it was two, each pair being two
+ * rides asked of BRouter, and the planner's first pair being the one it
+ * likes best — TRAINS in all: two trains beside the bike ways read as two
  * nearly-the-same ways on the bar, and the owner asked on 2026-11-19 for one
  * train and the rest bike. Nothing waits on it: the planner down, slow
  * or with nothing to say, a ride to a station the router will not answer —
@@ -2357,9 +2408,10 @@ async function transit(from, to) {
 const TRAINS = 1;
 
 /* Pairs of stations a train is worked out for before the quickest is kept:
-   two router requests each, so the cost is what it was when two were
-   offered. */
-const TRAIN_PAIRS = 2;
+   two router requests each. Two until 2026-11-28, which was the cost of
+   offering two trains; one now, the planner's first, so a ride with a
+   train asks two where it asked four. */
+const TRAIN_PAIRS = 1;
 
 /* Departures asked for: the planner answers the next few, the first of
    which may already be out of reach once the ride to the station is known. */
@@ -2513,6 +2565,7 @@ function unversioned(context, q) {
      Tastebuds was last seen — watchWay() in ./_seen.js, after the answer
      has gone and for that one account alone. Nothing about the way changes. */
   watchWay(context, mode, from, to);
+  if (mode === 'bike') context.prefer = preference(q.get('avoid'));
   return street(context, mode, from, to, heading);
 }
 
@@ -2521,6 +2574,10 @@ export async function onRequestGet(context) {
   const res = await unversioned(context, new URL(context.request.url).searchParams);
   let body;
   try { body = await res.json(); } catch (e) { body = { error: 'upstream' }; }
+  /* By bike, the rules the ways were asked under — A RIDER'S OWN RULES. */
+  if (context.prefer && !body.error) {
+    body.prefer = { avoid: context.prefer.avoid, kept: Boolean(context.brouter) && !context.unkept };
+  }
   const out = new Response(JSON.stringify(Object.assign({ version: VERSION }, body)), res);
   out.headers.set('API-Version', String(VERSION));
   return out;

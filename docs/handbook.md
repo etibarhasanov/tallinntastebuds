@@ -3282,9 +3282,11 @@ on, so those are the same streets and the same turns as any bike way. A
 train is offered as one more button after the bike ways — *16 min · train
 14:09*, pressed in the bus's amber — only where it beats the quickest of
 them, counted from setting off, and only for one that can be caught and
-leaves within the hour. One train at most, the quickest: two pairs of
-stations are worked out and the quicker is kept, since two trains beside the
-bike ways read as the same way twice. The bar then says *Leave at 14:01: ride to Ülemiste,
+leaves within the hour. One train at most: the planner's first pair of
+stations is worked out, since two trains beside the bike ways read as the
+same way twice. It was two pairs, the quicker kept, until 2026-11-28, when
+the owner traded the second pair's two bike rides for brouter.de's
+requests. The bar then says *Leave at 14:01: ride to Ülemiste,
 the RE33 at 14:09 to Kitseküla, ride on · 16 min*, and the map draws the
 rides green and the rail amber. The wait before setting off is not counted:
 trains through Tallinn run every half hour to hour, and counting it hid the
@@ -4060,7 +4062,8 @@ in, each marked `Tastebuds:` where it is:
   up to about twice as long is taken, and one longer than that is not.
 
 **Quiet first, always.** BRouter is asked for the way it likes best and the
-two after it, at once. Shown ten trips drawn both ways, the owner chose the
+one after it, at once — two since 2026-11-28, where it was three (**A
+rider's own rules** says why). Shown ten trips drawn both ways, the owner chose the
 order: the quiet one first, always, and the one beside traffic next. So the
 ways are put by how many metres of each run beside traffic — BRouter's
 noise class four and up — to the hundred metres, and the shorter first
@@ -4173,7 +4176,7 @@ that isolate, so an outage costs one rider the wait. The router's answer is
 then the one it always was, with every refinement below.
 
 **What it costs.** No row of the database beyond the one read of
-`ride_sections` a bike ride always made. Three requests to BRouter a ride,
+`ride_sections` a bike ride always made. Two requests to BRouter a ride,
 two more for each door asked about and one for each ride to or from a
 station, each kept a day at the edge; taking the detours out asks nothing,
 being each way's points looked up among the others'. The rules are posted to brouter.de
@@ -4182,11 +4185,97 @@ and, a week, by the colo, under a mark of the file's text, and sent again
 when brouter.de has forgotten it, which it says with a 500. brouter.de is
 one person's free server, and it refuses an address that asks too fast.
 Measured on 2026-11-23 it took thirty requests in a row and then about
-four a minute, which for one of Cloudflare's addresses is some ten rides
+four a minute, which for one of Cloudflare's addresses is some fifteen rides
 in a burst and about one a minute after; past that it answers a 403,
 BRouter rests for a minute in that isolate, and the rider gets the
 router's way. Answers kept at the edge do not count. If the site outgrows
 that, BRouter is open source and one small server runs it.
+
+## A rider's own rules
+
+The owner's rules are every rider's until the rider says otherwise. On
+2026-11-28 the owner asked for riders to be able to say it themselves —
+a rider who wants the quick way along a main road's shoulder, one who
+would rather not ride the Old Town's cobbles, one with a cargo bike who
+cannot carry it up a flight of stairs — with everybody on the defaults
+until they change something, and room for more switches later.
+
+**Three switches, in Rattatee's Account tab.** *Avoid main-road shoulders*,
+on; *Avoid cobblestones*, off; *Avoid stairs*, off. On the defaults a ride
+is found exactly as before. The app sends the words of the switches that
+are on as `avoid` on `/api/v1/route` by bike — `avoid=mainroads` is the
+defaults, `avoid=` is nothing avoided, and no `avoid` at all, every page
+and every app built before, is the defaults too. A word the site does not
+know is left out, not refused, so an app newer than the site still gets a
+way. The answer says what it read beside the ways, `prefer: { avoid,
+kept }`, and `kept` is false where the ways are not BRouter's — with a
+heading, between cities, or with BRouter resting — since only BRouter
+takes rules. Rattatee then says the usual way is shown.
+
+**How each is asked.** `AVOID` in `functions/api/_brouter.js` is the
+table, one row a word. Main roads and stairs are switches
+`data/bike.brf` already had — noise and green, which keep a way off a
+main road, and `allow_steps` — and are set on the request's address as
+`profile:<switch>=0`, BRouter's own way of changing a profile's switch
+for one request; it takes 0 and 1, and answers a 500 to `false`.
+Cobbles had no switch: BRouter's trekking profile counts sett as paved.
+So a rider who avoids them is asked under the owner's rules with one line
+written in before they are posted, sett and cobblestone a metre and a
+half dearer, and that text is a profile of its own, kept under its own
+mark the way the owner's is. Done that way rather than with a switch in
+the file, the owner's file stays byte for byte what it was, and so does
+every question `tools/routecheck.mjs` recorded under it: the pinned trips
+are the proof the defaults did not move.
+
+**What each did, asked on 2026-11-28.** From Mustamäe to Vabaduse väljak
+with main roads allowed, the first way was 5.0 km where the quiet one is
+5.5, and the ways come quickest first rather than quietest. From the Viru
+gate to Balti jaam avoiding cobbles, 719 m of cobbles became none and the
+way 1.7 km where it was 1.1.
+
+**A switch moves the first way and not the second.** BRouter finds its
+second way by being different from the first, and on that trip the second
+was the cobbled 1.1 km the first had gone round — which the rule against
+big round trips then kept, and dropped the first as a quarter longer. So
+each of BRouter's ways counts the metres it rides on what a word names
+(`tags` in `AVOID`), and a rider who avoids cobbles or stairs is offered
+only the ways with the least of them, before round trips are counted. Nor
+is such a rider offered a door, a stretch somebody rode that nothing says
+the ground of, or the way through where people ride where it has more of
+either.
+
+**What stays whatever a rider says.** The streets kept off (**Roads a bike
+route keeps off**) are the owner's and stay kept off; Laagna tee is a dual
+carriageway with or without a quick rider on it. The walls are not there,
+so no rule rides through one.
+
+**Two ways and one train, not three and two.** The same day the owner
+asked why a ride asked BRouter three times when brouter.de rations
+requests. It answers one way per request, its best or one of three after
+it, and the third was the third button. The owner chose two ways and the
+train: BRouter is asked for two, and a train for one pair of stations
+where it worked out two. A ride across town is two requests where it was
+three, and one with a train four where it was seven — eight to five at
+the very worst, with a door's or the ridden way's. Of the eighteen pinned
+trips that day, twelve lost a third way; on two, Juhkentali to Kalamaja and
+Vabaduse väljak to Pärnu maantee, the third had been the quietest and so
+the first, and the first is now what was the second. Those are the owner's
+to look at on `/admin/ways`.
+
+**What it costs.** No row read. On the defaults, nothing new: the same
+requests, the same answers kept at the edge. A rider off the defaults is
+the same number of requests, under an address of their own, so the edge
+keeps their answers apart — at most eight sets of rules with three
+switches — and their first ask of a trip is a real one. brouter.de's
+ration is per address, not per rider: some fifteen rides in a burst and
+about one a minute after, and past it a minute of the router's ways for
+everybody in that isolate, `kept: false` for those off the defaults.
+Mid-ride nothing changes: a new way with a heading is the router's, and
+the reroute bound is 120 an hour as it was.
+
+**Not yet.** The switches are on the phone and not the account. The map
+on the website has none. Gravel, hills and anything else are a row in
+`AVOID` and a switch in the app each, when somebody asks.
 
 ## Doors
 
