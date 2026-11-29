@@ -499,11 +499,14 @@
     applyStyle(id);
 
     if (map && tileLayer && isDarkStyle(id) !== wasDark) {
+      var held = !map.hasLayer(tileLayer);
       map.removeLayer(tileLayer);
       tileLayer = makeTiles(isDarkStyle(id));
-      tileLayer.addTo(map);
-      if (tileLayer.getContainer) tileLayer.getContainer().style.opacity = '';
-      warmTiles();
+      if (!held) {
+        tileLayer.addTo(map);
+        if (tileLayer.getContainer) tileLayer.getContainer().style.opacity = '';
+        warmTiles();
+      }
       if (discover) discover.draw();
     }
 
@@ -539,7 +542,7 @@
     return 'style' + id.charAt(0).toUpperCase() + id.slice(1);
   }
 
-  function initMap() {
+  function initMap(hold) {
     map = L.map('map', {
       zoomControl: false,
       attributionControl: true,
@@ -554,7 +557,7 @@
     });
 
     tileLayer = makeTiles(isDarkStyle(state.style));
-    tileLayer.addTo(map);
+    if (!hold) tileLayer.addTo(map);
 
     map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
 
@@ -694,8 +697,14 @@
   function warmTiles() {
     window.clearTimeout(warmTimer);
     warmTimer = window.setTimeout(function () {
-      if (map) TTBBasemap.warm(map, { dark: isDarkStyle(state.style) });
+      if (map && map.hasLayer(tileLayer)) TTBBasemap.warm(map, { dark: isDarkStyle(state.style) });
     }, WARM_MS);
+  }
+
+  function releaseTiles() {
+    if (!map || map.hasLayer(tileLayer)) return;
+    tileLayer.addTo(map);
+    warmTiles();
   }
 
   function pinIcon() {
@@ -3880,6 +3889,7 @@
       month: formatMonth,
       tiles: function () { return makeTiles(isDarkStyle(state.style)); },
       dark: function () { return isDarkStyle(state.style); },
+      drawn: releaseTiles,
       groups: function (on, places) { return pinGroups(places, on); },
       cluster: clusterIcon,
       pin: pinIcon,
@@ -3907,6 +3917,7 @@
     } else {
       discover.hide();
       dom.map.removeAttribute('inert');
+      releaseTiles();
       placeRail();
       if (!storeGet(INTRO_KEY)) introduceRail();
     }
@@ -8883,7 +8894,7 @@
       buildSearchIndex();
       applyStaticStrings();
       renderLanguageSwitch();
-      initMap();
+      initMap(bare);
       wireFindMoved();
       wireLocation();
       wireWayMenu();

@@ -74,6 +74,7 @@ import { deflateSync, inflateSync, crc32 } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { findChrome } from './chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SCENES = join(ROOT, 'clips', 'scenes');
@@ -319,30 +320,6 @@ function assembleApng(frames, w, h) {
 }
 
 /* ---------------------------------------------------------------- Chromium */
-
-function findChrome() {
-  const named = [process.env.CHROME, process.env.CHROMIUM].filter(Boolean);
-  for (const path of named) if (existsSync(path)) return path;
-
-  const guesses = [
-    '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium'
-  ];
-  for (const path of guesses) if (existsSync(path)) return path;
-
-  const browsers = process.env.PLAYWRIGHT_BROWSERS_PATH;
-  if (browsers && existsSync(browsers)) {
-    for (const entry of readdirSync(browsers)) {
-      for (const tail of ['chrome-linux/headless_shell', 'chrome-linux/chrome']) {
-        const path = join(browsers, entry, tail);
-        if (existsSync(path)) return path;
-      }
-    }
-  }
-
-  throw new Error('no Chromium found — set CHROME=/path/to/chrome');
-}
 
 /* One frame: the scene frozen at a millisecond, at the top left of a window
    the size of the clip. */

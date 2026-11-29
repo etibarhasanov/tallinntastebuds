@@ -29,9 +29,10 @@
  *
  * WHAT IS LEFT OUT
  *
- * The two tools that draw with a Chromium — tools/blogclips.mjs and
- * tools/ogcard.mjs — because a runner without one cannot run them, and their
- * sources change a few times a year. Their own headers say how to run them.
+ * The three tools that draw with a Chromium — tools/blogclips.mjs,
+ * tools/ogcard.mjs and tools/sky.mjs — because a runner without one cannot
+ * run them, and their sources change a few times a year. Their own headers
+ * say how to run them.
  */
 
 import { spawnSync } from 'node:child_process';
