@@ -64,7 +64,7 @@
  *            posts in data/blog.json are not this kind: they are the
  *            owner's, counted under `about` by ./_visitors.js and read on
  *            /admin/visitors.
- *   rail     a door on the rail down the left of the map pressed — the nine
+ *   rail     a door on the rail down the left of the map pressed — the eleven
  *            in RAIL_PILLS below: every button inside #rail and nothing
  *            else, and the five rows behind More, each counted under
  *            the id of the pill it was before it moved there —
@@ -126,7 +126,7 @@
  * to agree with the one page view TTBTrack.view() reports beside it. A pill
  * is a press, and the question
  * this table answers is the plain one:
- * which of the nine doors do people actually push, and how often. Counting
+ * which of the eleven doors do people actually push, and how often. Counting
  * that once a load would answer "how many visits pressed it at all", which is
  * a quieter question nobody asked.
  *
@@ -226,6 +226,8 @@ export const RAIL_PILLS = [
   { id: 'more', label: 'moreOpen' },
   { id: 'flash', label: 'flashDoor' },
   { id: 'random', label: 'randomPick' },
+  /* Directions from A to B, under the die since 2026-11-29. */
+  { id: 'way', label: 'directions' },
   { id: 'ask', label: 'askOpen' },
   { id: 'style', label: 'styleLabel' },
   { id: 'locate', label: 'locate' },
@@ -508,7 +510,7 @@ async function realPost(context, id) {
 }
 
 /* And whether that id is a door the rail actually has. RAIL_PILLS is the
-   whole of it: nine ids written into this file, checked against so that the
+   whole of it: eleven ids written into this file, checked against so that the
    table cannot fill with names of buttons that do not exist. The radio is not
    one of them and neither is anything in the header. */
 function realPill(id) {

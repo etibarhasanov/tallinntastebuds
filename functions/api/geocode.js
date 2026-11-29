@@ -5,6 +5,15 @@
  *   → { "results": [ { "lat": 59.4389, "lng": 24.7291,
  *                      "label": "Telliskivi 60a", "where": "Tallinn" }, … ] }
  *
+ * GET /api/v1/geocode?at=59.4372,24.7536
+ *   → { "results": [ { "lat": …, "lng": …, "label": "Tartu mnt 14",
+ *                      "where": "Kesklinn, Tallinn" } ] }
+ *   the other way round: what is at a point, one row or none. The map asks
+ *   it when somebody long-presses or right-clicks the map for Directions
+ *   from or to there, so the menu can say which street it is — openWayMenu()
+ *   in assets/app.js. Estonia only; the point rounded to four decimals,
+ *   eleven metres, so a pin dropped twice on one building is asked once.
+ *
  * GET /api/v1/geocode?q=Riia&near=58.38,26.72
  *   the same, anywhere in Estonia, what is nearest that point first.
  *   Rattatee sends where its rider is. With no `near`, or one outside
@@ -81,6 +90,7 @@
 import { json, TALLINN, ESTONIA, nearTallinn, inEstonia } from './_lib.js';
 
 const ENDPOINT = 'https://photon.komoot.io/api';
+const REVERSE = 'https://photon.komoot.io/reverse';
 
 /* Sent so Komoot can see who is asking, the same courtesy Nominatim asks for
    in writing. Free public infrastructure is easier to keep free when the
@@ -234,8 +244,57 @@ export async function suggest(raw, near) {
   return { results: results };
 }
 
+/* What is at a point: Photon's nearest feature, shaped as a suggestion is,
+   or no row. Rounded first, so the day's cache below is shared by everybody
+   who drops a pin on the same doorstep, and the rounded point is what is
+   answered — the menu's address is a label for the pin, never a correction
+   of where it is. */
+export async function whatIsAt(at) {
+  const [rawLat, rawLng] = String(at || '').split(',').map(Number);
+  if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng) || !inEstonia(rawLat, rawLng)) return { far: true };
+  const lat = Math.round(rawLat * 1e4) / 1e4;
+  const lng = Math.round(rawLng * 1e4) / 1e4;
+
+  const url = new URL(REVERSE);
+  url.searchParams.set('lat', String(lat));
+  url.searchParams.set('lon', String(lng));
+  url.searchParams.set('lang', 'en');
+  url.searchParams.set('limit', '1');
+  const res = await fetch(url.toString(), {
+    headers: { 'user-agent': AGENT, accept: 'application/json' },
+    cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true }
+  });
+  if (res.status === 429) return { busy: true };
+  if (!res.ok) return { failed: true };
+
+  const body = await res.json();
+  const feature = body && Array.isArray(body.features) ? body.features[0] : null;
+  const made = feature ? shape(feature, { holds: inEstonia }) : null;
+  /* A building's own name — "Solaris" — says less to somebody choosing where
+     to set off from than the street it is on, so the street leads here and
+     the name goes under it, where a search lets the name lead. */
+  const p = (feature && feature.properties) || {};
+  if (made && made.fill !== made.label) {
+    made.where = [p.name, p.district, p.city || p.town || p.village].filter(Boolean).join(', ').slice(0, 120);
+    made.label = made.fill;
+  }
+  return { results: made ? [Object.assign(made, { lat: lat, lng: lng })] : [] };
+}
+
 export async function onRequestGet(context) {
   const asked = new URL(context.request.url).searchParams;
+  if (asked.has('at')) {
+    let found;
+    try {
+      found = await whatIsAt(asked.get('at'));
+    } catch (e) {
+      return json({ error: 'upstream' }, 502);
+    }
+    if (found.far) return json({ error: 'far' }, 400);
+    if (found.busy) return json({ error: 'busy' }, 429);
+    if (found.failed) return json({ error: 'upstream' }, 502);
+    return json({ results: found.results }, 200, CACHE_SECONDS);
+  }
   const q = asked.get('q');
 
   let answer;

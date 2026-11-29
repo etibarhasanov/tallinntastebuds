@@ -4977,6 +4977,232 @@ body.is-discover #btn-locate { display: none; }
    cross on the bar gives back the sheet exactly as it was left. */
 body.route-on .panel.is-open { visibility: hidden; pointer-events: none; }
 
+/* ---------- directions, from A to B ----------
+
+   The panel the Directions pill opens: From and To, Swap between them, and
+   the rows that answer the field being typed in. It stands where the chips
+   do, under the find bar, at the find bar's left edge on a computer and the
+   full width of a phone, and the chips step out from under it — and from
+   under the strip that replaces it once the way is drawn. openWay() in
+   assets/app.js, **Directions, from A to B** in docs/handbook.md. */
+.way-card,
+.way-strip {
+  position: fixed;
+  z-index: 1300;
+  top: calc(var(--gap) + var(--safe-t) + 40px + 12px);
+  left: calc(var(--gap) + var(--safe-l) + var(--brand-w) + 16px);
+  width: min(380px, calc(100vw - 24px));
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow);
+}
+.way-card { padding: 14px 14px 6px; max-height: calc(100vh - 140px); overflow-y: auto; }
+.way-card[hidden],
+.way-strip[hidden] { display: none; }
+body.way-on .filter-bar,
+body:has(.way-strip:not([hidden])) .filter-bar { visibility: hidden; }
+.way-title {
+  margin: 2px 40px 12px 2px;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.way-close { top: 8px; right: 8px; }
+.way-form { position: relative; display: grid; gap: 8px; }
+.way-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 44px 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-soft);
+  background: var(--wash);
+  cursor: text;
+}
+.way-field:focus-within { border-color: var(--accent); background: var(--paper); }
+.way-label {
+  flex: 0 0 34px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.way-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--body);
+  /* 16px and not 15: iOS zooms the page in on any field set smaller. */
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.way-input:focus { outline: none; }
+.way-input::placeholder { color: var(--muted); opacity: 1; }
+/* The two ends' marks, the same pair on the fields, the rows, the strip
+   and the map: the dot's blue for where you are, a ring for where you set
+   off from that is not you, and a ring in the accent for where you go. */
+.way-dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  box-sizing: border-box;
+}
+.way-dot.is-to { border-color: var(--accent); }
+.way-dot.is-me,
+.way-field.is-me .way-dot,
+.way-end.is-me .way-dot { border: 0; background: var(--here); box-shadow: 0 0 0 3px color-mix(in srgb, var(--here) 22%, transparent); }
+.way-swap {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.way-swap:hover { color: var(--accent); border-color: var(--accent); }
+.way-swap svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.way-note {
+  margin: 10px 2px 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.way-note:empty { display: none; }
+.way-rows[hidden] { display: none; }
+.way-rows { margin: 0 0 4px; padding: 0; list-style: none; }
+.way-row { padding: 11px 2px; }
+.way-row .menu-name { font-size: 15px; }
+.way-far {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* The two ends while the way is drawn, and a press on it is the panel
+   again. */
+.way-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.way-ends { flex: 1 1 auto; min-width: 0; display: grid; gap: 6px; }
+.way-end {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-family: var(--body);
+  font-size: 14px;
+}
+.way-end > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.way-change {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.way-strip:hover .way-change { color: var(--accent); }
+
+/* The menu a long press or a right click opens over the spot: which street
+   it is, and the two ways to use it. Placed by openWayMenu() under the
+   finger and kept on the screen. */
+.way-menu {
+  position: fixed;
+  z-index: 2600;
+  min-width: 220px;
+  max-width: calc(100vw - 16px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.way-menu[hidden] { display: none; }
+.way-menu-at {
+  margin: 0;
+  padding: 9px 14px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.way-menu-row {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  background: none;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.way-menu-row:hover,
+.way-menu-row:focus-visible { background: var(--wash); color: var(--accent); outline: none; }
+
+/* A finger held on the map is the menu's, and not iOS's own sheet offering
+   to save the tile under it as a picture, or to select the street names. */
+#map { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* The pin the menu stands over: the accent's drop, point down on the spot. */
+.way-pin span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 2px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  box-shadow: var(--lift);
+}
+
+@media (max-width: 860px) {
+  .way-card,
+  .way-strip {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    top: calc(var(--gap) + var(--safe-t) + 36px + 12px + var(--find-h) + 8px);
+  }
+  .way-card { max-height: calc(100vh - 170px - var(--kbd, 0px)); }
+}
+
 /* ---------- a list being walked ----------
 
    Two pages draw a walk — the list's own, in its Route view, and the map —
