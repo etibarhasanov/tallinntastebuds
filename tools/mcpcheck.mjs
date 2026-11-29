@@ -210,7 +210,9 @@ const flashTools = (await rpc('tools/list', {}, flashDoor, SITE + '/flashcard/mc
 check('the flashcards\' tools are listed', ['words', 'decks', 'grammar', 'search', 'fetch'].every((t) => flashTools.includes(t)), flashTools.join(', '));
 
 /* A card with forms and all three backs, out of a deck the door answers. */
-const taught = source.decks.filter((d) => d.level !== 'song');
+/* Every deck but a song's and a news story's, whose sentences are lyrics and a
+   newsroom's: the door hands out neither. */
+const taught = source.decks.filter((d) => d.level !== 'song' && d.level !== 'news');
 const sample = taught.flatMap((d) => d.cards).find((c) => c.forms && LANGS.every((l) => c.back[l]) && !/[,;/(]/.test(LANGS.map((l) => c.back[l]).join('')));
 const finds = async (query, language) => (await got('words', { query, language, limit: 20 })).find((w) => w.estonian === sample.front);
 for (const lang of LANGS) {
@@ -224,7 +226,7 @@ const nothing = await flash('words', { query: 'zzzqqqxx' });
 check('a word on no card is an empty words list', !nothing.isError && nothing.structuredContent.words.length === 0);
 
 const shelfDecks = await got('decks', {});
-check('the shelf is every deck but the songs\'', shelfDecks.map((d) => d.id).join() === taught.map((d) => d.id).join());
+check('the shelf is every deck but the songs\' and the news\'', shelfDecks.map((d) => d.id).join() === taught.map((d) => d.id).join());
 const short = [];
 for (const row of shelfDecks) {
   const whole = (await got('decks', { id: row.id }))[0];

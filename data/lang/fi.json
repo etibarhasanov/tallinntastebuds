@@ -830,6 +830,8 @@
   "flashNewsShort": "Lyhyesti",
   "flashNewsWhole": "Koko juttu: {who}",
   "flashNewsCut": "Lyhennetty opiskelijoille, alkuperäinen juttu: {who}.",
+  "flashNewsCards": "Sanat kortteina",
+  "flashInNewsDeck": "Jutun korteissa",
   "flashReadIt": "Luin",
   "statsSkip": "Siirry listaukseen",
   "flowsSkip": "Siirry kaavioon",

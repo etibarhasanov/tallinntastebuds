@@ -29,7 +29,8 @@
  * a newsroom's, shortened and lent to learners with a link to the whole, and
  * a search for them should find the newsroom rather than this page. It gets
  * its head — the headline, and what it is about — so a link to it unfurls as
- * itself, and nothing in the <main>.
+ * itself, and nothing in the <main>. The deck of a story's words is the
+ * same: its cards' sentences are the story's.
  *
  * Somebody searching for what "Kas see laud on vaba?" means should find this
  * site answering, and until this file existed the answer was a page with an
@@ -168,7 +169,7 @@ function deckList(decks, lessons, songs, talks) {
   const grammar = steps((l) => l.heading !== 'cases');
   const cases = steps((l) => l.heading === 'cases');
   return '<h1>' + esc(TITLE) + '</h1><p>' + esc(DESCRIPTION) + '</p>' +
-    '<ol>' + decks.filter((d) => !after.has(d.id)).map(row).join('') + '</ol>' +
+    '<ol>' + decks.filter((d) => !after.has(d.id) && d.level !== 'news').map(row).join('') + '</ol>' +
     (grammar.length ? '<h2>Grammar</h2><ol>' + grammar.map(row).join('') + '</ol>' : '') +
     (cases.length ? '<h2>The cases, one by one</h2><ol>' + cases.map(row).join('') + '</ol>' : '') +
     (songs.length ? '<h2>Songs</h2><ol>' + songs.map(row).join('') + '</ol>' : '') +
@@ -543,6 +544,8 @@ export async function onRequest(context) {
   const song = found && found.kind === 'song' ? found.one : null;
   const talk = found && found.kind === 'talk' ? found.one : null;
   const story = found && found.kind === 'story' ? found.one : null;
+  /* A newsroom's words, as a story or as the sentences on a story's cards. */
+  const lent = !!story || (deck !== null && deck.level === 'news');
 
   /* The site's own words, for the head: which languages there are, out of
      data/lang/index.json, and then the one file of the language the link
@@ -607,20 +610,21 @@ export async function onRequest(context) {
         image: CARD
       });
 
-  const words = deck ? deckWords(deck)
+  const words = lent || own ? ''
+    : deck ? deckWords(deck)
     : lesson ? lessonWords(lesson)
     : song ? songWords(song)
     : talk ? talkWords(talk)
-    : own || story ? '' : deckList(decks, lessons, songs, talks);
+    : deckList(decks, lessons, songs, talks);
 
   /* And the same thing as data, on everything that is indexed. A deck out of
      the database gets none: its words are behind a session, so what this would
      describe is the empty page the noindex above is for. A news story gets
      none either, being noindexed for the reason the header gives. */
-  const said = own || story || (!deck && decks.length === 0)
+  const said = own || lent || (!deck && decks.length === 0)
     ? tags
     : tags + '\n<script type="application/ld+json">' +
       seed(structuredData(request, decks, deck, lesson, song, talk)) + '</script>';
 
-  return page(fill(rehead(html, said), EMPTY[FILE.slice(1)], unscripted(words)), 200, !own && !story);
+  return page(fill(rehead(html, said), EMPTY[FILE.slice(1)], unscripted(words)), 200, !own && !lent);
 }

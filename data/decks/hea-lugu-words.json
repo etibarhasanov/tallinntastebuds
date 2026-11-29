@@ -1,0 +1,165 @@
+{
+ "id": "hea-lugu-words",
+ "added": "2026-11-29",
+ "name": {
+  "en": "Words from the Hea Lugu story",
+  "az": "Hea Lugu xəbərindən sözlər",
+  "ru": "Слова из новости о Hea Lugu"
+ },
+ "why": {
+  "en": "The words from the story the other decks do not have yet, each with its sentence",
+  "az": "Xəbərdən digər dəstlərdə hələ olmayan sözlər, hər biri öz cümləsi ilə",
+  "ru": "Слова из новости, которых ещё нет в других колодах, каждое со своим предложением"
+ },
+ "level": "news",
+ "cards": [
+  {
+   "id": "kirjastus",
+   "front": "Kirjastus",
+   "back": {
+    "en": "Publisher, publishing house",
+    "az": "Nəşriyyat",
+    "ru": "Издательство"
+   },
+   "forms": [
+    "kirjastuse",
+    "kirjastust"
+   ],
+   "sentence": {
+    "et": "Tehing on juba jõustunud ning novembri algusest tegutseb kirjastus uute omanikega.",
+    "en": "The deal has already taken effect, and since the beginning of November the publisher has been working with its new owners.",
+    "az": "Sövdələşmə artıq qüvvəyə minib və noyabrın əvvəlindən nəşriyyat yeni sahibləri ilə fəaliyyət göstərir.",
+    "ru": "Сделка уже вступила в силу, и с начала ноября издательство работает с новыми владельцами."
+   }
+  },
+  {
+   "id": "tegevjuht",
+   "front": "Tegevjuht",
+   "back": {
+    "en": "Managing director",
+    "az": "İcraçı direktor",
+    "ru": "Исполнительный директор"
+   },
+   "forms": [
+    "tegevjuhi",
+    "tegevjuhti"
+   ],
+   "sentence": {
+    "et": "Ekspress Grupp müüs talle kuulunud kirjastuse Hea Lugu senisele tegevjuhile Vallo Kalvikule ning kirjastustele Pegasus ja Eesti Raamat.",
+    "en": "Ekspress Grupp sold the publisher Hea Lugu, which it owned, to its managing director Vallo Kalvik and to the publishers Pegasus and Eesti Raamat.",
+    "az": "Ekspress Grupp ona məxsus Hea Lugu nəşriyyatını onun hazırkı icraçı direktoru Vallo Kalvikə, həmçinin Pegasus və Eesti Raamat nəşriyyatlarına satdı.",
+    "ru": "Ekspress Grupp продала принадлежавшее ей издательство Hea Lugu его нынешнему исполнительному директору Валло Калвику, а также издательствам Pegasus и Eesti Raamat."
+   }
+  },
+  {
+   "id": "tehing",
+   "front": "Tehing",
+   "back": {
+    "en": "Deal, transaction",
+    "az": "Sövdələşmə",
+    "ru": "Сделка"
+   },
+   "forms": [
+    "tehingu",
+    "tehingut"
+   ],
+   "sentence": {
+    "et": "Tehing on juba jõustunud ning novembri algusest tegutseb kirjastus uute omanikega.",
+    "en": "The deal has already taken effect, and since the beginning of November the publisher has been working with its new owners.",
+    "az": "Sövdələşmə artıq qüvvəyə minib və noyabrın əvvəlindən nəşriyyat yeni sahibləri ilə fəaliyyət göstərir.",
+    "ru": "Сделка уже вступила в силу, и с начала ноября издательство работает с новыми владельцами."
+   }
+  },
+  {
+   "id": "omandisuhe",
+   "front": "Omandisuhe",
+   "back": {
+    "en": "Ownership",
+    "az": "Mülkiyyət",
+    "ru": "Право собственности"
+   },
+   "forms": [
+    "omandisuhte",
+    "omandisuhet"
+   ],
+   "sentence": {
+    "et": "Tehingu tulemusena jaguneb kirjastuse omandisuhe kolmeks võrdseks osaks.",
+    "en": "As a result of the deal, ownership of the publisher is split into three equal parts.",
+    "az": "Sövdələşmə nəticəsində nəşriyyatın mülkiyyəti üç bərabər hissəyə bölünür.",
+    "ru": "В результате сделки собственность издательства делится на три равные части."
+   }
+  },
+  {
+   "id": "vordne",
+   "front": "Võrdne",
+   "back": {
+    "en": "Equal",
+    "az": "Bərabər",
+    "ru": "Равный"
+   },
+   "forms": [
+    "võrdse",
+    "võrdset"
+   ],
+   "sentence": {
+    "et": "Tehingu tulemusena jaguneb kirjastuse omandisuhe kolmeks võrdseks osaks.",
+    "en": "As a result of the deal, ownership of the publisher is split into three equal parts.",
+    "az": "Sövdələşmə nəticəsində nəşriyyatın mülkiyyəti üç bərabər hissəyə bölünür.",
+    "ru": "В результате сделки собственность издательства делится на три равные части."
+   }
+  },
+  {
+   "id": "joustuma",
+   "front": "Jõustuma",
+   "back": {
+    "en": "To take effect",
+    "az": "Qüvvəyə minmək",
+    "ru": "Вступать в силу"
+   },
+   "forms": [
+    "jõustuda",
+    "jõustun"
+   ],
+   "sentence": {
+    "et": "Tehing on juba jõustunud ning novembri algusest tegutseb kirjastus uute omanikega.",
+    "en": "The deal has already taken effect, and since the beginning of November the publisher has been working with its new owners.",
+    "az": "Sövdələşmə artıq qüvvəyə minib və noyabrın əvvəlindən nəşriyyat yeni sahibləri ilə fəaliyyət göstərir.",
+    "ru": "Сделка уже вступила в силу, и с начала ноября издательство работает с новыми владельцами."
+   }
+  },
+  {
+   "id": "hoolimata",
+   "front": "Hoolimata",
+   "back": {
+    "en": "Despite",
+    "az": "Baxmayaraq",
+    "ru": "Несмотря на"
+   },
+   "sentence": {
+    "et": "Hoolimata omanikevahetusest jätkab 15 aastat tegutsenud kirjastus tegevust nime all Hea Lugu ning kirjastamine läheb Kalviku kinnitusel edasi senisel kujul.",
+    "en": "Despite the change of owners, the publisher, which has been running for 15 years, carries on under the name Hea Lugu, and Kalvik says the publishing will go on as before.",
+    "az": "Sahiblərin dəyişməsinə baxmayaraq, 15 ildir fəaliyyət göstərən nəşriyyat Hea Lugu adı ilə işini davam etdirir və Kalvikin sözlərinə görə nəşr işi əvvəlki kimi davam edəcək.",
+    "ru": "Несмотря на смену владельцев, издательство, работающее уже 15 лет, продолжит работу под названием Hea Lugu, и, по заверению Калвика, книги будут выходить так же, как прежде."
+   }
+  },
+  {
+   "id": "omanikevahetus",
+   "front": "Omanikevahetus",
+   "back": {
+    "en": "Change of owners",
+    "az": "Sahib dəyişikliyi",
+    "ru": "Смена владельцев"
+   },
+   "forms": [
+    "omanikevahetuse",
+    "omanikevahetust"
+   ],
+   "sentence": {
+    "et": "Hoolimata omanikevahetusest jätkab 15 aastat tegutsenud kirjastus tegevust nime all Hea Lugu ning kirjastamine läheb Kalviku kinnitusel edasi senisel kujul.",
+    "en": "Despite the change of owners, the publisher, which has been running for 15 years, carries on under the name Hea Lugu, and Kalvik says the publishing will go on as before.",
+    "az": "Sahiblərin dəyişməsinə baxmayaraq, 15 ildir fəaliyyət göstərən nəşriyyat Hea Lugu adı ilə işini davam etdirir və Kalvikin sözlərinə görə nəşr işi əvvəlki kimi davam edəcək.",
+    "ru": "Несмотря на смену владельцев, издательство, работающее уже 15 лет, продолжит работу под названием Hea Lugu, и, по заверению Калвика, книги будут выходить так же, как прежде."
+   }
+  }
+ ]
+}

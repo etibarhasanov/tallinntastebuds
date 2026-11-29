@@ -1857,6 +1857,10 @@
      since the route has no gate for it. */
   var SONG_LEVEL = 'song';
 
+  /* And the level of the deck a news story keeps its new words in, on the
+     same footing: drawn in the news's part under the story that names it. */
+  var NEWS_LEVEL = 'news';
+
   /* And the level of the deck a lesson is followed by. Not a stage either:
      it is drawn in the grammar's part straight after the lesson that names
      it, under whichever heading that lesson is under, so it reads lesson,
@@ -1894,7 +1898,7 @@
     var drawn = part === 'grammar' ? grammarPart(ours)
               : part === 'songs' ? songsPart(ours)
               : part === 'talks' ? talksPart()
-              : part === 'news' ? newsPart()
+              : part === 'news' ? newsPart(ours)
               : part === 'words' ? wordsPart(ours)
               : startPart(ours);
     return card(kids.concat(drawn));
@@ -1934,10 +1938,11 @@
   }
 
   /* The decks that are words, which is every deck the site ships but the ones
-     a song or a case lesson keeps its words in — those are drawn beside the
-     song or the lesson, in the part that is theirs. */
+     a song, a news story or a case lesson keeps its words in — those are
+     drawn beside the song, the story or the lesson, in the part that is
+     theirs. */
   function wordDecks(ours) {
-    return ours.filter(function (d) { return d.level !== SONG_LEVEL && d.level !== CASE_LEVEL; });
+    return ours.filter(function (d) { return [SONG_LEVEL, NEWS_LEVEL, CASE_LEVEL].indexOf(d.level) === -1; });
   }
 
   /* Start: one card for each of the other five parts. See partCard(). */
@@ -2157,13 +2162,19 @@
   }
 
   /* The news: a tile each, in the order of the file, which puts the newest
-     first. */
-  function newsPart() {
+     first, and the deck of a story's words straight after it, as a song's
+     is after the song. */
+  function newsPart(ours) {
     if (!state.news.length) {
       return [el('p', { className: 'lists-none', textContent: t('flashNoneShipped') })];
     }
     var list = el('ul', { className: 'menu flash-shelf' });
-    state.news.forEach(function (story) { list.appendChild(storyRow(story)); });
+    state.news.forEach(function (story) {
+      list.appendChild(storyRow(story));
+      ours.forEach(function (deck) {
+        if (story.deck && deck.id === story.deck.id && deck.level === NEWS_LEVEL) list.appendChild(deckRow(deck));
+      });
+    });
     return [el('p', { className: 'lists-say', textContent: t('flashNewsHow') }), list];
   }
 
@@ -3841,18 +3852,18 @@
     ]);
   }
 
-  /* What one word says in its box. `one` is the song or the conversation
-     the word is in, and either carries `words`, keyed by the word as it is
-     written, lowercased; a song's own deck is the one a box calls "the
-     song's deck", and a conversation has none, so its boxes only ever say
-     where else the word is taught. */
+  /* What one word says in its box. `one` is the song, the conversation or
+     the story the word is in, and each carries `words`, keyed by the word as
+     it is written, lowercased; a song's or a story's own deck is the one a
+     box calls "the song's deck" or "the story's cards", and a conversation
+     has none, so its boxes only ever say where else the word is taught. */
   function wordBox(one, key) {
     var word = one.words[key];
     var where = null;
     if (word.deck) {
-      where = word.deck.id === (one.deck && one.deck.id)
-        ? t('flashInSongDeck')
-        : t('flashAlsoIn', { deck: means(word.deck.name) });
+      where = word.deck.id !== (one.deck && one.deck.id) ? t('flashAlsoIn', { deck: means(word.deck.name) })
+        : one.paras ? t('flashInNewsDeck')
+        : t('flashInSongDeck');
     }
     return el('div', { className: 'flash-song-gloss', role: 'note' }, [
       el('p', { className: 'flash-song-gloss-means' }, [
@@ -4197,7 +4208,16 @@
       read.disabled = true;
       readStory(story);
     });
-    kids.push(foot([read]));
+    var acts = [read];
+    /* And its words as cards, as a song's are, each with its sentence out of
+       the story. */
+    if (story.deck) {
+      acts.push(TTBTrack.click(
+        inPage(el('a', { className: 'alt', href: deckHref(story.deck.id), textContent: t('flashNewsCards') }), story.deck.id),
+        'flash_open', { deck_id: story.deck.id, own: 0 }
+      ));
+    }
+    kids.push(foot(acts));
 
     node = card(kids);
     node.classList.add('flash-news');

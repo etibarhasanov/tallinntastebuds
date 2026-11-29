@@ -75,7 +75,9 @@
  * assistant that asks is a second call nobody has made. The four decks of a
  * song's words are left out with their songs, because a card's sentence
  * there is a line of the lyrics. tools/decks.mjs leaves them out of
- * words.json for the same reason.
+ * words.json for the same reason. No news either, nor the decks of its words:
+ * a story is a newsroom's, lent to the page's learners with a link to the
+ * whole, and its cards' sentences are the story's.
  *
  * No gates. On the page a stage opens when enough words are known — GATES in
  * ../api/flashcard.js — and an account is asked for after five answers. This
@@ -392,7 +394,8 @@ function language(args) {
 }
 
 /* The shelf as this door sees it: the decks a stage above names, and the
-   lessons. The songs, their decks and the conversations stay on the page. */
+   lessons. The songs, the news, their decks and the conversations stay on
+   the page. */
 async function shelved(context) {
   const index = await shelf(context);
   return { ...index, decks: index.decks.filter((deck) => STAGES[deck.level]) };

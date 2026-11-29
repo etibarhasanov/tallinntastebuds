@@ -242,14 +242,16 @@ function languages() {
    which is the order it is drawn in: the decks, then the grammar lessons, the
    songs and the conversations, which open at the same kind of address. The
    decks people write for themselves are not here and never will be: they
-   need their owner's session to read at all. Nor is the news, which is a
-   newsroom's words lent to learners and served with a noindex —
-   functions/flashcard.js says why. */
+   need their owner's session to read at all. Nor is the news, nor the deck
+   of a story's words, whose sentences are the story's: a newsroom's words
+   lent to learners and served with a noindex — functions/flashcard.js says
+   why. */
 function shelfIds() {
   if (!existsSync(DECKS)) return [];
   const file = JSON.parse(readFileSync(DECKS, 'utf8'));
   const list = (key) => (Array.isArray(file[key]) ? file[key] : []);
-  return [...list('decks'), ...list('lessons'), ...list('songs'), ...list('talks')].map((one) => one.id);
+  const decks = list('decks').filter((deck) => deck && deck.level !== 'news');
+  return [...decks, ...list('lessons'), ...list('songs'), ...list('talks')].map((one) => one.id);
 }
 
 /* Every post on the blog, by id, in the order of the file. */

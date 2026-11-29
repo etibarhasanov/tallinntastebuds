@@ -830,6 +830,8 @@
   "flashNewsShort": "Kısaca",
   "flashNewsWhole": "Haberin tamamı: {who}",
   "flashNewsCut": "Öğrenenler için kısaltıldı; asıl haber: {who}.",
+  "flashNewsCards": "Kelimeler, kart olarak",
+  "flashInNewsDeck": "Haberin kartlarında",
   "flashReadIt": "Okudum",
   "statsSkip": "Sıralamaya geç",
   "flowsSkip": "Diyagrama geç",

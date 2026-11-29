@@ -1,0 +1,264 @@
+{
+ "id": "culture-congress-words",
+ "added": "2026-11-29",
+ "name": {
+  "en": "Words from the culture congress",
+  "az": "Mədəniyyət konqresindən sözlər",
+  "ru": "Слова из новости о культурном конгрессе"
+ },
+ "why": {
+  "en": "The words from the story the other decks do not have yet, each with its sentence",
+  "az": "Xəbərdən digər dəstlərdə hələ olmayan sözlər, hər biri öz cümləsi ilə",
+  "ru": "Слова из новости, которых ещё нет в других колодах, каждое со своим предложением"
+ },
+ "level": "news",
+ "cards": [
+  {
+   "id": "kultuurikongress",
+   "front": "Kultuurikongress",
+   "back": {
+    "en": "Culture congress",
+    "az": "Mədəniyyət konqresi",
+    "ru": "Культурный конгресс"
+   },
+   "forms": [
+    "kultuurikongressi",
+    "kultuurikongressi"
+   ],
+   "sentence": {
+    "et": "Loomeliitude ja kultuuriorganisatsioonide ühendus Kultuuritahe korraldab pühapäeval kultuurikongressi Estonia kontserdisaalis, mille avas sõnavõtuga president Ülle Madise.",
+    "en": "Kultuuritahe, an association of creative unions and cultural organisations, is holding a culture congress on Sunday in the Estonia concert hall, which President Ülle Madise opened with a speech.",
+    "az": "Yaradıcılıq birlikləri və mədəniyyət təşkilatlarının birliyi olan Kultuuritahe bazar günü Estonia konsert zalında mədəniyyət konqresi keçirir; konqresi çıxışı ilə prezident Ülle Madise açıb.",
+    "ru": "Объединение творческих союзов и культурных организаций Kultuuritahe проводит в воскресенье культурный конгресс в концертном зале «Эстония», который открыла своим выступлением президент Юлле Мадисе."
+   }
+  },
+  {
+   "id": "sonavott",
+   "front": "Sõnavõtt",
+   "back": {
+    "en": "Speech, address",
+    "az": "Çıxış, nitq",
+    "ru": "Выступление"
+   },
+   "forms": [
+    "sõnavõtu",
+    "sõnavõttu"
+   ],
+   "sentence": {
+    "et": "Loomeliitude ja kultuuriorganisatsioonide ühendus Kultuuritahe korraldab pühapäeval kultuurikongressi Estonia kontserdisaalis, mille avas sõnavõtuga president Ülle Madise.",
+    "en": "Kultuuritahe, an association of creative unions and cultural organisations, is holding a culture congress on Sunday in the Estonia concert hall, which President Ülle Madise opened with a speech.",
+    "az": "Yaradıcılıq birlikləri və mədəniyyət təşkilatlarının birliyi olan Kultuuritahe bazar günü Estonia konsert zalında mədəniyyət konqresi keçirir; konqresi çıxışı ilə prezident Ülle Madise açıb.",
+    "ru": "Объединение творческих союзов и культурных организаций Kultuuritahe проводит в воскресенье культурный конгресс в концертном зале «Эстония», который открыла своим выступлением президент Юлле Мадисе."
+   }
+  },
+  {
+   "id": "uhiskonnategelane",
+   "front": "Ühiskonnategelane",
+   "back": {
+    "en": "Public figure",
+    "az": "İctimai xadim",
+    "ru": "Общественный деятель"
+   },
+   "forms": [
+    "ühiskonnategelase",
+    "ühiskonnategelast"
+   ],
+   "sentence": {
+    "et": "Päeva jooksul kõnelevad ja küsivad kultuuri rolli üle riigis kultuuritegijad, poliitikud ja ühiskonnategelased.",
+    "en": "Throughout the day, people from culture, politics and public life speak about the role of culture in the country, and ask about it.",
+    "az": "Gün ərzində mədəniyyət xadimləri, siyasətçilər və ictimai xadimlər mədəniyyətin dövlətdəki rolu barədə danışır və suallar verirlər.",
+    "ru": "В течение дня деятели культуры, политики и общественные деятели говорят о роли культуры в государстве и задают о ней вопросы."
+   }
+  },
+  {
+   "id": "eesmark",
+   "front": "Eesmärk",
+   "back": {
+    "en": "Aim, goal",
+    "az": "Məqsəd",
+    "ru": "Цель"
+   },
+   "forms": [
+    "eesmärgi",
+    "eesmärki"
+   ],
+   "sentence": {
+    "et": "\"Kultuurikongressi toimumise eesmärk on tõsta kultuur Eesti ühiskonnas fookusesse ning kanda hoolt, et kultuuripoliitika teema oleks saabuvatel valimisel võrdne teiste oluliste kõrval,\" ütles Eesti Teatriliidu juht Gert Raudsep.",
+    "en": "\"The aim of the culture congress is to bring culture into focus in Estonian society and to make sure that cultural policy stands equal with the other important topics at the coming election,\" said Gert Raudsep, head of the Estonian Theatre Union.",
+    "az": "\"Mədəniyyət konqresinin məqsədi mədəniyyəti Estoniya cəmiyyətinin diqqət mərkəzinə gətirmək və qarşıdakı seçkilərdə mədəniyyət siyasəti mövzusunun digər vacib mövzularla bərabər olmasına çalışmaqdır\", — deyə Estoniya Teatr İttifaqının rəhbəri Gert Raudsep bildirib.",
+    "ru": "«Цель культурного конгресса — поставить культуру в центр внимания эстонского общества и позаботиться о том, чтобы на предстоящих выборах тема культурной политики была наравне с другими важными темами», — сказал руководитель Союза театральных деятелей Эстонии Герт Раудсеп."
+   }
+  },
+  {
+   "id": "kultuuripoliitika",
+   "front": "Kultuuripoliitika",
+   "back": {
+    "en": "Cultural policy",
+    "az": "Mədəniyyət siyasəti",
+    "ru": "Культурная политика"
+   },
+   "forms": [
+    "kultuuripoliitika",
+    "kultuuripoliitikat"
+   ],
+   "sentence": {
+    "et": "\"Kultuurikongressi toimumise eesmärk on tõsta kultuur Eesti ühiskonnas fookusesse ning kanda hoolt, et kultuuripoliitika teema oleks saabuvatel valimisel võrdne teiste oluliste kõrval,\" ütles Eesti Teatriliidu juht Gert Raudsep.",
+    "en": "\"The aim of the culture congress is to bring culture into focus in Estonian society and to make sure that cultural policy stands equal with the other important topics at the coming election,\" said Gert Raudsep, head of the Estonian Theatre Union.",
+    "az": "\"Mədəniyyət konqresinin məqsədi mədəniyyəti Estoniya cəmiyyətinin diqqət mərkəzinə gətirmək və qarşıdakı seçkilərdə mədəniyyət siyasəti mövzusunun digər vacib mövzularla bərabər olmasına çalışmaqdır\", — deyə Estoniya Teatr İttifaqının rəhbəri Gert Raudsep bildirib.",
+    "ru": "«Цель культурного конгресса — поставить культуру в центр внимания эстонского общества и позаботиться о том, чтобы на предстоящих выборах тема культурной политики была наравне с другими важными темами», — сказал руководитель Союза театральных деятелей Эстонии Герт Раудсеп."
+   }
+  },
+  {
+   "id": "valimised",
+   "front": "Valimised",
+   "back": {
+    "en": "Election",
+    "az": "Seçki",
+    "ru": "Выборы"
+   },
+   "forms": [
+    "valimiste",
+    "valimisi"
+   ],
+   "sentence": {
+    "et": "\"Kultuurikongressi toimumise eesmärk on tõsta kultuur Eesti ühiskonnas fookusesse ning kanda hoolt, et kultuuripoliitika teema oleks saabuvatel valimisel võrdne teiste oluliste kõrval,\" ütles Eesti Teatriliidu juht Gert Raudsep.",
+    "en": "\"The aim of the culture congress is to bring culture into focus in Estonian society and to make sure that cultural policy stands equal with the other important topics at the coming election,\" said Gert Raudsep, head of the Estonian Theatre Union.",
+    "az": "\"Mədəniyyət konqresinin məqsədi mədəniyyəti Estoniya cəmiyyətinin diqqət mərkəzinə gətirmək və qarşıdakı seçkilərdə mədəniyyət siyasəti mövzusunun digər vacib mövzularla bərabər olmasına çalışmaqdır\", — deyə Estoniya Teatr İttifaqının rəhbəri Gert Raudsep bildirib.",
+    "ru": "«Цель культурного конгресса — поставить культуру в центр внимания эстонского общества и позаботиться о том, чтобы на предстоящих выборах тема культурной политики была наравне с другими важными темами», — сказал руководитель Союза театральных деятелей Эстонии Герт Раудсеп."
+   }
+  },
+  {
+   "id": "erakond",
+   "front": "Erakond",
+   "back": {
+    "en": "Political party",
+    "az": "Siyasi partiya",
+    "ru": "Партия"
+   },
+   "forms": [
+    "erakonna",
+    "erakonda"
+   ],
+   "sentence": {
+    "et": "Kultuuritahte kutsel tutvustavad erakondade esinumbrid ja tänane kultuuriminister oma kultuurivisiooni.",
+    "en": "At Kultuuritahe's invitation, the parties' leading candidates and the current culture minister present their vision for culture.",
+    "az": "Kultuuritahe-nin dəvəti ilə partiyaların siyahı başçıları və hazırkı mədəniyyət naziri mədəniyyətlə bağlı baxışlarını təqdim edirlər.",
+    "ru": "По приглашению Kultuuritahe первые номера партий и нынешний министр культуры представляют своё видение культуры."
+   }
+  },
+  {
+   "id": "esinumber",
+   "front": "Esinumber",
+   "back": {
+    "en": "Leading candidate, top of a list",
+    "az": "Siyahı başçısı",
+    "ru": "Первый номер списка"
+   },
+   "forms": [
+    "esinumbri",
+    "esinumbrit"
+   ],
+   "sentence": {
+    "et": "Kultuuritahte kutsel tutvustavad erakondade esinumbrid ja tänane kultuuriminister oma kultuurivisiooni.",
+    "en": "At Kultuuritahe's invitation, the parties' leading candidates and the current culture minister present their vision for culture.",
+    "az": "Kultuuritahe-nin dəvəti ilə partiyaların siyahı başçıları və hazırkı mədəniyyət naziri mədəniyyətlə bağlı baxışlarını təqdim edirlər.",
+    "ru": "По приглашению Kultuuritahe первые номера партий и нынешний министр культуры представляют своё видение культуры."
+   }
+  },
+  {
+   "id": "uhisalgatus",
+   "front": "Ühisalgatus",
+   "back": {
+    "en": "Joint initiative",
+    "az": "Birgə təşəbbüs",
+    "ru": "Совместная инициатива"
+   },
+   "forms": [
+    "ühisalgatuse",
+    "ühisalgatust"
+   ],
+   "sentence": {
+    "et": "Kultuuritahe on 2026. aasta suvel asutatud Eesti kultuurivaldkonna ühisalgatus, mis koondab loomeliite, kultuuriasutusi, ürituskorraldajaid ja kultuuriettevõtteid.",
+    "en": "Kultuuritahe is a joint initiative of Estonia's cultural sector, founded in the summer of 2026, which brings together creative unions, cultural institutions, event organisers and cultural businesses.",
+    "az": "Kultuuritahe 2026-cı ilin yayında yaradılmış Estoniya mədəniyyət sahəsinin birgə təşəbbüsüdür; o, yaradıcılıq birliklərini, mədəniyyət müəssisələrini, tədbir təşkilatçılarını və mədəniyyət şirkətlərini bir araya gətirir.",
+    "ru": "Kultuuritahe — совместная инициатива эстонской сферы культуры, основанная летом 2026 года; она объединяет творческие союзы, учреждения культуры, организаторов мероприятий и культурные предприятия."
+   }
+  },
+  {
+   "id": "loomeliit",
+   "front": "Loomeliit",
+   "back": {
+    "en": "Creative union",
+    "az": "Yaradıcılıq birliyi",
+    "ru": "Творческий союз"
+   },
+   "forms": [
+    "loomeliidu",
+    "loomeliitu"
+   ],
+   "sentence": {
+    "et": "Kultuuritahe on 2026. aasta suvel asutatud Eesti kultuurivaldkonna ühisalgatus, mis koondab loomeliite, kultuuriasutusi, ürituskorraldajaid ja kultuuriettevõtteid.",
+    "en": "Kultuuritahe is a joint initiative of Estonia's cultural sector, founded in the summer of 2026, which brings together creative unions, cultural institutions, event organisers and cultural businesses.",
+    "az": "Kultuuritahe 2026-cı ilin yayında yaradılmış Estoniya mədəniyyət sahəsinin birgə təşəbbüsüdür; o, yaradıcılıq birliklərini, mədəniyyət müəssisələrini, tədbir təşkilatçılarını və mədəniyyət şirkətlərini bir araya gətirir.",
+    "ru": "Kultuuritahe — совместная инициатива эстонской сферы культуры, основанная летом 2026 года; она объединяет творческие союзы, учреждения культуры, организаторов мероприятий и культурные предприятия."
+   }
+  },
+  {
+   "id": "riigieelarve",
+   "front": "Riigieelarve",
+   "back": {
+    "en": "State budget",
+    "az": "Dövlət büdcəsi",
+    "ru": "Государственный бюджет"
+   },
+   "forms": [
+    "riigieelarve",
+    "riigieelarvet"
+   ],
+   "sentence": {
+    "et": "Kultuuritahe seisab selle eest, et kultuur oleks paremini kättesaadav, selle osakaal riigieelarves ei väheneks ning kõigile kultuuritöötajatele oleks tagatud õiglased töötingimused ja sotsiaalne kaitse.",
+    "en": "Kultuuritahe stands for culture being easier to reach, for its share of the state budget not shrinking, and for fair working conditions and social protection for every cultural worker.",
+    "az": "Kultuuritahe mədəniyyətin daha əlçatan olmasının, onun dövlət büdcəsindəki payının azalmamasının və bütün mədəniyyət işçilərinə ədalətli iş şəraitinin və sosial müdafiənin təmin edilməsinin tərəfdarıdır.",
+    "ru": "Kultuuritahe выступает за то, чтобы культура была доступнее, её доля в государственном бюджете не уменьшалась, а всем работникам культуры были гарантированы справедливые условия труда и социальная защита."
+   }
+  },
+  {
+   "id": "tootingimused",
+   "front": "Töötingimused",
+   "back": {
+    "en": "Working conditions",
+    "az": "İş şəraiti",
+    "ru": "Условия труда"
+   },
+   "forms": [
+    "töötingimuste",
+    "töötingimusi"
+   ],
+   "sentence": {
+    "et": "Kultuuritahe seisab selle eest, et kultuur oleks paremini kättesaadav, selle osakaal riigieelarves ei väheneks ning kõigile kultuuritöötajatele oleks tagatud õiglased töötingimused ja sotsiaalne kaitse.",
+    "en": "Kultuuritahe stands for culture being easier to reach, for its share of the state budget not shrinking, and for fair working conditions and social protection for every cultural worker.",
+    "az": "Kultuuritahe mədəniyyətin daha əlçatan olmasının, onun dövlət büdcəsindəki payının azalmamasının və bütün mədəniyyət işçilərinə ədalətli iş şəraitinin və sosial müdafiənin təmin edilməsinin tərəfdarıdır.",
+    "ru": "Kultuuritahe выступает за то, чтобы культура была доступнее, её доля в государственном бюджете не уменьшалась, а всем работникам культуры были гарантированы справедливые условия труда и социальная защита."
+   }
+  },
+  {
+   "id": "kaitse",
+   "front": "Kaitse",
+   "back": {
+    "en": "Protection",
+    "az": "Müdafiə",
+    "ru": "Защита"
+   },
+   "forms": [
+    "kaitse",
+    "kaitset"
+   ],
+   "sentence": {
+    "et": "Kultuuritahe seisab selle eest, et kultuur oleks paremini kättesaadav, selle osakaal riigieelarves ei väheneks ning kõigile kultuuritöötajatele oleks tagatud õiglased töötingimused ja sotsiaalne kaitse.",
+    "en": "Kultuuritahe stands for culture being easier to reach, for its share of the state budget not shrinking, and for fair working conditions and social protection for every cultural worker.",
+    "az": "Kultuuritahe mədəniyyətin daha əlçatan olmasının, onun dövlət büdcəsindəki payının azalmamasının və bütün mədəniyyət işçilərinə ədalətli iş şəraitinin və sosial müdafiənin təmin edilməsinin tərəfdarıdır.",
+    "ru": "Kultuuritahe выступает за то, чтобы культура была доступнее, её доля в государственном бюджете не уменьшалась, а всем работникам культуры были гарантированы справедливые условия труда и социальная защита."
+   }
+  }
+ ]
+}
