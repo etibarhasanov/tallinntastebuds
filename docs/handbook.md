@@ -17306,8 +17306,9 @@ colours were the second, and its cards — the four colours side by side, time
 on phones by colour and rail, and a newcomer's time on the map and the
 flashcards by colour — went on 2026-11-19 when the owner ended it: **The
 four styles, dealt** has what it found. Their rows are still in
-`press_counts` and `visitor_counts` under `layout`, `style`, `phone` and
-`stay`, and nothing reads them.
+`press_counts` under `layout` and `style`, and nothing reads them; the ones
+in `visitor_counts`, under `layout`, `style`, `phone` and `stay`, the owner
+deleted on 2026-11-29.
 
 **The lists' two looks** is the test still running, and it reads the
 directory's own test in one block: how many newcomers each look was dealt,
@@ -21825,9 +21826,11 @@ most worth reading again in a few weeks — `visitor_counts`, kind `rail`, id
 What the test counted has stopped: the `layout` kind in `press_counts` — the
 newcomers dealt each rail and the first place each opened — the `layout`
 kind in `visitor_counts`, every visit's facts split by rail, and the rail on
-every report and as a Clarity tag. The rows stay where they are and nothing
-reads them, so the numbers above can be read again; the two cards that drew
-them on `/admin/visitors` are gone. **Time on phones** filed a phone
+every report and as a Clarity tag. The two cards that drew them on
+`/admin/visitors` are gone. The four rows in `press_counts` stay where they
+are and nothing reads them; the ones in `visitor_counts` the owner deleted
+on 2026-11-29, so of the numbers above only the first can be read again.
+**Time on phones** filed a phone
 newcomer under a rail as well as a colour, always the short one from
 2026-11-05, until it went with the colour test on 2026-11-19.
 
@@ -21963,8 +21966,20 @@ Done on 2026-11-19: `dealStyle()`, `styleTold()`, `styleDeal()`,
 the `style` kind out of `functions/api/stats.js`; `style`, `stay` and
 `phone` out of `functions/api/_visitors.js`; the two cards and their
 strings out of the page. `ttb.styledeal`, `ttb.phoneday` and `ttb.stayday`
-stay in the browsers that have them and are read by nothing. The rows stay
-in `press_counts` and `visitor_counts` as the record of what was decided.
+stay in the browsers that have them and are read by nothing. The sixteen
+rows stay in `press_counts` as the record of what was decided. The ones in
+`visitor_counts` — `style`, `stay` and `phone`, and `cohort`'s and the
+rails' `layout` beside them, 4,438 rows with the phones' copies — the owner
+deleted from production on 2026-11-29:
+
+```
+DELETE FROM visitor_counts WHERE day <= '2026-11-19' AND kind IN
+  ('layout','cohort','style','phone','stay','phone.layout','phone.cohort',
+   'phone.style','phone.stay')
+```
+
+Nothing had read them since the tests ended, and **What it found** above is
+what they said.
 
 ## A swipe to the right is Back
 
