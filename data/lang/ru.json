@@ -830,6 +830,8 @@
   "flashNewsShort": "Коротко",
   "flashNewsWhole": "Вся новость на {who}",
   "flashNewsCut": "Сокращено для изучающих язык; оригинал — на {who}.",
+  "flashNewsCards": "Слова — карточками",
+  "flashInNewsDeck": "В карточках к новости",
   "flashReadIt": "Прочитал(а)",
   "statsSkip": "Перейти к рейтингу",
   "flowsSkip": "Перейти к диаграмме",

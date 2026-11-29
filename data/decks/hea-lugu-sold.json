@@ -70,7 +70,8 @@
     "en": "sold",
     "az": "satdı",
     "ru": "продал(а)"
-   }
+   },
+   "deck": "shops"
   },
   "kirjastuse": {
    "base": "kirjastus",
@@ -78,7 +79,8 @@
     "en": "the publisher, the publishing house",
     "az": "nəşriyyat",
     "ru": "издательство"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "kirjastus": {
    "base": "kirjastus",
@@ -86,7 +88,8 @@
     "en": "publisher, publishing house",
     "az": "nəşriyyat",
     "ru": "издательство"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "tegevjuhile": {
    "base": "tegevjuht",
@@ -94,7 +97,8 @@
     "en": "to the managing director",
     "az": "icraçı direktora",
     "ru": "исполнительному директору"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "tehingu": {
    "base": "tehing",
@@ -102,7 +106,8 @@
     "en": "of the deal",
     "az": "sövdələşmənin",
     "ru": "сделки"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "tehing": {
    "base": "tehing",
@@ -110,7 +115,8 @@
     "en": "deal, transaction",
     "az": "sövdələşmə",
     "ru": "сделка"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "hinda": {
    "base": "hind",
@@ -118,7 +124,8 @@
     "en": "price",
     "az": "qiyməti",
     "ru": "цену"
-   }
+   },
+   "deck": "shops"
   },
   "omanik": {
    "base": "omanik",
@@ -126,7 +133,8 @@
     "en": "owner",
     "az": "sahib",
     "ru": "владелец"
-   }
+   },
+   "deck": "home"
   },
   "omanikega": {
    "base": "omanik",
@@ -134,7 +142,8 @@
     "en": "with the owners",
     "az": "sahibləri ilə",
     "ru": "с владельцами"
-   }
+   },
+   "deck": "home"
   },
   "omandisuhe": {
    "base": "omandisuhe",
@@ -142,7 +151,8 @@
     "en": "ownership",
     "az": "mülkiyyət",
     "ru": "право собственности"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "võrdseks": {
    "base": "võrdne",
@@ -150,7 +160,8 @@
     "en": "equal",
     "az": "bərabər",
     "ru": "равный"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "jõustunud": {
    "base": "jõustuma",
@@ -158,7 +169,8 @@
     "en": "taken effect",
     "az": "qüvvəyə minib",
     "ru": "вступил(а) в силу"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "hoolimata": {
    "base": "hoolimata",
@@ -166,7 +178,8 @@
     "en": "despite",
     "az": "baxmayaraq",
     "ru": "несмотря на"
-   }
+   },
+   "deck": "hea-lugu-words"
   },
   "omanikevahetusest": {
    "base": "omanikevahetus",
@@ -174,7 +187,9 @@
     "en": "the change of owners",
     "az": "sahib dəyişikliyinə",
     "ru": "смены владельцев"
-   }
+   },
+   "deck": "hea-lugu-words"
   }
- }
+ },
+ "deck": "hea-lugu-words"
 }

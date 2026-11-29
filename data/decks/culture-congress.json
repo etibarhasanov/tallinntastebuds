@@ -85,7 +85,8 @@
     "en": "culture congress",
     "az": "mədəniyyət konqresi",
     "ru": "культурный конгресс"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "avas": {
    "base": "avama",
@@ -93,7 +94,8 @@
     "en": "opened",
     "az": "açdı",
     "ru": "открыл(а)"
-   }
+   },
+   "deck": "moreverbs"
   },
   "sõnavõtuga": {
    "base": "sõnavõtt",
@@ -101,7 +103,8 @@
     "en": "with a speech",
     "az": "çıxışı ilə",
     "ru": "выступлением"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "kõned": {
    "base": "kõne",
@@ -109,7 +112,8 @@
     "en": "speeches",
     "az": "nitqlər, çıxışlar",
     "ru": "речи, выступления"
-   }
+   },
+   "deck": "work"
   },
   "ühiskonnategelased": {
    "base": "ühiskonnategelane",
@@ -117,7 +121,8 @@
     "en": "public figures",
     "az": "ictimai xadimlər",
     "ru": "общественные деятели"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "eesmärk": {
    "base": "eesmärk",
@@ -125,7 +130,8 @@
     "en": "aim, goal",
     "az": "məqsəd",
     "ru": "цель"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "kultuuripoliitika": {
    "base": "kultuuripoliitika",
@@ -133,7 +139,8 @@
     "en": "cultural policy",
     "az": "mədəniyyət siyasəti",
     "ru": "культурная политика"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "valimisel": {
    "base": "valimised",
@@ -141,7 +148,8 @@
     "en": "at the election",
     "az": "seçkidə",
     "ru": "на выборах"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "erakondade": {
    "base": "erakond",
@@ -149,7 +157,8 @@
     "en": "of the parties",
     "az": "partiyaların",
     "ru": "партий"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "esinumbrid": {
    "base": "esinumber",
@@ -157,7 +166,8 @@
     "en": "leading candidates, top of the list",
     "az": "siyahı başçıları",
     "ru": "первые номера (списков)"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "ühisalgatus": {
    "base": "ühisalgatus",
@@ -165,7 +175,8 @@
     "en": "joint initiative",
     "az": "birgə təşəbbüs",
     "ru": "совместная инициатива"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "loomeliite": {
    "base": "loomeliit",
@@ -173,7 +184,8 @@
     "en": "creative unions",
     "az": "yaradıcılıq birlikləri",
     "ru": "творческие союзы"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "riigieelarves": {
    "base": "riigieelarve",
@@ -181,7 +193,8 @@
     "en": "in the state budget",
     "az": "dövlət büdcəsində",
     "ru": "в государственном бюджете"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "töötingimused": {
    "base": "töötingimused",
@@ -189,7 +202,8 @@
     "en": "working conditions",
     "az": "iş şəraiti",
     "ru": "условия труда"
-   }
+   },
+   "deck": "culture-congress-words"
   },
   "kaitse": {
    "base": "kaitse",
@@ -197,7 +211,9 @@
     "en": "protection",
     "az": "müdafiə",
     "ru": "защита"
-   }
+   },
+   "deck": "culture-congress-words"
   }
- }
+ },
+ "deck": "culture-congress-words"
 }

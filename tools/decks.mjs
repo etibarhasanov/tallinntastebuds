@@ -60,7 +60,9 @@
  *                            folding is done here, once, and is the slow
  *                            half. A song's deck is left out because its
  *                            cards' sentences are the song's lines, and that
- *                            door does not hand out lyrics.
+ *                            door does not hand out lyrics; a news story's
+ *                            for the same reason, its sentences being a
+ *                            newsroom's.
  *
  *   data/decks/level.json    the questions Find your level draws its test
  *                            from, each written out whole: the source names
@@ -194,7 +196,7 @@ function spoken(file) {
 function words(file) {
   const out = [];
   for (const deck of file.decks || []) {
-    if (!deck || deck.level === 'song') continue;
+    if (!deck || deck.level === 'song' || deck.level === 'news') continue;
     for (const card of deck.cards || []) {
       if (!card || !card.front || !card.back) continue;
       const { build, ...row } = card;
@@ -223,14 +225,16 @@ function bare(front) {
 
 /* Where on the shelf each word is taught, by its base form: every deck in
    the file with a card of that front, in the file's order, a deck of the
-   shelf's own before a song's, each with what its card means in English. A
+   shelf's own before a song's or a story's, each with what its card means in
+   English. A
    conversation's word names no deck in the source — there are nine hundred
    of them, and the shelf moves under them — so this finds it on every run,
    the way the song's tap box is told it by hand. deckFor() below picks one. */
 function taught(file) {
   const where = new Map();
   const decks = (file.decks || []).filter((deck) => deck && Array.isArray(deck.cards));
-  for (const deck of decks.filter((d) => d.level !== 'song').concat(decks.filter((d) => d.level === 'song'))) {
+  const late = (d) => d.level === 'song' || d.level === 'news';
+  for (const deck of decks.filter((d) => !late(d)).concat(decks.filter(late))) {
     for (const card of deck.cards) {
       const key = bare(card && card.front);
       if (!key) continue;

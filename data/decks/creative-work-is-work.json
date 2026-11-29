@@ -104,7 +104,8 @@
     "en": "declaration",
     "az": "bəyannamə",
     "ru": "декларацию"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "ettepanek": {
    "base": "ettepanek",
@@ -112,7 +113,8 @@
     "en": "proposal",
     "az": "təklif",
     "ru": "предложение"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "vabakutseliste": {
    "base": "vabakutseline",
@@ -120,7 +122,8 @@
     "en": "of freelancers",
     "az": "sərbəst işçilərin",
     "ru": "фрилансеров, свободных работников"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "vabakutselise": {
    "base": "vabakutseline",
@@ -128,7 +131,8 @@
     "en": "freelance, of a freelancer",
     "az": "sərbəst işçinin",
     "ru": "свободного работника"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "tööhõivevorm": {
    "base": "tööhõivevorm",
@@ -136,7 +140,8 @@
     "en": "form of employment",
     "az": "məşğulluq forması",
     "ru": "форма занятости"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "tellijale": {
    "base": "tellija",
@@ -144,7 +149,8 @@
     "en": "client, commissioner",
     "az": "sifarişçiyə",
     "ru": "заказчику"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "sissetulek": {
    "base": "sissetulek",
@@ -152,7 +158,8 @@
     "en": "income",
     "az": "gəlir",
     "ru": "доход"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "sotsiaalmaksu": {
    "base": "sotsiaalmaks",
@@ -160,7 +167,8 @@
     "en": "social tax",
     "az": "sosial vergi",
     "ru": "социального налога"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "loometöö": {
    "base": "loometöö",
@@ -168,7 +176,8 @@
     "en": "creative work",
     "az": "yaradıcı əmək",
     "ru": "творческий труд"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "hobi": {
    "base": "hobi",
@@ -176,7 +185,8 @@
     "en": "hobby",
     "az": "hobbi",
     "ru": "хобби"
-   }
+   },
+   "deck": "jobs"
   },
   "ravikindlustus": {
    "base": "ravikindlustus",
@@ -184,7 +194,8 @@
     "en": "health insurance",
     "az": "tibbi sığorta",
     "ru": "медицинская страховка"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "töölepinguga": {
    "base": "tööleping",
@@ -192,7 +203,8 @@
     "en": "on an employment contract",
     "az": "əmək müqaviləsi ilə",
     "ru": "по трудовому договору"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "eristaatust": {
    "base": "eristaatus",
@@ -200,7 +212,8 @@
     "en": "special status",
     "az": "xüsusi status",
     "ru": "особый статус"
-   }
+   },
+   "deck": "creative-work-words"
   },
   "eristaatusest": {
    "base": "eristaatus",
@@ -208,7 +221,9 @@
     "en": "from the special status",
     "az": "xüsusi vəziyyətdən",
     "ru": "из особого положения"
-   }
+   },
+   "deck": "creative-work-words"
   }
- }
+ },
+ "deck": "creative-work-words"
 }

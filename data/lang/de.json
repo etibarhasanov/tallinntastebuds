@@ -830,6 +830,8 @@
   "flashNewsShort": "Kurz gesagt",
   "flashNewsWhole": "Die ganze Meldung bei {who}",
   "flashNewsCut": "Für Lernende gekürzt, nach der Meldung bei {who}.",
+  "flashNewsCards": "Die Wörter als Karten",
+  "flashInNewsDeck": "In den Karten zur Meldung",
   "flashReadIt": "Lesen",
   "statsSkip": "Zum Ranking",
   "flowsSkip": "Zum Diagramm",

@@ -481,6 +481,14 @@ function lessonAnswer(lesson, known, whole) {
   };
 }
 
+/* A deck a song, a conversation or a story points at, as its id and name:
+   the page opened at one has no shelf in hand to look a deck's name up in.
+   Null where it points at nothing on the shelf. */
+function namedDeck(decks, id) {
+  const deck = id ? shippedDeck(decks, id) : null;
+  return deck ? { id: deck.id, name: deck.name } : null;
+}
+
 /* A song as the page reads it: its name and line for the shelf, and — when it
    is the one open — the video, who wrote it, the verses, and what every word means, with
    the deck a word is taught in named rather than only pointed at. The page
@@ -496,19 +504,15 @@ function songAnswer(song, decks, known, whole) {
     heard: stateOf(known, SONG_DECK, song.id).known
   };
   if (!whole) return answer;
-  const named = (id) => {
-    const deck = id ? shippedDeck(decks, id) : null;
-    return deck ? { id: deck.id, name: deck.name } : null;
-  };
   const words = {};
   for (const [key, word] of Object.entries(song.words || {})) {
-    words[key] = { ...word, deck: named(word.deck) };
+    words[key] = { ...word, deck: namedDeck(decks, word.deck) };
   }
   return {
     ...answer,
     video: song.video,
     credit: song.credit || null,
-    deck: named(song.deck),
+    deck: namedDeck(decks, song.deck),
     verses: song.verses,
     words
   };
@@ -533,19 +537,19 @@ function talkAnswer(talk, decks, known, whole) {
   if (!whole) return answer;
   const words = {};
   for (const [key, word] of Object.entries(talk.words || {})) {
-    const deck = word.deck ? shippedDeck(decks, word.deck) : null;
-    words[key] = { ...word, deck: deck ? { id: deck.id, name: deck.name } : null };
+    words[key] = { ...word, deck: namedDeck(decks, word.deck) };
   }
   return { ...answer, source: talk.source || null, scenes: talk.scenes, words };
 }
 
 /* A news story as the page reads it: the headline as it was printed, what
-   it means and what the story is about for the shelf, whose it is, and —
-   when it is the one open — its paragraphs and what its harder words mean.
-   The source goes on the shelf as well as the page, because a story is
-   somebody else's and its row says whose. Read is a known row under
-   NEWS_DECK, read the way a conversation's is. */
-function newsAnswer(story, known, whole) {
+   it means and what the story is about for the shelf, whose it is and the
+   deck of its new words, which the shelf draws under it, and — when it is
+   the one open — its paragraphs and what its harder words mean, each deck
+   named by namedDeck(). The source goes on the shelf as well as the page,
+   because a story is somebody else's and its row says whose. Read is a
+   known row under NEWS_DECK, read the way a conversation's is. */
+function newsAnswer(story, decks, known, whole) {
   const answer = {
     id: story.id,
     title: story.title,
@@ -553,9 +557,15 @@ function newsAnswer(story, known, whole) {
     why: story.why || null,
     added: story.added || null,
     source: story.source,
+    deck: namedDeck(decks, story.deck),
     read: stateOf(known, NEWS_DECK, story.id).known
   };
-  return whole ? { ...answer, paras: story.paras, words: story.words || {} } : answer;
+  if (!whole) return answer;
+  const words = {};
+  for (const [key, word] of Object.entries(story.words || {})) {
+    words[key] = { ...word, deck: namedDeck(decks, word.deck) };
+  }
+  return { ...answer, paras: story.paras, words };
 }
 
 /* ------------------------------------------------------------- somebody's
@@ -1058,7 +1068,7 @@ export async function onRequestGet(context) {
     if (found && found.kind === 'lesson') return json({ ...base, lesson: lessonAnswer(found.one, known, true) }, 200);
     if (found && found.kind === 'song') return json({ ...base, song: songAnswer(found.one, decks, known, true) }, 200);
     if (found && found.kind === 'talk') return json({ ...base, talk: talkAnswer(found.one, decks, known, true) }, 200);
-    if (found && found.kind === 'story') return json({ ...base, story: newsAnswer(found.one, known, true) }, 200);
+    if (found && found.kind === 'story') return json({ ...base, story: newsAnswer(found.one, decks, known, true) }, 200);
 
     /* A deck id that is somebody else's, one that was deleted, and one that
        was never anything are the same answer. */
@@ -1178,7 +1188,7 @@ export async function onRequestGet(context) {
   /* And the conversations, each with whether it has been read, and the news
      the same. */
   const talks = index.talks.map((c) => talkAnswer(c, decks, known, false));
-  const news = index.news.map((n) => newsAnswer(n, known, false));
+  const news = index.news.map((n) => newsAnswer(n, decks, known, false));
 
   return json({ ...base, decks: list, lessons: lessons, songs: songs, talks: talks, news: news }, 200);
 }

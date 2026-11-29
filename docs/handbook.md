@@ -14733,6 +14733,23 @@ at once for somebody who would rather read them side by side, and every story
 opens hidden again. Only the glossed words are presses, dotted the way a
 song's are, and a press on one opens its box without opening the sentence.
 
+**And its words are cards, as a song's are.** A story names a `deck`, of
+level `news`, holding the words of it the shelf does not teach yet — the
+glossed ones, each with its dictionary form on the front, its two forms, and
+the sentence of the story it came from as its example. The deck is drawn
+under its story on the News part, the story's foot has **The words, as
+cards** beside Read it, and a glossed word's box says **In the story's
+cards**, or names the shelf's deck where the word is taught already — a
+word's `deck` in the source, checked against that deck's fronts as a song's
+word's is. A `news` deck is open to everybody, as a song's is, sits in no
+stage, counts toward the words somebody knows like any shipped deck, and is
+kept off the Words part. Its address is noindex with nothing in the
+`<main>` and it is out of the sitemap, and the flashcards' door for
+assistants hands out neither it nor its words: its sentences are the
+newsroom's. Kohuke files a deck of a level it does not know under no
+heading on its Words tab, so an installed build shows the four there until
+it learns the level.
+
 **It is somebody else's, and says so three times**: the newsroom, byline and
 day on the tile, again under the headline with **The whole story on ERR**,
 and *Shortened for learners* over I read it. A story is shortened to six or
@@ -14747,12 +14764,14 @@ were not found from a session, and a whole story reprinted would want them.
 Counted as `flash_news_open`, `flash_news_read`, `flash_news_word`,
 `flash_news_line` — a sentence's meaning shown — and `flash_news_all`, each
 with `story_id`; `flash_say` with `what: news`, and `flash_taste` and
-`flash_part` with `story` and `news`. A story opened is counted under **What
-was opened** on `/admin/visitors` with the rest of the shelf.
+`flash_part` with `story` and `news`; **The words, as cards** is `flash_open`
+with the deck's id, as a song's button is. A story opened is counted under
+**What was opened** on `/admin/visitors` with the rest of the shelf.
 
 **What it does not do.** No feed: a story is added by hand, like a
 conversation, and nothing fetches a newsroom. No translation into the other
-seven languages, as the cards have none. No story taken off the shelf on a
+seven languages, as the cards have none. No deck of a story's words already
+on the shelf: those words' boxes point at the shelf's deck instead. No story taken off the shelf on a
 day: an old story stays, read or not, until somebody removes it. Kohuke has
 no News part yet; the route's answer carries `news` and `story` beside what
 it always did, which an installed app ignores.
@@ -22372,7 +22391,7 @@ Flashcards, `assets/flashcard.js`:
 | `account_create`, `account_login`, `account_switch` | `via` (`flashcard`) — its own sign-in form |
 | `account_try_up`, `_in`, `account_err_<error>`, `account_done_up`, `_in` | as on the map; there is no sheet here to open or shut, so nothing else of the map's sign-up funnel |
 | `page_view` | one per deck opened or closed in the page: `page_title` is the deck, `page_location` its `?d=` URL. The tag counts the load and `TTBTrack.view()` counts the walks, because opening a deck stopped being a load — see **Opening a deck does not load the page** |
-| `flash_open` | `deck_id`, `own` — a row on the decks page |
+| `flash_open` | `deck_id`, `own` — a row on the decks page, or a song's or a news story's button to the deck of its words |
 | `flash_taste` | `deck_id`, `what` (`deck`, `song`, `lesson`, `talk` or `story`) — the deck, lesson, song or conversation shown on a card on Start. **The menu, and Start** under **Flashcards** |
 | `flash_part` | `part` (`start`, `words`, `grammar`, `songs`, `talks` or `news`), `from` (`menu` or `start`) — a part of the flashcards' shelf opened. **The menu, and Start** under **Flashcards** |
 | `flash_lesson_open` | `lesson_id` — a lesson's tile under the Grammar heading |

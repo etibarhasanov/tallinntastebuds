@@ -85,7 +85,8 @@
     "en": "of the border crossings",
     "az": "sərhəd-keçid məntəqələrinin",
     "ru": "пунктов пропуска"
-   }
+   },
+   "deck": "border-words"
   },
   "piiripunktid": {
    "base": "piiripunkt",
@@ -93,7 +94,8 @@
     "en": "border crossings",
     "az": "sərhəd-keçid məntəqələri",
     "ru": "пункты пропуска"
-   }
+   },
+   "deck": "border-words"
   },
   "piiripunktides": {
    "base": "piiripunkt",
@@ -101,7 +103,8 @@
     "en": "at the border crossings",
     "az": "sərhəd-keçid məntəqələrində",
     "ru": "в пунктах пропуска"
-   }
+   },
+   "deck": "border-words"
   },
   "sulgemise": {
    "base": "sulgemine",
@@ -109,7 +112,8 @@
     "en": "of the closing",
     "az": "bağlanmasının",
     "ru": "закрытия"
-   }
+   },
+   "deck": "border-words"
   },
   "sulgemist": {
    "base": "sulgemine",
@@ -117,7 +121,8 @@
     "en": "closing, the closure",
     "az": "bağlanma",
     "ru": "закрытие"
-   }
+   },
+   "deck": "border-words"
   },
   "sulgemine": {
    "base": "sulgemine",
@@ -125,7 +130,8 @@
     "en": "closing, the closure",
     "az": "bağlanma",
     "ru": "закрытие"
-   }
+   },
+   "deck": "border-words"
   },
   "eel": {
    "base": "eel",
@@ -133,7 +139,8 @@
     "en": "before, ahead of (after a genitive)",
     "az": "ərəfəsində, qabaq",
     "ru": "перед, накануне"
-   }
+   },
+   "deck": "border-words"
   },
   "reisijate": {
    "base": "reisija",
@@ -141,7 +148,8 @@
     "en": "of travellers",
     "az": "səyahətçilərin, sərnişinlərin",
     "ru": "путешественников, пассажиров"
-   }
+   },
+   "deck": "border-words"
   },
   "kasvanud": {
    "base": "kasvama",
@@ -149,7 +157,8 @@
     "en": "grown",
     "az": "artıb",
     "ru": "вырос"
-   }
+   },
+   "deck": "moreverbs"
   },
   "nädalavahetust": {
    "base": "nädalavahetus",
@@ -157,7 +166,8 @@
     "en": "weekend",
     "az": "həftəsonu",
     "ru": "выходные"
-   }
+   },
+   "deck": "time"
   },
   "teisipäevast": {
    "base": "teisipäev",
@@ -165,7 +175,8 @@
     "en": "Tuesday's; from Tuesday",
     "az": "çərşənbə axşamı",
     "ru": "вторника; со вторника"
-   }
+   },
+   "deck": "time"
   },
   "liiklust": {
    "base": "liiklus",
@@ -173,7 +184,8 @@
     "en": "traffic",
     "az": "hərəkət, nəqliyyat",
     "ru": "движение"
-   }
+   },
+   "deck": "around"
   },
   "pahameelt": {
    "base": "pahameel",
@@ -181,7 +193,8 @@
     "en": "anger, resentment",
     "az": "narazılıq, hiddət",
     "ru": "недовольство, возмущение"
-   }
+   },
+   "deck": "border-words"
   },
   "ametnikud": {
    "base": "ametnik",
@@ -189,7 +202,9 @@
     "en": "officials, officers",
     "az": "məmurlar, əməkdaşlar",
     "ru": "сотрудники, чиновники"
-   }
+   },
+   "deck": "work"
   }
- }
+ },
+ "deck": "border-words"
 }

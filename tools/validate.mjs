@@ -294,6 +294,15 @@ if (decksFile !== null) {
        than under any of the four. Only a deck a song names may have it — one
        that no song points at would be drawn under nothing. */
     const SONG_LEVEL = 'song';
+    /* And a sixth on the same footing: the deck a news story carries its new
+       words in, drawn under the story on the News part. Only a deck a story
+       names may have it. */
+    const NEWS_LEVEL = 'news';
+    const newsDecks = new Set(
+      (Array.isArray(decksFile.news) ? decksFile.news : [])
+        .map((story) => isPlainObject(story) ? story.deck : null)
+        .filter(isNonEmptyString)
+    );
     const songDecks = new Set(
       (Array.isArray(decksFile.songs) ? decksFile.songs : [])
         .map((song) => isPlainObject(song) ? song.deck : null)
@@ -418,6 +427,8 @@ if (decksFile !== null) {
         (taste) => Array.isArray(deck.cards) && deck.cards.some((c) => c && c.front === taste));
       if (deck.level === SONG_LEVEL) {
         if (!songDecks.has(deck.id)) fail(where, `deck "${deck.id}" has the level "${SONG_LEVEL}" and no song names it`);
+      } else if (deck.level === NEWS_LEVEL) {
+        if (!newsDecks.has(deck.id)) fail(where, `deck "${deck.id}" has the level "${NEWS_LEVEL}" and no story names it`);
       } else if (deck.level === CASE_LEVEL) {
         if (!caseDecks.has(deck.id)) fail(where, `deck "${deck.id}" has the level "${CASE_LEVEL}" and no lesson names it`);
       } else if (!LEVELS.has(deck.level)) {
@@ -861,7 +872,10 @@ if (decksFile !== null) {
        links to for the whole of it) and `by` where a byline names somebody.
        Unlike a conversation's, not every word is a press: `words` says what
        the harder ones mean, keyed the way a conversation's are, and a word
-       there that no sentence says fails. See **News, which is read** under
+       there that no sentence says fails. `deck`, as a song's, names the deck
+       of `news` level the story's new words are cards in, each card's
+       sentence the story's; and a word's `deck` says where it is taught, as a
+       song's word's does, and has to have a card of that front. See **News, which is read** under
        **Flashcards** in docs/handbook.md. */
     if (decksFile.news !== undefined && !Array.isArray(decksFile.news)) {
       fail('data/decks.json', '"news" must be an array');
@@ -891,6 +905,11 @@ if (decksFile !== null) {
         }
         if (source.by !== undefined && !isNonEmptyString(source.by)) fail(where, `story "${story.id}" has a "source" whose "by" is not a name`);
       }
+      if (story.deck !== undefined) {
+        const own = decksFile.decks.find((deck) => isPlainObject(deck) && deck.id === story.deck);
+        if (!own) fail(where, `story "${story.id}" names a deck "${story.deck}" that is not in the file`);
+        else if (own.level !== NEWS_LEVEL) fail(where, `story "${story.id}" names deck "${story.deck}", whose level is not "${NEWS_LEVEL}"`);
+      }
       if (!Array.isArray(story.paras) || story.paras.length === 0) {
         fail(where, `story "${story.id}" has no "paras"`);
         return;
@@ -912,7 +931,14 @@ if (decksFile !== null) {
       for (const [key, word] of Object.entries(own)) {
         const at = `${where} → words.${key}`;
         if (!inIt.has(key)) fail(at, `"${key}" is in the story's "words" and no sentence of it says it`);
-        glossed(word, at, key);
+        if (!isPlainObject(word)) { fail(at, 'must be an object'); continue; }
+        const { deck, ...gloss } = word;
+        glossed(gloss, at, key);
+        if (deck !== undefined) {
+          const has = fronts.get(deck);
+          if (!has) fail(at, `"${key}" names a deck "${deck}" that is not in the file`);
+          else if (!has.has(String(word.base).toLowerCase())) fail(at, `"${key}" says "${word.base}" is in "${deck}", which has no card of that front`);
+        }
       }
     });
 

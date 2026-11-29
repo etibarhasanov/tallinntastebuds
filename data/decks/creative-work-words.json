@@ -1,0 +1,226 @@
+{
+ "id": "creative-work-words",
+ "added": "2026-11-29",
+ "name": {
+  "en": "Words from Loometöö on töö",
+  "az": "\"Loometöö on töö\" çıxışından sözlər",
+  "ru": "Слова из речи «Loometöö on töö»"
+ },
+ "why": {
+  "en": "The words from the story the other decks do not have yet, each with its sentence",
+  "az": "Xəbərdən digər dəstlərdə hələ olmayan sözlər, hər biri öz cümləsi ilə",
+  "ru": "Слова из новости, которых ещё нет в других колодах, каждое со своим предложением"
+ },
+ "level": "news",
+ "cards": [
+  {
+   "id": "deklaratsioon",
+   "front": "Deklaratsioon",
+   "back": {
+    "en": "Declaration",
+    "az": "Bəyannamə",
+    "ru": "Декларация"
+   },
+   "forms": [
+    "deklaratsiooni",
+    "deklaratsiooni"
+   ],
+   "sentence": {
+    "et": "Euroopa Komisjon, Euroopa Parlament ja Euroopa Liidu Nõukogu võtsid vastu ühise deklaratsiooni \"Euroopa kultuuri heaks, kultuur Euroopa heaks\".",
+    "en": "The European Commission, the European Parliament and the Council of the EU adopted a joint declaration, \"For European culture, culture for Europe\".",
+    "az": "Avropa Komissiyası, Avropa Parlamenti və Avropa İttifaqı Şurası \"Avropa mədəniyyəti naminə, mədəniyyət Avropa naminə\" adlı birgə bəyannamə qəbul ediblər.",
+    "ru": "Европейская комиссия, Европейский парламент и Совет ЕС приняли совместную декларацию «В поддержку европейской культуры, культура в поддержку Европы»."
+   }
+  },
+  {
+   "id": "ettepanek",
+   "front": "Ettepanek",
+   "back": {
+    "en": "Proposal",
+    "az": "Təklif",
+    "ru": "Предложение"
+   },
+   "forms": [
+    "ettepaneku",
+    "ettepanekut"
+   ],
+   "sentence": {
+    "et": "Meie ettepanek on liikuda lahenduste poole kahel suunal: tunnustada vabakutseliste tööd eraldi töövormina ning muuta sotsiaalkindlustuse reegleid paindlikumaks.",
+    "en": "Our proposal is to move towards solutions in two directions: to recognise freelancers' work as a form of work of its own, and to make the rules of social insurance more flexible.",
+    "az": "Təklifimiz həll yollarına iki istiqamətdə getməkdir: sərbəst işçilərin əməyini ayrıca iş forması kimi tanımaq və sosial sığorta qaydalarını daha çevik etmək.",
+    "ru": "Мы предлагаем двигаться к решениям в двух направлениях: признать работу фрилансеров отдельной формой труда и сделать правила социального страхования гибче."
+   }
+  },
+  {
+   "id": "vabakutseline",
+   "front": "Vabakutseline",
+   "back": {
+    "en": "Freelancer",
+    "az": "Sərbəst işçi",
+    "ru": "Фрилансер, свободный художник"
+   },
+   "forms": [
+    "vabakutselise",
+    "vabakutselist"
+   ],
+   "sentence": {
+    "et": "Meie ettepanek on liikuda lahenduste poole kahel suunal: tunnustada vabakutseliste tööd eraldi töövormina ning muuta sotsiaalkindlustuse reegleid paindlikumaks.",
+    "en": "Our proposal is to move towards solutions in two directions: to recognise freelancers' work as a form of work of its own, and to make the rules of social insurance more flexible.",
+    "az": "Təklifimiz həll yollarına iki istiqamətdə getməkdir: sərbəst işçilərin əməyini ayrıca iş forması kimi tanımaq və sosial sığorta qaydalarını daha çevik etmək.",
+    "ru": "Мы предлагаем двигаться к решениям в двух направлениях: признать работу фрилансеров отдельной формой труда и сделать правила социального страхования гибче."
+   }
+  },
+  {
+   "id": "toohoivevorm",
+   "front": "Tööhõivevorm",
+   "back": {
+    "en": "Form of employment",
+    "az": "Məşğulluq forması",
+    "ru": "Форма занятости"
+   },
+   "forms": [
+    "tööhõivevormi",
+    "tööhõivevormi"
+   ],
+   "sentence": {
+    "et": "Tuleb luua kolmas tööhõivevorm, eraldiseisev ja senisest märgatavalt selgem vabakutselise töötaja staatus palgatöötaja, ettevõtja või iseendale tööandja kõrvale.",
+    "en": "A third form of employment has to be created: a separate and much clearer status of freelance worker, beside the employee, the entrepreneur and the self-employed.",
+    "az": "Üçüncü məşğulluq forması yaradılmalıdır: muzdlu işçi, sahibkar və özü üçün işləyən şəxslə yanaşı, ayrıca və indikindən xeyli aydın olan sərbəst işçi statusu.",
+    "ru": "Нужно создать третью форму занятости — отдельный и заметно более ясный статус свободного работника, наряду с наёмным работником, предпринимателем и самозанятым."
+   }
+  },
+  {
+   "id": "tellija",
+   "front": "Tellija",
+   "back": {
+    "en": "Client, commissioner",
+    "az": "Sifarişçi",
+    "ru": "Заказчик"
+   },
+   "forms": [
+    "tellija",
+    "tellijat"
+   ],
+   "sentence": {
+    "et": "Looja töö on seotud lühiajaliste projektide ja tellimustega, ta võib teha tööd mitmele tellijale ning tema sissetulek on kuude lõikes erinev.",
+    "en": "A creator's work is tied to short projects and commissions, they may work for several clients, and their income differs from month to month.",
+    "az": "Yaradıcı insanın işi qısamüddətli layihələr və sifarişlərlə bağlıdır, o, bir neçə sifarişçi üçün işləyə bilər və gəliri aydan-aya dəyişir.",
+    "ru": "Работа творческого человека связана с короткими проектами и заказами, он может работать на нескольких заказчиков, а его доход меняется от месяца к месяцу."
+   }
+  },
+  {
+   "id": "sissetulek",
+   "front": "Sissetulek",
+   "back": {
+    "en": "Income",
+    "az": "Gəlir",
+    "ru": "Доход"
+   },
+   "forms": [
+    "sissetuleku",
+    "sissetulekut"
+   ],
+   "sentence": {
+    "et": "Looja töö on seotud lühiajaliste projektide ja tellimustega, ta võib teha tööd mitmele tellijale ning tema sissetulek on kuude lõikes erinev.",
+    "en": "A creator's work is tied to short projects and commissions, they may work for several clients, and their income differs from month to month.",
+    "az": "Yaradıcı insanın işi qısamüddətli layihələr və sifarişlərlə bağlıdır, o, bir neçə sifarişçi üçün işləyə bilər və gəliri aydan-aya dəyişir.",
+    "ru": "Работа творческого человека связана с короткими проектами и заказами, он может работать на нескольких заказчиков, а его доход меняется от месяца к месяцу."
+   }
+  },
+  {
+   "id": "sotsiaalmaks",
+   "front": "Sotsiaalmaks",
+   "back": {
+    "en": "Social tax",
+    "az": "Sosial vergi",
+    "ru": "Социальный налог"
+   },
+   "forms": [
+    "sotsiaalmaksu",
+    "sotsiaalmaksu"
+   ],
+   "sentence": {
+    "et": "Aastapõhine sotsiaalmaksu summeerimine võimaldaks ühel perioodil suurema sotsiaalmaksuga katta teisi väiksema sissetulekuga perioode.",
+    "en": "Adding up social tax over a year would let a period with more social tax cover other periods with less income.",
+    "az": "Sosial vergini illik hesablamaq bir dövrdə ödənilən daha çox sosial verginin daha az gəlirli digər dövrləri örtməsinə imkan verərdi.",
+    "ru": "Годовой расчёт социального налога позволил бы за счёт большего социального налога в один период покрывать другие периоды с меньшим доходом."
+   }
+  },
+  {
+   "id": "loometoo",
+   "front": "Loometöö",
+   "back": {
+    "en": "Creative work",
+    "az": "Yaradıcı əmək",
+    "ru": "Творческий труд"
+   },
+   "forms": [
+    "loometöö",
+    "loometööd"
+   ],
+   "sentence": {
+    "et": "Kui peame kultuuri vajalikuks, peame rääkima sellest, et loometöö on töö.",
+    "en": "If we think culture is necessary, we have to talk about creative work being work.",
+    "az": "Əgər mədəniyyəti zəruri sayırıqsa, yaradıcı əməyin də əmək olduğundan danışmalıyıq.",
+    "ru": "Если мы считаем культуру необходимой, мы должны говорить о том, что творческий труд — это труд."
+   }
+  },
+  {
+   "id": "ravikindlustus",
+   "front": "Ravikindlustus",
+   "back": {
+    "en": "Health insurance",
+    "az": "Tibbi sığorta",
+    "ru": "Медицинская страховка"
+   },
+   "forms": [
+    "ravikindlustuse",
+    "ravikindlustust"
+   ],
+   "sentence": {
+    "et": "Ravikindlustus ja pensionikaitse ei tohiks sõltuda üksnes sellest, kas inimene töötab traditsioonilise töölepinguga või kas tema sissetulek laekub igal kuul.",
+    "en": "Health insurance and pension cover should not depend only on whether a person works on a traditional employment contract, or whether their income arrives every month.",
+    "az": "Tibbi sığorta və pensiya müdafiəsi yalnız insanın ənənəvi əmək müqaviləsi ilə işləməsindən və ya gəlirinin hər ay daxil olmasından asılı olmamalıdır.",
+    "ru": "Медицинская страховка и пенсионная защита не должны зависеть только от того, работает ли человек по традиционному трудовому договору и приходит ли его доход каждый месяц."
+   }
+  },
+  {
+   "id": "tooleping",
+   "front": "Tööleping",
+   "back": {
+    "en": "Employment contract",
+    "az": "Əmək müqaviləsi",
+    "ru": "Трудовой договор"
+   },
+   "forms": [
+    "töölepingu",
+    "töölepingut"
+   ],
+   "sentence": {
+    "et": "Ravikindlustus ja pensionikaitse ei tohiks sõltuda üksnes sellest, kas inimene töötab traditsioonilise töölepinguga või kas tema sissetulek laekub igal kuul.",
+    "en": "Health insurance and pension cover should not depend only on whether a person works on a traditional employment contract, or whether their income arrives every month.",
+    "az": "Tibbi sığorta və pensiya müdafiəsi yalnız insanın ənənəvi əmək müqaviləsi ilə işləməsindən və ya gəlirinin hər ay daxil olmasından asılı olmamalıdır.",
+    "ru": "Медицинская страховка и пенсионная защита не должны зависеть только от того, работает ли человек по традиционному трудовому договору и приходит ли его доход каждый месяц."
+   }
+  },
+  {
+   "id": "eristaatus",
+   "front": "Eristaatus",
+   "back": {
+    "en": "Special status",
+    "az": "Xüsusi status",
+    "ru": "Особый статус"
+   },
+   "forms": [
+    "eristaatuse",
+    "eristaatust"
+   ],
+   "sentence": {
+    "et": "Me ei taotle loovisikutele eristaatust ega privileege.",
+    "en": "We are not asking for a special status or privileges for creative people.",
+    "az": "Biz yaradıcı insanlar üçün xüsusi status və ya imtiyaz istəmirik.",
+    "ru": "Мы не добиваемся для творческих людей особого статуса или привилегий."
+   }
+  }
+ ]
+}

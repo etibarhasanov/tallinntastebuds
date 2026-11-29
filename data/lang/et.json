@@ -830,6 +830,8 @@
   "flashNewsShort": "Lühidalt",
   "flashNewsWhole": "Kogu lugu: {who}",
   "flashNewsCut": "Õppijatele lühendatud, algne lugu: {who}.",
+  "flashNewsCards": "Sõnad kaartidena",
+  "flashInNewsDeck": "Loo kaartidel",
   "flashReadIt": "Lugesin",
   "statsSkip": "Hüppa edetabeli juurde",
   "flowsSkip": "Hüppa diagrammi juurde",

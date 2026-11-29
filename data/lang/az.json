@@ -830,6 +830,8 @@
   "flashNewsShort": "Qısaca",
   "flashNewsWhole": "Xəbərin tam mətni: {who}",
   "flashNewsCut": "Öyrənənlər üçün qısaldılıb; orijinal xəbər: {who}.",
+  "flashNewsCards": "Sözlər, kartlar şəklində",
+  "flashInNewsDeck": "Xəbərin kartlarında",
   "flashReadIt": "Oxudum",
   "statsSkip": "Sıralamaya keç",
   "flowsSkip": "Diaqrama keç",
