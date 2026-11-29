@@ -285,8 +285,11 @@ window.TTBTrack = (function () {
     var kept = false;
     try {
       last = window.localStorage.getItem(SEEN_KEY);
-      var began = firstDay(day);
-      if (began !== window.localStorage.getItem(SINCE_KEY)) window.localStorage.setItem(SINCE_KEY, began);
+      var began = window.localStorage.getItem(SINCE_KEY);
+      if (!DAY.test(began || '')) {
+        began = DAY.test(last || '') && last < day ? last : day;
+        window.localStorage.setItem(SINCE_KEY, began);
+      }
       window.localStorage.setItem(SEEN_KEY, day);
       who = began < day ? 'back' : 'new';
       kept = true;
@@ -360,28 +363,6 @@ window.TTBTrack = (function () {
     if (!COUNTED || !id || told[key]) return;
     told[key] = true;
     abouts.push(key);
-  }
-
-  /* The first day this browser was here, as arrive() above reads it: the day
-     ttb.since kept, else the earlier day ttb.seen remembers, else today. Reads and never writes, so it
-     can be asked before arrive() has run as well as after it; throws where
-     storage does, and the caller decides what that means. */
-  function firstDay(day) {
-    var last = window.localStorage.getItem(SEEN_KEY);
-    var began = window.localStorage.getItem(SINCE_KEY);
-    if (!DAY.test(began || '')) began = DAY.test(last || '') && last < day ? last : day;
-    return began;
-  }
-
-  /* Whether this browser is new to the site — its first day here is today —
-     the same `new` arrive() reports. What the directory's two looks are
-     dealt by: pickLook() in assets/lists.js gives one only to somebody this
-     says yes to. No where the count is off — the owner's browser, an /admin
-     page — and where storage cannot be read, since a deal that cannot be
-     kept is no deal. */
-  function newcomer() {
-    if (!COUNTED) return false;
-    try { return firstDay(today()) === today(); } catch (e) { return false; }
   }
 
   /* Phone, tablet or desktop, by what the browser says it is driven with: a
@@ -501,5 +482,5 @@ window.TTBTrack = (function () {
     window.addEventListener('pageshow', onScreen);
   }
 
-  return { event: event, click: click, view: view, seen: seen, refused: refused, about: about, newcomer: newcomer, device: device, owner: OWNER, driven: DRIVEN };
+  return { event: event, click: click, view: view, seen: seen, refused: refused, about: about, device: device, owner: OWNER, driven: DRIVEN };
 })();

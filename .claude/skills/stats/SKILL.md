@@ -38,8 +38,9 @@ must keep, and where this area has gone wrong.
     opens, and an open is a gesture** and **A count and not a log** are the
     two arguments every change here is held to.
   - **Visitors** — `/admin/visitors`: who came, from where, on what, for
-    how long, what they pressed, the sign-up funnel, the tests, the
-    chat, the products, Right now. **A visitor is a browser on a day** is
+    how long, what they pressed, the sign-up funnel, the chat, the
+    products, Right now. **The tests** is the three it once read and what
+    became of each. **A visitor is a browser on a day** is
     what a visitor is; **What it does not do** is the boundary.
   - **How they found it** — `/admin/found`. **The words typed into Google
     are not to be had** is the one question this page cannot answer, and
@@ -52,8 +53,8 @@ must keep, and where this area has gone wrong.
   - **The short rail** — the rail everybody gets, what the test that chose
     it found, and how its presses are counted, by the day as well since
     2026-11-05.
-  - **The lists' two looks** — the directory's own A/B test, apart from
-    the rails, and what `look` counts about it.
+  - **The lists' two looks** — the directory's A/B test, what it found,
+    and how it ended on 2026-11-29, the last of the three.
   - **The four styles, dealt** — the colour test that ended on 2026-11-19,
     what it found, and which of its rows are left.
   - **By device** (a `###` under **Visitors**) — every fact a phone reports
@@ -94,15 +95,16 @@ trail with the on-screen second each name happened at, the languages, the
 searches and the abouts. Two reports a page and
 no more — a visit of twelve presses is not twelve requests.
 
-`stats.js` is the door for all of it. Eleven kinds, and each is handed on or
-counted in one place:
+`stats.js` is the door for all of it. Ten kinds, and each is handed on or
+counted in one place — `look`, the lists' test, was an eleventh until
+2026-11-29, and is answered now as any kind the route does not know, 400
+`press`:
 
 | `kind` | checked against | counted by | into |
 |---|---|---|---|
 | `place` | the map's roll, or `google_venues` with `hidden = 0` | `stats.js` | `press_counts` |
 | `filter` | `data/taxonomy.json` plus `DEAL_FILTER` | `stats.js` | `press_counts` |
 | `rail` | `RAIL_PILLS` | `stats.js`, every press, then `countRail()` | `press_counts`, and `visitor_counts` by the day |
-| `look` | `LOOK_IDS` | `stats.js` | `press_counts` |
 | `list` | a public list not the caller's own, then `firstToday()` | `stats.js`, then `countListOpen()` | `press_counts`, `list_counts` |
 | `post` | a published member's post not the caller's own, then `firstToday()` | `stats.js` | `press_counts`, read back by `postViews()` in `_visits.js` on `/insights` and by `read()` in `api/admin/stats.js` on `/admin/stats` |
 | `profile`, `profile-press` | the owner's own page | `countView()`, `countPress()` in `_visits.js` | `profile_counts` |
@@ -234,7 +236,6 @@ Each of these exists twice, and `grep -n` finds both:
 | `SPANS` in `functions/api/_visitors.js` | `SPANS` in `assets/visitors.js` and `assets/found.js` | the ranges 1, 7, 28, 90 |
 | `ABOUT` in `functions/api/_visitors.js` | `TTBTrack.about()` calls in `assets/app.js`, `blog.js`, `flashcard.js`, `deal.js`, `verify.js` | what a page may say it was about |
 | `SIGNUP` in `functions/api/_visitors.js` | the `account_*` names the sheet and forms report; the error words `account.js` answers | the funnel |
-| `LOOK_IDS` in `functions/api/stats.js` | `pickLook()` and `lookTold()` in `assets/lists.js`; `LOOKS` in `assets/visitors.js` | the directory's two looks, their opens and their keeps |
 | every press name | the table under **Analytics** in `docs/handbook.md`; `when` in `data/flows.json` | the list |
 | the kinds list | the comment above `visitor_counts` in `db/schema.sql` — twenty-five today, `shown` the newest; five more (`layout`, `cohort`, `style`, `phone`, `stay`) were the ended tests', their rows deleted on 2026-11-29 | what the table holds |
 | `admin/*.html` | `PAGES` in `tools/stamp.mjs` | the five stamped pages |

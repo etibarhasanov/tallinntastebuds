@@ -256,7 +256,9 @@
 
   function countOpen(id) {
     if (!firstTime('list:' + id)) return;
-    press({ kind: 'list', id: id });
+    var payload = { kind: 'list', id: id };
+    if (window.TTBTrack && window.TTBTrack.device) payload.device = window.TTBTrack.device();
+    tell(payload);
   }
 
   function countProfile() {
@@ -296,51 +298,6 @@
       body: JSON.stringify(payload),
       keepalive: true
     }).catch(function () { /* a count missed, and nothing the reader needs to hear */ });
-  }
-
-  function press(payload) {
-    if (window.TTBTrack && window.TTBTrack.device) payload.device = window.TTBTrack.device();
-    tell(payload);
-  }
-
-  var LOOKS = ['a', 'b'];
-  var LOOK_SHARE = 0.5;
-  var LOOK_KEY = 'ttb.look';
-  var LOOK_NEW_KEY = 'ttb.look.new';
-
-  function pickLook() {
-    var asked = new URLSearchParams(window.location.search).get('look');
-    var look = storeGet(LOOK_KEY);
-    try {
-      if (LOOKS.indexOf(asked) !== -1) {
-        if (asked !== look) {
-          localStorage.setItem(LOOK_KEY, asked);
-          localStorage.removeItem(LOOK_NEW_KEY);
-        }
-        look = asked;
-      } else if (LOOKS.indexOf(look) === -1) {
-        look = 'a';
-        if (TTBTrack.newcomer()) {
-          var dealt = Math.random() < LOOK_SHARE ? 'b' : 'a';
-          localStorage.setItem(LOOK_KEY, dealt);
-          localStorage.setItem(LOOK_NEW_KEY, JSON.stringify({ day: today(), told: [] }));
-          look = dealt;
-          press({ kind: 'look', id: dealt });
-        }
-      }
-    } catch (e) { look = 'a'; }
-    document.documentElement.setAttribute('data-look', look);
-  }
-
-  function lookTold(what) {
-    try {
-      var look = localStorage.getItem(LOOK_KEY);
-      var fresh = JSON.parse(localStorage.getItem(LOOK_NEW_KEY) || 'null');
-      if (LOOKS.indexOf(look) === -1 || !fresh || fresh.day !== today() || fresh.told.indexOf(what) !== -1) return;
-      fresh.told.push(what);
-      localStorage.setItem(LOOK_NEW_KEY, JSON.stringify(fresh));
-      press({ kind: 'look', id: look + '-' + what });
-    } catch (e) { /* no storage, no deal, nothing to count */ }
   }
 
   var ERRORS = {
@@ -493,7 +450,6 @@
     paintWho();
 
     dom.main.classList.toggle('is-wide', state.view === 'all');
-    document.body.classList.toggle('is-all', state.view === 'all');
 
     document.body.classList.toggle('has-dock',
       state.view === 'one' && !!state.list && hasDock(state.list));
@@ -1096,7 +1052,6 @@
       className: 'lists-index-title lists-open',
       href: '/list/' + l.id
     }, [listPin(l), el('span', { textContent: l.title })]), 'list_page', { list_id: l.id });
-    open.addEventListener('click', function () { lookTold('opened'); });
 
     return el('li', { className: 'lists-index-row' }, [
       el('div', { className: 'lists-all-card' + (l.mine ? '' : ' has-keep') }, [
@@ -1451,7 +1406,6 @@
     b.addEventListener('click', function () {
       var want = !list.kept;
       TTBTrack.event('list_keep', { list_id: list.id, list_state: want ? 'on' : 'off' });
-      if (want && state.view === 'all') lookTold('kept');
       list.kept = want;
       list.keeps = Math.max(0, (list.keeps || 0) + (want ? 1 : -1));
       b.classList.toggle('is-kept', want);
@@ -3031,7 +2985,7 @@
       return;
     }
     state.view = all ? 'all' : who ? 'who' : 'one';
-    if (all) { state.q = wantedQuery(); state.sort = wantedSort(); pickLook(); }
+    if (all) { state.q = wantedQuery(); state.sort = wantedSort(); }
 
     var strings = getJSON('/data/lang/index.json').then(function (names) {
       var lang = pickLanguage(Object.keys(names).sort());

@@ -459,21 +459,8 @@ a.stats-name:hover { color: var(--accent); }
   letter-spacing: -.01em;
 }
 
-/* The three blocks of the two rails' card, each under a line of its own. */
+/* A block inside a card, under a line of its own. */
 .vis-sub { margin: 22px 0 0; }
-
-/* What the two rails' strangers say so far, in a sentence: too early, no
-   difference yet, or which one is ahead. Set off on the wash, because it is
-   the line the card is read for. */
-.vis-verdict {
-  margin: 14px 0 0;
-  padding: 10px 12px;
-  background: var(--wash);
-  border-radius: var(--radius-soft);
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.45;
-}
 
 /* A press is named by the id it is reported under, which is a word nobody
    translated, so it is set as one — and so are the addresses and the words

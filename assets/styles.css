@@ -40,21 +40,6 @@
      the pink this palette gave up on 2026-11-29. */
   --place-card: var(--paper);
 
-  /* The resting palette: what a page made of many cards wears instead of
-     the brick and ceramic the map stands on. One reader, the directory's
-     look B — [data-look="b"] .lists-body.is-all in assets/lists.css, and
-     "The lists' two looks" in docs/handbook.md. Twenty cards of paper on wash, each
-     with a pink city and red marks on it, is pink on pink on pink with
-     nowhere for the eye to land; this is a paler ground with a breath of
-     sage in it, so the accent and the marks are the only warm things on the
-     page. Red's, to the value, like everything else here. */
-  --rest-wash:   #f1f4ec;
-  --rest-paper:  #fcfdfa;
-  --rest-line:   #e1e6dc;
-  --rest-ground: #e0e7d9;
-  --rest-muted:  #6b6c5f;
-  --rest-shadow: 0 1px 2px rgba(48, 60, 40, .05);
-
   /* The three tones a pin can wear, and there are three because that is what
      a five-pixel dot on the directory's map can carry. See "The pins" in
      docs/handbook.md: the mark goes on every place I have eaten at and cannot be
@@ -1417,9 +1402,6 @@ body.lang-open .controls { z-index: 1250; }
   --lift: 0 1px 6px rgba(50, 40, 20, .28);
   --glass: rgba(251, 248, 241, .74);
   --attrib-bg: rgba(251, 248, 241, .88);
-  --rest-wash: #f1f4ec; --rest-paper: #fcfdfa; --rest-line: #e1e6dc;
-  --rest-ground: #e0e7d9; --rest-muted: #6b6c5f;
-  --rest-shadow: 0 1px 2px rgba(48, 60, 40, .05);
   --here: #0b62c4;
   --way-foot: #1a8f4c; --way-bike: #7ab317; --way-bus: #e08a1e; --way-car: #d23b3b;
   --story-ring: conic-gradient(from 210deg, #a81e28, #d84a2f, #f2a63c, #e1615a, #a81e28);
@@ -1449,12 +1431,6 @@ body.lang-open .controls { z-index: 1250; }
      edge against the map instead of sitting on it. */
   --glass: rgba(29, 42, 35, .82);
   --attrib-bg: rgba(16, 26, 21, .86);
-  /* Already green, and already dark, so resting is a step quieter rather
-     than a different world: the cards a shade nearer the ground, the edges
-     softer, no cast shadow on a page that is already night. */
-  --rest-wash: #111b16; --rest-paper: #18241e; --rest-line: #2a3832;
-  --rest-ground: #25332c; --rest-muted: #9fb2a5;
-  --rest-shadow: 0 1px 2px rgba(0, 0, 0, .28);
   --here: #e0873a;
   --way-foot: #4fd18a; --way-bike: #b5e04a; --way-bus: #f2a640; --way-car: #ff6b6b;
   /* The same ring in the dark style's own hue, with the ember arc left in it:
@@ -1490,9 +1466,6 @@ body.lang-open .controls { z-index: 1250; }
   --lift: 0 1px 6px rgba(16, 34, 64, .28);
   --glass: rgba(237, 243, 251, .74);
   --attrib-bg: rgba(237, 243, 251, .88);
-  --rest-wash: #f1f4ec; --rest-paper: #fcfdfa; --rest-line: #e1e6dc;
-  --rest-ground: #e0e7d9; --rest-muted: #6b6c5f;
-  --rest-shadow: 0 1px 2px rgba(48, 60, 40, .05);
   --here: #c0267e;
   --way-foot: #1a8f4c; --way-bike: #7ab317; --way-bus: #e08a1e; --way-car: #d23b3b;
   --story-ring: conic-gradient(from 210deg, #1b4a8c, #2f7fc0, #f2a63c, #4f9bd6, #1b4a8c);
@@ -1517,9 +1490,6 @@ body.lang-open .controls { z-index: 1250; }
   --lift: 0 1px 6px rgba(0, 0, 0, .5);
   --glass: rgba(39, 31, 48, .82);
   --attrib-bg: rgba(22, 17, 28, .86);
-  --rest-wash: #17121d; --rest-paper: #221b2a; --rest-line: #352c40;
-  --rest-ground: #2e2638; --rest-muted: #b0a0bd;
-  --rest-shadow: 0 1px 2px rgba(0, 0, 0, .28);
   --here: #e0873a;
   --way-foot: #4fd18a; --way-bike: #b5e04a; --way-bus: #f2a640; --way-car: #ff6b6b;
   --story-ring: conic-gradient(from 210deg, #c9a6f2, #f0b8d8, #f2a63c, #dcc3fa, #c9a6f2);

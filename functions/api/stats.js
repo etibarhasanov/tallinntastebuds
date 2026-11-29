@@ -25,7 +25,8 @@
  *
  * WHAT IS COUNTED, AND WHAT IS NOT
  *
- * Six kinds, which is the whole of `kind` in db/schema.sql:
+ * Five kinds, which is the whole of `kind` in db/schema.sql that is still
+ * written:
  *
  *   place    a place opened on the map — selectPlace() in assets/app.js,
  *            which is the same moment TTBTrack.view() reports one — whether one of the map's own, by its slug, or one of
@@ -76,18 +77,15 @@
  *            `rail` kind — countRail() in ./_visitors.js — which is what lets
  *            a change to the rail be read before and after. "The short rail"
  *            in docs/handbook.md.
- *   look     the directory's look somebody new to the site was dealt on
- *            their first open of /lists — `a` the page as it was or `b` at
- *            rest, from pickLook() in assets/lists.js — and, on the day it
- *            was dealt, `a-opened` / `b-opened` for the first list they
- *            opened from it and `a-kept` / `b-kept` for the first they kept.
- *            Six ids and no more, LOOK_IDS below. A test apart from the
- *            rails, with its own deal; "The lists' two looks" in docs/handbook.md.
  *
- * Until 2026-11-19 there was a seventh, `style`: the colour somebody new
- * was dealt and what they did after it. The test ended — "The four styles,
- * dealt" in docs/handbook.md says what it found — and its rows stay in the
- * table, read by nothing.
+ * Two more were tests, and both are over. `style`, until 2026-11-19, was the
+ * colour somebody new was dealt and what they did after it — "The four
+ * styles, dealt" in docs/handbook.md says what it found. `look`, until
+ * 2026-11-29, was which of two looks of /lists a newcomer was dealt, and
+ * whether they opened or kept a list from it that day — "The lists' two
+ * looks". Their rows stay in the table, read by nothing, and a browser still
+ * holding the old script that sends one is answered as any kind this route
+ * does not know — 400 `press`, which the page never reads.
  *
  * And four kinds that are counted somewhere else, which this route only
  * carries: `profile`, a public profile at /u/<name> opened, and
@@ -133,9 +131,9 @@
  * BY DEVICE
  *
  * Every press made on a phone and counted into press_counts is counted a
- * second time under `phone.<kind>` — `phone.rail`, `phone.look` — so
- * /admin/stats and the test on /admin/visitors can be read for phones, and
- * for everything else as every device less the phones. BY DEVICE in
+ * second time under `phone.<kind>` — `phone.rail`, `phone.place` — so
+ * /admin/stats can be read for phones, and for everything else as every
+ * device less the phones. BY DEVICE in
  * ./_visitors.js is the reasoning, and the visits are split the same way
  * there. A list's countries are not: they are the list owner's numbers on
  * /insights. Since 2026-10-06; tablets and desktops were filed under their
@@ -186,7 +184,7 @@ import { adminUser } from './_admin.js';
    and any page opened in the afternoon is the clock the day's fill runs by. */
 import { refreshOnOpen, fillOnVisit } from './_refresh.js';
 
-/* The six kinds of thing a press can be about. In one place because the POST
+/* The five kinds of thing a press can be about. In one place because the POST
    checks what it was given against it and the ranking in ./admin/stats.js
    splits the rows on it. */
 export const PLACE = 'place';
@@ -194,7 +192,6 @@ export const FILTER = 'filter';
 export const LIST = 'list';
 export const POST = 'post';
 export const RAIL = 'rail';
-export const LOOK = 'look';
 /* And four that are not counted here at all but handed on — see the POST —
    and one counted nowhere, which only asks Google — see the header. */
 const PROFILE = 'profile';
@@ -237,9 +234,6 @@ export const RAIL_PILLS = [
   { id: 'ride', label: 'rideRecord' },
   { id: 'feedback', label: 'feedbackTitle' }
 ];
-
-/* The six things the directory's two looks can say — see the header. */
-export const LOOK_IDS = ['a', 'b', 'a-opened', 'b-opened', 'a-kept', 'b-kept'];
 
 /* The one chip on the map that is not a type out of data/taxonomy.json.
    DEAL_FILTER in assets/app.js is the same string, and it is written out twice
@@ -285,7 +279,7 @@ export async function onRequestPost(context) {
     return json({ error: 'body' }, 400);
   }
 
-  const kind = [PLACE, FILTER, LIST, POST, RAIL, LOOK, PROFILE, PROFILE_PRESS, ARRIVE, LEAVE, VENUE].indexOf(body.kind) !== -1 ? body.kind : '';
+  const kind = [PLACE, FILTER, LIST, POST, RAIL, PROFILE, PROFILE_PRESS, ARRIVE, LEAVE, VENUE].indexOf(body.kind) !== -1 ? body.kind : '';
   const id = typeof body.id === 'string' ? body.id.trim() : '';
   if (!kind || !id || id.length > 128) return json({ error: 'press' }, 400);
 
@@ -356,7 +350,6 @@ export async function onRequestPost(context) {
              : kind === LIST ? await realList(context, id)
              : kind === POST ? await realPost(context, id)
              : kind === RAIL ? realPill(id)
-             : kind === LOOK ? LOOK_IDS.indexOf(id) !== -1
              : await realFilter(context, id);
   if (!real) return json({ ok: false }, 200);
 
