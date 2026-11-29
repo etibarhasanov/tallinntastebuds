@@ -54,8 +54,8 @@
  * saves, the lists, signing in. So the merged roll is also kept in the
  * isolate: a bare GET and every `?q=` are answered out of memory. It used to be
  * kept five minutes, which was still the table read whole every five minutes
- * by every isolate awake — 9,225 rows on the meter by the afternoon of
- * 2026-11-18, the dearest table there. Now the roll is built out of the one
+ * by every isolate awake — at least 9,225 rows by the afternoon of
+ * 2026-11-18, the day's dearest table. Now the roll is built out of the one
  * copy of the table the isolate keeps, googleTable() in ./_lib.js, which
  * reads only the rows that changed since it last looked, and is built again
  * only when that copy moved. A `?q=` that finds nothing from three letters

@@ -377,16 +377,11 @@ before the table.
   reads every row until it finds that kind; `MIN(day)` on a table keyed by
   flow first reads all of it. `FIRST_DAY` in `_flows.js` is the way round
   the last: step from one flow to the next by the key.
-- **After it ships, the bill is the only meter.** Cloudflare's dashboard
-  lists every statement D1 ran, by rows read — D1, the database, Metrics —
-  and a session cannot open it. So the pull request names the statement to
-  look for there and what it should read, and the owner's screenshot of that
-  list is what settles it afterwards. The site kept a count of its own until
-  2026-11-29, `read_meter`, and it held a small part of what was billed: an
-  isolate wrote what it had counted a quarter of an hour apart at the
-  soonest and lost the rest when it was replaced. **No count of the day's
-  reads** in `docs/handbook.md`; do not build another without saying how it
-  survives that.
+- **After it ships, the bill is on Cloudflare's dashboard.** It lists every
+  statement D1 ran, by rows read — D1, the database, Metrics — and a session
+  cannot open it. So the pull request names the statement to look for there
+  and what it should read, and the owner's screenshot of that list is what
+  settles it afterwards.
 - **A hundred rows an answer, at most.** A SELECT carries a `LIMIT` of a
   hundred or less — a number, or a constant bound to its `?` — or names its
   rows by a unique key, or is one aggregate row, or is asked for `.first()`.

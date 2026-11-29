@@ -79,9 +79,7 @@ does not have to:
   written** below is the rule, and `node tools/sqlcheck.mjs` the backstop.
   The day's count is on Cloudflare's dashboard and nowhere on the site — D1,
   the database, Metrics, and its list of statements by rows read — which the
-  owner can open and a session cannot. The site's own meter came out on
-  2026-11-29, having counted a small part of what was billed: **No count of
-  the day's reads** in `docs/handbook.md`.
+  owner can open and a session cannot.
 - **The chat costs nothing and is easy to exhaust.** `/api/v1/ask` runs on
   Workers AI's free daily allowance, and `pages dev` spends from the same
   pot as the live site, since that one binding runs remotely even there.

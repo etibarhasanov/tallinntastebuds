@@ -322,8 +322,7 @@ export async function mostKept(context, opts) {
      This statement used to work all three out: a GROUP BY over every row of
      list_keeps, a seek into press_counts per list, and an EXISTS … OFFSET 3
      into each list's items for the four-place floor — 50 to 100 rows a page
-     at 26 lists, filed by the meter under `lists` because that is the first
-     table it named, and growing with lists times keeps times items. Now it
+     at 26 lists, and growing with lists times keeps times items. Now it
      reads `lists` and nothing else but a key lookup into `users` per row: all
      of `lists`, since the sort has no index — 26 rows on 19 Nov 2026, and the
      owner's call that a table this size does not want three. That grows with
