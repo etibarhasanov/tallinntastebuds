@@ -330,8 +330,9 @@ if (decksFile !== null) {
        would be written over one of them. */
     for (const name of RESERVED_FILES) RESERVED.add(name);
     /* And the deck id a conversation read is filed under — TALK_DECK in the
-       route. */
+       route — and the one a news story read is, NEWS_DECK. */
     RESERVED.add('talks');
+    RESERVED.add('news');
     const deckIds = new Set();
 
     /* A deck's name, the line under it, the back of a card, or what a card's
@@ -849,6 +850,71 @@ if (decksFile !== null) {
       if (!talked.has(key)) fail(at, `"${key}" is in "talkWords" and no conversation says it`);
       glossed(word, at, key);
     }
+
+    /* The news: `news`, each a story from an Estonian newsroom, shortened
+       and read sentence by sentence — its headline as it was printed in
+       `title`, which is Estonian and never translated, the headline's
+       meaning in `name`, a line or two saying what it is about in `why`,
+       and `paras`, paragraphs of sentences each `{ et, …pack }`. `source`
+       is whose story it is, and is never optional: `name` (the newsroom),
+       `date` (the day it was published), `url` (the story, which the page
+       links to for the whole of it) and `by` where a byline names somebody.
+       Unlike a conversation's, not every word is a press: `words` says what
+       the harder ones mean, keyed the way a conversation's are, and a word
+       there that no sentence says fails. See **News, which is read** under
+       **Flashcards** in docs/handbook.md. */
+    if (decksFile.news !== undefined && !Array.isArray(decksFile.news)) {
+      fail('data/decks.json', '"news" must be an array');
+    }
+    (Array.isArray(decksFile.news) ? decksFile.news : []).forEach((story, i) => {
+      const where = `data/decks.json → news[${i}]`;
+      if (!isPlainObject(story)) { fail(where, 'must be an object'); return; }
+      if (!isNonEmptyString(story.id)) { fail(where, 'has no "id"'); return; }
+      if (!SLUG.test(story.id)) fail(where, `id "${story.id}" is not a lowercase slug`);
+      if (MINTED.test(story.id)) fail(where, `id "${story.id}" is shaped like a deck somebody wrote — see functions/api/flashcard.js`);
+      if (deckIds.has(story.id)) fail(where, `id "${story.id}" is already a deck's, a lesson's, a song's, a conversation's or a story's`);
+      if (RESERVED.has(story.id)) fail(where, `id "${story.id}" is reserved — see functions/api/flashcard.js`);
+      deckIds.add(story.id);
+
+      if (!isNonEmptyString(story.title)) fail(where, `story "${story.id}" has no "title", the headline in Estonian`);
+      said(story.name, where, `story "${story.id}" name`);
+      said(story.why, where, `story "${story.id}" why`);
+      dated(story.added, where, `story "${story.id}"`);
+      const source = story.source;
+      if (!isPlainObject(source)) {
+        fail(where, `story "${story.id}" has no "source" — every story says whose it is`);
+      } else {
+        if (!isNonEmptyString(source.name)) fail(where, `story "${story.id}" has a "source" with no "name"`);
+        if (!isNonEmptyString(source.url) || !HTTP_URL.test(source.url)) fail(where, `story "${story.id}" has a "source" with no "url" to the story`);
+        if (!isNonEmptyString(source.date) || !/^\d{4}-\d{2}-\d{2}$/.test(source.date) || isNaN(Date.parse(source.date))) {
+          fail(where, `story "${story.id}" has a "source" whose "date" is not a day like 2026-11-29`);
+        }
+        if (source.by !== undefined && !isNonEmptyString(source.by)) fail(where, `story "${story.id}" has a "source" whose "by" is not a name`);
+      }
+      if (!Array.isArray(story.paras) || story.paras.length === 0) {
+        fail(where, `story "${story.id}" has no "paras"`);
+        return;
+      }
+      const inIt = new Set();
+      story.paras.forEach((para, j) => {
+        const at = `${where} → paras[${j}]`;
+        if (!Array.isArray(para) || para.length === 0) { fail(at, 'a paragraph is a list of sentences'); return; }
+        para.forEach((line, k) => {
+          const one = `${at}[${k}]`;
+          if (!isPlainObject(line) || !isNonEmptyString(line.et)) { fail(one, 'a sentence has no Estonian in "et"'); return; }
+          const { et, ...means } = line;
+          said(means, one, 'what the sentence means');
+          for (const word of et.match(WORD) || []) inIt.add(word.toLowerCase());
+        });
+      });
+      const own = story.words === undefined ? {} : isPlainObject(story.words) ? story.words : null;
+      if (!own) { fail(where, `story "${story.id}" has "words" that is not an object`); return; }
+      for (const [key, word] of Object.entries(own)) {
+        const at = `${where} → words.${key}`;
+        if (!inIt.has(key)) fail(at, `"${key}" is in the story's "words" and no sentence of it says it`);
+        glossed(word, at, key);
+      }
+    });
 
     /* The questions of Find your level: `level`, each naming a card or a
        lesson's example and nothing of its own but the wrong forms a gap is

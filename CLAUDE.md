@@ -584,6 +584,9 @@ field, never rename or remove one** — and its models are in
   `talks`, or one `deck`, `lesson`, `song` or `talk` — every field
   `deckAnswer()`, `lessonAnswer()`, `songAnswer()` and `talkAnswer()` send,
   the kinds of block a lesson's `body` is made of, and `error: "not-found"`.
+  Since 2026-11-29 the shelf also answers `news`, and an id that is a news
+  story answers `story` rather than any of the four — `newsAnswer()` — which
+  no build of the app reads yet; a story read is a `knew` under `news`.
 - `POST /api/v1/flashcard`, every action by name with the fields it reads:
   `knew` and `again` (`deck`, `card`, `day`), `reset`, `report` (`lang`),
   and `deck`, `rename`, `drop`, `card`, `editcard`, `uncard`, each answering

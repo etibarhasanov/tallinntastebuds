@@ -3,9 +3,9 @@
  * Tallinn Tastebuds — the decks, one file each.
  *
  * data/decks.json is the Estonian the flashcards ship — the decks of cards,
- * the grammar lessons, the songs and the conversations — in one file, because one file is what
- * a person edits: a word is found with grep, a deck is read top to bottom,
- * and a change is one diff. It is also over a megabyte, and a Function that
+ * the grammar lessons, the songs, the conversations and the news — in one
+ * file, because one file is what a person edits: a word is found with grep,
+ * a deck is read top to bottom, and a change is one diff. It is also over a megabyte, and a Function that
  * wanted one deck out of it had to parse all of it: on a fresh isolate about
  * four milliseconds of the ten the Workers free plan gives a request, paid
  * before the database was asked anything, and growing with every deck.
@@ -20,17 +20,19 @@
  *                            cards — ids rather than cards, because the shelf
  *                            counts what somebody knows and what is due and
  *                            never shows a card — and every lesson, song and
- *                            conversation the same, without its body, its
- *                            verses or its scenes. The four lists under the
- *                            four keys the source has, in the source's order.
+ *                            conversation and news story the same, without
+ *                            its body, its verses, its scenes or its
+ *                            paragraphs. The five lists under the five keys
+ *                            the source has, in the source's order.
  *
- *   data/decks/<id>.json     one deck, lesson, song or conversation, whole,
+ *   data/decks/<id>.json     one deck, lesson, song, conversation or news
+ *                            story, whole,
  *                            exactly as it is in the source — except that a
  *                            conversation carries what each of its words
  *                            means, out of the glossary every conversation
  *                            shares, `talkWords`, and where on the shelf the
  *                            word is taught, which the source never says:
- *                            talkFile() below. The four share
+ *                            talkFile() below. The five share
  *                            one folder because they share one address —
  *                            ?d=<id> — and tools/validate.mjs keeps their ids
  *                            apart.
@@ -39,9 +41,10 @@
  *                            of every card and the Estonian of its sentence,
  *                            every sentence and every form in a grammar
  *                            lesson, every line of a song and every sentence
- *                            of a conversation. What /api/v1/say
- *                            holds a request to, so that it never needs the
- *                            cards to answer whether a text is on one.
+ *                            of a conversation or a news story. What
+ *                            /api/v1/say holds a request to, so that it
+ *                            never needs the cards to answer whether a text
+ *                            is on one.
  *
  *   data/decks/words.json    every card of every deck but a song's, in the
  *                            file's order, as one flat list: the deck it is
@@ -141,7 +144,7 @@ function asForm(form) {
   return form.replace(/ · /g, ', ');
 }
 
-/* Every string the voice may say, out of all four lists — the rule /api/v1/say
+/* Every string the voice may say, out of all five lists — the rule /api/v1/say
    applied to the whole file before this tool existed, and exact: nothing a
    person typed is ever in it. Sorted, so that the file changes only when the
    words do. */
@@ -174,6 +177,12 @@ function spoken(file) {
       for (const turn of (scene && scene.turns) || []) {
         for (const line of (turn && turn.lines) || []) if (line && line.et) set.add(line.et);
       }
+    }
+  }
+  /* And a sentence of a news story, the same way. */
+  for (const story of file.news || []) {
+    for (const para of story.paras || []) {
+      for (const line of para || []) if (line && line.et) set.add(line.et);
     }
   }
   return [...set].sort();
@@ -359,10 +368,10 @@ function levelFile(file) {
   return out;
 }
 
-/* A deck, lesson, song or conversation as the index carries it: the
-   source's row without the one part of it the shelf never draws — a deck's
-   cards become their ids, a lesson loses its body, a song its verses and its
-   words, a conversation its scenes. */
+/* A deck, lesson, song, conversation or news story as the index carries it:
+   the source's row without the one part of it the shelf never draws — a
+   deck's cards become their ids, a lesson loses its body, a song its verses
+   and its words, a conversation its scenes, a story its paragraphs. */
 function onShelf(one, kind) {
   const row = { ...one };
   if (kind === 'decks') row.cards = (Array.isArray(one.cards) ? one.cards : []).map((card) => card && card.id);
@@ -375,6 +384,10 @@ function onShelf(one, kind) {
     delete row.scenes;
     delete row.words;
   }
+  if (kind === 'news') {
+    delete row.paras;
+    delete row.words;
+  }
   return row;
 }
 
@@ -384,7 +397,7 @@ export function build() {
   const out = {};
   const index = {};
   const where = taught(file);
-  for (const kind of ['decks', 'lessons', 'songs', 'talks']) {
+  for (const kind of ['decks', 'lessons', 'songs', 'talks', 'news']) {
     const list = Array.isArray(file[kind]) ? file[kind].filter((one) => one && typeof one === 'object') : [];
     index[kind] = list.map((one) => onShelf(one, kind));
     for (const one of list) {
@@ -454,5 +467,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   }
 
   const { changed, files } = write();
-  console.log(`data/decks/ — ${files - RESERVED_FILES.length} decks, lessons, songs and conversations, the index, the voice's list, the words and the test; ${changed} file(s) rewritten.`);
+  console.log(`data/decks/ — ${files - RESERVED_FILES.length} decks, lessons, songs, conversations and stories, the index, the voice's list, the words and the test; ${changed} file(s) rewritten.`);
 }

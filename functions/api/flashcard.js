@@ -68,6 +68,15 @@
  * and nothing in the database is a conversation but that one row. See
  * **Conversations, which are read** under **Flashcards** in docs/handbook.md.
  *
+ * AND THE NEWS, WHICH IS READ TOO
+ *
+ * A fifth: `news` in the file, each a story from an Estonian newsroom,
+ * shortened, sentence by sentence with what each means, and whose it is in
+ * `source`. The shelf answer names them as `news`, ?deck=<story id> answers
+ * one whole as `story`, and I read it is the `knew` action under NEWS_DECK —
+ * the same one row a conversation read is. See **News, which is read** under
+ * **Flashcards** in docs/handbook.md.
+ *
  * **Nothing here chooses which language a card is turned over into.** A deck
  * the site ships carries its name, the line under it and the back of every
  * card as an object keyed by language — English, Azerbaijani and Russian — and
@@ -388,12 +397,15 @@ const SONG_DECK = 'songs';
 /* And a conversation read: card_id is the conversation's id. */
 const TALK_DECK = 'talks';
 
+/* And a news story read: card_id is the story's id. */
+const NEWS_DECK = 'news';
+
 /* The deck ids a row is filed under when it is not a card: a lesson read, a
-   song heard, a conversation read, where the test placed somebody. A lesson
+   song heard, a conversation or a story read, where the test placed somebody. A lesson
    read must not be a card in either gathered deck, nor in any count on the
    shelf — so these rows are read on their own, by standingOf() below, and
    flashcard_progress keeps no total for them. */
-const FILED = [GRAMMAR_DECK, SONG_DECK, TALK_DECK, LEVEL_DECK];
+const FILED = [GRAMMAR_DECK, SONG_DECK, TALK_DECK, NEWS_DECK, LEVEL_DECK];
 
 /* Whether a known row is one of those, by the key standingOf() files it
    under. */
@@ -527,6 +539,25 @@ function talkAnswer(talk, decks, known, whole) {
   return { ...answer, source: talk.source || null, scenes: talk.scenes, words };
 }
 
+/* A news story as the page reads it: the headline as it was printed, what
+   it means and what the story is about for the shelf, whose it is, and —
+   when it is the one open — its paragraphs and what its harder words mean.
+   The source goes on the shelf as well as the page, because a story is
+   somebody else's and its row says whose. Read is a known row under
+   NEWS_DECK, read the way a conversation's is. */
+function newsAnswer(story, known, whole) {
+  const answer = {
+    id: story.id,
+    title: story.title,
+    name: story.name,
+    why: story.why || null,
+    added: story.added || null,
+    source: story.source,
+    read: stateOf(known, NEWS_DECK, story.id).known
+  };
+  return whole ? { ...answer, paras: story.paras, words: story.words || {} } : answer;
+}
+
 /* ------------------------------------------------------------- somebody's
  * Both halves of "a deck you wrote": the row, and only ever your own. There
  * is no second lookup that takes an id without an owner, which is what makes
@@ -580,9 +611,9 @@ async function ownDecks(env, user) {
  * tallied() below. Each answer reads only the rows of flashcard_known it is
  * about:
  *
- *   - the rows filed under FILED, always: the lessons read, songs heard,
- *     conversations read and the test's placement, a few rows, through the
- *     key's (user_id, deck_id);
+  *   - the rows filed under FILED, always: the lessons read, songs heard,
+ *     conversations and stories read and the test's placement, a few rows,
+ *     through the key's (user_id, deck_id);
  *   - the deck the address names, through the same, never more than the
  *     deck's own size;
  *   - for the missed deck, box nought, through idx_flashcard_known_box, at
@@ -632,21 +663,21 @@ async function standingOf(env, user, asked) {
   if (!user) return { known, tally };
 
   /* Written out whole rather than put together, so that tools/sqlcheck.mjs
-     can ask the planner about each; the four placeholders are FILED's. */
+     can ask the planner about each; the five placeholders are FILED's. */
   const reads = [
     env.DB
-      .prepare('SELECT deck_id, card_id, box FROM flashcard_known WHERE user_id = ? AND deck_id IN (?, ?, ?, ?)')
+      .prepare('SELECT deck_id, card_id, box FROM flashcard_known WHERE user_id = ? AND deck_id IN (?, ?, ?, ?, ?)')
       .bind(user.id, ...FILED)
   ];
   if (asked === MISSED_DECK) {
     reads.push(env.DB
       .prepare('SELECT deck_id, card_id, box FROM flashcard_known WHERE user_id = ? AND box = ? ' +
-               'AND deck_id NOT IN (?, ?, ?, ?) ORDER BY deck_id, due_at LIMIT ?')
+               'AND deck_id NOT IN (?, ?, ?, ?, ?) ORDER BY deck_id, due_at LIMIT ?')
       .bind(user.id, MISSED, ...FILED, MAX_CARDS));
   } else if (asked === REVIEW_DECK) {
     reads.push(env.DB
       .prepare('SELECT deck_id, card_id, box FROM flashcard_known WHERE user_id = ? AND +box > ? ' +
-               'AND deck_id NOT IN (?, ?, ?, ?) ORDER BY deck_id, due_at LIMIT ?')
+               'AND deck_id NOT IN (?, ?, ?, ?, ?) ORDER BY deck_id, due_at LIMIT ?')
       .bind(user.id, MISSED, ...FILED, MAX_CARDS));
   } else if (asked && !FILED.includes(asked)) {
     reads.push(env.DB
@@ -1019,14 +1050,15 @@ export async function onRequestGet(context) {
       return json({ ...base, deck: deckAnswer(mine, cards, true, known) }, 200);
     }
 
-    /* The deck, the lesson, the song or the conversation the address names,
-       out of its own file: a deck with its cards, and the other three —
-       which open at the same kind of address — whole. */
+    /* The deck, the lesson, the song, the conversation or the story the
+       address names, out of its own file: a deck with its cards, and the
+       other four — which open at the same kind of address — whole. */
     const found = await shippedOne(context, index, asked);
     if (found && found.kind === 'deck') return json({ ...base, deck: deckAnswer(found.one, found.one.cards, false, known) }, 200);
     if (found && found.kind === 'lesson') return json({ ...base, lesson: lessonAnswer(found.one, known, true) }, 200);
     if (found && found.kind === 'song') return json({ ...base, song: songAnswer(found.one, decks, known, true) }, 200);
     if (found && found.kind === 'talk') return json({ ...base, talk: talkAnswer(found.one, decks, known, true) }, 200);
+    if (found && found.kind === 'story') return json({ ...base, story: newsAnswer(found.one, known, true) }, 200);
 
     /* A deck id that is somebody else's, one that was deleted, and one that
        was never anything are the same answer. */
@@ -1143,10 +1175,12 @@ export async function onRequestGet(context) {
      whether it has been heard. */
   const songs = index.songs.map((s) => songAnswer(s, decks, known, false));
 
-  /* And the conversations, each with whether it has been read. */
+  /* And the conversations, each with whether it has been read, and the news
+     the same. */
   const talks = index.talks.map((c) => talkAnswer(c, decks, known, false));
+  const news = index.news.map((n) => newsAnswer(n, known, false));
 
-  return json({ ...base, decks: list, lessons: lessons, songs: songs, talks: talks }, 200);
+  return json({ ...base, decks: list, lessons: lessons, songs: songs, talks: talks, news: news }, 200);
 }
 
 /* ---------------------------------------------------------------- writing */
@@ -1441,6 +1475,9 @@ async function mark(context, body, user, knew) {
   } else if (deckId === TALK_DECK && WRITTEN.test(cardId)) {
     /* And a conversation read, under its own. */
     real = (await shelf(context)).talks.some((c) => c.id === cardId);
+  } else if (deckId === NEWS_DECK && WRITTEN.test(cardId)) {
+    /* And a story read, under its own. */
+    real = (await shelf(context)).news.some((n) => n.id === cardId);
   } else if (WRITTEN.test(deckId) && WRITTEN.test(cardId)) {
     /* On the shelf and in that deck, by the card ids the index carries: no
        deck's file is read to say a card was known. */

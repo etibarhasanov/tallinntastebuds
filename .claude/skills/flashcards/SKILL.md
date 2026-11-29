@@ -70,13 +70,14 @@ no longer holds.
 
 ## The file
 
-`{ decks, lessons, songs, talks, talkWords }` — the last the glossary the
-conversations' words share. Three rules hold across all of it:
+`{ decks, lessons, songs, talks, talkWords, news, level }` — `talkWords` the
+glossary the conversations' words share, `news` the stories, `level` Find your
+level's questions. Three rules hold across all of it:
 
-- **One namespace.** A deck, a lesson, a song and a conversation all open at
-  `/flashcard?d=<id>`, so an id is unique across the four; a lowercase slug;
+- **One namespace.** A deck, a lesson, a song, a conversation and a news
+  story all open at `/flashcard?d=<id>`, so an id is unique across the five; a lowercase slug;
   never sixteen hex characters, which is the shape of a deck somebody wrote
-  (`MINTED`); never `missed`, `review`, `grammar`, `songs` or `talks`, which the route
+  (`MINTED`); never `missed`, `review`, `grammar`, `songs`, `talks` or `news`, which the route
   keeps for decks it assembles and rows it files (`RESERVED`); and never
   `index`, `spoken` or `words`, the generated folder's own three files
   (`RESERVED_FILES` in `tools/decks.mjs`).
@@ -169,6 +170,21 @@ share.
 It has a process of its own, because it starts from a PDF that will not
 extract and ends in two translations: **the `/conversation` skill**, which
 this file's generators, driving and pull request apply to as well.
+
+### A news story
+
+`news`: a story from an Estonian newsroom, shortened to six or eight whole
+sentences of it, never reworded. `id`, `added`; `title`, the headline as it
+was printed, Estonian; `name` and `why`, packs — what the headline means and
+what the story is about, which the page shows as **In short**; `source`,
+required, `{ name, date, url, by? }`; `paras`, `[[{ et, …pack }]]`; and
+`words`, optional, `{ base, means }` for the harder words only, keyed by the
+word as written, lowercased — a gloss no sentence says fails. Whose story it
+is goes on the tile, under the headline and at the foot, and the address is
+served noindex and left out of the sitemap: the words are the newsroom's.
+Reading one needs the newsroom's host allowed in the session's network — the
+`tallinntastebuds` environment has `www.err.ee`. **News, which is read** in
+`docs/handbook.md`.
 
 ## What the content is held to besides the validator
 
