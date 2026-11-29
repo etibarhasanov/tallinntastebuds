@@ -801,8 +801,8 @@
 
     var css = getComputedStyle(document.documentElement);
     var accent = css.getPropertyValue('--accent').trim() || '#a81e28';
-    var muted = css.getPropertyValue('--muted').trim() || '#7d5754';
-    var paper = css.getPropertyValue('--paper').trim() || '#fff0ea';
+    var muted = css.getPropertyValue('--muted').trim() || '#6f6654';
+    var paper = css.getPropertyValue('--paper').trim() || '#fbf8f1';
 
     /* The three tones, read once for the whole pass rather than once per
        dot: a computed style is a layout question and there are eleven
