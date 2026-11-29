@@ -929,8 +929,8 @@ push afterwards is another deploy — and re-run everything below afterwards
 each time: replaying your commits over somebody else's `assets/` change is
 exactly what makes the stamps stale.
 
-Thirteen things in this repo are **generated**. `node tools/generate.mjs`
-runs every one of them below except the two that need a Chromium, in the order
+Fourteen things in this repo are **generated**. `node tools/generate.mjs`
+runs every one of them below except the three that need a Chromium, in the order
 they depend on each other, and `.github/workflows/generated.yml` runs it on
 every push to every branch but the live one and commits what changed — so a
 forgotten generator is a bot commit on your branch now, not a red pull
@@ -952,6 +952,7 @@ and push again. **The scripts that run themselves** in `docs/handbook.md`.
 | `exports/<city>_restaurants.csv` for Tartu, Narva or Pärnu, or a city added to `AREAS` in the tool | `node tools/cityvenues.mjs` | `db/city-venues.sql`, the other cities, which nothing on the site reads |
 | a scene in `clips/scenes/` | `node tools/blogclips.mjs` | the four files in `clips/` that scene is drawn into — it needs a Chromium, and `--check` says which are missing |
 | `assets/logo/og-flashcard.html`, or a token or rule it draws itself with | `node tools/ogcard.mjs` | `assets/logo/og-flashcard.png`, the card a link to the flashcards unfurls as — it needs a Chromium, and nothing in CI can see that it went stale |
+| `SKY` or `SKY_PICTURES` in `assets/discover.js`, and now and then for CARTO's streets | `node tools/sky.mjs` | `assets/sky/`, the picture of the streets under Discover's map card — it needs a Chromium and the network, and the validator fails when `assets/sky/sky.json` no longer matches the script |
 | `data/flows.json` | `node tools/flows.mjs` | `flows/<id>.bpmn`, the diagrams on `/admin/flows` of who uses the site and what each can do |
 | a language in `data/ui.json`, a place in `data/restaurants.json`, a deck, lesson or song in `data/decks.json`, a post in `data/blog.json`, a Google list in `tools/googlelists.mjs` or a face in `assets/faces/` | `node tools/sitemap.mjs` | `sitemap.xml` |
 

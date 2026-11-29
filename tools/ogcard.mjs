@@ -21,7 +21,7 @@
  *     CHROME=/path/to/chrome node tools/ogcard.mjs
  *
  * Zero dependencies, like every other tool here. What it needs from outside is
- * a Chromium to take the shot, found the way tools/blogclips.mjs finds one —
+ * a Chromium to take the shot, which tools/chrome.mjs finds —
  * CHROME, then CHROMIUM, then the usual names, then whatever Playwright
  * unpacked under PLAYWRIGHT_BROWSERS_PATH.
  *
@@ -44,44 +44,16 @@
  */
 
 import { execFile } from 'node:child_process';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findChrome } from './chrome.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = join(ROOT, 'assets/logo/og-flashcard.html');
 const SHOT = join(ROOT, 'assets/logo/og-flashcard.png');
 const W = 1200;
 const H = 630;
-
-/* Where a Chromium is, in the order tools/blogclips.mjs looks. Said twice
-   rather than imported, because that file is a clip encoder with a browser
-   in it and this is four lines that need a browser: importing it would pull a
-   PNG decoder, an APNG writer and a frame differ into a tool that screenshots
-   one page. */
-function findChrome() {
-  const named = [process.env.CHROME, process.env.CHROMIUM].filter(Boolean);
-  for (const path of named) if (existsSync(path)) return path;
-
-  const guesses = [
-    '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium'
-  ];
-  for (const path of guesses) if (existsSync(path)) return path;
-
-  const browsers = process.env.PLAYWRIGHT_BROWSERS_PATH;
-  if (browsers && existsSync(browsers)) {
-    for (const entry of readdirSync(browsers)) {
-      for (const tail of ['chrome-linux/headless_shell', 'chrome-linux/chrome']) {
-        const path = join(browsers, entry, tail);
-        if (existsSync(path)) return path;
-      }
-    }
-  }
-
-  throw new Error('no Chromium found — set CHROME=/path/to/chrome');
-}
 
 function shoot(chrome) {
   return new Promise((done, fail) => {

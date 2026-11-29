@@ -355,10 +355,15 @@ no step 1 until the owner has answered it.
    leaves a picture of last month's site on every link anybody sends. It needs
    a Chromium, it takes a second, and nothing in CI can see that it went
    stale. **When somebody sends the link** under **Flashcards** in `docs/handbook.md`.
-5. `node tools/languages.mjs`, if `data/ui.json` moved, and
+5. `node tools/sky.mjs`, **if `SKY` or `SKY_PICTURES` in
+   `assets/discover.js` moved** — the picture of the streets under
+   Discover's map card, which the validator holds to those two lines. It
+   needs a Chromium and CARTO's tiles over the network; **Discover** in
+   `docs/handbook.md`.
+6. `node tools/languages.mjs`, if `data/ui.json` moved, and
    `node tools/decks.mjs`, if `data/decks.json` did — the Functions read the
    files it writes, never the source — then `node tools/validate.mjs`.
-6. **Drive it in a browser.** There is no test suite and no Playwright
+7. **Drive it in a browser.** There is no test suite and no Playwright
    harness in the repo; reading the diff is not the same as watching it.
    `python3 -m http.server 8000` over the repo root is enough for the map,
    because `fetch()` refuses `file://` and the page comes up empty. For a
@@ -371,7 +376,7 @@ no step 1 until the owner has answered it.
    the daily Workers AI allowance the live site shares — a few questions,
    not an afternoon. Look at a light and a dark style, and at a 390 px width, which is
    the phone the README measures its layouts against.
-7. **Rewrite the README paragraph** the change made wrong, and the comment
+8. **Rewrite the README paragraph** the change made wrong, and the comment
    above the function. A paragraph that now describes the version that lost
    the argument is a bug. And if the change gives somebody a thing to do
    they could not do before — or takes one away, or moves where it lives —
@@ -382,7 +387,7 @@ no step 1 until the owner has answered it.
    press renamed is a `when` renamed, and the validator holds the two to
    the README's **Analytics** table. **Who uses the site, drawn** in
    `docs/handbook.md`.
-8. The pass in `leave-it-better.md`, over every file in the diff, whole.
+9. The pass in `leave-it-better.md`, over every file in the diff, whole.
 
 ## Adding a language
 

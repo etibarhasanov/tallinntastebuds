@@ -19154,8 +19154,9 @@ every branch but the live one**:
 
 Running `node tools/generate.mjs` before a push is still worth it — it saves a
 round trip and a second commit — but forgetting it is no longer a red pull
-request. The two tools that need a Chromium, `tools/blogclips.mjs` and
-`tools/ogcard.mjs`, are left out, because a runner has none.
+request. The three tools that need a Chromium, `tools/blogclips.mjs`,
+`tools/ogcard.mjs` and `tools/sky.mjs`, are left out, because a runner has
+none; `tools/chrome.mjs` is where all three find one.
 
 ## Deploy to Cloudflare Pages
 
@@ -20091,6 +20092,9 @@ tools/routecheck.mjs       holds the bike ways /api/v1/route offers between
                            recorded in tools/routecheck/
 tools/ogcard.mjs           draws assets/logo/og-flashcard.png, the card a link to
                            the flashcards unfurls as, out of the page's own CSS
+tools/sky.mjs              stitches the streets under Discover's map card into
+                           assets/sky/, out of CARTO's tiles
+tools/chrome.mjs           finds a Chromium for the three tools that draw with one
 tools/flows.mjs            lays out data/flows.json and writes flows/<id>.bpmn
 tools/mcpcheck.mjs         asks /mcp and /flashcard/mcp what an assistant
                            would, over the real data files, and holds the
@@ -21013,8 +21017,32 @@ drag, zoom or open a place: the whole card is one button. It carries no
 credit line — the strip covered a corner of a picture this small, and the
 map the card opens carries OpenStreetMap's and CARTO's as it always has. It
 does not show every place either; a window in which the streets can be read
-holds the middle of town, and the map is one press away with the rest. The
-pins do not wait for the tiles. There is nothing under the picture any more: the row that
+holds the middle of town, and the map is one press away with the rest.
+
+**The streets on the card are one picture, the same for everybody.** They
+were fifteen of CARTO's tiles, asked for live, and on a first visit — most
+visits — those waited in line behind the ninety-odd the full map hidden
+underneath was asking for at the same moment: on 2026-11-29 the owner opened
+the site in an incognito window and the card stood as pins on bare cream for
+seconds. The view never moves, so `node tools/sky.mjs` stitches it once into
+`assets/sky/` — `light-` and `dark-`, a 720×360 for a phone and a
+1200×420 for everything wider, at twice the pixels, 70 and 110 KB — and
+`ground()` in `assets/discover.js` lays the smallest one that covers the
+card into the tile pane, one request to the site's own host. Where and how
+big are `SKY` and `SKY_PICTURES` in that file; the tool reads them from
+there, writes what it drew from into `assets/sky/sky.json`, and the
+validator fails when the two disagree. Nothing can tell when the streets
+themselves move: run it again now and then. A card bigger than either
+picture falls back to the live tiles. CARTO's licence names a static map as
+a use of the basemap, with the credit near it; the map the card opens is
+where that credit is.
+
+And the map underneath **waits for the card**: `initMap()` builds it
+without its tiles when the page opens on Discover, and `releaseTiles()` in
+`assets/app.js` puts them on once the card's picture is in (`drawn()`), or
+the moment the map comes up first. By the time **Open map** is pressed they
+have mostly arrived, and warming the levels either side waits with them.
+There is nothing under the picture any more: the row that
 carried **View map**, a line counting the places and **Open** went in three
 steps, at the owner's word, and what is left is one small **Open map** on the
 picture's bottom corner — paper with the accent round it, like the pills at

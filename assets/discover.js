@@ -76,6 +76,12 @@ window.TTBDiscover = (function () {
      simply not on the picture; the map is one press away and has all of
      them. */
   var SKY = { at: [59.4371, 24.7576], zoom: 13 };
+  /* The pictures tools/sky.mjs draws of that view, width and height in the
+     card's own pixels: the smaller is a phone's card, up to 720 wide at its
+     ratio; the larger is everything up to the widest the page is ever laid
+     out — 860 wide at a phone's ratio, 1160 by 340 on a desktop. The tool
+     reads both lines out of this file, so a change here is a run of it. */
+  var SKY_PICTURES = [[720, 360], [1200, 420]];
 
   var o = null;
   var node = null;
@@ -90,11 +96,12 @@ window.TTBDiscover = (function () {
      which is reported once — see play(). */
   var swiped = false;
   var scrolled = 0;
-  /* The card's still map, its tiles, whether those are the dark ones, and
-     the pins on it. Null until the card has been on screen once. */
+  /* The card's still map, what is under its pins — a picture or tiles —
+     and which one that is, and the pins on it. Null until the card has been
+     on screen once. */
   var still = null;
-  var stillTiles = null;
-  var stillDark = false;
+  var stillGround = null;
+  var stillKey = '';
   var stillPins = [];
 
   function el(tag, className, text) {
@@ -452,7 +459,7 @@ window.TTBDiscover = (function () {
      three roads that were nobody's, with a dot for each place over them, and
      it read as a map of somewhere else — a place in the drawn sea, a road
      that is not there. So it is the real thing now, small and still: the
-     map's own tiles in the palette that is up, its own pins, its own counted
+     map's own streets in the palette that is up, its own pins, its own counted
      discs, all handed over by mountDiscover() so that nothing here is a
      second opinion about what a pin looks like.
 
@@ -462,9 +469,7 @@ window.TTBDiscover = (function () {
      pointer for the same reason.
 
      Made on the first draw with the card on screen, because Leaflet measures
-     its box and a hidden one measures nought. The pins do not wait for the
-     tiles, so on a slow line the picture is the places on the card's own
-     colour until the streets arrive under them.
+     its box and a hidden one measures nought. The streets are ground()'s.
 
      No credit on it, which is the owner's decision: the strip covered a
      corner of a picture this small, and the full map this card opens carries
@@ -488,14 +493,10 @@ window.TTBDiscover = (function () {
         tap: false,
         fadeAnimation: false
       });
+      still.on('resize', ground);
     }
     still.invalidateSize();
-    if (!stillTiles || stillDark !== o.dark()) {
-      if (stillTiles) still.removeLayer(stillTiles);
-      stillDark = o.dark();
-      stillTiles = o.tiles();
-      stillTiles.addTo(still);
-    }
+    ground();
     stillPins.forEach(function (pin) { still.removeLayer(pin); });
     stillPins = o.groups(still, open(o.places())).map(function (group) {
       var lat = 0;
@@ -511,6 +512,46 @@ window.TTBDiscover = (function () {
       if (one) o.wear(pin.getElement(), group[0].place);
       return pin;
     });
+  }
+
+  /* THE STREETS UNDER THE PINS ARE ONE PICTURE. They were fifteen of CARTO's
+     tiles, and on a first visit those waited behind the ninety-odd the full
+     map underneath asked for at the same moment, so the card stood as pins
+     on bare cream for seconds. Every visitor sees the same streets here, so
+     tools/sky.mjs draws them once into assets/sky/, and this is one request
+     to the site's own host: the smallest of SKY_PICTURES that covers the
+     box, in the palette that is up, laid in the tile pane so the tint and
+     the dark styles' second pass fall on it as they fell on the tiles. A box
+     larger than every picture — a window wider than the page is ever laid
+     out — gets the live tiles, as the card always had. Asked again when the
+     window resizes, since a phone turned on its side outgrows the small one.
+
+     Once it is in, or has failed, the map behind is told it may ask for its
+     own tiles — o.drawn(), which is releaseTiles() in assets/app.js and says
+     why it waited. */
+  function ground() {
+    var size = still.getSize();
+    var pick = null;
+    SKY_PICTURES.forEach(function (p) {
+      if (!pick && size.x <= p[0] && size.y <= p[1]) pick = p;
+    });
+    var key = (o.dark() ? 'dark' : 'light') + (pick ? '-' + pick[0] + 'x' + pick[1] : '');
+    if (key === stillKey) return;
+    if (stillGround) still.removeLayer(stillGround);
+    stillKey = key;
+    if (pick) {
+      /* The corner rounded to a whole pixel, as tools/sky.mjs rounds it. */
+      var c = still.project(SKY.at, SKY.zoom);
+      var nw = L.point(Math.round(c.x - pick[0] / 2), Math.round(c.y - pick[1] / 2));
+      stillGround = L.imageOverlay('/assets/sky/' + key + '.webp', L.latLngBounds(
+        still.unproject(nw, SKY.zoom),
+        still.unproject(nw.add(L.point(pick[0], pick[1])), SKY.zoom)
+      ), { pane: 'tilePane' });
+    } else {
+      stillGround = o.tiles();
+    }
+    stillGround.once('load error', o.drawn);
+    stillGround.addTo(still);
   }
 
   /* Everything under the map's card, from whatever is known right now, in
@@ -600,7 +641,8 @@ window.TTBDiscover = (function () {
 
   /* opts: node (#discover), t, lang(), places(), month(ym), onMap(),
      onPlace(id), and the map's own parts for the card's still map — tiles(),
-     dark(), groups(map, places), cluster(count), pin(), wear(node, place).
+     dark(), groups(map, places), cluster(count), pin(), wear(node, place) —
+     and drawn(), told when the streets are on the card.
      The whole of the map's card is the way to the map, and the Open map on
      its corner is the control that says so to a keyboard. */
   function mount(opts) {

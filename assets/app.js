@@ -836,13 +836,17 @@
 
     /* Only rebuild the basemap when the light/dark side actually changed. */
     if (map && tileLayer && isDarkStyle(id) !== wasDark) {
+      /* Swapped while held, it stays held: releaseTiles() puts on the new one. */
+      var held = !map.hasLayer(tileLayer);
       map.removeLayer(tileLayer);
       tileLayer = makeTiles(isDarkStyle(id));
-      tileLayer.addTo(map);
-      if (tileLayer.getContainer) tileLayer.getContainer().style.opacity = '';
-      /* The other palette is a different set of tiles and none of them are
-         warm. Ask for the neighbouring levels again, in the colour now up. */
-      warmTiles();
+      if (!held) {
+        tileLayer.addTo(map);
+        if (tileLayer.getContainer) tileLayer.getContainer().style.opacity = '';
+        /* The other palette is a different set of tiles and none of them are
+           warm. Ask for the neighbouring levels again, in the colour now up. */
+        warmTiles();
+      }
       /* The still map on Discover's card wears the same tiles. */
       if (discover) discover.draw();
     }
@@ -908,7 +912,8 @@
 
   /* ------------------------------------------------------------------- map */
 
-  function initMap() {
+  /* hold: the page opens on Discover, and the tiles wait — see releaseTiles(). */
+  function initMap(hold) {
     map = L.map('map', {
       zoomControl: false,
       attributionControl: true,
@@ -927,7 +932,7 @@
     });
 
     tileLayer = makeTiles(isDarkStyle(state.style));
-    tileLayer.addTo(map);
+    if (!hold) tileLayer.addTo(map);
 
     /* The OpenStreetMap and CARTO credits are a licence condition — the
        attribution control stays on the page, always. */
@@ -1203,8 +1208,26 @@
   function warmTiles() {
     window.clearTimeout(warmTimer);
     warmTimer = window.setTimeout(function () {
-      if (map) TTBBasemap.warm(map, { dark: isDarkStyle(state.style) });
+      if (map && map.hasLayer(tileLayer)) TTBBasemap.warm(map, { dark: isDarkStyle(state.style) });
     }, WARM_MS);
+  }
+
+  /* THE MAP UNDER DISCOVER WAITS FOR THE CARD. A bare address opens on
+     Discover with the whole map built underneath it, hidden, and a map with
+     its tiles on asks for every one of them at once — eighty-odd for the
+     view and the ring Leaflet keeps round it, then the levels either side
+     from warmTiles() — on a page where the only map anybody can see is the
+     card's. On a first visit the card's streets waited in line behind all
+     of them, and the card stood as pins on bare cream for seconds
+     (2026-11-29). So boot builds the map without them, and they go on here:
+     when the card's streets are in, which discover.js says through drawn(),
+     or when the map comes up first, from standOnDiscover(). By the time
+     anybody presses Open map they have mostly arrived. Called again after
+     that, it is nothing. */
+  function releaseTiles() {
+    if (!map || map.hasLayer(tileLayer)) return;
+    tileLayer.addTo(map);
+    warmTiles();
   }
 
   /* The icon every pin is built from. One box, one span: the box is the
@@ -6480,6 +6503,7 @@
          the palette that is up, its grouping, its discs and its pins. */
       tiles: function () { return makeTiles(isDarkStyle(state.style)); },
       dark: function () { return isDarkStyle(state.style); },
+      drawn: releaseTiles,
       groups: function (on, places) { return pinGroups(places, on); },
       cluster: clusterIcon,
       pin: pinIcon,
@@ -6517,6 +6541,7 @@
     } else {
       discover.hide();
       dom.map.removeAttribute('inert');
+      releaseTiles();
       placeRail();
       /* The rail's introduction, which boot holds back while this is up:
          it is owed to the map, and this is the map's first appearance. */
@@ -14742,7 +14767,7 @@
       buildSearchIndex();
       applyStaticStrings();
       renderLanguageSwitch();
-      initMap();
+      initMap(bare);
       wireFindMoved();
       wireLocation();
       wireWayMenu();

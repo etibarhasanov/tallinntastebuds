@@ -105,6 +105,7 @@ import { stale as staleGoogleLists, LISTS as GOOGLE_LISTS, build as buildGoogleL
 import { stale as staleCity } from './city.mjs';
 import { stale as staleCityVenues } from './cityvenues.mjs';
 import { stale as staleSitemap } from './sitemap.mjs';
+import { skyOf, skyName } from './sky.mjs';
 import { stale as staleFlows, problems as flowProblems, load as loadFlows } from './flows.mjs';
 /* The page ids a diagram's step may say it is counted by — see the flows
    block at the end. */
@@ -3005,6 +3006,30 @@ for (const ref of staleStamps()) {
   fail(ref.page, ref.want === null
     ? `"${ref.asset}" is referenced but is not in the repo`
     : `"${ref.asset}" is stamped ${ref.got || '(nothing)'} but its contents hash to ${ref.want} — run \`node tools/stamp.mjs\` and commit the result`);
+}
+
+/* ------------------------------------------------------------ the card's sky
+   The streets under Discover's map card are pictures tools/sky.mjs drew of
+   SKY at its zoom, in the sizes SKY_PICTURES names, both in
+   assets/discover.js. A picture of somewhere the card no longer stands
+   would put the pins on the wrong streets and nothing would say so, so
+   assets/sky/sky.json, which the tool writes beside them, has to say the
+   same as the script, and every picture the script can ask for has to be
+   there. */
+{
+  const want = skyOf(readFileSync(join(ROOT, 'assets/discover.js'), 'utf8'));
+  const drawn = readJSON('assets/sky/sky.json');
+  if (drawn && JSON.stringify([drawn.at, drawn.zoom, drawn.pictures]) !==
+      JSON.stringify([want.at, want.zoom, want.pictures])) {
+    fail('assets/sky/sky.json', 'was drawn for another SKY or SKY_PICTURES than assets/discover.js has — run `node tools/sky.mjs` and commit the result');
+  }
+  for (const dark of [false, true]) {
+    for (const size of want.pictures) {
+      if (!existsSync(join(ROOT, 'assets/sky', skyName(dark, size)))) {
+        fail('assets/sky/' + skyName(dark, size), 'is missing — run `node tools/sky.mjs` and commit the result');
+      }
+    }
+  }
 }
 
 /* --------------------------------------------------------------- the head
