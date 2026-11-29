@@ -19,10 +19,10 @@
    load flashed a colour world that is not one of the two. */
 :root {
   --ink:        #27141a;
-  --muted:      #7d5754;
-  --paper:      #fff0ea;
-  --wash:       #f7ddd4;
-  --hairline:   #f0cec3;
+  --muted:      #6f6654;
+  --paper:      #fbf8f1;
+  --wash:       #efe9dc;
+  --hairline:   #ddd4c2;
   --accent:     #a81e28;
   --accent-lit: #c9323d;
   --here:       #0b62c4;
@@ -32,9 +32,13 @@
      read on that style's ground; the order from green to red never changes. */
   --way-foot: #1a8f4c; --way-bike: #7ab317; --way-bus: #e08a1e; --way-car: #d23b3b;
 
-  --shadow: 0 1px 2px rgba(74, 26, 22, .06), 0 8px 28px rgba(74, 26, 22, .14);
-  --attrib-bg: rgba(255, 240, 234, .88);
-  --map-tint: rgba(168, 30, 40, .36);
+  --shadow: 0 1px 2px rgba(50, 40, 20, .06), 0 8px 28px rgba(50, 40, 20, .14);
+  --attrib-bg: rgba(251, 248, 241, .88);
+  --map-tint: rgba(120, 95, 40, .18);
+  /* What an open place's card stands on — "A place gets a card of its own
+     colour" below. Red's is its paper: six percent of oxblood on cream is
+     the pink this palette gave up on 2026-11-29. */
+  --place-card: var(--paper);
 
   /* The resting palette: what a page made of many cards wears instead of
      the brick and ceramic the map stands on. One reader, the directory's
@@ -93,8 +97,8 @@
      wear that one, in both layouts — and it is built out of var(--paper), so
      it turns dark with the rest of the palette without a second line
      anywhere. */
-  --lift:  0 1px 6px rgba(74, 26, 22, .28);
-  --glass: rgba(255, 240, 234, .74);
+  --lift:  0 1px 6px rgba(50, 40, 20, .28);
+  --glass: rgba(251, 248, 241, .74);
   --glow:
      0   1px 2px var(--paper), 0  -1px 2px var(--paper),
      1px 0   2px var(--paper), -1px 0   2px var(--paper),
@@ -108,7 +112,7 @@
      the part Instagram's does not do, and it is brick and ember rather than
      their purple — the site has one hue and the ring keeps it. */
   --story-ring: conic-gradient(from 210deg, #a81e28, #d84a2f, #f2a63c, #e1615a, #a81e28);
-  --story-ring-seen: linear-gradient(#f0cec3, #f0cec3);
+  --story-ring-seen: linear-gradient(#ddd4c2, #ddd4c2);
 
   /* One face, Rubik, in three roles. The site used to wear three faces — a
      grotesque for names, a reading serif for sentences, and a monospace set
@@ -1396,24 +1400,30 @@ body.lang-open .controls { z-index: 1250; }
      dark style would have been light in seventeen of them.
    ========================================================================== */
 
-/* Brick and ceramic — the daylight one, and what the page opens on. Its
-   accent is darker than its own hue reads: oxblood, not pillarbox. */
+/* Brick and cream — the daylight one, and what the page opens on. Its
+   accent is darker than its own hue reads: oxblood, not pillarbox. The
+   ground was a pink — #fff0ea paper on a #f7ddd4 wash, hairlines and shadows
+   tinted to match — until 2026-11-29, when the owner said the pink was what
+   made the site look generated: one tint let into every surface. The red,
+   the ink and the marks are what they were; the paper is a menu's cream,
+   and the map is tinted a fifth as warm rather than brick. */
 [data-style="red"] {
   color-scheme: light;
-  --ink: #27141a; --muted: #7d5754; --paper: #fff0ea; --wash: #f7ddd4;
-  --hairline: #f0cec3; --accent: #a81e28; --accent-lit: #c9323d;
-  --map-tint: rgba(168, 30, 40, .36);
-  --shadow: 0 1px 2px rgba(74, 26, 22, .06), 0 8px 28px rgba(74, 26, 22, .14);
-  --lift: 0 1px 6px rgba(74, 26, 22, .28);
-  --glass: rgba(255, 240, 234, .74);
-  --attrib-bg: rgba(255, 240, 234, .88);
+  --ink: #27141a; --muted: #6f6654; --paper: #fbf8f1; --wash: #efe9dc;
+  --hairline: #ddd4c2; --accent: #a81e28; --accent-lit: #c9323d;
+  --map-tint: rgba(120, 95, 40, .18);
+  --place-card: var(--paper);
+  --shadow: 0 1px 2px rgba(50, 40, 20, .06), 0 8px 28px rgba(50, 40, 20, .14);
+  --lift: 0 1px 6px rgba(50, 40, 20, .28);
+  --glass: rgba(251, 248, 241, .74);
+  --attrib-bg: rgba(251, 248, 241, .88);
   --rest-wash: #f1f4ec; --rest-paper: #fcfdfa; --rest-line: #e1e6dc;
   --rest-ground: #e0e7d9; --rest-muted: #6b6c5f;
   --rest-shadow: 0 1px 2px rgba(48, 60, 40, .05);
   --here: #0b62c4;
   --way-foot: #1a8f4c; --way-bike: #7ab317; --way-bus: #e08a1e; --way-car: #d23b3b;
   --story-ring: conic-gradient(from 210deg, #a81e28, #d84a2f, #f2a63c, #e1615a, #a81e28);
-  --story-ring-seen: linear-gradient(#f0cec3, #f0cec3);
+  --story-ring-seen: linear-gradient(#ddd4c2, #ddd4c2);
   /* Mid-dark and saturated, because a pin here is a glyph on paper standing
      on a light map: the collar is the only thing holding it off the street
      under it. */
@@ -1431,6 +1441,7 @@ body.lang-open .controls { z-index: 1250; }
   --ink: #e7f1ea; --muted: #a2b7a9; --paper: #1d2a23; --wash: #101a15;
   --hairline: #354740; --accent: #6fd39a; --accent-lit: #93e7b7;
   --map-tint: transparent;
+  --place-card: color-mix(in srgb, var(--accent) 6%, var(--paper));
   --shadow: 0 1px 2px rgba(0, 0, 0, .34), 0 8px 28px rgba(0, 0, 0, .46);
   --lift: 0 1px 6px rgba(0, 0, 0, .5);
   /* Denser than the light style's. Dark Matter under it is nearly black even
@@ -1474,6 +1485,7 @@ body.lang-open .controls { z-index: 1250; }
   --ink: #0f1d31; --muted: #4d6079; --paper: #edf3fb; --wash: #d6e3f2;
   --hairline: #c6d6ea; --accent: #1b4a8c; --accent-lit: #2d63b0;
   --map-tint: rgba(27, 74, 140, .36);
+  --place-card: color-mix(in srgb, var(--accent) 6%, var(--paper));
   --shadow: 0 1px 2px rgba(16, 34, 64, .06), 0 8px 28px rgba(16, 34, 64, .14);
   --lift: 0 1px 6px rgba(16, 34, 64, .28);
   --glass: rgba(237, 243, 251, .74);
@@ -1500,6 +1512,7 @@ body.lang-open .controls { z-index: 1250; }
   --ink: #f1e9f6; --muted: #b9a8c6; --paper: #271f30; --wash: #16111c;
   --hairline: #43384f; --accent: #c9a6f2; --accent-lit: #dcc3fa;
   --map-tint: transparent;
+  --place-card: color-mix(in srgb, var(--accent) 6%, var(--paper));
   --shadow: 0 1px 2px rgba(0, 0, 0, .34), 0 8px 28px rgba(0, 0, 0, .46);
   --lift: 0 1px 6px rgba(0, 0, 0, .5);
   --glass: rgba(39, 31, 48, .82);
@@ -2338,15 +2351,18 @@ body.is-results #panel-detail.is-swiping { transition: none; }
               background-color .25s var(--ease);
 }
 
-/* A place gets a card of its own colour. The list stays the neutral one, and
+/* A place gets a card of its own colour — --place-card. The list stays the
+   neutral one, and in Green, Blue and Plum
    opening a place tints its card with six percent of the accent: enough that
    it reads as picked rather than as the same panel with different words in it,
    not enough to turn a write-up into a coloured box. Measured across all seven
    palettes, text lands between 10.7 and 15.9 to one and the muted line no
    lower than 4.96, so the tint costs nothing anyone has to squint through.
-   A browser too old for color-mix simply keeps the plain card. */
+   A browser too old for color-mix simply keeps the plain card. Red keeps
+   its plain paper: the owner took the pink out of it on 2026-11-29, and
+   oxblood let into cream is pink again. */
 body.panel-detail .panel {
-  background: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  background: var(--place-card);
 }
 
 /* The grab bar on the bottom sheet. It exists only on a phone, where the
@@ -5616,7 +5632,7 @@ path.walk-line { stroke: var(--accent); stroke-opacity: .85; fill: none; }
      is the place's card rather than the pair's. */
   body.panel-detail .panel { background: none; }
   body.panel-detail #panel-detail {
-    background: color-mix(in srgb, var(--accent) 6%, var(--paper));
+    background: var(--place-card);
   }
   /* And the chat is a column inside its own card, which is what keeps the
      field on the bottom edge of it rather than under the last answer. */

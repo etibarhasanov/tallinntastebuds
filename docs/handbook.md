@@ -20547,7 +20547,7 @@ either changes the **whole** colour world — not just an accent.
 
 | Style | Accent | Card | Ground | Map |
 | --- | --- | --- | --- | --- |
-| Red | `#a81e28` | `#fff0ea` | `#f7ddd4` | Positron, tinted brick |
+| Red | `#a81e28` | `#fbf8f1` | `#efe9dc` | Positron, tinted warm |
 | Green (dark) | `#6fd39a` | `#1d2a23` | `#101a15` | CARTO Dark Matter |
 | Blue | `#1b4a8c` | `#edf3fb` | `#d6e3f2` | Positron, tinted navy |
 | Plum (dark) | `#c9a6f2` | `#271f30` | `#16111c` | CARTO Dark Matter |
