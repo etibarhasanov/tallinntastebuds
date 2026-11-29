@@ -36026,6 +36026,235 @@
       ]
     },
     {
+      "id": "korsakov-words",
+      "added": "2026-11-29",
+      "name": {
+        "en": "The words of Korsakov",
+        "az": "Korsakov mahnısının sözləri",
+        "ru": "Слова из песни про Корсакова"
+      },
+      "why": {
+        "en": "The words from the song the other decks do not have yet, each with its line",
+        "az": "Mahnıdan digər dəstlərdə hələ olmayan sözlər, hər biri öz misrası ilə",
+        "ru": "Слова из песни, которых ещё нет в других колодах, каждое со своей строкой"
+      },
+      "level": "song",
+      "cards": [
+        {
+          "id": "murduma",
+          "front": "Murduma",
+          "back": {
+            "en": "To break (of itself)",
+            "az": "Sınmaq",
+            "ru": "Ломаться"
+          },
+          "forms": [
+            "murduda",
+            "murdub"
+          ],
+          "sentence": {
+            "et": "poleks pidand tõstma, nüüd tal murdus reieluu.",
+            "en": "he shouldn't have lifted it, now his thighbone broke.",
+            "az": "qaldırmamalı idi, indi bud sümüyü sındı.",
+            "ru": "не стоило поднимать — теперь сломалось бедро."
+          }
+        },
+        {
+          "id": "torkama",
+          "front": "Torkama",
+          "back": {
+            "en": "To poke, to stab",
+            "az": "Soxmaq, batırmaq",
+            "ru": "Ткнуть, колоть"
+          },
+          "forms": [
+            "torgata",
+            "torkan"
+          ],
+          "sentence": {
+            "et": "torkas pöidla silma, nüüd on katki pöidlaluu.",
+            "en": "poked his thumb in his eye, now his thumb is broken.",
+            "az": "baş barmağını gözünə soxdu, indi baş barmağı sınıqdır.",
+            "ru": "ткнул большим пальцем в глаз — теперь сломан палец."
+          }
+        },
+        {
+          "id": "looma",
+          "front": "Lööma",
+          "back": {
+            "en": "To hit, to strike",
+            "az": "Vurmaq",
+            "ru": "Бить, ударить"
+          },
+          "forms": [
+            "lüüa",
+            "löön"
+          ],
+          "sentence": {
+            "et": "tugevasti lõi ja pooleks murdis vaagnaluu.",
+            "en": "he went at it hard and broke his pelvis in two.",
+            "az": "elə bərk girişdi ki, çanaq sümüyünü ikiyə böldü.",
+            "ru": "налегал так сильно, что сломал таз пополам."
+          }
+        },
+        {
+          "id": "pooleks",
+          "front": "Pooleks",
+          "back": {
+            "en": "In two, in half",
+            "az": "İkiyə, yarıya",
+            "ru": "Пополам"
+          },
+          "sentence": {
+            "et": "kahju, et ta vaatas — pooleks murdus kaelaluu.",
+            "en": "a pity he looked: his neck snapped in two.",
+            "az": "heyif ki baxdı — boyun sümüyü ikiyə sındı.",
+            "ru": "жаль, что смотрел, — шея переломилась пополам."
+          }
+        },
+        {
+          "id": "onnetult",
+          "front": "Õnnetult",
+          "back": {
+            "en": "Unluckily, badly",
+            "az": "Uğursuzca, bəxtsizcəsinə",
+            "ru": "Неудачно, несчастливо"
+          },
+          "sentence": {
+            "et": "õnnetult tal läks, ta murdis oma ninaluu.",
+            "en": "it went badly for him, he broke his nose.",
+            "az": "bəxti gətirmədi, burun sümüyünü sındırdı.",
+            "ru": "не повезло ему — сломал себе нос."
+          }
+        },
+        {
+          "id": "tugevasti",
+          "front": "Tugevasti",
+          "back": {
+            "en": "Hard, strongly",
+            "az": "Bərk, möhkəm",
+            "ru": "Сильно, крепко"
+          },
+          "sentence": {
+            "et": "tugevasti lõi ja pooleks murdis vaagnaluu.",
+            "en": "he went at it hard and broke his pelvis in two.",
+            "az": "elə bərk girişdi ki, çanaq sümüyünü ikiyə böldü.",
+            "ru": "налегал так сильно, что сломал таз пополам."
+          }
+        },
+        {
+          "id": "maha",
+          "front": "Maha",
+          "back": {
+            "en": "Down, to the ground",
+            "az": "Yerə, aşağı",
+            "ru": "Вниз, на землю"
+          },
+          "sentence": {
+            "et": "pea käis ringi, kukkus maha, katki sääreluu.",
+            "en": "his head spun, he fell down, his shinbone broken.",
+            "az": "başı gicəlləndi, yerə yıxıldı, baldır sümüyü sındı.",
+            "ru": "голова закружилась, упал — сломана голень."
+          }
+        },
+        {
+          "id": "ratastool",
+          "front": "Ratastool",
+          "back": {
+            "en": "Wheelchair",
+            "az": "Əlil arabası",
+            "ru": "Инвалидная коляска"
+          },
+          "forms": [
+            "ratastooli",
+            "ratastooli"
+          ],
+          "sentence": {
+            "et": "ratastoolis tuli koju, murdis jalaluu.",
+            "en": "came home in a wheelchair, he broke his leg bone.",
+            "az": "evə əlil arabasında qayıtdı, ayaq sümüyünü sındırdı.",
+            "ru": "домой вернулся в инвалидной коляске — сломал ногу."
+          }
+        },
+        {
+          "id": "tonn",
+          "front": "Tonn",
+          "back": {
+            "en": "Tonne",
+            "az": "Ton",
+            "ru": "Тонна"
+          },
+          "forms": [
+            "tonni",
+            "tonni"
+          ],
+          "sentence": {
+            "et": "kantis kolme tonni, murdis ära jalaluu.",
+            "en": "hauled three tonnes and broke his leg bone.",
+            "az": "üç ton daşıdı, ayaq sümüyünü sındırdı.",
+            "ru": "тащил три тонны — сломал себе ногу."
+          }
+        },
+        {
+          "id": "joumees",
+          "front": "Jõumees",
+          "back": {
+            "en": "Strongman",
+            "az": "Pəhləvan, güclü kişi",
+            "ru": "Силач"
+          },
+          "forms": [
+            "jõumehe",
+            "jõumeest"
+          ],
+          "sentence": {
+            "et": "Pole see jõumehe elu üldse kerge.",
+            "en": "A strongman's life is no easy one at all.",
+            "az": "Pəhləvanın həyatı heç də asan deyil.",
+            "ru": "Нелегка она, жизнь силача."
+          }
+        },
+        {
+          "id": "patt",
+          "front": "Pätt",
+          "back": {
+            "en": "Thug, crook — slang",
+            "az": "Xuliqan, əclaf — jarqon",
+            "ru": "Гопник, жулик — сленг"
+          },
+          "forms": [
+            "päti",
+            "pätti"
+          ],
+          "sentence": {
+            "et": "Meiecundi mees üks Korsakov see nägi pätti,",
+            "en": "One of our lads, a Korsakov, he saw a thug,",
+            "az": "Bizim oğlanlardan biri, Korsakov, o, bir xuliqan gördü,",
+            "ru": "Наш пацан один, Корсаков, он увидел гопника,"
+          }
+        },
+        {
+          "id": "ment",
+          "front": "Ment",
+          "back": {
+            "en": "Cop — slang",
+            "az": "Polis — jarqon",
+            "ru": "Мент"
+          },
+          "forms": [
+            "mendi",
+            "menti"
+          ],
+          "sentence": {
+            "et": "tahtis menti helistada, murdis lõualuu.",
+            "en": "he wanted to ring the cops and broke his jaw.",
+            "az": "polisə zəng etmək istədi, çənə sümüyünü sındırdı.",
+            "ru": "хотел позвонить ментам — сломал челюсть."
+          }
+        }
+      ]
+    },
+    {
       "id": "cases-three-cards",
       "added": "2026-10-06",
       "name": {
@@ -48315,6 +48544,1232 @@
             "az": "Õitsema — çiçəkləmək, õitsetama — çiçəkləndirmək, yəni õitsetad — sən çiçəkləndirirsən. Gəldiyi ingiliscə tərcümə onu õitsevad, «çiçəkləyir» kimi oxuyur.",
             "ru": "Õitsema — цвести, õitsetama — заставлять цвести, так что õitsetad — ты растишь цветы. Английский перевод, с которым пришёл текст, читает это как õitsevad, «цветут»."
           }
+        }
+      }
+    },
+    {
+      "id": "korsakov",
+      "added": "2026-11-29",
+      "name": {
+        "en": "Meiecundimees üks Korsakov läks eile Lätti — our man Korsakov went to Latvia",
+        "az": "Meiecundimees üks Korsakov läks eile Lätti — bizim Korsakov dünən Latviyaya getdi",
+        "ru": "Meiecundimees üks Korsakov läks eile Lätti — наш Корсаков вчера поехал в Латвию"
+      },
+      "why": {
+        "en": "Winny Puhh at Eesti Laul 2013: a strongman who breaks a bone every couplet, line by line",
+        "az": "Winny Puhh Eesti Laul 2013-də: hər beytdə bir sümüyünü sındıran pəhləvan, misra-misra",
+        "ru": "Winny Puhh на Eesti Laul 2013: силач, который в каждом двустишии ломает кость, строка за строкой"
+      },
+      "taste": "Meiecundi mees üks Korsakov",
+      "video": "2dllo85ZSUk",
+      "deck": "korsakov-words",
+      "verses": [
+        [
+          {
+            "et": "Meiecundi mees üks Korsakov läks eile Lätti,",
+            "en": "One of our lads, a Korsakov, went to Latvia yesterday,",
+            "az": "Bizim oğlanlardan biri, Korsakov, dünən Latviyaya getdi,",
+            "ru": "Наш пацан один, Корсаков, вчера поехал в Латвию,"
+          },
+          {
+            "et": "kantis kolme tonni, murdis ära jalaluu.",
+            "en": "hauled three tonnes and broke his leg bone.",
+            "az": "üç ton daşıdı, ayaq sümüyünü sındırdı.",
+            "ru": "тащил три тонны — сломал себе ногу."
+          },
+          {
+            "et": "Meiecundi mees üks Korsakov sai vastu tatti,",
+            "en": "One of our lads, a Korsakov, got a punch in the snout,",
+            "az": "Bizim oğlanlardan biri, Korsakov, burnunun ortasına yumruq yedi,",
+            "ru": "Наш пацан один, Корсаков, получил по сопатке,"
+          },
+          {
+            "et": "õnnetult tal läks, ta murdis oma ninaluu.",
+            "en": "it went badly for him, he broke his nose.",
+            "az": "bəxti gətirmədi, burun sümüyünü sındırdı.",
+            "ru": "не повезло ему — сломал себе нос."
+          }
+        ],
+        [
+          {
+            "et": "Meiecundi mees üks Korsakov sõi värsket kurki,",
+            "en": "One of our lads, a Korsakov, ate a fresh cucumber,",
+            "az": "Bizim oğlanlardan biri, Korsakov, təzə xiyar yedi,",
+            "ru": "Наш пацан один, Корсаков, ел свежий огурец,"
+          },
+          {
+            "et": "torkas pöidla silma, nüüd on katki pöidlaluu.",
+            "en": "poked his thumb in his eye, now his thumb is broken.",
+            "az": "baş barmağını gözünə soxdu, indi baş barmağı sınıqdır.",
+            "ru": "ткнул большим пальцем в глаз — теперь сломан палец."
+          },
+          {
+            "et": "Meiecundi mees üks Korsakov see tõstis kappi,",
+            "en": "One of our lads, a Korsakov, he lifted a cupboard,",
+            "az": "Bizim oğlanlardan biri, Korsakov, o, şkaf qaldırdı,",
+            "ru": "Наш пацан один, Корсаков, он поднимал шкаф,"
+          },
+          {
+            "et": "poleks pidand tõstma, nüüd tal murdus reieluu.",
+            "en": "he shouldn't have lifted it, now his thighbone broke.",
+            "az": "qaldırmamalı idi, indi bud sümüyü sındı.",
+            "ru": "не стоило поднимать — теперь сломалось бедро."
+          }
+        ],
+        [
+          {
+            "et": "Meiecundi mees üks Korsakov see nägi pätti,",
+            "en": "One of our lads, a Korsakov, he saw a thug,",
+            "az": "Bizim oğlanlardan biri, Korsakov, o, bir xuliqan gördü,",
+            "ru": "Наш пацан один, Корсаков, он увидел гопника,"
+          },
+          {
+            "et": "tahtis menti helistada, murdis lõualuu.",
+            "en": "he wanted to ring the cops and broke his jaw.",
+            "az": "polisə zəng etmək istədi, çənə sümüyünü sındırdı.",
+            "ru": "хотел позвонить ментам — сломал челюсть."
+          },
+          {
+            "et": "Meiecundi mees üks Korsakov see vaatas tähti,",
+            "en": "One of our lads, a Korsakov, he looked at the stars,",
+            "az": "Bizim oğlanlardan biri, Korsakov, o, ulduzlara baxdı,",
+            "ru": "Наш пацан один, Корсаков, он смотрел на звёзды,"
+          },
+          {
+            "et": "kahju, et ta vaatas — pooleks murdus kaelaluu.",
+            "en": "a pity he looked: his neck snapped in two.",
+            "az": "heyif ki baxdı — boyun sümüyü ikiyə sındı.",
+            "ru": "жаль, что смотрел, — шея переломилась пополам."
+          }
+        ],
+        [
+          {
+            "et": "Meiecundi mees üks Korsakov läks eile poodi,",
+            "en": "One of our lads, a Korsakov, went to the shop yesterday,",
+            "az": "Bizim oğlanlardan biri, Korsakov, dünən mağazaya getdi,",
+            "ru": "Наш пацан один, Корсаков, вчера пошёл в магазин,"
+          },
+          {
+            "et": "ratastoolis tuli koju, murdis jalaluu.",
+            "en": "came home in a wheelchair, he broke his leg bone.",
+            "az": "evə əlil arabasında qayıtdı, ayaq sümüyünü sındırdı.",
+            "ru": "домой вернулся в инвалидной коляске — сломал ногу."
+          },
+          {
+            "et": "Meiecundi mees üks Korsakov see tegi suitsu,",
+            "en": "One of our lads, a Korsakov, he had a smoke,",
+            "az": "Bizim oğlanlardan biri, Korsakov, o, siqaret çəkdi,",
+            "ru": "Наш пацан один, Корсаков, он покурил,"
+          },
+          {
+            "et": "pea käis ringi, kukkus maha, katki sääreluu.",
+            "en": "his head spun, he fell down, his shinbone broken.",
+            "az": "başı gicəlləndi, yerə yıxıldı, baldır sümüyü sındı.",
+            "ru": "голова закружилась, упал — сломана голень."
+          }
+        ],
+        [
+          {
+            "et": "Meiecundi mees üks Korsakov see pani kipsi,",
+            "en": "One of our lads, a Korsakov, he put up plasterboard,",
+            "az": "Bizim oğlanlardan biri, Korsakov, o, gipskarton vururdu,",
+            "ru": "Наш пацан один, Корсаков, он ставил гипсокартон,"
+          },
+          {
+            "et": "mõtles: lihtne töö, ja kohe murdis randmeluu.",
+            "en": "thought: an easy job, and at once broke his wrist.",
+            "az": "fikirləşdi ki, asan işdir, və elə dərhal biləyini sındırdı.",
+            "ru": "думал: работа простая, — и тут же сломал запястье."
+          },
+          {
+            "et": "Meiecundi mees üks Korsakov lõi eile pihku,",
+            "en": "One of our lads, a Korsakov, took himself in hand yesterday,",
+            "az": "Bizim oğlanlardan biri, Korsakov, dünən özünü əllə razı saldı,",
+            "ru": "Наш пацан один, Корсаков, вчера ублажал себя рукой,"
+          },
+          {
+            "et": "tugevasti lõi ja pooleks murdis vaagnaluu.",
+            "en": "he went at it hard and broke his pelvis in two.",
+            "az": "elə bərk girişdi ki, çanaq sümüyünü ikiyə böldü.",
+            "ru": "налегал так сильно, что сломал таз пополам."
+          }
+        ],
+        [
+          {
+            "et": "Meiecundi mees üks Korsakov tõi koju proua,",
+            "en": "One of our lads, a Korsakov, brought a lady home,",
+            "az": "Bizim oğlanlardan biri, Korsakov, evə bir xanım gətirdi,",
+            "ru": "Наш пацан один, Корсаков, привёл домой даму,"
+          },
+          {
+            "et": "poleks pidand tooma — see tal murdis sõrmeluu.",
+            "en": "he shouldn't have: she broke his finger.",
+            "az": "gətirməməli idi — o, onun barmağını sındırdı.",
+            "ru": "не стоило приводить — она сломала ему палец."
+          },
+          {
+            "et": "Meiecundi mees üks Korsakov läks talvel vette,",
+            "en": "One of our lads, a Korsakov, went into the water in winter,",
+            "az": "Bizim oğlanlardan biri, Korsakov, qışda suya girdi,",
+            "ru": "Наш пацан один, Корсаков, зимой полез в воду,"
+          },
+          {
+            "et": "ei tulnud enam välja — ju on murdund mõni luu.",
+            "en": "and never came out: some bone must have broken.",
+            "az": "və bir daha çıxmadı — yəqin hansısa sümüyü sınıb.",
+            "ru": "и больше не вышел — видно, сломалась какая-то кость."
+          }
+        ],
+        [
+          {
+            "et": "Pole see jõumehe elu üldse kerge.",
+            "en": "A strongman's life is no easy one at all.",
+            "az": "Pəhləvanın həyatı heç də asan deyil.",
+            "ru": "Нелегка она, жизнь силача."
+          }
+        ]
+      ],
+      "words": {
+        "meiecundi": {
+          "base": "meie kunt",
+          "means": {
+            "en": "of our lot, of our kind",
+            "az": "bizimkilərdən olan",
+            "ru": "из наших"
+          },
+          "note": {
+            "en": "Meie kundi written as one word, with a c for show. Kunt is slang for a bloke, from the German Kunde, a customer; meie kundi mees is one of our lads.",
+            "az": "Meie kundi bir söz kimi, gözə görünsün deyə c ilə yazılıb. Kunt jarqonda adam, oğlan deməkdir, alman dilindəki Kunde — müştəri sözündəndir; meie kundi mees — bizim oğlanlardan biri.",
+            "ru": "Meie kundi, слитно и с c для форса. Kunt — сленговое «тип, мужик», от немецкого Kunde, клиент; meie kundi mees — наш пацан, свой."
+          }
+        },
+        "mees": {
+          "base": "mees",
+          "means": {
+            "en": "man, lad",
+            "az": "kişi, oğlan",
+            "ru": "мужик, парень"
+          },
+          "deck": "talk"
+        },
+        "üks": {
+          "base": "üks",
+          "means": {
+            "en": "one, a certain",
+            "az": "bir, hansısa",
+            "ru": "один, некий"
+          },
+          "deck": "numbers",
+          "note": {
+            "en": "Before a name, üks is a certain: üks Korsakov, some Korsakov.",
+            "az": "Addan əvvəl üks hansısa deməkdir: üks Korsakov — Korsakov adlı birisi.",
+            "ru": "Перед именем üks — «некий»: üks Korsakov, некий Корсаков."
+          }
+        },
+        "korsakov": {
+          "base": "Korsakov",
+          "means": {
+            "en": "Korsakov",
+            "az": "Korsakov",
+            "ru": "Корсаков"
+          },
+          "note": {
+            "en": "A surname, and only the song's hero.",
+            "az": "Soyad, mahnının qəhrəmanı.",
+            "ru": "Фамилия героя песни."
+          }
+        },
+        "läks": {
+          "base": "minema",
+          "means": {
+            "en": "went",
+            "az": "getdi",
+            "ru": "пошёл, поехал"
+          },
+          "deck": "verbs",
+          "note": {
+            "en": "Minema takes its past from another stem: ma lähen, ta läks.",
+            "az": "Minema keçmiş zamanını başqa kökdən alır: ma lähen, ta läks.",
+            "ru": "Minema берёт прошедшее от другой основы: ma lähen, ta läks."
+          }
+        },
+        "eile": {
+          "base": "eile",
+          "means": {
+            "en": "yesterday",
+            "az": "dünən",
+            "ru": "вчера"
+          },
+          "deck": "time"
+        },
+        "lätti": {
+          "base": "Läti",
+          "means": {
+            "en": "to Latvia",
+            "az": "Latviyaya",
+            "ru": "в Латвию"
+          },
+          "deck": "countries",
+          "note": {
+            "en": "Lätti is the short illative, into: Läti, Lätti.",
+            "az": "Lätti qısa yönlük haldır, -ya: Läti, Lätti.",
+            "ru": "Lätti — краткий вводительный падеж, «в»: Läti, Lätti."
+          }
+        },
+        "kantis": {
+          "base": "kantima",
+          "means": {
+            "en": "hauled, carried",
+            "az": "daşıdı",
+            "ru": "тащил"
+          },
+          "note": {
+            "en": "Slang for carrying something heavy, from kandma, to carry.",
+            "az": "Ağır bir şeyi daşımaq üçün jarqon, kandma — daşımaq felindən.",
+            "ru": "Сленг: тащить тяжёлое, от kandma, нести."
+          }
+        },
+        "kolme": {
+          "base": "kolm",
+          "means": {
+            "en": "three",
+            "az": "üç",
+            "ru": "три"
+          },
+          "deck": "numbers",
+          "note": {
+            "en": "Kolme tonni: after a number the thing counted goes in the partitive, and the number itself here too, since it is the object.",
+            "az": "Kolme tonni: saydan sonra sayılan şey partitivdə olur, burada say da, çünki tamamlıqdır.",
+            "ru": "Kolme tonni: после числа считаемое стоит в партитиве, и здесь само число тоже, раз оно дополнение."
+          }
+        },
+        "tonni": {
+          "base": "tonn",
+          "means": {
+            "en": "tonnes",
+            "az": "ton",
+            "ru": "тонн"
+          },
+          "deck": "korsakov-words"
+        },
+        "murdis": {
+          "base": "murdma",
+          "means": {
+            "en": "broke",
+            "az": "sındırdı",
+            "ru": "сломал"
+          },
+          "deck": "moreverbs",
+          "note": {
+            "en": "Murdma is breaking something; murduma, below, is something breaking by itself.",
+            "az": "Murdma — nəyisə sındırmaq; aşağıdakı murduma isə özü-özünə sınmaqdır.",
+            "ru": "Murdma — сломать что-то; murduma ниже — сломаться самому."
+          }
+        },
+        "ära": {
+          "base": "ära",
+          "means": {
+            "en": "off, for good",
+            "az": "tamam, büsbütün",
+            "ru": "напрочь, совсем"
+          },
+          "note": {
+            "en": "After a verb, ära says the thing is done for good: murdis ära, broke it right through. On a card ära is the don't of ära tee.",
+            "az": "Feldən sonra ära işin tamam görüldüyünü bildirir: murdis ära — büsbütün sındırdı. Kartda ära — ära tee-dəki «etmə»dir.",
+            "ru": "После глагола ära значит «до конца»: murdis ära — сломал напрочь. На карточке ära — «не» из ära tee."
+          }
+        },
+        "jalaluu": {
+          "base": "jalaluu",
+          "means": {
+            "en": "leg bone",
+            "az": "ayaq sümüyü",
+            "ru": "кость ноги"
+          },
+          "note": {
+            "en": "Jalg, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Jalg və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Jalg и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "sai": {
+          "base": "saama",
+          "means": {
+            "en": "got",
+            "az": "aldı, yedi",
+            "ru": "получил"
+          },
+          "deck": "verbs"
+        },
+        "vastu": {
+          "base": "vastu",
+          "means": {
+            "en": "against",
+            "az": "-a, qarşı",
+            "ru": "по, против"
+          },
+          "deck": "everyday",
+          "note": {
+            "en": "Sai vastu tatti: got it against the snot, slang for a punch in the face.",
+            "az": "Sai vastu tatti: hərfən «sümüklüyə aldı», üzə yumruq yemək üçün jarqon.",
+            "ru": "Sai vastu tatti: дословно «получил по соплям», сленг: получил по морде."
+          }
+        },
+        "tatti": {
+          "base": "tatt",
+          "means": {
+            "en": "snot, here the face",
+            "az": "sümük, burada üz",
+            "ru": "сопли, здесь — морда"
+          },
+          "note": {
+            "en": "Tatt is snot; vastu tatti, against it, is a punch in the face.",
+            "az": "Tatt — burun seliyi; vastu tatti — üzə zərbə.",
+            "ru": "Tatt — сопли; vastu tatti — по морде."
+          }
+        },
+        "õnnetult": {
+          "base": "õnnetult",
+          "means": {
+            "en": "unluckily, badly",
+            "az": "bəxtsizcəsinə",
+            "ru": "неудачно"
+          },
+          "deck": "korsakov-words"
+        },
+        "tal": {
+          "base": "tema",
+          "means": {
+            "en": "for him, on him",
+            "az": "onun, ona",
+            "ru": "у него"
+          },
+          "note": {
+            "en": "Tal is the short temal: on him. Tal läks õnnetult, it went badly for him; nüüd tal murdus, now on him there broke.",
+            "az": "Tal — qısa temal, onda: tal läks õnnetult — onun işi pis getdi.",
+            "ru": "Tal — краткое temal, «у него»: tal läks õnnetult — у него вышло неудачно."
+          }
+        },
+        "ta": {
+          "base": "tema",
+          "means": {
+            "en": "he",
+            "az": "o",
+            "ru": "он"
+          },
+          "note": {
+            "en": "Ta is the short tema.",
+            "az": "Ta — tema sözünün qısasıdır.",
+            "ru": "Ta — краткое tema."
+          }
+        },
+        "oma": {
+          "base": "oma",
+          "means": {
+            "en": "his own",
+            "az": "öz",
+            "ru": "свой"
+          },
+          "deck": "pronouns"
+        },
+        "ninaluu": {
+          "base": "ninaluu",
+          "means": {
+            "en": "nose bone",
+            "az": "burun sümüyü",
+            "ru": "носовая кость"
+          },
+          "note": {
+            "en": "Nina, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Nina və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Nina и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "sõi": {
+          "base": "sööma",
+          "means": {
+            "en": "ate",
+            "az": "yedi",
+            "ru": "ел"
+          },
+          "deck": "verbs"
+        },
+        "värsket": {
+          "base": "värske",
+          "means": {
+            "en": "fresh",
+            "az": "təzə",
+            "ru": "свежий"
+          },
+          "deck": "cooking"
+        },
+        "kurki": {
+          "base": "kurk",
+          "means": {
+            "en": "cucumber",
+            "az": "xiyar",
+            "ru": "огурец"
+          },
+          "deck": "food",
+          "note": {
+            "en": "Kurk is a cucumber and a throat both; here he ate it, so the cucumber.",
+            "az": "Kurk həm xiyar, həm də boğazdır; burada yeyilir, deməli xiyar.",
+            "ru": "Kurk — и огурец, и горло; здесь его едят, значит, огурец."
+          }
+        },
+        "torkas": {
+          "base": "torkama",
+          "means": {
+            "en": "poked",
+            "az": "soxdu",
+            "ru": "ткнул"
+          },
+          "deck": "korsakov-words"
+        },
+        "pöidla": {
+          "base": "pöial",
+          "means": {
+            "en": "thumb",
+            "az": "baş barmaq",
+            "ru": "большой палец"
+          },
+          "deck": "body"
+        },
+        "silma": {
+          "base": "silm",
+          "means": {
+            "en": "into the eye",
+            "az": "gözə",
+            "ru": "в глаз"
+          },
+          "deck": "body",
+          "note": {
+            "en": "Silma is the short illative, into the eye: silm, silma.",
+            "az": "Silma qısa yönlük haldır, gözə: silm, silma.",
+            "ru": "Silma — краткий вводительный, «в глаз»: silm, silma."
+          }
+        },
+        "nüüd": {
+          "base": "nüüd",
+          "means": {
+            "en": "now",
+            "az": "indi",
+            "ru": "теперь"
+          },
+          "deck": "time"
+        },
+        "on": {
+          "base": "olema",
+          "means": {
+            "en": "is",
+            "az": "-dır",
+            "ru": "есть"
+          },
+          "deck": "verbs"
+        },
+        "katki": {
+          "base": "katki",
+          "means": {
+            "en": "broken",
+            "az": "sınıq",
+            "ru": "сломан"
+          },
+          "deck": "repairs"
+        },
+        "pöidlaluu": {
+          "base": "pöidlaluu",
+          "means": {
+            "en": "thumb bone",
+            "az": "baş barmaq sümüyü",
+            "ru": "кость большого пальца"
+          },
+          "note": {
+            "en": "Pöial, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Pöial və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Pöial и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "see": {
+          "base": "see",
+          "means": {
+            "en": "he, that one",
+            "az": "o",
+            "ru": "он, этот"
+          },
+          "deck": "pronouns",
+          "note": {
+            "en": "See is this or that, and said of a person it is the casual he or she, as here.",
+            "az": "See — bu, o; insan haqqında deyiləndə danışıq dilində «o»dur, burada olduğu kimi.",
+            "ru": "See — «это, тот»; о человеке это разговорное «он, она», как здесь."
+          }
+        },
+        "tõstis": {
+          "base": "tõstma",
+          "means": {
+            "en": "lifted",
+            "az": "qaldırdı",
+            "ru": "поднимал"
+          },
+          "deck": "moreverbs"
+        },
+        "kappi": {
+          "base": "kapp",
+          "means": {
+            "en": "cupboard",
+            "az": "şkaf",
+            "ru": "шкаф"
+          },
+          "deck": "kitchen"
+        },
+        "poleks": {
+          "base": "ei oleks",
+          "means": {
+            "en": "would not have",
+            "az": "...məli deyildi",
+            "ru": "не стоило бы"
+          },
+          "note": {
+            "en": "Poleks is ei oleks, would not be; poleks pidand tõstma, he would not have had to lift it, he shouldn't have.",
+            "az": "Poleks — ei oleks; poleks pidand tõstma — qaldırmamalı idi.",
+            "ru": "Poleks — ei oleks; poleks pidand tõstma — не стоило поднимать."
+          }
+        },
+        "pidand": {
+          "base": "pidama",
+          "means": {
+            "en": "had to",
+            "az": "məcbur idi",
+            "ru": "должен был"
+          },
+          "deck": "moreverbs",
+          "note": {
+            "en": "Pidanud, clipped for the tune.",
+            "az": "Pidanud, melodiya üçün qısaldılıb.",
+            "ru": "Pidanud, укорочено ради мелодии."
+          }
+        },
+        "tõstma": {
+          "base": "tõstma",
+          "means": {
+            "en": "lift",
+            "az": "qaldırmaq",
+            "ru": "поднимать"
+          },
+          "deck": "moreverbs"
+        },
+        "murdus": {
+          "base": "murduma",
+          "means": {
+            "en": "broke",
+            "az": "sındı",
+            "ru": "сломалось"
+          },
+          "deck": "korsakov-words"
+        },
+        "reieluu": {
+          "base": "reieluu",
+          "means": {
+            "en": "thighbone",
+            "az": "bud sümüyü",
+            "ru": "бедренная кость"
+          },
+          "note": {
+            "en": "Reie, of the thigh, and luu, bone. On a card reis is a trip; the thigh is another reis, reie, reit.",
+            "az": "Reie — budun, luu — sümük. Kartda reis səfərdir; bud başqa reis-dir: reie, reit.",
+            "ru": "Reie — бедра, luu — кость. На карточке reis — поездка; бедро — другое reis: reie, reit."
+          }
+        },
+        "nägi": {
+          "base": "nägema",
+          "means": {
+            "en": "saw",
+            "az": "gördü",
+            "ru": "увидел"
+          },
+          "deck": "verbs"
+        },
+        "pätti": {
+          "base": "pätt",
+          "means": {
+            "en": "thug, crook",
+            "az": "xuliqan",
+            "ru": "гопник"
+          },
+          "deck": "korsakov-words"
+        },
+        "tahtis": {
+          "base": "tahtma",
+          "means": {
+            "en": "wanted",
+            "az": "istədi",
+            "ru": "хотел"
+          },
+          "deck": "verbs"
+        },
+        "menti": {
+          "base": "ment",
+          "means": {
+            "en": "the cops",
+            "az": "polis",
+            "ru": "ментов"
+          },
+          "deck": "korsakov-words",
+          "note": {
+            "en": "Ment is the Russian мент, a cop. Menti helistada is the casual way; written down, one rings mendile, to a cop.",
+            "az": "Ment rus dilindəki мент sözüdür, polis. Menti helistada danışıq dilidir; yazıda mendile helistada — polisə zəng etmək.",
+            "ru": "Ment — русское «мент». Menti helistada — разговорное; на письме звонят mendile."
+          }
+        },
+        "helistada": {
+          "base": "helistama",
+          "means": {
+            "en": "ring, call",
+            "az": "zəng etmək",
+            "ru": "позвонить"
+          },
+          "deck": "moreverbs"
+        },
+        "lõualuu": {
+          "base": "lõualuu",
+          "means": {
+            "en": "jawbone",
+            "az": "çənə sümüyü",
+            "ru": "челюстная кость"
+          },
+          "note": {
+            "en": "Lõug, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Lõug və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Lõug и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "vaatas": {
+          "base": "vaatama",
+          "means": {
+            "en": "looked",
+            "az": "baxdı",
+            "ru": "смотрел"
+          },
+          "deck": "moreverbs"
+        },
+        "tähti": {
+          "base": "täht",
+          "means": {
+            "en": "stars",
+            "az": "ulduzlar",
+            "ru": "звёзды"
+          },
+          "deck": "paper",
+          "note": {
+            "en": "Täht is a letter on a card and a star here; tähti is the plural partitive.",
+            "az": "Täht kartda hərfdir, burada ulduz; tähti cəm partitivdir.",
+            "ru": "Täht на карточке — буква, здесь — звезда; tähti — множественный партитив."
+          }
+        },
+        "kahju": {
+          "base": "kahju",
+          "means": {
+            "en": "a pity",
+            "az": "heyif",
+            "ru": "жаль"
+          },
+          "deck": "everyday"
+        },
+        "et": {
+          "base": "et",
+          "means": {
+            "en": "that",
+            "az": "ki",
+            "ru": "что"
+          },
+          "deck": "everyday"
+        },
+        "pooleks": {
+          "base": "pooleks",
+          "means": {
+            "en": "in two",
+            "az": "ikiyə",
+            "ru": "пополам"
+          },
+          "deck": "korsakov-words"
+        },
+        "kaelaluu": {
+          "base": "kaelaluu",
+          "means": {
+            "en": "neck bone",
+            "az": "boyun sümüyü",
+            "ru": "шейная кость"
+          },
+          "note": {
+            "en": "Kael, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Kael və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Kael и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "poodi": {
+          "base": "pood",
+          "means": {
+            "en": "to the shop",
+            "az": "mağazaya",
+            "ru": "в магазин"
+          },
+          "deck": "shops"
+        },
+        "ratastoolis": {
+          "base": "ratastool",
+          "means": {
+            "en": "in a wheelchair",
+            "az": "əlil arabasında",
+            "ru": "в инвалидной коляске"
+          },
+          "deck": "korsakov-words",
+          "note": {
+            "en": "Ratas, wheel, and tool, chair: a chair on wheels. -s is in.",
+            "az": "Ratas — təkər, tool — stul: təkərli stul. -s — içində.",
+            "ru": "Ratas — колесо, tool — стул: стул на колёсах. -s — «в»."
+          }
+        },
+        "tuli": {
+          "base": "tulema",
+          "means": {
+            "en": "came",
+            "az": "gəldi",
+            "ru": "пришёл"
+          },
+          "deck": "verbs"
+        },
+        "koju": {
+          "base": "kodu",
+          "means": {
+            "en": "home, homewards",
+            "az": "evə",
+            "ru": "домой"
+          },
+          "deck": "home",
+          "note": {
+            "en": "Kodu is home, kodus at home, koju going home.",
+            "az": "Kodu — ev, kodus — evdə, koju — evə.",
+            "ru": "Kodu — дом, kodus — дома, koju — домой."
+          }
+        },
+        "tegi": {
+          "base": "tegema",
+          "means": {
+            "en": "made, did",
+            "az": "etdi",
+            "ru": "сделал"
+          },
+          "deck": "verbs"
+        },
+        "suitsu": {
+          "base": "suits",
+          "means": {
+            "en": "a smoke",
+            "az": "siqaret, tüstü",
+            "ru": "перекур, дым"
+          },
+          "deck": "home",
+          "note": {
+            "en": "Suitsu tegema, to make smoke, is to have a cigarette.",
+            "az": "Suitsu tegema — hərfən tüstü etmək, siqaret çəkmək deməkdir.",
+            "ru": "Suitsu tegema — «делать дым», покурить."
+          }
+        },
+        "pea": {
+          "base": "pea",
+          "means": {
+            "en": "head",
+            "az": "baş",
+            "ru": "голова"
+          },
+          "deck": "body"
+        },
+        "käis": {
+          "base": "käima",
+          "means": {
+            "en": "went",
+            "az": "getdi",
+            "ru": "ходила"
+          },
+          "deck": "moreverbs"
+        },
+        "ringi": {
+          "base": "ringi",
+          "means": {
+            "en": "round",
+            "az": "fırlanıb",
+            "ru": "кругом"
+          },
+          "note": {
+            "en": "Pea käis ringi, his head went round: he was dizzy. Ring is on a card, a circle.",
+            "az": "Pea käis ringi — başı fırlandı, gicəlləndi. Ring kartda dairədir.",
+            "ru": "Pea käis ringi — голова пошла кругом. Ring на карточке — круг."
+          }
+        },
+        "kukkus": {
+          "base": "kukkuma",
+          "means": {
+            "en": "fell",
+            "az": "yıxıldı",
+            "ru": "упал"
+          },
+          "deck": "moreverbs"
+        },
+        "maha": {
+          "base": "maha",
+          "means": {
+            "en": "down",
+            "az": "yerə",
+            "ru": "на землю"
+          },
+          "deck": "korsakov-words"
+        },
+        "sääreluu": {
+          "base": "sääreluu",
+          "means": {
+            "en": "shinbone",
+            "az": "baldır sümüyü",
+            "ru": "большеберцовая кость"
+          },
+          "note": {
+            "en": "Säär, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Säär və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Säär и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "pani": {
+          "base": "panema",
+          "means": {
+            "en": "put",
+            "az": "qoydu",
+            "ru": "поставил"
+          },
+          "deck": "repairs"
+        },
+        "kipsi": {
+          "base": "kips",
+          "means": {
+            "en": "plasterboard",
+            "az": "gipskarton",
+            "ru": "гипсокартон"
+          },
+          "deck": "health",
+          "note": {
+            "en": "Kips is plaster: on a card the cast a broken arm goes in, and here the boards a wall is made of. The song likely means both.",
+            "az": "Kips gipsdir: kartda sınıq qolun gipsi, burada isə divar üçün gipskarton. Mahnı yəqin ki, hər ikisini nəzərdə tutur.",
+            "ru": "Kips — гипс: на карточке тот, в который кладут сломанную руку, здесь — гипсокартон. Песня, видно, о том и другом."
+          }
+        },
+        "mõtles": {
+          "base": "mõtlema",
+          "means": {
+            "en": "thought",
+            "az": "fikirləşdi",
+            "ru": "подумал"
+          },
+          "deck": "moreverbs"
+        },
+        "lihtne": {
+          "base": "lihtne",
+          "means": {
+            "en": "easy",
+            "az": "asan",
+            "ru": "простой"
+          },
+          "deck": "feelings"
+        },
+        "töö": {
+          "base": "töö",
+          "means": {
+            "en": "job, work",
+            "az": "iş",
+            "ru": "работа"
+          },
+          "deck": "talk"
+        },
+        "ja": {
+          "base": "ja",
+          "means": {
+            "en": "and",
+            "az": "və",
+            "ru": "и"
+          },
+          "deck": "everyday"
+        },
+        "kohe": {
+          "base": "kohe",
+          "means": {
+            "en": "at once",
+            "az": "dərhal",
+            "ru": "тут же"
+          },
+          "deck": "service"
+        },
+        "randmeluu": {
+          "base": "randmeluu",
+          "means": {
+            "en": "wrist bone",
+            "az": "bilək sümüyü",
+            "ru": "кость запястья"
+          },
+          "note": {
+            "en": "Ranne, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Ranne və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Ranne и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "lõi": {
+          "base": "lööma",
+          "means": {
+            "en": "hit, went at it",
+            "az": "vurdu",
+            "ru": "бил"
+          },
+          "deck": "korsakov-words",
+          "note": {
+            "en": "Pihku lööma, to hit into the palm, is slang for pleasuring yourself — the joke the verse breaks a pelvis on.",
+            "az": "Pihku lööma, hərfən «ovuca vurmaq», özünü əllə razı salmaq üçün jarqondur — bəndin zarafatı budur.",
+            "ru": "Pihku lööma, «бить в ладонь», — сленг: ублажать себя рукой; на этом и держится шутка куплета."
+          }
+        },
+        "pihku": {
+          "base": "pihk",
+          "means": {
+            "en": "into the palm",
+            "az": "ovuca",
+            "ru": "в ладонь"
+          },
+          "note": {
+            "en": "Pihku is into the palm, of pihk, the hollow of a hand.",
+            "az": "Pihku — ovuca, pihk — ovuc sözündən.",
+            "ru": "Pihku — в ладонь, от pihk, горсть."
+          }
+        },
+        "tugevasti": {
+          "base": "tugevasti",
+          "means": {
+            "en": "hard",
+            "az": "bərk",
+            "ru": "сильно"
+          },
+          "deck": "korsakov-words"
+        },
+        "vaagnaluu": {
+          "base": "vaagnaluu",
+          "means": {
+            "en": "pelvis",
+            "az": "çanaq sümüyü",
+            "ru": "тазовая кость"
+          },
+          "note": {
+            "en": "Vaagen, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Vaagen və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Vaagen и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "tõi": {
+          "base": "tooma",
+          "means": {
+            "en": "brought",
+            "az": "gətirdi",
+            "ru": "привёл"
+          },
+          "deck": "moreverbs"
+        },
+        "proua": {
+          "base": "proua",
+          "means": {
+            "en": "a lady, a wife",
+            "az": "xanım",
+            "ru": "дама, жена"
+          },
+          "deck": "talk",
+          "note": {
+            "en": "Proua is Mrs on a card; tõi koju proua is brought a woman home, or married.",
+            "az": "Proua kartda xanımdır; tõi koju proua — evə qadın gətirdi, ya da evləndi.",
+            "ru": "Proua на карточке — госпожа; tõi koju proua — привёл домой женщину, а то и женился."
+          }
+        },
+        "tooma": {
+          "base": "tooma",
+          "means": {
+            "en": "bring",
+            "az": "gətirmək",
+            "ru": "приводить"
+          },
+          "deck": "moreverbs"
+        },
+        "sõrmeluu": {
+          "base": "sõrmeluu",
+          "means": {
+            "en": "finger bone",
+            "az": "barmaq sümüyü",
+            "ru": "фаланга пальца"
+          },
+          "note": {
+            "en": "Sõrm, and luu, bone: Estonian names a bone after what it is in, the first half in the genitive.",
+            "az": "Sõrm və luu — sümük: eston dilində sümük yerləşdiyi yerin adı ilə adlanır, birinci hissə yiyəlik haldadır.",
+            "ru": "Sõrm и luu — кость: по-эстонски кость называют по тому, где она, первая половина в родительном падеже."
+          }
+        },
+        "talvel": {
+          "base": "talv",
+          "means": {
+            "en": "in winter",
+            "az": "qışda",
+            "ru": "зимой"
+          },
+          "deck": "weather",
+          "note": {
+            "en": "Talvel, on the winter, is when: in winter.",
+            "az": "Talvel — qışda.",
+            "ru": "Talvel — зимой."
+          }
+        },
+        "vette": {
+          "base": "vesi",
+          "means": {
+            "en": "into the water",
+            "az": "suya",
+            "ru": "в воду"
+          },
+          "deck": "food",
+          "note": {
+            "en": "Vette is into the water, a form nobody guesses from vesi.",
+            "az": "Vette — suya; vesi sözündən təxmin edilməyən formadır.",
+            "ru": "Vette — в воду, форма, которую из vesi не угадать."
+          }
+        },
+        "ei": {
+          "base": "ei",
+          "means": {
+            "en": "not",
+            "az": "yox",
+            "ru": "не"
+          },
+          "deck": "basics"
+        },
+        "tulnud": {
+          "base": "tulema",
+          "means": {
+            "en": "come",
+            "az": "gəlmədi",
+            "ru": "не вышел"
+          },
+          "deck": "verbs",
+          "note": {
+            "en": "Ei tulnud, did not come: after ei the past is the -nud form.",
+            "az": "Ei tulnud — gəlmədi: ei-dən sonra keçmiş zaman -nud formasıdır.",
+            "ru": "Ei tulnud — не пришёл: после ei прошедшее — форма на -nud."
+          }
+        },
+        "enam": {
+          "base": "enam",
+          "means": {
+            "en": "any more",
+            "az": "daha",
+            "ru": "больше"
+          },
+          "deck": "everyday"
+        },
+        "välja": {
+          "base": "välja",
+          "means": {
+            "en": "out",
+            "az": "çölə",
+            "ru": "наружу"
+          },
+          "deck": "around"
+        },
+        "ju": {
+          "base": "ju",
+          "means": {
+            "en": "surely",
+            "az": "yəqin",
+            "ru": "ведь, видно"
+          },
+          "deck": "everyday"
+        },
+        "murdund": {
+          "base": "murdma",
+          "means": {
+            "en": "broken",
+            "az": "sınıb",
+            "ru": "сломалась"
+          },
+          "deck": "moreverbs",
+          "note": {
+            "en": "Murdnud, clipped for the tune.",
+            "az": "Murdnud, melodiya üçün qısaldılıb.",
+            "ru": "Murdnud, укорочено ради мелодии."
+          }
+        },
+        "mõni": {
+          "base": "mõni",
+          "means": {
+            "en": "some",
+            "az": "hansısa",
+            "ru": "какая-то"
+          },
+          "deck": "everyday"
+        },
+        "luu": {
+          "base": "luu",
+          "means": {
+            "en": "bone",
+            "az": "sümük",
+            "ru": "кость"
+          },
+          "deck": "body"
+        },
+        "pole": {
+          "base": "pole",
+          "means": {
+            "en": "is not",
+            "az": "deyil",
+            "ru": "не"
+          },
+          "deck": "everyday"
+        },
+        "jõumehe": {
+          "base": "jõumees",
+          "means": {
+            "en": "strongman's",
+            "az": "pəhləvanın",
+            "ru": "силача"
+          },
+          "deck": "korsakov-words",
+          "note": {
+            "en": "Jõud, strength, and mees, man.",
+            "az": "Jõud — güc, mees — kişi.",
+            "ru": "Jõud — сила, mees — мужчина."
+          }
+        },
+        "elu": {
+          "base": "elu",
+          "means": {
+            "en": "life",
+            "az": "həyat",
+            "ru": "жизнь"
+          },
+          "deck": "naera-words"
+        },
+        "üldse": {
+          "base": "üldse",
+          "means": {
+            "en": "at all",
+            "az": "heç",
+            "ru": "вообще"
+          },
+          "deck": "plans"
+        },
+        "kerge": {
+          "base": "kerge",
+          "means": {
+            "en": "easy, light",
+            "az": "asan, yüngül",
+            "ru": "лёгкий"
+          },
+          "deck": "describing"
         }
       }
     }

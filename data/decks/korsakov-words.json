@@ -1,0 +1,229 @@
+{
+ "id": "korsakov-words",
+ "added": "2026-11-29",
+ "name": {
+  "en": "The words of Korsakov",
+  "az": "Korsakov mahnısının sözləri",
+  "ru": "Слова из песни про Корсакова"
+ },
+ "why": {
+  "en": "The words from the song the other decks do not have yet, each with its line",
+  "az": "Mahnıdan digər dəstlərdə hələ olmayan sözlər, hər biri öz misrası ilə",
+  "ru": "Слова из песни, которых ещё нет в других колодах, каждое со своей строкой"
+ },
+ "level": "song",
+ "cards": [
+  {
+   "id": "murduma",
+   "front": "Murduma",
+   "back": {
+    "en": "To break (of itself)",
+    "az": "Sınmaq",
+    "ru": "Ломаться"
+   },
+   "forms": [
+    "murduda",
+    "murdub"
+   ],
+   "sentence": {
+    "et": "poleks pidand tõstma, nüüd tal murdus reieluu.",
+    "en": "he shouldn't have lifted it, now his thighbone broke.",
+    "az": "qaldırmamalı idi, indi bud sümüyü sındı.",
+    "ru": "не стоило поднимать — теперь сломалось бедро."
+   }
+  },
+  {
+   "id": "torkama",
+   "front": "Torkama",
+   "back": {
+    "en": "To poke, to stab",
+    "az": "Soxmaq, batırmaq",
+    "ru": "Ткнуть, колоть"
+   },
+   "forms": [
+    "torgata",
+    "torkan"
+   ],
+   "sentence": {
+    "et": "torkas pöidla silma, nüüd on katki pöidlaluu.",
+    "en": "poked his thumb in his eye, now his thumb is broken.",
+    "az": "baş barmağını gözünə soxdu, indi baş barmağı sınıqdır.",
+    "ru": "ткнул большим пальцем в глаз — теперь сломан палец."
+   }
+  },
+  {
+   "id": "looma",
+   "front": "Lööma",
+   "back": {
+    "en": "To hit, to strike",
+    "az": "Vurmaq",
+    "ru": "Бить, ударить"
+   },
+   "forms": [
+    "lüüa",
+    "löön"
+   ],
+   "sentence": {
+    "et": "tugevasti lõi ja pooleks murdis vaagnaluu.",
+    "en": "he went at it hard and broke his pelvis in two.",
+    "az": "elə bərk girişdi ki, çanaq sümüyünü ikiyə böldü.",
+    "ru": "налегал так сильно, что сломал таз пополам."
+   }
+  },
+  {
+   "id": "pooleks",
+   "front": "Pooleks",
+   "back": {
+    "en": "In two, in half",
+    "az": "İkiyə, yarıya",
+    "ru": "Пополам"
+   },
+   "sentence": {
+    "et": "kahju, et ta vaatas — pooleks murdus kaelaluu.",
+    "en": "a pity he looked: his neck snapped in two.",
+    "az": "heyif ki baxdı — boyun sümüyü ikiyə sındı.",
+    "ru": "жаль, что смотрел, — шея переломилась пополам."
+   }
+  },
+  {
+   "id": "onnetult",
+   "front": "Õnnetult",
+   "back": {
+    "en": "Unluckily, badly",
+    "az": "Uğursuzca, bəxtsizcəsinə",
+    "ru": "Неудачно, несчастливо"
+   },
+   "sentence": {
+    "et": "õnnetult tal läks, ta murdis oma ninaluu.",
+    "en": "it went badly for him, he broke his nose.",
+    "az": "bəxti gətirmədi, burun sümüyünü sındırdı.",
+    "ru": "не повезло ему — сломал себе нос."
+   }
+  },
+  {
+   "id": "tugevasti",
+   "front": "Tugevasti",
+   "back": {
+    "en": "Hard, strongly",
+    "az": "Bərk, möhkəm",
+    "ru": "Сильно, крепко"
+   },
+   "sentence": {
+    "et": "tugevasti lõi ja pooleks murdis vaagnaluu.",
+    "en": "he went at it hard and broke his pelvis in two.",
+    "az": "elə bərk girişdi ki, çanaq sümüyünü ikiyə böldü.",
+    "ru": "налегал так сильно, что сломал таз пополам."
+   }
+  },
+  {
+   "id": "maha",
+   "front": "Maha",
+   "back": {
+    "en": "Down, to the ground",
+    "az": "Yerə, aşağı",
+    "ru": "Вниз, на землю"
+   },
+   "sentence": {
+    "et": "pea käis ringi, kukkus maha, katki sääreluu.",
+    "en": "his head spun, he fell down, his shinbone broken.",
+    "az": "başı gicəlləndi, yerə yıxıldı, baldır sümüyü sındı.",
+    "ru": "голова закружилась, упал — сломана голень."
+   }
+  },
+  {
+   "id": "ratastool",
+   "front": "Ratastool",
+   "back": {
+    "en": "Wheelchair",
+    "az": "Əlil arabası",
+    "ru": "Инвалидная коляска"
+   },
+   "forms": [
+    "ratastooli",
+    "ratastooli"
+   ],
+   "sentence": {
+    "et": "ratastoolis tuli koju, murdis jalaluu.",
+    "en": "came home in a wheelchair, he broke his leg bone.",
+    "az": "evə əlil arabasında qayıtdı, ayaq sümüyünü sındırdı.",
+    "ru": "домой вернулся в инвалидной коляске — сломал ногу."
+   }
+  },
+  {
+   "id": "tonn",
+   "front": "Tonn",
+   "back": {
+    "en": "Tonne",
+    "az": "Ton",
+    "ru": "Тонна"
+   },
+   "forms": [
+    "tonni",
+    "tonni"
+   ],
+   "sentence": {
+    "et": "kantis kolme tonni, murdis ära jalaluu.",
+    "en": "hauled three tonnes and broke his leg bone.",
+    "az": "üç ton daşıdı, ayaq sümüyünü sındırdı.",
+    "ru": "тащил три тонны — сломал себе ногу."
+   }
+  },
+  {
+   "id": "joumees",
+   "front": "Jõumees",
+   "back": {
+    "en": "Strongman",
+    "az": "Pəhləvan, güclü kişi",
+    "ru": "Силач"
+   },
+   "forms": [
+    "jõumehe",
+    "jõumeest"
+   ],
+   "sentence": {
+    "et": "Pole see jõumehe elu üldse kerge.",
+    "en": "A strongman's life is no easy one at all.",
+    "az": "Pəhləvanın həyatı heç də asan deyil.",
+    "ru": "Нелегка она, жизнь силача."
+   }
+  },
+  {
+   "id": "patt",
+   "front": "Pätt",
+   "back": {
+    "en": "Thug, crook — slang",
+    "az": "Xuliqan, əclaf — jarqon",
+    "ru": "Гопник, жулик — сленг"
+   },
+   "forms": [
+    "päti",
+    "pätti"
+   ],
+   "sentence": {
+    "et": "Meiecundi mees üks Korsakov see nägi pätti,",
+    "en": "One of our lads, a Korsakov, he saw a thug,",
+    "az": "Bizim oğlanlardan biri, Korsakov, o, bir xuliqan gördü,",
+    "ru": "Наш пацан один, Корсаков, он увидел гопника,"
+   }
+  },
+  {
+   "id": "ment",
+   "front": "Ment",
+   "back": {
+    "en": "Cop — slang",
+    "az": "Polis — jarqon",
+    "ru": "Мент"
+   },
+   "forms": [
+    "mendi",
+    "menti"
+   ],
+   "sentence": {
+    "et": "tahtis menti helistada, murdis lõualuu.",
+    "en": "he wanted to ring the cops and broke his jaw.",
+    "az": "polisə zəng etmək istədi, çənə sümüyünü sındırdı.",
+    "ru": "хотел позвонить ментам — сломал челюсть."
+   }
+  }
+ ]
+}

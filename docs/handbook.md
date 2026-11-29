@@ -12043,8 +12043,8 @@ else is switched on or off.
 ## Flashcards
 
 A site about eating in Tallinn is read mostly by people who cannot read the
-menu. **flashcard.tallinntastebuds.ee** is the other half of that: fifty-five
-decks of Estonian, two thousand five hundred and fifty cards, the
+menu. **flashcard.tallinntastebuds.ee** is the other half of that: fifty-six
+decks of Estonian, two thousand five hundred and sixty-two cards, the
 Estonian on the front and what it means on the back — in English, Azerbaijani
 or Russian, whichever the page is being read in — and one card at a time with
 two words under it — *Knew it*, and *Show me again*. Over the card, how the
@@ -12228,7 +12228,7 @@ the one people are given; this only settles which of them a crawler keeps.
 
 ### Where the words are, and it is mostly not the database
 
-`data/decks.json` is the Estonian the site ships: fifty-five decks, two
+`data/decks.json` is the Estonian the site ships: fifty-six decks, two
 thousand five hundred cards, deployed as a file and read as the files
 `tools/decks.mjs` writes from it, below. It
 is **content** — somebody edits the repository, the deploy carries it, every
@@ -13931,7 +13931,7 @@ already remembered the word is done before they reach it.
 `sentence` is an optional `{ et, en, az, ru }` on a card — the Estonian, and
 what it means in each of the three the decks are written in — and the validator
 wants the Estonian and the English or neither, since half of one drawn on a card
-would be a stray clause with no translation. **1,032 of the 2,550 cards** carry
+would be a stray clause with no translation. **1,044 of the 2,562 cards** carry
 one: every card in the twenty-three newer decks, in **Verbs of two words** and in **Family and relatives**
 bar the ones that are a whole sentence already, every card but the question in
 the comparatives' deck, every card in the songs' decks —
@@ -14344,7 +14344,7 @@ pull request.
 A card teaches a word and a lesson says why it changes shape, and neither is
 how anybody actually comes to like a language. A song is. So the shelf carries
 a third heading, **Songs**, straight after **Grammar**, and under it a tile for
-each song and a tile for the deck of its words. There are six:
+each song and a tile for the deck of its words. There are seven:
 
 | Song | Words | Music | Its deck |
 |---|---|---|---|
@@ -14354,6 +14354,7 @@ each song and a tile for the deck of its words. There are six:
 | *Täna ma ei skoori* | Genialistid sing it; who wrote it is not yet known | not yet known | nineteen of its seventy-one |
 | *Mu isamaa, mu õnn ja rõõm* | Johann Voldemar Jannsen, 1869 | Fredrik Pacius, 1848 | eleven of its fifty-three |
 | *Mu isamaa on minu arm* | Lydia Koidula, 1867 | Gustav Ernesaks, 1944 | seven of its fifty-four |
+| *Meiecundimees üks Korsakov läks eile Lätti* | Winny Puhh sing it; who wrote it is not yet known | not yet known | twelve of its ninety-four |
 
 The first was asked for with the lyrics pasted in and a list of every word in it
 with what it means. The second is Velly Joonas's *Stopp, seisku aeg!* — a camel
@@ -14484,6 +14485,27 @@ English followed *õitsevad*, *flowers bloom*. The page goes by the Estonian it
 was given, and nobody has yet listened to the video to hear which one the
 festival sings: that line is the one most worth a native's look.
 
+*Meiecundimees üks Korsakov läks eile Lätti* has ninety-four words and a deck
+of twelve, from *murduma* to *ment*. It is Winny Puhh's song from Eesti Laul
+2013, which came third, and the video is that night's, as ERR put it up: the
+owner asked for it from Eesti Laul, with the words pasted in. It is a strongman
+breaking a bone a couplet, so it teaches the body — *jalaluu*, *ninaluu*,
+*reieluu*, *vaagnaluu*, each a part of the body in the genitive and *luu*,
+which the boxes say once per bone and the deck leaves to the body deck — and
+the difference between *murdma*, breaking something, and *murduma*, something
+breaking. It is the second song on the shelf in slang, after *Täna ma ei
+skoori*: *meiecundi* is *meie kundi*, of our lot, run together with a *c* for
+show; *vastu tatti* is a punch in the face; *kantima* is hauling; *pätt* and
+*ment*, the Russian *мент*, are on cards marked as slang. *Pidand* and
+*murdund* are clipped for the tune and written as sung. The refrain opens
+every couplet and is printed every time, since it is half of each line; the
+couplets are grouped four lines to a verse, and the last line stands alone.
+Punctuation and capitals are added for reading along. Two readings want a
+native's look: *pani kipsi* is translated as putting up plasterboard, the easy
+job that breaks a wrist, though *kips* is the cast on a card and the song may
+mean both; and *lõi pihku* is read as the slang it sounds like, which is the
+joke the verse breaks a pelvis on.
+
 **Where it lives, and what shape it is.** `songs` in `data/decks.json`, beside
 the lessons: an `id` in the decks' namespace, a `name` and a `why`, `video` — the
 eleven characters of a YouTube id — an optional `credit`, `deck`, the id of the deck of its words,
@@ -14512,7 +14534,7 @@ decks and the lessons.
 
 **What it does not do.** The lines do not light up in time with the singing:
 that wants YouTube's player API and a timestamp on every line, and is worth
-building once it is clear people use the page. There are six songs. The words
+building once it is clear people use the page. There are seven songs. The words
 are in the three languages the cards are, and the site's other seven get
 English. The video cannot be told apart from a missing one on this side — a
 frame from another origin says nothing about itself — so a video YouTube has
@@ -19821,9 +19843,9 @@ assets/flashcard.js        its five states, and the third sign-in form on the
                            site — the header says what would end that
 assets/flashcard.css       the card that turns over, and nothing else the
                            other pages already have
-data/decks.json            fifty-five decks of Estonian, 2,550 cards under four
+data/decks.json            fifty-six decks of Estonian, 2,562 cards under four
                            headings, the songs' and the cases', eleven lessons of
-                           grammar, six songs, thirty-eight conversations and the
+                           grammar, seven songs, thirty-eight conversations and the
                            glossary their words share; content
                            rather than interface, and written in three
                            languages rather than the site's eleven
