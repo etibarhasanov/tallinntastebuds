@@ -308,8 +308,7 @@ CREATE TABLE IF NOT EXISTS list_counts (
 -- half.
 --
 -- profile_counts again, for the whole site rather than one page: the day in
--- the key, one row per fact per day, and a number. Thirty kinds, five
--- of them no longer written:
+-- the key, one row per fact per day, and a number. Twenty-five kinds:
 --
 --   kind 'visitor'  id 'new' or 'back' — a browser's first page of the day,
 --                   and whether it had been here on an earlier one
@@ -319,26 +318,10 @@ CREATE TABLE IF NOT EXISTS list_counts (
 --   kind 'view'     id is which page, out of PAGES in _visitors.js
 --   kind 'time'     id is which page; n is seconds it was on screen
 --   kind 'press'    id is the name of a press TTBTrack reported
---   kind 'cohort'   no longer written: '<who>:<fact>' — pages, seconds,
---                   presses, places opened, sign-ins and accounts made, split
---                   by new and returning visitors, until 2026-11-19
---   kind 'layout'   no longer written: '<rail>:<who>' for the visitors on
---                   each of the map's two rails, and '<rail>:<who>:<fact>'
---                   for the same facts as 'cohort', split by rail as well,
---                   until the short rail became everybody's on 2026-11-05
 --   kind 'rail'     id is one of RAIL_PILLS in functions/api/stats.js, a
 --                   door on the map's rail pressed — the same press
 --                   press_counts holds with no day. THE RAIL, BY THE DAY in
 --                   _visitors.js
---   kind 'style'    no longer written: 'cohort' again by the colour a
---                   newcomer was dealt, until the colour test ended on
---                   2026-11-19 — THE TESTS THAT ENDED in _visitors.js
---   kind 'phone'    no longer written: a newcomer on a phone by the rail and
---                   colour, '<rail>:<colour>:visitors' and ':secs', until
---                   2026-11-19
---   kind 'stay'     no longer written: a newcomer's time on the map, the
---                   flashcards and the rest by colour, 2026-11-06 to
---                   2026-11-19
 --   kind 'lang'     id is '<who>:<code>' for the language a visitor arrived
 --                   in; until 2026-11-19 also '<who>:secs:<code>' for seconds
 --                   read in it and '<from>><to>' for a switch pressed
@@ -377,6 +360,14 @@ CREATE TABLE IF NOT EXISTS list_counts (
 --                   only once it has done something a person does. THE
 --                   FLAG COUNTER, AND THE DESKTOPS IN AMERICA in
 --                   _visitors.js; GET /api/counter reads it
+--
+-- Five more were written for tests that are over — 'layout' for the map's
+-- two rails, until 2026-11-05, and 'cohort', 'style', 'phone' and 'stay' for
+-- new against returning fact by fact and the four colours a newcomer was
+-- dealt, until 2026-11-19. Nothing read their rows, 4,438 of them with the
+-- phones' copies, and the owner deleted them from production on 2026-11-29;
+-- **The short rail** and **The four styles, dealt** in docs/handbook.md hold
+-- what the tests found.
 --
 -- And every kind but 'device', 'shown' and the ones a route counts ('ask',
 -- 'use', a 'signup' of the Google round trip) a second time where the report

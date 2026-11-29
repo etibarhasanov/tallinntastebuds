@@ -55,7 +55,7 @@ must keep, and where this area has gone wrong.
   - **The lists' two looks** — the directory's own A/B test, apart from
     the rails, and what `look` counts about it.
   - **The four styles, dealt** — the colour test that ended on 2026-11-19,
-    what it found, and the rows it left.
+    what it found, and which of its rows are left.
   - **By device** (a `###` under **Visitors**) — every fact a phone reports
     filed a second time under `phone.`, everything else read as all less
     phones, and the chips that read it on all
@@ -236,7 +236,7 @@ Each of these exists twice, and `grep -n` finds both:
 | `SIGNUP` in `functions/api/_visitors.js` | the `account_*` names the sheet and forms report; the error words `account.js` answers | the funnel |
 | `LOOK_IDS` in `functions/api/stats.js` | `pickLook()` and `lookTold()` in `assets/lists.js`; `LOOKS` in `assets/visitors.js` | the directory's two looks, their opens and their keeps |
 | every press name | the table under **Analytics** in `docs/handbook.md`; `when` in `data/flows.json` | the list |
-| the kinds list | the comment above `visitor_counts` in `db/schema.sql` — thirty today, five of them no longer written (`layout`, `cohort`, `style`, `phone`, `stay`), `shown` the newest | what the table holds |
+| the kinds list | the comment above `visitor_counts` in `db/schema.sql` — twenty-five today, `shown` the newest; five more (`layout`, `cohort`, `style`, `phone`, `stay`) were the ended tests', their rows deleted on 2026-11-29 | what the table holds |
 | `admin/*.html` | `PAGES` in `tools/stamp.mjs` | the five stamped pages |
 | `SHAPE` in `functions/api/counter.js` | `COUNTER_SHAPE` in `assets/app.js`, which puts it on the address the flag counter is asked at | the counter's answer, so no cache hands the card an older one |
 | `DEVICES` and `FILED` in `functions/api/_visitors.js` | `device()` in `assets/track.js`; `body.device === 'phone'` in `functions/api/stats.js` and `_flows.js`; `DEVICE_IDS` and `DEVICES` in `assets/visitors.js`, `found.js`, `stats.js` and `flows.js` | the three devices a report names, the one filed a second time as `phone.<kind>`, and the two views the chips ask for, `phone` and `other` |
@@ -372,7 +372,8 @@ free; the questions, in the order the pages answer them:
   and nowhere else.
 - **What does the rail get pressed for?** `rail` in `press_counts`, and by
   the day in `visitor_counts` since 2026-11-05, so a change to the rail is
-  read before and after. The two rails' test is over and its `layout` rows
+  read before and after. The two rails' test is over; its `layout` rows in
+  `visitor_counts` were deleted on 2026-11-29 and the four in `press_counts`
   are kept, read by nothing — **The short rail**.
 - **What did they come for?** `found` and `search` on `/admin/found` —
   the words people type into the site's own fields are the nearest thing

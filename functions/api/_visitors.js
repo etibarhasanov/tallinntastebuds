@@ -190,8 +190,9 @@
  * returning fact by fact. At a hundred visitors a day the card said little
  * the figures did not, and it was two to six writes on every report, so it
  * went with the tests below when D1's hundred thousand writes a day came
- * into sight. Its rows stay in the table and nothing reads them — the flag
- * counter's seconds did for six days after, THE SECONDS above readCounter().
+ * into sight. The flag counter's seconds went on reading its rows for six
+ * days after, THE SECONDS above readCounter(); nothing has since, and the
+ * owner deleted them on 2026-11-29 with the tests' below.
  *
  * THE LANGUAGE IT WAS READ IN
  *
@@ -221,8 +222,8 @@
  * were counted a third time per rail and per kind of visitor, under the
  * `layout` kind as `<rail>:<who>:<fact>`, with the visitors on each rail as
  * `<rail>:new` and `<rail>:back`. **The short rail** in docs/handbook.md says what
- * that test found and why it ended. Its rows stay in the table and nothing
- * reads them any more.
+ * that test found and why it ended. Nothing read its rows after that, and
+ * the owner deleted them on 2026-11-29.
  *
  * THE TESTS THAT ENDED
  *
@@ -233,7 +234,9 @@
  * the map, the flashcards and the rest, by colour. The test found no colour
  * reliably ahead, the owner ended it on 2026-11-19, newcomers open in Red,
  * and the three kinds were, between them, a third of the writes a report
- * made. Their rows stay in the table and nothing reads them.
+ * made. Nothing read their rows after that, and on 2026-11-29 the owner
+ * deleted them from production with `layout`'s and `cohort`'s: 4,438 rows,
+ * the phones' copies among them.
  *
  * BY DEVICE
  *
