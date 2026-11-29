@@ -77,9 +77,11 @@ does not have to:
   sign-in. On 2026-11-18 one counter that re-read its whole table every five
   minutes did that before noon. **Every read has a price, set before it is
   written** below is the rule, and `node tools/sqlcheck.mjs` the backstop.
-  `/admin/stats` opens on the day's reads so far, by table, out of
-  `read_meter` (`functions/api/_meter.js`), and past seven in ten of the five
-  million the flag counter stops reading first.
+  The day's count is on Cloudflare's dashboard and nowhere on the site — D1,
+  the database, Metrics, and its list of statements by rows read — which the
+  owner can open and a session cannot. The site's own meter came out on
+  2026-11-29, having counted a small part of what was billed: **No count of
+  the day's reads** in `docs/handbook.md`.
 - **The chat costs nothing and is easy to exhaust.** `/api/v1/ask` runs on
   Workers AI's free daily allowance, and `pages dev` spends from the same
   pot as the live site, since that one binding runs remotely even there.
@@ -337,7 +339,7 @@ however small it is:
    guessing: the Cloudflare MCP tool `d1_database_query` answers every read
    with `rows_read`, and a read of 2,000 rows or fewer runs against
    production without a prompt.
-5. **Read the plan, and believe the meter over it.** `node tools/sqlcheck.mjs`
+5. **Read the plan, and believe `rows_read` over it.** `node tools/sqlcheck.mjs`
    asks SQLite how every statement under `functions/` would run and fails the
    build on a walk that is not listed in its `KNOWN` with what bounds it. It
    cannot see how often a statement runs, nor a search that uses the front

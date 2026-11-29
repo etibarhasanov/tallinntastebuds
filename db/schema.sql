@@ -445,24 +445,6 @@ CREATE TABLE IF NOT EXISTS counter_total (
   countries   TEXT    NOT NULL DEFAULT '{}'
 );
 
--- ------------------------------------------------------------ read_meter
--- How many rows the site's Functions read from this database, a row a UTC day
--- and table — functions/api/_meter.js, which counts every statement's
--- meta.rows_read in the isolate and adds it here every quarter of an hour.
--- Read by the brake on the flag counter and by /admin/stats. A floor, not
--- the bill: reads from a terminal, from the Cloudflare MCP tool and from an
--- isolate thrown away unflushed are not in it.
---
--- The questions it is asked, and the key that answers each:
---   today so far, by table                   day = ?
---   the last fortnight, a total a day        day >= ?
-CREATE TABLE IF NOT EXISTS read_meter (
-  day   TEXT    NOT NULL,
-  what  TEXT    NOT NULL,
-  rows  INTEGER NOT NULL,
-  PRIMARY KEY (day, what)
-) WITHOUT ROWID;
-
 -- ------------------------------------------------------------ visitor_live
 -- Pages opened in each of the last sixty minutes, for the Right now card on
 -- /admin/visitors. THE LAST HALF HOUR in functions/api/_visitors.js is the

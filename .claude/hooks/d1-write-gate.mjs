@@ -371,9 +371,8 @@ const SIZES = {
   /* WITHOUT ROWID too, counted by hand on 2026-11-18 at 22:51 UTC. flow_counts
      is keyed (flow, day, who, id), so a question by day walks all of it — on
      2026-11-18 one asked it once per day of visitor_counts, 54,000 rows a
-     run, fourteen times, before this line existed to price it. read_meter is
-     a row a day and table. */
-  flow_counts: 14238, read_meter: 21,
+     run, fourteen times, before this line existed to price it. */
+  flow_counts: 14238,
   /* WITHOUT ROWID, and not in production until db/schema.sql is run again:
      a row a person and deck, which were 148 pairs on 2026-11-19. */
   flashcard_progress: 148,
@@ -526,8 +525,8 @@ async function price(parts, root, keys) {
  * back past READ_MAX: the estimate was wrong about it, so the estimate is
  * not trusted again until the day turns.
  *
- * It counts this tool's reads and nothing else. The site's own are in
- * read_meter, the terminal's are nowhere, and the bill is Cloudflare's
+ * It counts this tool's reads and nothing else. The site's own and the
+ * terminal's are counted nowhere but on the bill, which is Cloudflare's
  * dashboard: D1, the database, Metrics, Row Metrics.
  */
 const today = () => new Date().toISOString().slice(0, 10);
