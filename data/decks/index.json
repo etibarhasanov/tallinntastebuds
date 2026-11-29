@@ -4415,6 +4415,26 @@
    }
   },
   {
+   "id": "creative-work-is-work",
+   "added": "2026-11-29",
+   "title": "Loometöö on töö",
+   "name": {
+    "en": "Creative work is work",
+    "az": "Yaradıcı əmək də əməkdir",
+    "ru": "Творческий труд — это труд"
+   },
+   "why": {
+    "en": "A speech at today's culture congress: freelance creators ask for a status of their own, with health insurance, unemployment cover and a pension like any other worker.",
+    "az": "Bugünkü mədəniyyət konqresindən bir çıxış: sərbəst yaradıcı insanlar hər bir işçi kimi tibbi sığortası, işsizlik sığortası və pensiyası olan ayrıca status istəyirlər.",
+    "ru": "Выступление на сегодняшнем культурном конгрессе: свободные творческие работники просят отдельный статус — с медицинской страховкой, страхованием от безработицы и пенсией, как у любого работника."
+   },
+   "source": {
+    "name": "Kultuuritahe",
+    "date": "2026-11-29",
+    "url": "https://kultuur.err.ee/1610210356/galerii-kultuuritahte-kongress-toob-kokku-koigi-valdkondade-loomeinimesed"
+   }
+  },
+  {
    "id": "border-southeast",
    "added": "2026-11-29",
    "title": "Sulgemise eel on liikluskoormus kagupiiril veidi tõusnud",
