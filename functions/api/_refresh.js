@@ -851,8 +851,8 @@ const CALLED = new Set(['changed', 'same', 'closed', 'gone', 'failed', 'error'])
  * between 12:00 and 12:45 UTC, each a scan to count the closed rows asked
  * about today (1,190 rows read to answer 2, measured on production that
  * day), another scan to choose, and the busy lookups beside it;
- * google_venues was 14,141 rows read by 16:05, the dearest table on the
- * meter by ten times.
+ * google_venues was at least 14,141 rows read by 16:05, the day's dearest
+ * table by ten times.
  *
  * Nothing about which rows are due changes in an afternoon but the rows the
  * afternoon asks about. So the first knock of a UTC day walks the table

@@ -1002,7 +1002,7 @@ export async function eatOnly(env) {
  * minutes for the roll and the chat's thousand rows, one minute for the
  * chat's linked rows — though the table changes a few times a week. Every
  * isolate awake all day read it about 750,000 times a row; on 2026-11-18 it
- * was the dearest table on the meter. So there is one copy here, every
+ * was the day's dearest table. So there is one copy here, every
  * column of every row, and each reader takes its slice out of memory.
  *
  * HOW IT LEARNS WHAT CHANGED
@@ -1039,7 +1039,7 @@ export async function eatOnly(env) {
  * An isolate is not the site's to keep. Cloudflare wakes several in each
  * colo that has visitors and throws them away when it likes, and each new
  * one began with no copy and read all 1,177 rows. On 2026-11-21 the table
- * was the dearest on the meter, 12,504 rows by the afternoon, for a table
+ * was the day's dearest, at least 12,504 rows by the afternoon, for a table
  * that had changed in thirty — the day's fill in ./_refresh.js among them,
  * which reads it on its own. So the copy is also kept in the colo, in the
  * Cache API, filed under `venues_all_at` — the way a list's copies are
