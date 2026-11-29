@@ -1445,7 +1445,21 @@
   "wayNone": "Mitään ei löytynyt — kokeile kadun nimeä.",
   "wayHintTouch": "Tai paina pitkään mitä tahansa kohtaa kartalla.",
   "wayHintMouse": "Tai napsauta karttaa hiiren oikealla.",
-  "waySame": "Alku ja loppu ovat samassa paikassa."
+  "waySame": "Alku ja loppu ovat samassa paikassa.",
+  "routeLeaveNow": "Lähde nyt",
+  "routeLeaveAt": "Lähtö {time} · {day}",
+  "routeArriveBy": "Perillä {time} · {day}",
+  "routeWhen": "Milloin",
+  "routeWhenNow": "Nyt",
+  "routeWhenLeave": "Lähtö",
+  "routeWhenArrive": "Perillä",
+  "routeWhenShow": "Näytä lähdöt",
+  "routeWhenTime": "Kellonaika",
+  "routeWhenDay": "Muu päivä",
+  "routeToday": "Tänään",
+  "routeTomorrow": "Huomenna",
+  "routeNoBusAt": "Siihen aikaan ei kulje bussia eikä raitiovaunua. Kokeile toista aikaa tai kävele.",
+  "routeNoBusBy": "Mikään bussi tai raitiovaunu ei ehdi perille siihen mennessä. Kokeile toista aikaa tai kävele."
  },
  "blurbs": {
   "180-degrees": "Baltian ainoa kahden Michelin-tähden ravintola. Todella hieno kokeileva paikka Noblessnerin rannassa, jossa maistelumenu on rakennettu yllättämään ruokalajista toiseen.",

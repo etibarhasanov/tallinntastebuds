@@ -3444,6 +3444,25 @@ of D1 of its own, and costs Photon at most one call a pause and one a pin.
 What it deliberately does not do: stops between the two ends, a way saved for
 later, or a pin pressed on the map to fill a field while the panel is up.
 
+**And when.** The bus and, by bike, the train are timetables, so on those two
+tabs the bar carries *Leave now* under the tabs, whichever way it was opened —
+this panel or a place's arrow. Pressed, it offers **Now**, **Leave at** or
+**Arrive by**, a day — Today, Tomorrow, the day after by name, or any other
+day of the next fortnight from the browser's own calendar — and a time, on
+Tallinn's clock because the timetables are. *Show departures* asks again with
+`at=YYYY-MM-DDTHH:MM`, and `arrive=1` for Arrive by, which `/api/v1/route`
+hands to peatus.ee as the day, the time and `arriveBy`; for the train it picks
+the departure against that moment, and to be there by then, the last train
+that still makes it. The button then says *Leave at 18:30 · Tomorrow* in the
+bus's amber. A time to leave that has already gone is now; nothing at that
+time says so and suggests another time, or walking. Walk, Bike's own ways and
+Car take as long at any hour here — there is no traffic in the router — so
+the owner said on 2026-11-29 that their tabs do not ask. The choice holds
+across the tabs, goes with the bar, and a way planned for later does not
+follow the dot. An answer for a time is kept ten minutes at the edge rather
+than one. `paintWhen()` and `takeWhen()` in `assets/app.js`, LEAVING LATER in
+`functions/api/route.js`.
+
 ## Recorded rides
 
 A bike ride somebody has really cycled is better evidence that a way can be
@@ -22332,6 +22351,8 @@ The map, `assets/app.js`:
 | `way_close` | — the panel shut by its cross |
 | `way_menu` | `by` (`hold`, `click`) — the menu over a spot on the map, opened by a long press or a right click |
 | `way_menu_pick` | `end` (`from`, `to`) — *Directions from here* or *to here* on that menu |
+| `route_when_open` | `mode` — *Leave now*, or the time chosen, pressed on the route's bar to choose when — **Directions, from A to B** |
+| `route_when` | `kind` (`now`, `leave`, `arrive`), `mode` — *Show departures* pressed with that choice |
 | `language_open` | — |
 | `language_select` | `language` |
 | `style_select` | `style` |

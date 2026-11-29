@@ -1445,7 +1445,21 @@
   "wayNone": "No se encontró nada — prueba con el nombre de una calle.",
   "wayHintTouch": "O mantén pulsado cualquier punto del mapa.",
   "wayHintMouse": "O haz clic derecho en cualquier punto del mapa.",
-  "waySame": "La salida y la llegada son el mismo lugar."
+  "waySame": "La salida y la llegada son el mismo lugar.",
+  "routeLeaveNow": "Salir ahora",
+  "routeLeaveAt": "Salir a las {time} · {day}",
+  "routeArriveBy": "Llegar a las {time} · {day}",
+  "routeWhen": "Cuándo",
+  "routeWhenNow": "Ahora",
+  "routeWhenLeave": "Salir a",
+  "routeWhenArrive": "Llegar a",
+  "routeWhenShow": "Ver salidas",
+  "routeWhenTime": "Hora",
+  "routeWhenDay": "Otro día",
+  "routeToday": "Hoy",
+  "routeTomorrow": "Mañana",
+  "routeNoBusAt": "No hay autobús ni tranvía a esa hora. Prueba otra hora o ve a pie.",
+  "routeNoBusBy": "Ningún autobús ni tranvía llega para entonces. Prueba otra hora o ve a pie."
  },
  "blurbs": {
   "180-degrees": "El único restaurante con dos estrellas Michelin del Báltico. Un sitio experimental y muy bonito en el paseo marítimo de Noblessner, donde el menú degustación está montado para sorprenderte plato tras plato.",

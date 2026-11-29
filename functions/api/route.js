@@ -3,11 +3,19 @@
  * or by car.
  *
  * GET /api/v1/route?from=59.4370,24.7536&to=59.4389,24.7291[&mode=foot|bike|car|bus][&heading=250][&avoid=mainroads,cobbles]
+ *                    [&at=2026-11-29T18:30[&arrive=1]]
  *
  *   mode is foot when it is left out. heading is the way the asker is
  *   already moving, in degrees from north — SETTING OFF THE WAY THEY ARE
  *   GOING below. avoid, by bike, is the rider's own rules — A RIDER'S OWN
  *   RULES below — and the owner's when it is left out.
+ *
+ *   at is when, on Tallinn's clock, and arrive=1 makes it the time to be
+ *   there by rather than the time to set off — for the bus, and by bike for
+ *   the train, which are the two answers a timetable decides. A walk, a
+ *   ride and a drive take as long at midnight as at noon here, so they read
+ *   neither. Left out, or already past, it is now; more than WHEN_AHEAD
+ *   days ahead is `400 bad-time`. LEAVING LATER below.
  *
  *   Every answer, refusals included, says `"version": 1` and carries an
  *   `API-Version: 1` header — A VERSION ON EVERY ANSWER below.
@@ -340,6 +348,46 @@ const CLOCK = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Tallinn', hour: '2-digit', minute: '2-digit', hour12: false
 });
 
+/* LEAVING LATER. The bar on the map lets somebody ask for the bus at 18:30,
+   or to be there by nine tomorrow — routeWhen in assets/app.js. peatus.ee
+   takes the day, the time and arriveBy as they are, so `at` is passed on as
+   the clock in Tallinn says it and turned into a moment only for the
+   trains, which are chosen here against it. An answer for a time is
+   cached for WHEN_CACHE rather than a minute: a timetable for 18:30 does
+   not change while somebody reads it, and the address carries the time. */
+const WHEN_AHEAD = 14;
+const WHEN_CACHE = 600;
+const TALLINN_WALL = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Europe/Tallinn', hourCycle: 'h23',
+  year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'
+});
+
+function when(q) {
+  const raw = q.get('at');
+  if (!raw) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(raw);
+  if (!m) return { bad: true };
+  const [y, mo, d, h, mi] = m.slice(1).map(Number);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59) return { bad: true };
+  /* The moment that is this clock in Tallinn: the same numbers read as UTC,
+     less Tallinn's offset at about that time — two hours or three. */
+  const asUtc = Date.UTC(y, mo - 1, d, h, mi);
+  const wall = {};
+  for (const part of TALLINN_WALL.formatToParts(new Date(asUtc))) wall[part.type] = Number(part.value);
+  const ms = 2 * asUtc - Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute);
+  const now = Date.now();
+  if (ms > now + WHEN_AHEAD * 86400000) return { bad: true };
+  const arrive = q.get('arrive') === '1';
+  /* Past is now, but a time to be there by is a time whatever it is. */
+  if (ms < now - 60000 && !arrive) return null;
+  return { ms: ms, date: raw.slice(0, 10), time: raw.slice(11) + ':00', arrive: arrive };
+}
+
+/* The same moment as peatus.ee's plan() reads it, or nothing for now. */
+function planWhen(at) {
+  return at ? ', date: "' + at.date + '", time: "' + at.time + '", arriveBy: ' + (at.arrive ? 'true' : 'false') : '';
+}
+
 function point(raw, places) {
   const [a, b] = String(raw || '').split(',');
   const lat = Number(a);
@@ -390,11 +438,11 @@ function bearings(heading, points) {
   return heading === null ? '' : '&bearings=' + heading + ',' + HEADING_RANGE + ';'.repeat(points - 1);
 }
 
-async function street(context, mode, from, to, heading) {
+async function street(context, mode, from, to, heading, at) {
   /* Asked at once, beside the router, so the train costs no time of its
      own; read only once the bike ways are known, since a train is offered
      only where it beats them. TRAINS below. */
-  const asked = mode === 'bike' ? departures(from, to) : null;
+  const asked = mode === 'bike' ? departures(from, to, at).then((found) => ({ found: found, at: at })) : null;
 
   /* By bike from one city to another, the ends are refined and the middle
      is kept — LONG RIDES below. Anything it cannot do is the ride as
@@ -548,9 +596,11 @@ async function answered(from, to, ways, asked, leg = ride) {
   if (!asked) return json(answer, 200, 3600);
   /* A train leaves at a time and the time goes, so an answer with one in it
      is kept a minute, as a bus journey is; one without, the hour the ways
-     alone would be. */
-  answer.trains = await byTrain(from, to, await asked, Math.min(...ways.map((w) => w.seconds)), leg);
-  return json(answer, 200, answer.trains.length ? CACHE_SECONDS.bus : 3600);
+     alone would be — and one asked for a time, WHEN_CACHE. `asked` carries
+     the time it was asked for beside the departures. */
+  const { found, at } = await asked;
+  answer.trains = await byTrain(from, to, found, Math.min(...ways.map((w) => w.seconds)), leg, at);
+  return json(answer, 200, at ? WHEN_CACHE : answer.trains.length ? CACHE_SECONDS.bus : 3600);
 }
 
 /* ------------------------------------------------------------------ doors
@@ -2293,9 +2343,10 @@ function way(route) {
   };
 }
 
-async function transit(from, to) {
+async function transit(from, to, at) {
   const query = '{ plan(from: {lat: ' + from.lat + ', lon: ' + from.lng + '}, ' +
-    'to: {lat: ' + to.lat + ', lon: ' + to.lng + '}, numItineraries: ' + (TRIPS + 2) + ') { itineraries { startTime duration ' +
+    'to: {lat: ' + to.lat + ', lon: ' + to.lng + '}, numItineraries: ' + (TRIPS + 2) + planWhen(at) +
+    ') { itineraries { startTime duration ' +
     'legs { startTime transitLeg ' +
     'route { shortName color } from { name } legGeometry { points } } } } }';
 
@@ -2346,7 +2397,7 @@ async function transit(from, to) {
     })
   }));
 
-  return json({ trips: trips }, 200, CACHE_SECONDS.bus);
+  return json({ trips: trips }, 200, at ? WHEN_CACHE : CACHE_SECONDS.bus);
 }
 
 /* ----------------------------------------------------------------- trains
@@ -2430,10 +2481,10 @@ const TRAIN_WAIT = 3600;
 /* Each departure the planner offers with one train in it: which train and
    where it is going, the stations, as names and points, when it leaves and
    arrives, and the rail between. */
-async function departures(from, to) {
+async function departures(from, to, at) {
   const place = 'name lat lon';
   const query = '{ plan(from: {lat: ' + from.lat + ', lon: ' + from.lng + '}, ' +
-    'to: {lat: ' + to.lat + ', lon: ' + to.lng + '}, numItineraries: ' + TRAIN_ASK + ', ' +
+    'to: {lat: ' + to.lat + ', lon: ' + to.lng + '}, numItineraries: ' + TRAIN_ASK + planWhen(at) + ', ' +
     'transportModes: [{mode: BICYCLE}, {mode: RAIL}]) { itineraries { legs { ' +
     'mode transitLeg startTime endTime distance route { shortName } trip { tripHeadsign } ' +
     'from { ' + place + ' } to { ' + place + ' } legGeometry { points } } } } }';
@@ -2475,8 +2526,10 @@ async function departures(from, to) {
    for each pair of stations, by `leg` — ride() or niceRide() — and the
    first departure of each pair that can
    be caught within TRAIN_WAIT, kept where it beats `quickest`, the best
-   bike way's seconds — and of those, the quickest TRAINS. */
-async function byTrain(from, to, found, quickest, leg) {
+   bike way's seconds — and of those, the quickest TRAINS. With `at` the
+   wait is counted from then; asked to be there by then, it is the last
+   departure that still gets there, and one that can still be caught. */
+async function byTrain(from, to, found, quickest, leg, at) {
   const pairs = new Map();
   for (const d of found) {
     const key = d.from.name + '>' + d.to.name;
@@ -2484,6 +2537,7 @@ async function byTrain(from, to, found, quickest, leg) {
     pairs.get(key).push(d);
   }
   const now = Date.now();
+  const from0 = at && !at.arrive ? at.ms : now;
   const out = [];
   for (const list of Array.from(pairs.values()).slice(0, TRAIN_PAIRS)) {
     const first = list[0];
@@ -2493,8 +2547,11 @@ async function byTrain(from, to, found, quickest, leg) {
     ]);
     if (!head || !tail) continue;
     const setOff = (d) => d.at - (head.seconds + TRAIN_BOARD) * 1000;
-    const go = list.slice().sort((a, b) => a.at - b.at)
-      .find((d) => setOff(d) >= now && setOff(d) - now <= TRAIN_WAIT * 1000);
+    const go = at && at.arrive
+      ? list.slice().sort((a, b) => b.at - a.at)
+        .find((d) => setOff(d) >= now && d.until + tail.seconds * 1000 <= at.ms)
+      : list.slice().sort((a, b) => a.at - b.at)
+        .find((d) => setOff(d) >= from0 && setOff(d) - from0 <= TRAIN_WAIT * 1000);
     if (!go) continue;
     const seconds = head.seconds + TRAIN_BOARD + Math.round((go.until - go.at) / 1000) + tail.seconds;
     if (seconds >= quickest) continue;
@@ -2553,7 +2610,9 @@ function unversioned(context, q) {
   const to = point(q.get('to'), 5);
   if (!from || !to) return json({ error: 'bad-points' }, 400);
   const mode = q.get('mode') || 'foot';
-  if (mode === 'bus') return transit(from, to);
+  const at = mode === 'bus' || mode === 'bike' ? when(q) : null;
+  if (at && at.bad) return json({ error: 'bad-time' }, 400);
+  if (mode === 'bus') return transit(from, to, at);
   if (!OSRM[mode]) return json({ error: 'bad-mode' }, 400);
   /* Whole degrees from north, rounded and wrapped: 359 is north too. */
   const raw = q.get('heading');
@@ -2566,7 +2625,7 @@ function unversioned(context, q) {
      has gone and for that one account alone. Nothing about the way changes. */
   watchWay(context, mode, from, to);
   if (mode === 'bike') context.prefer = preference(q.get('avoid'));
-  return street(context, mode, from, to, heading);
+  return street(context, mode, from, to, heading, at);
 }
 
 /* The answer with `version` first in it — A VERSION ON EVERY ANSWER. */

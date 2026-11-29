@@ -1445,7 +1445,21 @@
   "wayNone": "Nothing found — try a street name.",
   "wayHintTouch": "Or long-press anywhere on the map.",
   "wayHintMouse": "Or right-click anywhere on the map.",
-  "waySame": "The start and the end are the same place."
+  "waySame": "The start and the end are the same place.",
+  "routeLeaveNow": "Leave now",
+  "routeLeaveAt": "Leave at {time} · {day}",
+  "routeArriveBy": "Arrive by {time} · {day}",
+  "routeWhen": "When",
+  "routeWhenNow": "Now",
+  "routeWhenLeave": "Leave at",
+  "routeWhenArrive": "Arrive by",
+  "routeWhenShow": "Show departures",
+  "routeWhenTime": "Time",
+  "routeWhenDay": "Another day",
+  "routeToday": "Today",
+  "routeTomorrow": "Tomorrow",
+  "routeNoBusAt": "No bus or tram around that time. Try another time, or walk.",
+  "routeNoBusBy": "No bus or tram gets there by then. Try another time, or walk."
  },
  "blurbs": {
   "180-degrees": "The only two Michelin star restaurant in the Baltics. A really nice experimental place on the Noblessner waterfront, where the tasting menu is built to surprise you course after course.",
