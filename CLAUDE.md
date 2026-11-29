@@ -788,6 +788,18 @@ remove one** — and its door is `Rattatee/Core/API.swift`.
   at the most where a door or the ridden way does not add one; an
   installed app read `others` as up to two, mostly none, and meets nothing
   new. **A rider's own rules** in `docs/handbook.md`.
+- Its plan for later, written on 2026-11-29 and in no release yet: the
+  card's From and When ask `GET /api/v1/route` by bike, with no `heading`,
+  from a place the rider chose rather than where the phone is, and with
+  `at=YYYY-MM-DDTHH:MM` on Tallinn's clock and `arrive=1` for Arrive by —
+  the website's own When, read by the train as it is for the map. A day
+  further than `WHEN_AHEAD` is never sent, so `bad-time` is a word it has
+  no sentence for. It reads whether any of `trains` came, and says no
+  train at that time where none did. A plan is asked with no cookie, so
+  the last-seen pin (`functions/api/_seen.js`) is never moved by a way
+  from somewhere the rider is not; and Go asks again from here and now. One
+  request a choice, as a place picked is: up to `SCORE_ROWS` rows, and an
+  answer with `at` kept ten minutes at the edge.
 - Its lists, signed in: `GET /api/v1/me/lists`, reading `lists` with `id`, `title`
   and `n`; and `POST /api/v1/me/lists` with `create` (`title`, answered `id` and
   `title`), `place` (`name`, `address`, `lat`, `lng`, answered `place.id`)
