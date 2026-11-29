@@ -1445,7 +1445,21 @@
   "wayNone": "Heç nə tapılmadı — küçə adını yoxlayın.",
   "wayHintTouch": "Və ya xəritədə istənilən yerə basıb saxlayın.",
   "wayHintMouse": "Və ya xəritədə istənilən yerə sağ klikləyin.",
-  "waySame": "Başlanğıc və son eyni yerdir."
+  "waySame": "Başlanğıc və son eyni yerdir.",
+  "routeLeaveNow": "İndi çıx",
+  "routeLeaveAt": "{time} çıx · {day}",
+  "routeArriveBy": "{time} çat · {day}",
+  "routeWhen": "Nə vaxt",
+  "routeWhenNow": "İndi",
+  "routeWhenLeave": "Çıxış",
+  "routeWhenArrive": "Çatış",
+  "routeWhenShow": "Reysləri göstər",
+  "routeWhenTime": "Saat",
+  "routeWhenDay": "Başqa gün",
+  "routeToday": "Bu gün",
+  "routeTomorrow": "Sabah",
+  "routeNoBusAt": "O vaxt avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin.",
+  "routeNoBusBy": "O vaxta qədər oraya çatan avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin."
  },
  "blurbs": {
   "180-degrees": "Baltikyanı ölkələrdə yeganə iki Michelin ulduzlu restoran. Noblessner sahilində həqiqətən gözəl eksperimental yer. Dequstasiya menyusu elə qurulub ki, hər yeni yeməklə səni təəccübləndirsin.",

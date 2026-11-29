@@ -72,7 +72,7 @@
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin="">
-<link rel="stylesheet" href="assets/styles.lean.css?v=45c62856">
+<link rel="stylesheet" href="assets/styles.lean.css?v=ef2a8ac2">
 </head>
 <body>
 
@@ -636,6 +636,25 @@
     <button type="button" class="route-mode" data-mode="bus" aria-pressed="false" data-i18n="routeModeBus">Bus</button>
     <button type="button" class="route-mode" data-mode="car" aria-pressed="false" data-i18n="routeModeCar">Car</button>
   </div>
+  <!-- When, for the two answers a timetable decides: the bus, and by bike
+       the train. Leave now until it is pressed; then Now, Leave at or
+       Arrive by, a day and a time — paintWhen() and openWhenPick() in
+       assets/app.js. -->
+  <button type="button" class="route-when" id="route-when" aria-expanded="false" aria-controls="route-pick" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+    <span id="route-when-say">Leave now</span>
+    <svg class="route-when-more" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10l5 5 5-5"/></svg>
+  </button>
+  <div class="route-pick" id="route-pick" hidden>
+    <div class="route-seg" id="route-seg" role="group" data-i18n-aria-label="routeWhen" aria-label="When">
+      <button type="button" class="route-seg-opt" data-when="now" aria-pressed="false" data-i18n="routeWhenNow">Now</button>
+      <button type="button" class="route-seg-opt" data-when="leave" aria-pressed="true" data-i18n="routeWhenLeave">Leave at</button>
+      <button type="button" class="route-seg-opt" data-when="arrive" aria-pressed="false" data-i18n="routeWhenArrive">Arrive by</button>
+    </div>
+    <div class="route-days" id="route-days" role="group" data-i18n-aria-label="routeWhenDay" aria-label="Day"></div>
+    <input type="time" class="route-time" id="route-time" data-i18n-aria-label="routeWhenTime" aria-label="Time">
+    <button type="button" class="route-show" id="route-show" data-i18n="routeWhenShow">Show departures</button>
+  </div>
   <p class="route-say" id="route-say" role="status" aria-live="polite"></p>
   <div class="route-trips" id="route-trips" role="group" data-i18n-aria-label="routeTrips" aria-label="Departures" hidden></div>
   <a class="route-out" id="route-out" target="_blank" rel="noopener">Open in Google Maps</a>
@@ -832,6 +851,6 @@
      page's own script and deferred like it, so the global is in place when
      the map mounts it. -->
 <script src="assets/discover.js?v=3688a4c7" defer></script>
-<script src="assets/app.lean.js?v=6fe83c06" defer></script>
+<script src="assets/app.lean.js?v=b028e5a8" defer></script>
 </body>
 </html>

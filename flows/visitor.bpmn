@@ -145,6 +145,7 @@ when: directions
 when: way_go
 when: way_menu_pick
 when: route_mode
+when: route_when
 when: route_trip
 when: route_way
 when: route_train

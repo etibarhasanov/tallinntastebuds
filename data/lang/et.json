@@ -1445,7 +1445,21 @@
   "wayNone": "Midagi ei leitud — proovi tänava nime.",
   "wayHintTouch": "Või hoia sõrme kaardil mis tahes kohas.",
   "wayHintMouse": "Või tee kaardil paremklõps mis tahes kohas.",
-  "waySame": "Algus ja lõpp on samas kohas."
+  "waySame": "Algus ja lõpp on samas kohas.",
+  "routeLeaveNow": "Lahku kohe",
+  "routeLeaveAt": "Lahku {time} · {day}",
+  "routeArriveBy": "Kohal {time} · {day}",
+  "routeWhen": "Millal",
+  "routeWhenNow": "Kohe",
+  "routeWhenLeave": "Lahkun",
+  "routeWhenArrive": "Kohal",
+  "routeWhenShow": "Näita väljumisi",
+  "routeWhenTime": "Kellaaeg",
+  "routeWhenDay": "Muu päev",
+  "routeToday": "Täna",
+  "routeTomorrow": "Homme",
+  "routeNoBusAt": "Sel ajal ei sõida bussi ega trammi. Proovi muud aega või mine jala.",
+  "routeNoBusBy": "Ükski buss ega tramm ei jõua selleks ajaks kohale. Proovi muud aega või mine jala."
  },
  "blurbs": {
   "180-degrees": "Ainus kahe Michelini tärniga restoran Baltikumis. Väga vahva eksperimentaalne koht Noblessneri rannapromenaadil, kus degustatsioonimenüü üllatab sind käigu haaval.",

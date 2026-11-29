@@ -1445,7 +1445,21 @@
   "wayNone": "Nichts gefunden — versuchen Sie einen Straßennamen.",
   "wayHintTouch": "Oder halten Sie eine beliebige Stelle der Karte gedrückt.",
   "wayHintMouse": "Oder klicken Sie mit der rechten Maustaste auf die Karte.",
-  "waySame": "Start und Ziel sind derselbe Ort."
+  "waySame": "Start und Ziel sind derselbe Ort.",
+  "routeLeaveNow": "Jetzt losgehen",
+  "routeLeaveAt": "Los um {time} · {day}",
+  "routeArriveBy": "Ankunft bis {time} · {day}",
+  "routeWhen": "Wann",
+  "routeWhenNow": "Jetzt",
+  "routeWhenLeave": "Los um",
+  "routeWhenArrive": "Ankunft",
+  "routeWhenShow": "Abfahrten zeigen",
+  "routeWhenTime": "Uhrzeit",
+  "routeWhenDay": "Anderer Tag",
+  "routeToday": "Heute",
+  "routeTomorrow": "Morgen",
+  "routeNoBusAt": "Um diese Zeit fährt kein Bus und keine Tram. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
+  "routeNoBusBy": "Kein Bus und keine Tram ist bis dahin dort. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß."
  },
  "blurbs": {
   "180-degrees": "Das einzige Zwei-Sterne-Restaurant im Baltikum. Ein richtig schönes, experimentelles Lokal am Wasser in Noblessner, wo das Degustationsmenü dich Gang für Gang überraschen soll.",

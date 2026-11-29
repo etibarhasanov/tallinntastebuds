@@ -3461,6 +3461,112 @@ body.is-discover #btn-locate { display: none; }
 .route-trips[hidden] { display: none; }
 .route-trip { flex: none; padding: 5px 11px; font-family: var(--mono); font-size: 11.5px; }
 
+.route-when {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 11px;
+  border: 1px solid var(--hairline);
+  border-radius: 100px;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.route-when[hidden] { display: none; }
+.route-when svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.route-when.is-set {
+  border-color: var(--way-bus);
+  background: color-mix(in srgb, var(--way-bus) 14%, var(--paper));
+}
+
+.route-pick {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+.route-pick[hidden] { display: none; }
+.route-bar.is-picking .route-say,
+.route-bar.is-picking .route-trips,
+.route-bar.is-picking .route-out { display: none; }
+.route-seg {
+  display: flex;
+  border: 1px solid var(--hairline);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.route-seg-opt {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.route-seg-opt[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.route-days {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.route-days::-webkit-scrollbar { display: none; }
+.route-day {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.route-day[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.route-day-other { width: 9.5em; padding: 4px 10px; }
+.route-time {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-soft);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+}
+.route-pick.is-now .route-days,
+.route-pick.is-now .route-time { opacity: .4; pointer-events: none; }
+.route-show {
+  justify-self: end;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 100px;
+  background: var(--accent);
+  color: var(--paper);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
 .route-out {
   grid-column: 1 / -1;
   justify-self: start;

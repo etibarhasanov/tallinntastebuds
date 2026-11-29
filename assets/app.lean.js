@@ -82,6 +82,7 @@
   var routeTo = null;     // what the way drawn goes to: that place, or an end picked on the Directions panel
   var routeStart = null;  // where it sets off when that is not the dot: an end picked on the panel
   var routePlanned = false; // whether the panel asked for it, rather than a place's card
+  var routeWhen = null;   // { kind: 'leave' or 'arrive', day: 'YYYY-MM-DD', time: 'HH:MM' } on Tallinn's clock, or null for now
   var routeMode = /^(foot|bike|bus|car)$/.test(storeGet('ttb.routeMode') || '') ? storeGet('ttb.routeMode') : 'foot';
   var routeTrips = null;  // the bus journeys last answered, while Bus is up
   var routeWays = null;   // the ways last answered for a walk, a ride or a drive: the first, then `others`, then by bike `trains`
@@ -1494,8 +1495,9 @@
     }
     routeTo = place;
     routeFor = routePlanned ? null : place.id;
-    if (!again) clearRouteLine();
+    if (!again) { clearRouteLine(); closeWhenPick(); }
     paintRouteModes();
+    paintWhen();
     dom.routeOut.href = mode === 'car'
       ? 'https://waze.com/ul?ll=' + place.lat + ',' + place.lng + '&navigate=yes'
       : googleWay(place) + '&travelmode=' + ROUTE_TRAVEL[mode] +
@@ -1513,14 +1515,18 @@
       if (!from) { dom.routeSay.textContent = t('routeLocate'); return null; }
       routeFrom = L.latLng(from.lat, from.lng);
       routeAsked = Date.now();
-      var ask = '?mode=' + mode + '&from=' + from.lat + ',' + from.lng + '&to=' + place.lat + ',' + place.lng;
+      var ask = '?mode=' + mode + '&from=' + from.lat + ',' + from.lng + '&to=' + place.lat + ',' + place.lng +
+        (routeWhen && ROUTE_TIMED[mode] ? '&at=' + routeWhen.day + 'T' + routeWhen.time + (routeWhen.kind === 'arrive' ? '&arrive=1' : '') : '');
       return fetch('/api/v1/route' + ask)
         .then(function (res) { return res.json(); })
         .then(function (way) {
           if (way && way.error) way = null;
           if (token !== routeToken) return;
           if (mode === 'bus') {
-            if (!way || !way.trips || !way.trips.length) { dom.routeSay.textContent = t('routeNoBus'); return; }
+            if (!way || !way.trips || !way.trips.length) {
+              dom.routeSay.textContent = t(!routeWhen ? 'routeNoBus' : routeWhen.kind === 'arrive' ? 'routeNoBusBy' : 'routeNoBusAt');
+              return;
+            }
             routeTrips = way.trips;
             drawTrip(0);
             return;
@@ -1545,9 +1551,114 @@
   var ROUTE_REST = 20000;
 
   function rerouteIfMoved() {
-    if (!routeTo || routeStart || routeMode === 'bus' || !routeFrom || !hereMarker) return;
+    if (!routeTo || routeStart || routeWhen || routeMode === 'bus' || !routeFrom || !hereMarker) return;
     if (hereMarker.getLatLng().distanceTo(routeFrom) < ROUTE_MOVED || Date.now() - routeAsked < ROUTE_REST) return;
     showRoute(routeTo, true);
+  }
+
+  var ROUTE_TIMED = { bus: true, bike: true };
+  var WHEN_DAYS = 13;
+  var TALLINN_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Tallinn', year: 'numeric', month: '2-digit', day: '2-digit' });
+  var TALLINN_CLOCK = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Tallinn', hour: '2-digit', minute: '2-digit', hour12: false });
+  var whenKind = 'leave';
+  var whenDay = '';
+
+  function tallinnDate(ahead) { return TALLINN_DAY.format(new Date(Date.now() + ahead * 86400000)); }
+
+  function whenDayName(day) {
+    if (day === tallinnDate(0)) return t('routeToday');
+    if (day === tallinnDate(1)) return t('routeTomorrow');
+    var at = day.split('-');
+    return new Intl.DateTimeFormat(state.lang, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(+at[0], +at[1] - 1, +at[2])));
+  }
+
+  function paintWhen() {
+    dom.routeWhen.hidden = !ROUTE_TIMED[routeMode] || !dom.routePick.hidden;
+    dom.routeWhen.classList.toggle('is-set', !!routeWhen);
+    dom.routeWhenSay.textContent = !routeWhen ? t('routeLeaveNow')
+      : t(routeWhen.kind === 'arrive' ? 'routeArriveBy' : 'routeLeaveAt', { time: routeWhen.time, day: whenDayName(routeWhen.day) });
+  }
+
+  function openWhenPick() {
+    TTBTrack.event('route_when_open', { mode: routeMode });
+    whenKind = routeWhen ? routeWhen.kind : 'leave';
+    whenDay = routeWhen ? routeWhen.day : tallinnDate(0);
+    if (routeWhen) dom.routeTime.value = routeWhen.time;
+    else {
+      var now = TALLINN_CLOCK.format(new Date(Date.now() + 5 * 60000)).split(':');
+      var min = Math.floor(+now[1] / 5) * 5;
+      dom.routeTime.value = now[0] + ':' + (min < 10 ? '0' : '') + min;
+    }
+    paintWhenPick();
+    dom.routePick.hidden = false;
+    dom.routeBar.classList.add('is-picking');
+    dom.routeWhen.setAttribute('aria-expanded', 'true');
+    paintWhen();
+    var on = dom.routeSeg.querySelector('[aria-pressed="true"]');
+    if (on) on.focus();
+  }
+
+  function closeWhenPick() {
+    if (dom.routePick.hidden) return;
+    dom.routePick.hidden = true;
+    dom.routeBar.classList.remove('is-picking');
+    dom.routeWhen.setAttribute('aria-expanded', 'false');
+    paintWhen();
+  }
+
+  function paintWhenPick() {
+    var opts = dom.routeSeg.querySelectorAll('.route-seg-opt');
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].setAttribute('aria-pressed', String(opts[i].getAttribute('data-when') === whenKind));
+    }
+    clear(dom.routeDays);
+    var named = false;
+    for (var n = 0; n < 3; n++) {
+      var day = tallinnDate(n);
+      if (day === whenDay) named = true;
+      dom.routeDays.appendChild(whenDayChip(day));
+    }
+    var other = el('input', {
+      type: 'date',
+      className: 'route-day route-day-other',
+      min: tallinnDate(0),
+      max: tallinnDate(WHEN_DAYS),
+      'aria-label': t('routeWhenDay'),
+      'aria-pressed': String(!named)
+    });
+    if (!named) other.value = whenDay;
+    other.addEventListener('change', function () {
+      if (!other.value) return;
+      whenDay = other.value;
+      paintWhenPick();
+    });
+    dom.routeDays.appendChild(other);
+    dom.routePick.classList.toggle('is-now', whenKind === 'now');
+  }
+
+  function whenDayChip(day) {
+    var chip = el('button', {
+      type: 'button',
+      className: 'route-day',
+      'aria-pressed': String(day === whenDay),
+      textContent: whenDayName(day)
+    });
+    chip.addEventListener('click', function () {
+      whenDay = day;
+      paintWhenPick();
+    });
+    return chip;
+  }
+
+  function takeWhen() {
+    var time = dom.routeTime.value;
+    routeWhen = whenKind === 'now' || !/^\d{2}:\d{2}$/.test(time) ? null : { kind: whenKind, day: whenDay, time: time };
+    if (routeWhen && routeWhen.kind === 'leave' && routeWhen.day === tallinnDate(0) &&
+        routeWhen.time <= TALLINN_CLOCK.format(new Date())) routeWhen = null;
+    TTBTrack.event('route_when', { kind: routeWhen ? routeWhen.kind : 'now', mode: routeMode });
+    closeWhenPick();
+    if (routeTo) showRoute(routeTo, false, routePlanned ? { start: routeStart } : null);
   }
 
   function paintRouteModes() {
@@ -1696,6 +1807,8 @@
     routeStart = null;
     if (routePlanned && !wayIsOpen()) { wayEnds = { from: null, to: null }; forgetWayPin(); }
     routePlanned = false;
+    routeWhen = null;
+    closeWhenPick();
     dom.wayStrip.hidden = true;
     routeFrom = null;
     routeTrips = null;
@@ -7905,6 +8018,14 @@
       ourWayFirst(ev, place);
     });
     dom.routeClose.addEventListener('click', clearRoute);
+    dom.routeWhen.addEventListener('click', openWhenPick);
+    dom.routeShow.addEventListener('click', takeWhen);
+    dom.routeSeg.addEventListener('click', function (ev) {
+      var opt = ev.target.closest ? ev.target.closest('.route-seg-opt') : null;
+      if (!opt) return;
+      whenKind = opt.getAttribute('data-when');
+      paintWhenPick();
+    });
     dom.routeModes.addEventListener('click', function (ev) {
       var tab = ev.target.closest ? ev.target.closest('.route-mode') : null;
       var place = routeTo;
@@ -7993,6 +8114,7 @@
         if (!dom.moreScrim.hidden) { closeMore(); return; }
         if (!dom.whereScrim.hidden) { closeWhere(); return; }
         if (!dom.wayMenu.hidden) { closeWayMenu(); return; }
+        if (!dom.routePick.hidden) { closeWhenPick(); dom.routeWhen.focus(); return; }
         if (wayIsOpen()) { closeWay(); dom.btnWay.focus(); return; }
         if (!dom.lightbox.hidden) { closeLightbox(); return; }
         if (dom.langSwitch.classList.contains('is-open')) { closeLangMenu(); return; }
@@ -8587,6 +8709,13 @@
       routeSay: $('route-say'),
       routeOut: $('route-out'),
       routeClose: $('route-close'),
+      routeWhen: $('route-when'),
+      routeWhenSay: $('route-when-say'),
+      routePick: $('route-pick'),
+      routeSeg: $('route-seg'),
+      routeDays: $('route-days'),
+      routeTime: $('route-time'),
+      routeShow: $('route-show'),
       routeModes: $('route-modes'),
       routeTrips: $('route-trips'),
       btnLists: $('btn-lists'),

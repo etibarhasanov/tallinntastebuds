@@ -1445,7 +1445,21 @@
   "wayNone": "Nada encontrado — experimente o nome de uma rua.",
   "wayHintTouch": "Ou toque longamente em qualquer ponto do mapa.",
   "wayHintMouse": "Ou clique com o botão direito em qualquer ponto do mapa.",
-  "waySame": "A partida e a chegada são o mesmo lugar."
+  "waySame": "A partida e a chegada são o mesmo lugar.",
+  "routeLeaveNow": "Sair agora",
+  "routeLeaveAt": "Sair às {time} · {day}",
+  "routeArriveBy": "Chegar até às {time} · {day}",
+  "routeWhen": "Quando",
+  "routeWhenNow": "Agora",
+  "routeWhenLeave": "Sair às",
+  "routeWhenArrive": "Chegar até",
+  "routeWhenShow": "Ver partidas",
+  "routeWhenTime": "Hora",
+  "routeWhenDay": "Outro dia",
+  "routeToday": "Hoje",
+  "routeTomorrow": "Amanhã",
+  "routeNoBusAt": "Não há autocarro nem elétrico por volta dessa hora. Experimente outra hora, ou vá a pé.",
+  "routeNoBusBy": "Nenhum autocarro ou elétrico chega lá a essa hora. Experimente outra hora, ou vá a pé."
  },
  "blurbs": {
   "180-degrees": "O único restaurante com duas estrelas Michelin dos países bálticos. Um lugar experimental e muito bonito na frente de água de Noblessner, onde o menu de degustação foi montado para surpreender prato após prato.",

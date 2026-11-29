@@ -1445,7 +1445,21 @@
   "wayNone": "Hiçbir şey bulunamadı — bir sokak adı deneyin.",
   "wayHintTouch": "Ya da haritada herhangi bir yere uzun basın.",
   "wayHintMouse": "Ya da haritada herhangi bir yere sağ tıklayın.",
-  "waySame": "Başlangıç ve varış aynı yer."
+  "waySame": "Başlangıç ve varış aynı yer.",
+  "routeLeaveNow": "Şimdi çık",
+  "routeLeaveAt": "{time} çıkış · {day}",
+  "routeArriveBy": "{time} varış · {day}",
+  "routeWhen": "Ne zaman",
+  "routeWhenNow": "Şimdi",
+  "routeWhenLeave": "Çıkış",
+  "routeWhenArrive": "Varış",
+  "routeWhenShow": "Kalkışları göster",
+  "routeWhenTime": "Saat",
+  "routeWhenDay": "Başka bir gün",
+  "routeToday": "Bugün",
+  "routeTomorrow": "Yarın",
+  "routeNoBusAt": "O saatlerde otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
+  "routeNoBusBy": "O saate kadar oraya varan otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün."
  },
  "blurbs": {
   "180-degrees": "Baltıklardaki tek iki Michelin yıldızlı restoran. Noblessner sahilinde gerçekten güzel, deneysel bir mekân; tadım menüsü sizi tabak tabak şaşırtmak üzere kurulmuş.",
