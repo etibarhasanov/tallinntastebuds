@@ -1447,7 +1447,8 @@
   "routeToday": "Bugün",
   "routeTomorrow": "Yarın",
   "routeNoBusAt": "O saatlerde otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
-  "routeNoBusBy": "O saate kadar oraya varan otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün."
+  "routeNoBusBy": "O saate kadar oraya varan otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
+  "wayBack": "Geri"
  },
  "blurbs": {
   "180-degrees": "Baltıklardaki tek iki Michelin yıldızlı restoran. Noblessner sahilinde gerçekten güzel, deneysel bir mekân; tadım menüsü sizi tabak tabak şaşırtmak üzere kurulmuş.",

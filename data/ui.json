@@ -1447,7 +1447,8 @@
     "routeToday": "Bu gün",
     "routeTomorrow": "Sabah",
     "routeNoBusAt": "O vaxt avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin.",
-    "routeNoBusBy": "O vaxta qədər oraya çatan avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin."
+    "routeNoBusBy": "O vaxta qədər oraya çatan avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin.",
+    "wayBack": "Geri"
   },
   "en": {
     "langName": "English",
@@ -2897,7 +2898,8 @@
     "routeToday": "Today",
     "routeTomorrow": "Tomorrow",
     "routeNoBusAt": "No bus or tram around that time. Try another time, or walk.",
-    "routeNoBusBy": "No bus or tram gets there by then. Try another time, or walk."
+    "routeNoBusBy": "No bus or tram gets there by then. Try another time, or walk.",
+    "wayBack": "Back"
   },
   "et": {
     "langName": "Eesti",
@@ -4347,7 +4349,8 @@
     "routeToday": "Täna",
     "routeTomorrow": "Homme",
     "routeNoBusAt": "Sel ajal ei sõida bussi ega trammi. Proovi muud aega või mine jala.",
-    "routeNoBusBy": "Ükski buss ega tramm ei jõua selleks ajaks kohale. Proovi muud aega või mine jala."
+    "routeNoBusBy": "Ükski buss ega tramm ei jõua selleks ajaks kohale. Proovi muud aega või mine jala.",
+    "wayBack": "Tagasi"
   },
   "fi": {
     "langName": "Suomi",
@@ -5797,7 +5800,8 @@
     "routeToday": "Tänään",
     "routeTomorrow": "Huomenna",
     "routeNoBusAt": "Siihen aikaan ei kulje bussia eikä raitiovaunua. Kokeile toista aikaa tai kävele.",
-    "routeNoBusBy": "Mikään bussi tai raitiovaunu ei ehdi perille siihen mennessä. Kokeile toista aikaa tai kävele."
+    "routeNoBusBy": "Mikään bussi tai raitiovaunu ei ehdi perille siihen mennessä. Kokeile toista aikaa tai kävele.",
+    "wayBack": "Takaisin"
   },
   "pt": {
     "langName": "Português",
@@ -7247,7 +7251,8 @@
     "routeToday": "Hoje",
     "routeTomorrow": "Amanhã",
     "routeNoBusAt": "Não há autocarro nem elétrico por volta dessa hora. Experimente outra hora, ou vá a pé.",
-    "routeNoBusBy": "Nenhum autocarro ou elétrico chega lá a essa hora. Experimente outra hora, ou vá a pé."
+    "routeNoBusBy": "Nenhum autocarro ou elétrico chega lá a essa hora. Experimente outra hora, ou vá a pé.",
+    "wayBack": "Voltar"
   },
   "ru": {
     "langName": "Русский",
@@ -8697,7 +8702,8 @@
     "routeToday": "Сегодня",
     "routeTomorrow": "Завтра",
     "routeNoBusAt": "В это время нет ни автобуса, ни трамвая. Выберите другое время или идите пешком.",
-    "routeNoBusBy": "Ни автобус, ни трамвай не успевают к этому времени. Выберите другое время или идите пешком."
+    "routeNoBusBy": "Ни автобус, ни трамвай не успевают к этому времени. Выберите другое время или идите пешком.",
+    "wayBack": "Назад"
   },
   "es": {
     "langName": "Español",
@@ -10147,7 +10153,8 @@
     "routeToday": "Hoy",
     "routeTomorrow": "Mañana",
     "routeNoBusAt": "No hay autobús ni tranvía a esa hora. Prueba otra hora o ve a pie.",
-    "routeNoBusBy": "Ningún autobús ni tranvía llega para entonces. Prueba otra hora o ve a pie."
+    "routeNoBusBy": "Ningún autobús ni tranvía llega para entonces. Prueba otra hora o ve a pie.",
+    "wayBack": "Atrás"
   },
   "tr": {
     "langName": "Türkçe",
@@ -11597,7 +11604,8 @@
     "routeToday": "Bugün",
     "routeTomorrow": "Yarın",
     "routeNoBusAt": "O saatlerde otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
-    "routeNoBusBy": "O saate kadar oraya varan otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün."
+    "routeNoBusBy": "O saate kadar oraya varan otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
+    "wayBack": "Geri"
   },
   "uk": {
     "langName": "Українська",
@@ -13047,7 +13055,8 @@
     "routeToday": "Сьогодні",
     "routeTomorrow": "Завтра",
     "routeNoBusAt": "У цей час немає ні автобуса, ні трамвая. Оберіть інший час або йдіть пішки.",
-    "routeNoBusBy": "Жоден автобус чи трамвай не встигає до цього часу. Оберіть інший час або йдіть пішки."
+    "routeNoBusBy": "Жоден автобус чи трамвай не встигає до цього часу. Оберіть інший час або йдіть пішки.",
+    "wayBack": "Назад"
   },
   "fr": {
     "langName": "Français",
@@ -14497,7 +14506,8 @@
     "routeToday": "Aujourd’hui",
     "routeTomorrow": "Demain",
     "routeNoBusAt": "Pas de bus ni de tram vers cette heure-là. Essayez une autre heure, ou marchez.",
-    "routeNoBusBy": "Aucun bus ni tram n’arrive à temps. Essayez une autre heure, ou marchez."
+    "routeNoBusBy": "Aucun bus ni tram n’arrive à temps. Essayez une autre heure, ou marchez.",
+    "wayBack": "Retour"
   },
   "de": {
     "langName": "Deutsch",
@@ -15947,6 +15957,7 @@
     "routeToday": "Heute",
     "routeTomorrow": "Morgen",
     "routeNoBusAt": "Um diese Zeit fährt kein Bus und keine Tram. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
-    "routeNoBusBy": "Kein Bus und keine Tram ist bis dahin dort. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß."
+    "routeNoBusBy": "Kein Bus und keine Tram ist bis dahin dort. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
+    "wayBack": "Zurück"
   }
 }

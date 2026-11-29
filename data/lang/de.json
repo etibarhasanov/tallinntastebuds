@@ -1447,7 +1447,8 @@
   "routeToday": "Heute",
   "routeTomorrow": "Morgen",
   "routeNoBusAt": "Um diese Zeit fährt kein Bus und keine Tram. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
-  "routeNoBusBy": "Kein Bus und keine Tram ist bis dahin dort. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß."
+  "routeNoBusBy": "Kein Bus und keine Tram ist bis dahin dort. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
+  "wayBack": "Zurück"
  },
  "blurbs": {
   "180-degrees": "Das einzige Zwei-Sterne-Restaurant im Baltikum. Ein richtig schönes, experimentelles Lokal am Wasser in Noblessner, wo das Degustationsmenü dich Gang für Gang überraschen soll.",
