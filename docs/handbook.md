@@ -14699,6 +14699,14 @@ day — the south-east border crossings busier before they close, Ekspress
 Grupp selling the publisher Hea Lugu, and Kultuuritahe's culture congress at
 the Estonia concert hall, opened by President Ülle Madise — chosen by the
 owner, who asked for a part where "they can click and see the translation".
+A fourth is not a newsroom's: *Loometöö on töö*, eleven sentences of a speech
+given at that congress, out of a transcript of its recording the owner
+pasted into a session. A machine's transcript mishears, so those sentences
+are corrected where it did — a word it dropped, a word it heard as another —
+and are the one story here that is not the source's sentences exactly. Its
+`source` is Kultuuritahe, which held the congress, and its link is ERR's
+story of the day; the speaker is not named, because the transcript did not
+say who it was.
 
 **A story is `news` in `data/decks.json`**, after `talkWords`: `id`, `added`,
 `title` — the headline as the newsroom printed it, Estonian, never
