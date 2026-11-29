@@ -99,11 +99,9 @@
  * for every device less the phones, which reads the phones' rows beside
  * every device's; plus the nine counts, about 250.
  *
- * The directory's test is in the same table, under the `look` kind, and is
- * not read here: ./visitors.js carries it to /admin/visitors, to sit with
- * everything else about it. The colours' old `style` rows and the rails'
- * old `layout` rows are there too, and read by nothing since both tests
- * ended.
+ * Three tests' rows are in the same table and read by nothing since each
+ * ended: the rails' under `layout`, the colours' under `style` and the
+ * directory's two looks' under `look`.
  */
 
 import {

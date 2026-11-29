@@ -140,11 +140,12 @@ CREATE TABLE IF NOT EXISTS save_counts (
 --              place that stranger opened on the visit, until the short rail
 --              became everybody's on 2026-11-05. The rows are kept and read
 --              by nothing. **The short rail** in docs/handbook.md.
---   'look'     the directory's two looks, a test of its own: `a` and `b`,
+--   'look'     no longer written: the directory's two looks, `a` and `b`,
 --              somebody new to the site dealt each on their first open of
 --              /lists, and `-opened` and `-kept` after either, the first list
---              they opened and kept from it that day. LOOK_IDS in
---              functions/api/stats.js; **The lists' two looks** in docs/handbook.md.
+--              they opened and kept from it that day, until the test ended
+--              on 2026-11-29. The rows are kept and read by nothing. **The
+--              lists' two looks** in docs/handbook.md.
 --   'style'    no longer written: the four colours a newcomer was dealt,
 --              `red`, `green`, `blue` and `plum`, and after each
 --              `-opened`, `-back` and `-changed`, until the test ended on

@@ -2,10 +2,9 @@
  *
  * Drawn from the site's own count. Right now and today so far first,
  * whatever the range: who came, who signed in and made an account. Then a
- * range and its five figures, and under them four groups, each under a
+ * range and its five figures, and under them three groups, each under a
  * heading — see group():
  *
- *   Tests            the directory's two looks
  *   Who they are     a bar a day, a bar an hour, phone against desktop,
  *                    countries, the languages they arrived in
  *   How they found it  where they came from, where search landed them
@@ -13,10 +12,13 @@
  *                    stories, posts, decks and discounts were opened
  *
  * It was one column of twenty cards in the order they were built, and the
- * tests sat twelfth; the owner went looking for one and could not find it.
- * The shape is the one /insights already has, because it is the same kind
- * of question and the owner has met that page; the rows, the figures and
- * the chart borrow its classes and /admin/stats' out of assets/stats.css.
+ * owner went looking for one and could not find it. A fourth group, Tests,
+ * led the page while the site was dealing newcomers one of two versions of
+ * something; the last of those tests ended on 2026-11-29 — "The lists' two
+ * looks" in docs/handbook.md. The shape is the one /insights already has,
+ * because it is the same kind of question and the owner has met that page;
+ * the rows, the figures and the chart borrow its classes and /admin/stats'
+ * out of assets/stats.css.
  *
  * WHERE THE NUMBERS COME FROM
  *
@@ -59,16 +61,6 @@
 
   /* How many rows a table names before the rest are one line of Other. */
   var TOP = 8;
-
-  /* The directory's two looks by the id pickLook() in assets/lists.js deals
-     them. */
-  var LOOKS = { a: 'visitorsLookA', b: 'visitorsLookB' };
-
-  /* How many strangers each arm of the test needs before the arms are set
-     against each other at all. Thirty is where a share out of them stops swinging ten
-     points on one visitor; below it the page says it is too early rather
-     than print a verdict on four against five. */
-  var FEWEST = 30;
 
   var SOURCES = { search: 'insightsSearch', here: 'insightsHere', direct: 'insightsDirect' };
 
@@ -702,13 +694,6 @@
     return card(kids);
   }
 
-  /* A figure per row, a column for each of a set of rows. */
-  function sideBySide(label, cols, heads, rows) {
-    return grid(label, heads, rows,
-      function (f) { return f[0]; },
-      function (f) { return cols.map(f[1]); });
-  }
-
   /* The languages, new visitors against returning ones: how many arrived in
      each — the one the site chose for them, before any switch. Under it, the
      languages browsers asked for, spoken here or not — WHICH LANGUAGE THE
@@ -740,53 +725,6 @@
         }));
     }
     return card(kids);
-  }
-
-  /* Whether the directory's two looks opened something at rates that differ
-     by more than chance: a
-     two-proportion z-test on `opened` out of `given`, with 1.96 as the line,
-     which is the ordinary 95%. Said in words, and only once each arm has
-     FEWEST strangers — see there. `names` is the arms' keys, and `words`
-     the test's own three sentences: early, none and ahead. */
-  function verdict(dealt, names, words) {
-    var a = dealt.a, b = dealt.b;
-    var say = function (key, vars) { return el('p', { className: 'vis-verdict', textContent: t(key, vars) }); };
-    if (Math.min(a.given, b.given) < FEWEST) {
-      return say(words[0], { a: num(a.given), b: num(b.given), min: FEWEST });
-    }
-    var pool = (a.opened + b.opened) / (a.given + b.given);
-    var spread = Math.sqrt(pool * (1 - pool) * (1 / a.given + 1 / b.given));
-    var z = spread ? (a.opened / a.given - b.opened / b.given) / spread : 0;
-    var pa = share(a.opened, a.given), pb = share(b.opened, b.given);
-    if (Math.abs(z) < 1.96) return say(words[1], { a: pa, b: pb });
-    return z > 0 ? say(words[2], { name: t(names.a), ahead: pa, behind: pb })
-                 : say(words[2], { name: t(names.b), ahead: pb, behind: pa });
-  }
-
-  /* The directory's two looks against each other — "The lists' two looks" in
-     docs/handbook.md: how many people new to the site were dealt each on their first
-     open of /lists, and the share of them that opened a list from it, and
-     that kept one, on the day they were dealt it. Since the test began,
-     because press_counts has no day. Opened is what
-     the verdict is on; kept is beside it, too rare to call a test on. Drawn
-     from the day the test began, noughts and all: a card that waited for its
-     first newcomer was a test the owner went looking for and could not find. */
-  function looks() {
-    var d = state.data.looks;
-    if (!d) return null;
-    var arms = ['a', 'b'];
-    var heads = arms.map(function (id) { return t(LOOKS[id]); });
-    return card([
-      el('h2', { className: 'lists-title', textContent: t('visitorsLooks') }),
-      el('p', { className: 'stats-lead', textContent: t('visitorsLooksLead') }),
-      verdict(d, LOOKS, ['visitorsLookEarly', 'visitorsLookNone', 'visitorsLookAhead']),
-      el('h3', { className: 'eyebrow vis-sub', textContent: t('visitorsLooksNew') }),
-      sideBySide(t('visitorsLooksNew'), arms, heads, [
-        [t('visitorsLookDealt'), function (id) { return num(d[id].given); }],
-        [t('visitorsLookOpened'), function (id) { return share(d[id].opened, d[id].given); }],
-        [t('visitorsLookKept'), function (id) { return share(d[id].kept, d[id].given); }]
-      ])
-    ]);
   }
 
   /* A heading and the cards under it, or nothing at all where every card
@@ -909,13 +847,10 @@
     if (!d.now.visitors && !d.now.views) {
       stack.appendChild(card([el('p', { className: 'lists-none', textContent: t('visitorsQuiet') })]));
     } else {
-      /* Four groups under the range, each under a heading of its own, so the
-         page is four things to look for rather than twenty cards in the
-         order they were built. The test first, straight under the figures:
-         it is what a look at this page is most often for, and at the
-         twelfth card the tests were found by scrolling past everything
-         else. A group with nothing in it draws no heading. */
-      group(stack, 'visitorsTests', [looks()]);
+      /* Three groups under the range, each under a heading of its own, so
+         the page is three things to look for rather than twenty cards in
+         the order they were built. A group with nothing in it draws no
+         heading. */
       group(stack, 'visitorsWho', [
         d.series ? card(chart()) : null,
         hours(),

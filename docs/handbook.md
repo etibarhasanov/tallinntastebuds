@@ -9449,13 +9449,12 @@ chips share the sticky row with the search field, so what narrows the page and
 what orders it are in one place and both stay under the thumb while the page
 grows.
 
-**And there are two of it, for now.** Twenty cards of paper on the pink wash,
-each with a pink city and red marks on it, was pink on pink on pink — every
-card lifted on the map's long shadow and every one carrying an outlined Save
-pill — and somebody said the eye had nowhere to rest. A calmer page was drawn,
-and rather than replace this one on a hunch, the two are set against each
-other: half the people new to the site see the page as it was and half the
-calm one. **The lists' two looks** is the whole of it.
+**There was a second look of it for a week.** Twenty cards of paper on the
+pink wash was pink on pink on pink, and a calmer page on a sage ground was
+dealt to half the people new to the site against this one. Neither opened
+more lists, and the test ended on 2026-11-29 with everybody on this one —
+on Red's cream since the same day. **The lists' two looks** has what it
+found.
 
 **A phone gets the title, whose list it is, the keep count and the three
 places, and that is all.** Under that same 900px the row carries no panel of
@@ -9540,9 +9539,7 @@ the list.
 
 It is `--hairline` on `--paper` and not on `--wash`, which is the other half
 of why it used to read as empty: hairline against wash is seven values of
-difference, and seven values is a texture rather than a map. The calm look
-draws it in `--rest-ground` instead, a shade firmer than its cards' edges, so
-the city still reads as land on that look's paler paper.
+difference, and seven values is a texture rather than a map.
 
 **And the frame is fitted to the list, not to the city.** It was one fixed
 box — the same square of Tallinn on every card — on the argument that a
@@ -17032,14 +17029,12 @@ and a 403 for `GET /api/admin/visitors` to anybody else — the second chip of
 the owner's menu, not indexed, and not disallowed either.
 
 It is right now and today at the top, then the range and its five figures,
-and then four groups under headings of their own: **Tests**, **Who they
-are**, **How they found it** and **What they did**. It was one column of
-twenty cards in the order they were written, which put the tests twelfth,
-under the countries and the languages, and the owner went looking for the
-lists' test the day it began and could not find it. The tests come first
-because they are what the page is most often opened for, and a test's card
-is drawn from the day it begins, noughts and all, rather than waiting for
-its first newcomer.
+and then three groups under headings of their own: **Who they are**, **How
+they found it** and **What they did**. It was one column of twenty cards in
+the order they were written, and the owner went looking for the lists' test
+the day it began and could not find it, twelfth under the countries and
+the languages. A fourth group, **Tests**, led the page from then until the
+last test ended on 2026-11-29 — **The tests** below.
 `group()` in `assets/visitors.js` draws a heading only over a group with a
 card in it.
 
@@ -17088,10 +17083,8 @@ its own.
   share of them **returning**, **page views**, **time per visitor** and
   **clicks per visitor**. Today is not set against yesterday: half a day
   against a whole one says nothing.
-- **Tests**: **The lists' two looks**, the directory's own test — see **The
-  tests** below. The map's two rails were a test here until 2026-11-05, and
-  the four colours until 2026-11-19; **The short rail** and **The four
-  styles, dealt** have what they found.
+- **Tests**, while there was one: none since 2026-11-29 — see **The tests**
+  below.
 - **Who they are**: a bar a day of new and returning visitors (a bar a week
   for ninety days, and none for today), a bar an hour of the day on
   Tallinn's clock, **phone, tablet or desktop**, **countries**, and
@@ -17298,28 +17291,25 @@ presses, read out of the day's `press` rows.
 
 ### The tests
 
-The site has dealt newcomers more than one version of something, at random,
-to see which holds them better, and the **Tests** group is where each is
-read. The map's two rails were the first, and its card is gone with the full
-rail: **The short rail** has what it found and why it ended. The four
-colours were the second, and its cards — the four colours side by side, time
-on phones by colour and rail, and a newcomer's time on the map and the
-flashcards by colour — went on 2026-11-19 when the owner ended it: **The
-four styles, dealt** has what it found. Their rows are still in
-`press_counts` under `layout` and `style`, and nothing reads them; the ones
-in `visitor_counts`, under `layout`, `style`, `phone` and `stay`, the owner
-deleted on 2026-11-29.
+The site dealt newcomers more than one version of something, at random, to
+see which held them better, and a **Tests** group at the top of this page is
+where each was read. There have been three, and all are over:
 
-**The lists' two looks** is the test still running, and it reads the
-directory's own test in one block: how many newcomers each look was dealt,
-and the share of them that opened a list from it and kept one that day,
-under one sentence — a two-proportion z-test at the usual 95%, **too early
-to call** until each arm has thirty newcomers (`FEWEST` in
-`assets/visitors.js`), then **no clear difference yet** or one look
-**ahead** once the gap is bigger than chance would make. The six `look` rows
-of `press_counts`, which have no day, so they are all-time rather than the
-range; **The lists' two looks** has the rest. It stayed when the colours
-went because it costs a row or two per newcomer, not per report.
+- **The map's two rails**, until 2026-11-05 — **The short rail** has what it
+  found and why it ended.
+- **The four colours**, until 2026-11-19, read as the four side by side, time
+  on phones by colour and rail, and a newcomer's time on the map and the
+  flashcards by colour — **The four styles, dealt**.
+- **The lists' two looks**, until 2026-11-29, read as each look's newcomers
+  and the share of them that opened and kept a list, under a two-proportion
+  z-test at 95% — **The lists' two looks**.
+
+With the last of them the group, its card, the sentence that called a
+winner and their strings went from the page, and nothing is dealt at random
+any more. Their rows are still in `press_counts` under `layout`, `style` and
+`look`, and nothing reads them; the ones in `visitor_counts`, under
+`layout`, `cohort`, `style`, `phone` and `stay`, the owner deleted on
+2026-11-29. A test begun again would bring the group back with it.
 
 ### By device
 
@@ -21838,82 +21828,58 @@ newcomer under a rail as well as a colour, always the short one from
 
 ## The lists' two looks
 
-Everybody's lists has two faces, and the site deals one to half of the people
-new to it each. **A** is the page as it was: pink paper on the pink wash, the
-map's shadow under every card, a framed city inside each, an outlined Save
-pill in each corner. **B** is the same page at rest — a paler ground with a
-breath of sage in it, cards lifted no more than a hairline, and on a desk the
-head as the page's title rather than a card, the header on the rows' 1180px,
-more air between the cards than inside them, the city running to the card's
-edges, and Save its mark and its word in muted ink until it is pointed at.
-Kept is still the filled mark in the accent; on B's ground the accent and the
-marks are the only warm things on the screen, which is the point. A phone
-keeps its layout under either and gets B's colours under B.
+Everybody's lists had two faces for a week, and the site dealt one to half of
+the people new to it each. **A** was the page as it was: pink paper on the
+pink wash, the map's shadow under every card, a framed city inside each, an
+outlined Save pill in each corner. **B** was the same page at rest — a paler
+ground with a breath of sage in it, cards lifted no more than a hairline, and
+on a desk the head as the page's title rather than a card, the header on the
+rows' 1180px, more air between the cards than inside them, the city running
+to the card's edges, and Save its mark and its word in muted ink until it was
+pointed at. A phone kept its layout under either and got B's colours under B.
 
-It is a test of its own, and was beside **The short rail** rather than inside
-it while the rails were a test: its own key, `ttb.look`, its own roll of the
-dice and its own kind in `press_counts`. Each deal is random whatever the
-other dealt, so neither can lean on the
-other's result, and a browser can hold any of the four pairs.
+It was a test of its own, beside **The short rail** rather than inside it:
+its own key in the browser, `ttb.look`, its own roll of the dice and its own
+kind in `press_counts`. `pickLook()` in `assets/lists.js` dealt it as the
+directory booted, half and half, only to somebody whose first day on the site
+was today — `TTBTrack.newcomer()` in `assets/track.js` asked that — and kept
+it for good; `?look=a` and `?look=b` pinned one by hand and were never
+counted. B was one section of `assets/lists.css` under `[data-look="b"]`,
+wearing six tokens of its own, `--rest-wash` to `--rest-shadow`, which every
+style declared.
 
-### Who gets it
+### What it found
 
-`pickLook()` in `assets/lists.js`, called as the directory boots, before
-anything is drawn:
+`look` in `press_counts`, read on production on 2026-11-27, every device,
+since the deal began:
 
-1. `?look=a` or `?look=b` names one and pins it — how the owner sees either on
-   a browser dealt the other. A look pinned by hand is never counted.
-2. A look already dealt is kept, for good: a page that changed its face
-   between visits would be measuring the change rather than either face.
-3. Otherwise, **somebody new to the site** is dealt one, half and half
-   (`LOOK_SHARE`), and counted. New is `TTBTrack.newcomer()` in
-   `assets/track.js`: the browser's first day here is today, the same `new`
-   every report on **Visitors** is filed under, read through the one
-   `firstDay()` that `arrive()` reads it through. Everybody else sees A and
-   is dealt nothing, which keeps the people who have already learnt the page
-   out of a question about how it reads to a stranger; and the owner's
-   browser, which the count never hears, is never new.
+| | Dealt | Opened a list that day | Kept a list that day |
+|---|---|---|---|
+| A, the page as it was | 36 | 11 (31%) | 0 |
+| B, at rest | 25 | 8 (32%) | 0 |
 
-Storage that throws cannot keep a deal, so it draws A and counts nobody, and
-Safari's seven-day rule applies as it does to every key a page keeps. Which look is on
-screen is `data-look` on `<html>`, and B is one section of `assets/lists.css`
-— **the directory, look B: at rest** — every rule in it under
-`[data-look="b"]`. The tokens it restates are six of its own,
-`--rest-wash`, `--rest-paper`, `--rest-line`, `--rest-ground`, `--rest-muted`
-and `--rest-shadow`, declared by both styles like every other token, so the
-swatch still picks which resting palette that is and no rule names a colour.
+No difference, and none coming: about two newcomers a day reach `/lists`,
+so the thirty a look the verdict waited for was weeks off, and a real gap
+between 31% and 32% months. Nobody kept a list from either.
 
-### What is counted
+### How it ended
 
-- **`look`, a sixth kind in `press_counts`**, six rows: `a` and `b`, once per
-  newcomer dealt each; and, on the UTC day it was dealt, `a-opened` and
-  `b-opened` for the first list that browser opened from the directory and
-  `a-kept` and `b-kept` for the first it kept. Once each — `ttb.look.new`
-  remembers which have gone — and `LOOK_IDS` in `functions/api/stats.js` is
-  the closed list the route holds them to.
-- The test is read on `/admin/visitors`.
+On 2026-11-29 the owner ended it on A, the same day Red's ground went from
+pink to cream — **The four styles** — so the page everybody has is A on the
+new ground, and the swatch still changes it. Out with it went `pickLook()`,
+`lookTold()` and the `data-look` attribute from `assets/lists.js`; B's
+section from `assets/lists.css` and the six `--rest-*` tokens from every
+style in `assets/styles.css`; `TTBTrack.newcomer()`, which nothing else
+asked; the `look` kind and `LOOK_IDS` from `functions/api/stats.js`; the
+read of it in `functions/api/admin/visitors.js`; and the **Tests** group
+on `/admin/visitors`, its verdict and twelve strings in each language.
 
-`/admin/visitors` sets the two side by side in **The lists' two looks**,
-the first card under **Tests**, drawn from the day the test began: how many newcomers each was dealt, and the share that
-opened a list and that kept one that day. The sentence over them is the
-verdict the rails' card had — a two-proportion z-test at 95%, **too early to call**
-until each look has thirty — asked of the opens. Keeping a list is beside it
-and not under it: one in eight days at the start was too rare to call a test
-on.
-
-What it will take: in the eight days before the deal began `/lists` was
-opened forty-eight times and twenty-four lists were opened from it, so thirty
-newcomers a look is about two weeks, and a real difference between them is
-likelier a month or more.
-
-### Ending it
-
-When the numbers say so, one of two deletions. B for everybody: drop the
-`[data-look="b"]` from the selectors of that section of `assets/lists.css`.
-A for everybody: delete the section and the six `--rest-*` tokens. Either
-way `pickLook()`, `lookTold()`, `look` in `assets/track.js`, `LOOK_IDS`, the
-card and its strings go with it, and the six rows stay in `press_counts` as
-the record of what was decided.
+A page from before the change that sends a `look` press is answered as any
+kind the route does not know — 400 `press`, which the page never reads — and
+counts nothing. `ttb.look` and
+`ttb.look.new` stay in the browsers that have them and are read by nothing.
+The `look` rows stay in `press_counts`, read by nothing, as the record of
+what was decided.
 
 ## The four styles, dealt
 
