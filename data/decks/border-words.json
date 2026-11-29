@@ -26,10 +26,10 @@
     "piiripunkti"
    ],
    "sentence": {
-    "et": "Kagupiiri piiripunktid on avatud viimast nädalavahetust ning enne teisipäevast sulgemist on liiklust varasemast rohkem mõlemal suunal.",
-    "en": "The crossings on the south-east border are open for their last weekend, and before Tuesday's closure there is more traffic than before in both directions.",
-    "az": "Cənub-şərq sərhədindəki keçid məntəqələri son həftəsonu açıqdır və çərşənbə axşamı bağlanmazdan əvvəl hər iki istiqamətdə hərəkət əvvəlkindən çoxdur.",
-    "ru": "Пункты пропуска на юго-восточной границе открыты последние выходные, и перед закрытием во вторник движение в обоих направлениях стало оживлённее, чем раньше."
+    "et": "Kagupiiri piiripunktid on avatud viimast nädalavahetust…",
+    "en": "The crossings on the south-east border are open for their last weekend…",
+    "az": "Cənub-şərq sərhədindəki keçid məntəqələri son həftəsonu açıqdır…",
+    "ru": "Пункты пропуска на юго-восточной границе открыты последние выходные…"
    }
   },
   {
@@ -45,10 +45,10 @@
     "sulgemist"
    ],
    "sentence": {
-    "et": "Erinevalt Narvast, kus piiri sulgemine on tekitanud pahameelt, on olukord Koidula, Luhamaa ja Saatse piiripunktides olnud rahulik ning vahejuhtumeid ei ole esinenud.",
-    "en": "Unlike in Narva, where closing the border has caused anger, things at the Koidula, Luhamaa and Saatse crossings have been calm and there have been no incidents.",
-    "az": "Sərhədin bağlanmasının narazılıq yaratdığı Narvadan fərqli olaraq, Koidula, Luhamaa və Saatse keçid məntəqələrində vəziyyət sakit olub və heç bir insident baş verməyib.",
-    "ru": "В отличие от Нарвы, где закрытие границы вызвало недовольство, в пунктах пропуска Койдула, Лухамаа и Саатсе обстановка спокойная, и инцидентов не было."
+    "et": "…kus piiri sulgemine on tekitanud pahameelt…",
+    "en": "…where closing the border has caused anger…",
+    "az": "…sərhədin bağlanmasının narazılıq yaratdığı…",
+    "ru": "…где закрытие границы вызвало недовольство…"
    }
   },
   {
@@ -60,10 +60,10 @@
     "ru": "Перед, накануне"
    },
    "sentence": {
-    "et": "Kagu-Eesti piiripunktide sulgemise eel on reisijate hulk kasvanud ligikaudu 20–30 protsenti, kuid üldine olukord piiril püsib stabiilne ja rahulik.",
-    "en": "Ahead of the closure of the border crossings in south-east Estonia, the number of travellers has grown by about 20–30 per cent, but the overall situation at the border remains stable and calm.",
-    "az": "Cənub-Şərqi Estoniyadakı sərhəd-keçid məntəqələrinin bağlanması ərəfəsində səyahətçilərin sayı təxminən 20–30 faiz artıb, lakin sərhəddə ümumi vəziyyət sabit və sakit olaraq qalır.",
-    "ru": "Перед закрытием пунктов пропуска на юго-востоке Эстонии число путешественников выросло примерно на 20–30 процентов, но в целом обстановка на границе остаётся стабильной и спокойной."
+    "et": "Kagu-Eesti piiripunktide sulgemise eel…",
+    "en": "Ahead of the closure of the crossings in south-east Estonia…",
+    "az": "Cənub-Şərqi Estoniyadakı keçid məntəqələrinin bağlanması ərəfəsində…",
+    "ru": "Перед закрытием пунктов пропуска на юго-востоке Эстонии…"
    }
   },
   {
@@ -79,10 +79,10 @@
     "reisijat"
    ],
    "sentence": {
-    "et": "Kagu-Eesti piiripunktide sulgemise eel on reisijate hulk kasvanud ligikaudu 20–30 protsenti, kuid üldine olukord piiril püsib stabiilne ja rahulik.",
-    "en": "Ahead of the closure of the border crossings in south-east Estonia, the number of travellers has grown by about 20–30 per cent, but the overall situation at the border remains stable and calm.",
-    "az": "Cənub-Şərqi Estoniyadakı sərhəd-keçid məntəqələrinin bağlanması ərəfəsində səyahətçilərin sayı təxminən 20–30 faiz artıb, lakin sərhəddə ümumi vəziyyət sabit və sakit olaraq qalır.",
-    "ru": "Перед закрытием пунктов пропуска на юго-востоке Эстонии число путешественников выросло примерно на 20–30 процентов, но в целом обстановка на границе остаётся стабильной и спокойной."
+    "et": "…on reisijate hulk kasvanud ligikaudu 20–30 protsenti…",
+    "en": "…the number of travellers has grown by about 20–30 per cent…",
+    "az": "…səyahətçilərin sayı təxminən 20–30 faiz artıb…",
+    "ru": "…число путешественников выросло примерно на 20–30 процентов…"
    }
   },
   {
@@ -98,10 +98,10 @@
     "pahameelt"
    ],
    "sentence": {
-    "et": "Erinevalt Narvast, kus piiri sulgemine on tekitanud pahameelt, on olukord Koidula, Luhamaa ja Saatse piiripunktides olnud rahulik ning vahejuhtumeid ei ole esinenud.",
-    "en": "Unlike in Narva, where closing the border has caused anger, things at the Koidula, Luhamaa and Saatse crossings have been calm and there have been no incidents.",
-    "az": "Sərhədin bağlanmasının narazılıq yaratdığı Narvadan fərqli olaraq, Koidula, Luhamaa və Saatse keçid məntəqələrində vəziyyət sakit olub və heç bir insident baş verməyib.",
-    "ru": "В отличие от Нарвы, где закрытие границы вызвало недовольство, в пунктах пропуска Койдула, Лухамаа и Саатсе обстановка спокойная, и инцидентов не было."
+    "et": "Erinevalt Narvast, kus piiri sulgemine on tekitanud pahameelt…",
+    "en": "Unlike in Narva, where closing the border has caused anger…",
+    "az": "Sərhədin bağlanmasının narazılıq yaratdığı Narvadan fərqli olaraq…",
+    "ru": "В отличие от Нарвы, где закрытие границы вызвало недовольство…"
    }
   }
  ]

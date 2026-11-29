@@ -14736,7 +14736,9 @@ song's are, and a press on one opens its box without opening the sentence.
 **And its words are cards, as a song's are.** A story names a `deck`, of
 level `news`, holding the words of it the shelf does not teach yet — the
 glossed ones, each with its dictionary form on the front, its two forms, and
-the sentence of the story it came from as its example. The deck is drawn
+as its example the words around it in the story, cut with an ellipsis — a
+song's card has one line, and a whole sentence of news was too long to read
+on a card. The deck is drawn
 under its story on the News part, the story's foot has **The words, as
 cards** beside Read it, and a glossed word's box says **In the story's
 cards**, or names the shelf's deck where the word is taught already — a

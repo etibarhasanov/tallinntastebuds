@@ -26,10 +26,10 @@
     "kirjastust"
    ],
    "sentence": {
-    "et": "Tehing on juba jõustunud ning novembri algusest tegutseb kirjastus uute omanikega.",
-    "en": "The deal has already taken effect, and since the beginning of November the publisher has been working with its new owners.",
-    "az": "Sövdələşmə artıq qüvvəyə minib və noyabrın əvvəlindən nəşriyyat yeni sahibləri ilə fəaliyyət göstərir.",
-    "ru": "Сделка уже вступила в силу, и с начала ноября издательство работает с новыми владельцами."
+    "et": "…jätkab 15 aastat tegutsenud kirjastus tegevust…",
+    "en": "…the publisher, running for 15 years, carries on…",
+    "az": "…15 ildir fəaliyyət göstərən nəşriyyat işini davam etdirir…",
+    "ru": "…издательство, работающее 15 лет, продолжает работу…"
    }
   },
   {
@@ -45,10 +45,10 @@
     "tegevjuhti"
    ],
    "sentence": {
-    "et": "Ekspress Grupp müüs talle kuulunud kirjastuse Hea Lugu senisele tegevjuhile Vallo Kalvikule ning kirjastustele Pegasus ja Eesti Raamat.",
-    "en": "Ekspress Grupp sold the publisher Hea Lugu, which it owned, to its managing director Vallo Kalvik and to the publishers Pegasus and Eesti Raamat.",
-    "az": "Ekspress Grupp ona məxsus Hea Lugu nəşriyyatını onun hazırkı icraçı direktoru Vallo Kalvikə, həmçinin Pegasus və Eesti Raamat nəşriyyatlarına satdı.",
-    "ru": "Ekspress Grupp продала принадлежавшее ей издательство Hea Lugu его нынешнему исполнительному директору Валло Калвику, а также издательствам Pegasus и Eesti Raamat."
+    "et": "…senisele tegevjuhile Vallo Kalvikule…",
+    "en": "…to its managing director, Vallo Kalvik…",
+    "az": "…onun hazırkı icraçı direktoru Vallo Kalvikə…",
+    "ru": "…его нынешнему исполнительному директору Валло Калвику…"
    }
   },
   {
@@ -64,10 +64,10 @@
     "tehingut"
    ],
    "sentence": {
-    "et": "Tehing on juba jõustunud ning novembri algusest tegutseb kirjastus uute omanikega.",
-    "en": "The deal has already taken effect, and since the beginning of November the publisher has been working with its new owners.",
-    "az": "Sövdələşmə artıq qüvvəyə minib və noyabrın əvvəlindən nəşriyyat yeni sahibləri ilə fəaliyyət göstərir.",
-    "ru": "Сделка уже вступила в силу, и с начала ноября издательство работает с новыми владельцами."
+    "et": "Tehingu osapooled hinda ei avalikusta.",
+    "en": "The parties to the deal are not disclosing the price.",
+    "az": "Sövdələşmənin tərəfləri qiyməti açıqlamır.",
+    "ru": "Стороны сделки цену не раскрывают."
    }
   },
   {
@@ -83,10 +83,10 @@
     "omandisuhet"
    ],
    "sentence": {
-    "et": "Tehingu tulemusena jaguneb kirjastuse omandisuhe kolmeks võrdseks osaks.",
-    "en": "As a result of the deal, ownership of the publisher is split into three equal parts.",
-    "az": "Sövdələşmə nəticəsində nəşriyyatın mülkiyyəti üç bərabər hissəyə bölünür.",
-    "ru": "В результате сделки собственность издательства делится на три равные части."
+    "et": "…jaguneb kirjastuse omandisuhe kolmeks võrdseks osaks.",
+    "en": "…the publisher's ownership is split into three equal parts.",
+    "az": "…nəşriyyatın mülkiyyəti üç bərabər hissəyə bölünür.",
+    "ru": "…собственность издательства делится на три равные части."
    }
   },
   {
@@ -102,10 +102,10 @@
     "võrdset"
    ],
    "sentence": {
-    "et": "Tehingu tulemusena jaguneb kirjastuse omandisuhe kolmeks võrdseks osaks.",
-    "en": "As a result of the deal, ownership of the publisher is split into three equal parts.",
-    "az": "Sövdələşmə nəticəsində nəşriyyatın mülkiyyəti üç bərabər hissəyə bölünür.",
-    "ru": "В результате сделки собственность издательства делится на три равные части."
+    "et": "…kolmeks võrdseks osaks.",
+    "en": "…into three equal parts.",
+    "az": "…üç bərabər hissəyə.",
+    "ru": "…на три равные части."
    }
   },
   {
@@ -121,10 +121,10 @@
     "jõustun"
    ],
    "sentence": {
-    "et": "Tehing on juba jõustunud ning novembri algusest tegutseb kirjastus uute omanikega.",
-    "en": "The deal has already taken effect, and since the beginning of November the publisher has been working with its new owners.",
-    "az": "Sövdələşmə artıq qüvvəyə minib və noyabrın əvvəlindən nəşriyyat yeni sahibləri ilə fəaliyyət göstərir.",
-    "ru": "Сделка уже вступила в силу, и с начала ноября издательство работает с новыми владельцами."
+    "et": "Tehing on juba jõustunud…",
+    "en": "The deal has already taken effect…",
+    "az": "Sövdələşmə artıq qüvvəyə minib…",
+    "ru": "Сделка уже вступила в силу…"
    }
   },
   {
@@ -136,10 +136,10 @@
     "ru": "Несмотря на"
    },
    "sentence": {
-    "et": "Hoolimata omanikevahetusest jätkab 15 aastat tegutsenud kirjastus tegevust nime all Hea Lugu ning kirjastamine läheb Kalviku kinnitusel edasi senisel kujul.",
-    "en": "Despite the change of owners, the publisher, which has been running for 15 years, carries on under the name Hea Lugu, and Kalvik says the publishing will go on as before.",
-    "az": "Sahiblərin dəyişməsinə baxmayaraq, 15 ildir fəaliyyət göstərən nəşriyyat Hea Lugu adı ilə işini davam etdirir və Kalvikin sözlərinə görə nəşr işi əvvəlki kimi davam edəcək.",
-    "ru": "Несмотря на смену владельцев, издательство, работающее уже 15 лет, продолжит работу под названием Hea Lugu, и, по заверению Калвика, книги будут выходить так же, как прежде."
+    "et": "Hoolimata omanikevahetusest…",
+    "en": "Despite the change of owners…",
+    "az": "Sahiblərin dəyişməsinə baxmayaraq…",
+    "ru": "Несмотря на смену владельцев…"
    }
   },
   {
@@ -155,10 +155,10 @@
     "omanikevahetust"
    ],
    "sentence": {
-    "et": "Hoolimata omanikevahetusest jätkab 15 aastat tegutsenud kirjastus tegevust nime all Hea Lugu ning kirjastamine läheb Kalviku kinnitusel edasi senisel kujul.",
-    "en": "Despite the change of owners, the publisher, which has been running for 15 years, carries on under the name Hea Lugu, and Kalvik says the publishing will go on as before.",
-    "az": "Sahiblərin dəyişməsinə baxmayaraq, 15 ildir fəaliyyət göstərən nəşriyyat Hea Lugu adı ilə işini davam etdirir və Kalvikin sözlərinə görə nəşr işi əvvəlki kimi davam edəcək.",
-    "ru": "Несмотря на смену владельцев, издательство, работающее уже 15 лет, продолжит работу под названием Hea Lugu, и, по заверению Калвика, книги будут выходить так же, как прежде."
+    "et": "Hoolimata omanikevahetusest…",
+    "en": "Despite the change of owners…",
+    "az": "Sahiblərin dəyişməsinə baxmayaraq…",
+    "ru": "Несмотря на смену владельцев…"
    }
   }
  ]
