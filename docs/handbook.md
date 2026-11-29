@@ -14694,10 +14694,11 @@ to them, as the songs' was.
 A conversation is Estonian written for learners; the news is Estonian written
 for Estonians. So the shelf has a sixth part, **News**, after
 **Conversations**: stories from an Estonian newsroom, shortened, read
-sentence by sentence. The first two, added on 2026-11-29, are ERR's of that
-morning — the south-east border crossings busier before they close, and
-Ekspress Grupp selling the publisher Hea Lugu — chosen by the owner, who
-asked for a part where "they can click and see the translation".
+sentence by sentence. The first three, added on 2026-11-29, are ERR's of that
+day — the south-east border crossings busier before they close, Ekspress
+Grupp selling the publisher Hea Lugu, and Kultuuritahe's culture congress at
+the Estonia concert hall, opened by President Ülle Madise — chosen by the
+owner, who asked for a part where "they can click and see the translation".
 
 **A story is `news` in `data/decks.json`**, after `talkWords`: `id`, `added`,
 `title` — the headline as the newsroom printed it, Estonian, never
