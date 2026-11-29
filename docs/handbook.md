@@ -9810,9 +9810,9 @@ floor is held to. So `/lists` reads the `lists` table and nothing else.
 It counted all three on every load until 2026-11-19: a `GROUP BY` over every
 row of `list_keeps`, a seek into `press_counts` per list, and a look into each
 list's `list_items` for the floor — 50 to 100 rows a page at 26 lists, and
-growing with lists times keeps times items. The meter files a statement under
-the first table it names, so it showed as a thousand rows of `lists` a day on
-a site with 26 of them, which is how it was noticed.
+growing with lists times keeps times items. The meter the site kept then
+filed a statement under the first table it named, so it showed as a thousand
+rows of `lists` a day on a site with 26 of them, which is how it was noticed.
 
 There was a counts table for about an hour once, and it went: a keep needs an
 account, one page asked, and a migration run by hand was a real cost bought
@@ -16767,10 +16767,6 @@ the whole of `press_counts`. The key is the route, the chosen language, the
 device view, the day and `SHAPE` — whatever candidate lists browsers send
 collapse to thirty-three keys a day at most.
 
-The one figure not held is the day's database reads at the top, a row per
-table read today, which is worth nothing a day old: it is read on every open,
-about twenty rows by the key, and put on the held answer on the way out.
-
 The same day went onto the other three pages that read the counts —
 `/admin/visitors`, `/admin/found` and `/admin/flows` — the same afternoon:
 `ownersDay()` in `functions/api/_lib.js` puts the date in each route's key and
@@ -16799,6 +16795,43 @@ beside them. On the counts of 2026-11-19 that is about 410 rows of
 `press_counts` for every device, 250 for the phones and 560 for every device
 less the phones, against the 715 every open read before; the heading comment
 of `functions/api/admin/stats.js`, **ONCE A DAY**, has the numbers.
+
+### No count of the day's reads
+
+Until 2026-11-29 the page opened on a card of the day's database reads: the
+rows read since midnight UTC, the share of the free plan's five million, and
+a table of them by table, out of `read_meter`. `functions/api/_meter.js`
+wrapped every route's database in the middleware, added up each statement's
+`rows_read` in the isolate, and wrote the sums into the table a quarter of
+an hour apart; a brake read the same count, and past seven in ten of the day
+the flag counter on Discover was to stop reading first. It was built after
+2026-11-18, the day the site ran through the five million with nothing on it
+saying so.
+
+It came out because it did not count. An isolate wrote what it held only
+when a request reached it a quarter of an hour after its last write, and
+what it held when it was replaced was lost — on every deploy, dozens of
+them in the six days before, and whenever Cloudflare retired one. The Google
+refresh reads after the answer has gone, so it was lost most of all. In the
+day to 2026-11-25 Cloudflare's dashboard had one statement on
+`google_venues` at 189,170 rows read; the meter had 1,792 and 3,823 for that
+whole table on the two days that day spans, and 8,485 and 16,797 for every
+table together. So the card showed a small part of the day as though it were
+the day, and the brake, going by the same count, would not have tripped
+before D1's own limit did. Nor was it free: a row written for every table
+every isolate read, each time it wrote, and the brake's own read of the
+table, about twenty rows, every five minutes an isolate was asked for the
+counter. The owner's words for it: it is costing reads, and proving useless.
+
+So the number is where it always really was. Cloudflare's dashboard — D1,
+the database, Metrics — has the day's rows and the list of statements by
+rows read, which says which one. The owner can open it and a session
+cannot, so a screenshot of that list is what a session asks for. What a
+session can do is price a statement before it ships: `node
+tools/sqlcheck.mjs` for the plan, and the statement run by hand against
+production for its `rows_read` — **The rules of a read** in the `/api`
+skill. `read_meter` left `db/schema.sql` with the code; production keeps the
+table and its rows until the owner drops it by hand.
 
 ### The bottom of the ranking is not a verdict
 
@@ -17599,10 +17632,11 @@ colo read nearly the whole table every five minutes. On 2026-11-18 that had
 the account through D1's five million free reads a day by late morning, and
 every route that reads the database answered empty until midnight UTC —
 Discover with no lists on it, profiles that would not open. **WHAT IT READS**
-in `functions/api/_visitors.js` has the detail. And it is the first thing to
-stop: past seven in ten of the day's five million, as `read_meter` counts
-them, `/api/counter` answers as though it had no table, so the rest of the day
-goes to lists, saves and signing in — THE BRAKE in `functions/api/_meter.js`.
+in `functions/api/_visitors.js` has the detail. Until 2026-11-29 it was
+also the first thing to stop, past seven in ten of the day's five million as
+the site's own meter counted them; the meter came out that day and the brake
+with it, since a count that held a small part of the day would never have
+tripped it — **No count of the day's reads** under **Statistics**.
 
 **People, not visits, in the three figures.** Today, seven days and all
 time count somebody on the first day they were ever here, so a person who

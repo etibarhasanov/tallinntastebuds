@@ -99,11 +99,6 @@
  * for every device less the phones, which reads the phones' rows beside
  * every device's; plus the nine counts, about 250.
  *
- * The one part that is not held is `reads`, the day's database reads so far
- * — a figure about today is worth nothing a day old, and it is one row per
- * table read today, by the key, about twenty. It is read on every open and
- * put on the held answer on the way out.
- *
  * The directory's test is in the same table, under the `look` kind, and is
  * not read here: ./visitors.js carries it to /admin/visitors, to sit with
  * everything else about it. The colours' old `style` rows and the rails'
@@ -122,7 +117,6 @@ import { PLACE, FILTER, RAIL, RAIL_PILLS, DEAL_FILTER, LIST, POST } from '../sta
 import { listCountries } from '../_visits.js';
 import { askedDevice } from '../_visitors.js';
 import { AUTHOR } from '../_posts.js';
-import { readsByTable, DAY_READS, BRAKE } from '../_meter.js';
 
 /* What the answer looks like, in the cache key, so a deploy that changes it
    is not handed a copy of the old shape for the rest of the day — rule 9 of
@@ -182,22 +176,6 @@ export async function onRequestGet(context) {
   const device = askedDevice(params);
   const words = { lang: lang, ui: ui, device: device };
 
-  /* The day's database reads so far, by table — ../_meter.js. One row a
-     table read today, by the key, about twenty; null where read_meter is not
-     there. Not filed by device: a read is the site's, not a visitor's. And
-     read on every open rather than held — ONCE A DAY in the header. */
-  const day = new Date().toISOString().slice(0, 10);
-  const withReads = async (body) => {
-    const byTable = await readsByTable(env.DB, day);
-    const reads = byTable && {
-      today: byTable.reduce((sum, r) => sum + r.rows, 0),
-      limit: DAY_READS,
-      brake: BRAKE,
-      tables: byTable.map((r) => ({ name: r.what, n: r.rows }))
-    };
-    return privately(json({ ...body, reads: reads }, 200));
-  };
-
   const cache = caches.default;
   /* A day in the colo — ownersDay() in ../_lib.js and ONCE A DAY in the
      header. It is the only thing between this route and the database, so it
@@ -206,7 +184,7 @@ export async function onRequestGet(context) {
      anybody else. */
   const key = statsKey(request, words.lang, device);
   const hit = await cache.match(key);
-  if (hit) return withReads(await hit.json());
+  if (hit) return privately(hit);
 
   const empty = {
     ready: false, opens: 0, held: null,
@@ -320,8 +298,9 @@ export async function onRequestGet(context) {
     posts: await read(env, posts, words.lang),
     ...words
   };
-  context.waitUntil(cache.put(key, json(body, 200, OWNERS_TTL)));
-  return withReads(body);
+  const res = json(body, 200, OWNERS_TTL);
+  context.waitUntil(cache.put(key, res.clone()));
+  return privately(res);
 }
 
 /* The kind to read and the kind to take off it, for a device view — BY

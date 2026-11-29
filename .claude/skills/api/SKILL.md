@@ -101,7 +101,7 @@ through counted by `countUse()` in `_visitors.js` — **Usage, week by week** in
 | `GET/POST /api/v1/lookup` | `lookup.js` | `google_venues` (insert only, `found_at` and `kind`, and `changed_at` and `venues_at` in `meta` through `venuesChanged()`) and `google_calls` through `spend()` | `no-store` on the POST, the GET five minutes; the same words a day in the colo | open to anybody; one Text Search per press under `BUDGET.search`, Pro fields only; a row already there is never written over — **Look for it on Google Maps** |
 | `GET /api/admin/venues` | `api/admin/venues.js` | none | `no-store` | the owner's; the whole `google_venues` roll in `venueRows()`'s shape, for `/admin/google` |
 | `POST /api/admin/tie` | `api/admin/tie.js` | `google_venues.map_id` and `changed_at`, one row, and `venues_at` in `meta` | `no-store` | the owner's, and the write must carry the site's own `Origin`; `/admin.html` ties the Google row a new place was picked from to its id, onto an empty column only, so the map has its hours before any export is loaded — `taken` with the `mapId` it already has — **The admin page** |
-| `GET /api/admin/stats` | `api/admin/stats.js` | none | `private, no-store`; the colo copy under `statsKey()` — language, `?device=`, the UTC day and `SHAPE` — until midnight; `reads` fresh on every open | the owner's; no statement answers more than a hundred rows; the ranking, the lists and posts read, `held`, `saves` and the page's words in one answer — **Statistics**, **By device** |
+| `GET /api/admin/stats` | `api/admin/stats.js` | none | `private, no-store`; the colo copy under `statsKey()` — language, `?device=`, the UTC day and `SHAPE` — until midnight | the owner's; no statement answers more than a hundred rows; the ranking, the lists and posts read, `held`, `saves` and the page's words in one answer — **Statistics**, **By device** |
 | `POST /api/stats` | `stats.js` | `press_counts`; through `_visits.js` `profile_counts`, `view_seen` and `list_counts`; through `_visitors.js` `visitor_counts` and `visitor_live`; through `_flows.js` `flow_counts`; after the answer, a Google refresh through `refreshOnOpen()`, and from noon UTC the day's fill through `fillOnVisit()` | `no-store` | open to anybody and sent by every page; every ending a 200, `{ok:false}` when nothing counted; the owner's session counts nowhere — **Statistics**, **Visitors** |
 | `GET /api/counter` | `counter.js` | none | `public, max-age=300`; the colo copy under `counterKey()`, keyed on today's date, for five minutes | open to anybody; the flag counter at the top of Discover on a desktop, out of `readCounter()` in `_visitors.js` — people today, in seven days and all time, the average visit, the top countries — and the one count a visitor sees; `ready: false` and no card without the table — **The flag counter, and the desktops in America** |
 | `GET /api/admin/visitors` | `api/admin/visitors.js` | none | `private, no-store`; the colo copy under `visitorsKey()` — language, range, device, and the UTC day through `ownersDay()` in `_lib.js` — until midnight, `asOf` saying when | the owner's; one range of `visitor_counts` and the range before it, the days that have ended out of the colo, where `rowsSince()` in `_visitors.js` keeps one entry a range and adds each day as it ends — never an entry a day, which went past the free plan's fifty Cache API calls a request at twenty-eight days and held nothing — yesterday too from a quarter past midnight UTC, and today's rows from the table kept there two minutes for both pages and every chip, and the lists' looks' `press_counts` rows; `?device=` is `phone` or `other`, every device less the phones; `SHAPE` moves when the answer does — **Visitors** |
@@ -377,13 +377,16 @@ before the table.
   reads every row until it finds that kind; `MIN(day)` on a table keyed by
   flow first reads all of it. `FIRST_DAY` in `_flows.js` is the way round
   the last: step from one flow to the next by the key.
-- **After it ships, watch the meter.** `functions/_middleware.js` hands every
-  route's `env.DB` through `meter()` in `_meter.js`, which adds up every
-  statement's `rows_read` by the first table it names and writes it into
-  `read_meter` every quarter of an hour; `/admin/stats` opens on today's, by
-  table. A table climbing there that nothing new should have made dearer is
-  the first sign. `braking()` is the brake a nice-to-have reader checks before
-  it reads — the flag counter does — and it is true past `BRAKE` of the day.
+- **After it ships, the bill is the only meter.** Cloudflare's dashboard
+  lists every statement D1 ran, by rows read — D1, the database, Metrics —
+  and a session cannot open it. So the pull request names the statement to
+  look for there and what it should read, and the owner's screenshot of that
+  list is what settles it afterwards. The site kept a count of its own until
+  2026-11-29, `read_meter`, and it held a small part of what was billed: an
+  isolate wrote what it had counted a quarter of an hour apart at the
+  soonest and lost the rest when it was replaced. **No count of the day's
+  reads** in `docs/handbook.md`; do not build another without saying how it
+  survives that.
 - **A hundred rows an answer, at most.** A SELECT carries a `LIMIT` of a
   hundred or less — a number, or a constant bound to its `?` — or names its
   rows by a unique key, or is one aggregate row, or is asked for `.first()`.
