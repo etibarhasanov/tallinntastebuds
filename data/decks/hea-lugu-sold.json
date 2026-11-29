@@ -64,6 +64,22 @@
   ]
  ],
  "words": {
+  "ekspress": {
+   "base": "Ekspress",
+   "means": {
+    "en": "Ekspress, the media group's name",
+    "az": "Ekspress, media qrupunun adı",
+    "ru": "Ekspress, название медиагруппы"
+   }
+  },
+  "grupp": {
+   "base": "grupp",
+   "means": {
+    "en": "group",
+    "az": "qrup",
+    "ru": "группа"
+   }
+  },
   "müüs": {
    "base": "müüma",
    "means": {
@@ -72,6 +88,22 @@
     "ru": "продал(а)"
    },
    "deck": "shops"
+  },
+  "talle": {
+   "base": "tema",
+   "means": {
+    "en": "to him, to her",
+    "az": "ona",
+    "ru": "ему, ей"
+   }
+  },
+  "kuulunud": {
+   "base": "kuuluma",
+   "means": {
+    "en": "belonged",
+    "az": "məxsus olan",
+    "ru": "принадлежавшее"
+   }
   },
   "kirjastuse": {
    "base": "kirjastus",
@@ -82,14 +114,31 @@
    },
    "deck": "hea-lugu-words"
   },
-  "kirjastus": {
-   "base": "kirjastus",
+  "hea": {
+   "base": "hea",
    "means": {
-    "en": "publisher, publishing house",
-    "az": "nəşriyyat",
-    "ru": "издательство"
+    "en": "good",
+    "az": "yaxşı",
+    "ru": "хороший"
    },
-   "deck": "hea-lugu-words"
+   "deck": "basics"
+  },
+  "lugu": {
+   "base": "lugu",
+   "means": {
+    "en": "story",
+    "az": "əhvalat",
+    "ru": "история"
+   },
+   "deck": "paper"
+  },
+  "senisele": {
+   "base": "senine",
+   "means": {
+    "en": "to the current, to the existing",
+    "az": "hazırkı",
+    "ru": "нынешнему"
+   }
   },
   "tegevjuhile": {
    "base": "tegevjuht",
@@ -100,6 +149,75 @@
    },
    "deck": "hea-lugu-words"
   },
+  "vallo": {
+   "base": "Vallo",
+   "means": {
+    "en": "a first name: Vallo Kalvik, head of Hea Lugu",
+    "az": "ad: Vallo Kalvik, Hea Lugu-nun rəhbəri",
+    "ru": "имя: Валло Калвик, глава Hea Lugu"
+   }
+  },
+  "kalvikule": {
+   "base": "Kalvik",
+   "means": {
+    "en": "to Kalvik, a surname",
+    "az": "Kalvikə, soyad",
+    "ru": "Калвику, фамилия"
+   }
+  },
+  "ning": {
+   "base": "ning",
+   "means": {
+    "en": "and",
+    "az": "və",
+    "ru": "и"
+   },
+   "deck": "everyday"
+  },
+  "kirjastustele": {
+   "base": "kirjastus",
+   "means": {
+    "en": "to the publishers",
+    "az": "nəşriyyatlara",
+    "ru": "издательствам"
+   },
+   "deck": "hea-lugu-words"
+  },
+  "pegasus": {
+   "base": "Pegasus",
+   "means": {
+    "en": "Pegasus, a publisher",
+    "az": "Pegasus, nəşriyyat",
+    "ru": "Pegasus, издательство"
+   }
+  },
+  "ja": {
+   "base": "ja",
+   "means": {
+    "en": "and",
+    "az": "və",
+    "ru": "и"
+   },
+   "deck": "everyday"
+  },
+  "eesti": {
+   "base": "eesti",
+   "means": {
+    "en": "Estonian",
+    "az": "eston",
+    "ru": "эстонский"
+   },
+   "deck": "countries"
+  },
+  "raamat": {
+   "base": "raamat",
+   "means": {
+    "en": "book; Eesti Raamat, a publisher",
+    "az": "kitab; Eesti Raamat — nəşriyyat",
+    "ru": "книга; Eesti Raamat — издательство"
+   },
+   "deck": "paper"
+  },
   "tehingu": {
    "base": "tehing",
    "means": {
@@ -109,14 +227,13 @@
    },
    "deck": "hea-lugu-words"
   },
-  "tehing": {
-   "base": "tehing",
+  "osapooled": {
+   "base": "osapool",
    "means": {
-    "en": "deal, transaction",
-    "az": "sövdələşmə",
-    "ru": "сделка"
-   },
-   "deck": "hea-lugu-words"
+    "en": "the parties",
+    "az": "tərəflər",
+    "ru": "стороны"
+   }
   },
   "hinda": {
    "base": "hind",
@@ -127,6 +244,158 @@
    },
    "deck": "shops"
   },
+  "ei": {
+   "base": "ei",
+   "means": {
+    "en": "not, no",
+    "az": "yox, deyil",
+    "ru": "не, нет"
+   },
+   "deck": "basics"
+  },
+  "avalikusta": {
+   "base": "avalikustama",
+   "means": {
+    "en": "disclose, make public",
+    "az": "açıqlamır",
+    "ru": "раскрывают"
+   }
+  },
+  "grupi": {
+   "base": "grupp",
+   "means": {
+    "en": "of the group",
+    "az": "qrupun",
+    "ru": "группы"
+   }
+  },
+  "juhi": {
+   "base": "juht",
+   "means": {
+    "en": "of the head, leader",
+    "az": "rəhbərinin",
+    "ru": "руководителя"
+   }
+  },
+  "liina": {
+   "base": "Liina",
+   "means": {
+    "en": "a first name: Liina Liiv, head of Ekspress Grupp",
+    "az": "ad: Liina Liiv, Ekspress Grupp-un rəhbəri",
+    "ru": "имя: Лийна Лийв, глава Ekspress Grupp"
+   }
+  },
+  "liivi": {
+   "base": "Liiv",
+   "means": {
+    "en": "of Liiv, a surname",
+    "az": "Liiv, soyad",
+    "ru": "Лийв, фамилия"
+   },
+   "deck": "stopp-words"
+  },
+  "sõnul": {
+   "base": "sõna",
+   "means": {
+    "en": "according to (her) words",
+    "az": "sözlərinə görə",
+    "ru": "по словам"
+   },
+   "deck": "paper"
+  },
+  "näe": {
+   "base": "nägema",
+   "means": {
+    "en": "see (after ei: ei näe, don't see)",
+    "az": "görmürəm (ei ilə)",
+    "ru": "не вижу (с ei)"
+   },
+   "deck": "verbs"
+  },
+  "kontsern": {
+   "base": "kontsern",
+   "means": {
+    "en": "group, concern",
+    "az": "konsern",
+    "ru": "концерн"
+   }
+  },
+  "end": {
+   "base": "end",
+   "means": {
+    "en": "itself, oneself",
+    "az": "özünü",
+    "ru": "себя"
+   }
+  },
+  "strateegiliselt": {
+   "base": "strateegiliselt",
+   "means": {
+    "en": "strategically",
+    "az": "strateji baxımdan",
+    "ru": "стратегически"
+   }
+  },
+  "pikaajaliselt": {
+   "base": "pikaajaliselt",
+   "means": {
+    "en": "in the long term",
+    "az": "uzunmüddətli",
+    "ru": "в долгосрочной перспективе"
+   }
+  },
+  "raamatukirjastusäris": {
+   "base": "raamatukirjastusäri",
+   "means": {
+    "en": "in the book publishing business",
+    "az": "kitab nəşri biznesində",
+    "ru": "в книгоиздательском бизнесе"
+   }
+  },
+  "mistõttu": {
+   "base": "mistõttu",
+   "means": {
+    "en": "which is why",
+    "az": "buna görə də",
+    "ru": "поэтому"
+   }
+  },
+  "otsiti": {
+   "base": "otsima",
+   "means": {
+    "en": "was looked for",
+    "az": "axtarıldı",
+    "ru": "искали"
+   },
+   "deck": "moreverbs"
+  },
+  "heale": {
+   "base": "hea",
+   "means": {
+    "en": "to Hea (in Hea Lugu, \"Good Story\")",
+    "az": "Hea üçün (Hea Lugu — \"Yaxşı hekayə\")",
+    "ru": "для Hea (Hea Lugu — «Хорошая история»)"
+   },
+   "deck": "basics"
+  },
+  "loole": {
+   "base": "lugu",
+   "means": {
+    "en": "to Lugu (in Hea Lugu, \"Good Story\")",
+    "az": "Lugu üçün (Hea Lugu — \"Yaxşı hekayə\")",
+    "ru": "Lugu (Hea Lugu — «Хорошая история»)"
+   },
+   "deck": "paper"
+  },
+  "uus": {
+   "base": "uus",
+   "means": {
+    "en": "new",
+    "az": "yeni",
+    "ru": "новый"
+   },
+   "deck": "describing"
+  },
   "omanik": {
    "base": "omanik",
    "means": {
@@ -136,14 +405,21 @@
    },
    "deck": "home"
   },
-  "omanikega": {
-   "base": "omanik",
+  "tulemusena": {
+   "base": "tulemus",
    "means": {
-    "en": "with the owners",
-    "az": "sahibləri ilə",
-    "ru": "с владельцами"
-   },
-   "deck": "home"
+    "en": "as a result",
+    "az": "nəticəsində",
+    "ru": "в результате"
+   }
+  },
+  "jaguneb": {
+   "base": "jagunema",
+   "means": {
+    "en": "is divided, splits",
+    "az": "bölünür",
+    "ru": "делится"
+   }
   },
   "omandisuhe": {
    "base": "omandisuhe",
@@ -154,6 +430,15 @@
    },
    "deck": "hea-lugu-words"
   },
+  "kolmeks": {
+   "base": "kolm",
+   "means": {
+    "en": "into three",
+    "az": "üçə",
+    "ru": "на три"
+   },
+   "deck": "numbers"
+  },
   "võrdseks": {
    "base": "võrdne",
    "means": {
@@ -163,6 +448,41 @@
    },
    "deck": "hea-lugu-words"
   },
+  "osaks": {
+   "base": "osa",
+   "means": {
+    "en": "into parts",
+    "az": "hissəyə",
+    "ru": "на части"
+   }
+  },
+  "tehing": {
+   "base": "tehing",
+   "means": {
+    "en": "deal, transaction",
+    "az": "sövdələşmə",
+    "ru": "сделка"
+   },
+   "deck": "hea-lugu-words"
+  },
+  "on": {
+   "base": "olema",
+   "means": {
+    "en": "is, are; has (with mul, tal…)",
+    "az": "-dır, var",
+    "ru": "есть, является"
+   },
+   "deck": "verbs"
+  },
+  "juba": {
+   "base": "juba",
+   "means": {
+    "en": "already",
+    "az": "artıq",
+    "ru": "уже"
+   },
+   "deck": "everyday"
+  },
   "jõustunud": {
    "base": "jõustuma",
    "means": {
@@ -171,6 +491,59 @@
     "ru": "вступил(а) в силу"
    },
    "deck": "hea-lugu-words"
+  },
+  "novembri": {
+   "base": "november",
+   "means": {
+    "en": "of November",
+    "az": "noyabrın",
+    "ru": "ноября"
+   },
+   "deck": "time"
+  },
+  "algusest": {
+   "base": "algus",
+   "means": {
+    "en": "from the beginning",
+    "az": "əvvəlindən",
+    "ru": "с начала"
+   },
+   "deck": "time"
+  },
+  "tegutseb": {
+   "base": "tegutsema",
+   "means": {
+    "en": "operates, works",
+    "az": "fəaliyyət göstərir",
+    "ru": "работает, действует"
+   }
+  },
+  "kirjastus": {
+   "base": "kirjastus",
+   "means": {
+    "en": "publisher, publishing house",
+    "az": "nəşriyyat",
+    "ru": "издательство"
+   },
+   "deck": "hea-lugu-words"
+  },
+  "uute": {
+   "base": "uus",
+   "means": {
+    "en": "new",
+    "az": "yeni",
+    "ru": "новыми"
+   },
+   "deck": "describing"
+  },
+  "omanikega": {
+   "base": "omanik",
+   "means": {
+    "en": "with the owners",
+    "az": "sahibləri ilə",
+    "ru": "с владельцами"
+   },
+   "deck": "home"
   },
   "hoolimata": {
    "base": "hoolimata",
@@ -189,6 +562,117 @@
     "ru": "смены владельцев"
    },
    "deck": "hea-lugu-words"
+  },
+  "jätkab": {
+   "base": "jätkama",
+   "means": {
+    "en": "continues",
+    "az": "davam edir",
+    "ru": "продолжает"
+   }
+  },
+  "aastat": {
+   "base": "aasta",
+   "means": {
+    "en": "years",
+    "az": "il",
+    "ru": "лет"
+   },
+   "deck": "time"
+  },
+  "tegutsenud": {
+   "base": "tegutsema",
+   "means": {
+    "en": "having operated",
+    "az": "fəaliyyət göstərən",
+    "ru": "работающее"
+   }
+  },
+  "tegevust": {
+   "base": "tegevus",
+   "means": {
+    "en": "activity, work",
+    "az": "fəaliyyət",
+    "ru": "деятельность"
+   },
+   "deck": "plans"
+  },
+  "nime": {
+   "base": "nimi",
+   "means": {
+    "en": "name",
+    "az": "ad",
+    "ru": "название, имя"
+   },
+   "deck": "talk"
+  },
+  "all": {
+   "base": "all",
+   "means": {
+    "en": "downstairs, below",
+    "az": "aşağıda",
+    "ru": "внизу"
+   },
+   "deck": "around"
+  },
+  "kirjastamine": {
+   "base": "kirjastamine",
+   "means": {
+    "en": "publishing",
+    "az": "nəşr",
+    "ru": "книгоиздание"
+   }
+  },
+  "läheb": {
+   "base": "minema",
+   "means": {
+    "en": "goes",
+    "az": "gedir",
+    "ru": "идёт"
+   },
+   "deck": "verbs"
+  },
+  "kalviku": {
+   "base": "Kalvik",
+   "means": {
+    "en": "of Kalvik, a surname",
+    "az": "Kalvikin, soyad",
+    "ru": "Калвика, фамилия"
+   }
+  },
+  "kinnitusel": {
+   "base": "kinnitus",
+   "means": {
+    "en": "by the assurance (of)",
+    "az": "təsdiqinə görə",
+    "ru": "по заверению"
+   }
+  },
+  "edasi": {
+   "base": "edasi",
+   "means": {
+    "en": "on, further (ja nii edasi: and so on)",
+    "az": "irəli (ja nii edasi: və sair)",
+    "ru": "дальше (ja nii edasi: и так далее)"
+   },
+   "deck": "around"
+  },
+  "senisel": {
+   "base": "senine",
+   "means": {
+    "en": "in the existing, the same as before",
+    "az": "əvvəlki",
+    "ru": "в прежнем"
+   }
+  },
+  "kujul": {
+   "base": "kuju",
+   "means": {
+    "en": "form, shape",
+    "az": "şəkildə",
+    "ru": "виде"
+   },
+   "deck": "around"
   }
  },
  "deck": "hea-lugu-words"

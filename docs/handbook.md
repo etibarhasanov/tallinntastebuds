@@ -14714,9 +14714,11 @@ translated — `name`, what the headline means, `why`, what the story is about
 in a line or two, and `paras`, paragraphs of sentences each `{ et, …pack }`,
 a conversation's line in shape. `source` is required: `name` (the newsroom),
 `date`, `url` (the story itself) and `by` where it has a byline. `words`
-glosses the harder words only, keyed as a conversation's are, `{ base,
-means }`; the validator fails a gloss no sentence says, and nothing fails a
-word left unglossed. `tools/decks.mjs` writes each story to its own file and
+says what each word means that `talkWords`, the conversations' glossary,
+does not, keyed as a conversation's are, `{ base, means }`; the validator
+fails a word neither knows and a gloss no sentence says. `tools/decks.mjs`
+writes each story to its own file with every word's meaning in it, out of
+the two — glossed(), which a conversation's file is written by too — and
 into the index without its paragraphs or words, and every sentence into the
 voice's list. The route answers the shelf's stories as `news` and one whole
 as `story`, and I read it is a `knew` under `news`, the one row a story read
@@ -14727,11 +14729,16 @@ rather than four and reads the same rows by the same key.
 **The translation waits for a tap.** A conversation prints what every
 sentence means under it; a story does not, because a story is long enough
 that the translation becomes what is read, and the point of a story is the
-Estonian. A tap on a sentence — or Enter on it — shows what it means and
-turns it the accent; **Show all**, over the first paragraph, shows every one
-at once for somebody who would rather read them side by side, and every story
-opens hidden again. Only the glossed words are presses, dotted the way a
-song's are, and a press on one opens its box without opening the sentence.
+Estonian. Every word is a press, dotted the way a song's are, and opens what
+it means under its sentence; the sentence's meaning is a button beside the
+speaker named by the code of the language it answers in — **EN**, **RU**,
+**AZ** — which shows it and turns the accent. **Show all**, over the first
+paragraph, shows every one at once for somebody who would rather read them
+side by side, and every story opens hidden again. Until 2026-11-29 only a
+story's harder words were presses and a tap anywhere else on the sentence
+opened its meaning; the owner tapped a plain word expecting that word and got
+the sentence, and chose the button over the two other ways offered — the
+meaning always shown as a conversation's is, or a word's tap opening both.
 
 **And its words are cards, as a song's are.** A story names a `deck`, of
 level `news`, holding the words of it the shelf does not teach yet — the

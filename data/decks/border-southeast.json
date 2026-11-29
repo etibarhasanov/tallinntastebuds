@@ -79,30 +79,30 @@
   ]
  ],
  "words": {
+  "kagu": {
+   "base": "kagu",
+   "means": {
+    "en": "south-east",
+    "az": "cənub-şərq",
+    "ru": "юго-восток"
+   },
+   "deck": "country"
+  },
+  "eesti": {
+   "base": "eesti",
+   "means": {
+    "en": "Estonian",
+    "az": "eston",
+    "ru": "эстонский"
+   },
+   "deck": "countries"
+  },
   "piiripunktide": {
    "base": "piiripunkt",
    "means": {
     "en": "of the border crossings",
     "az": "sərhəd-keçid məntəqələrinin",
     "ru": "пунктов пропуска"
-   },
-   "deck": "border-words"
-  },
-  "piiripunktid": {
-   "base": "piiripunkt",
-   "means": {
-    "en": "border crossings",
-    "az": "sərhəd-keçid məntəqələri",
-    "ru": "пункты пропуска"
-   },
-   "deck": "border-words"
-  },
-  "piiripunktides": {
-   "base": "piiripunkt",
-   "means": {
-    "en": "at the border crossings",
-    "az": "sərhəd-keçid məntəqələrində",
-    "ru": "в пунктах пропуска"
    },
    "deck": "border-words"
   },
@@ -115,24 +115,6 @@
    },
    "deck": "border-words"
   },
-  "sulgemist": {
-   "base": "sulgemine",
-   "means": {
-    "en": "closing, the closure",
-    "az": "bağlanma",
-    "ru": "закрытие"
-   },
-   "deck": "border-words"
-  },
-  "sulgemine": {
-   "base": "sulgemine",
-   "means": {
-    "en": "closing, the closure",
-    "az": "bağlanma",
-    "ru": "закрытие"
-   },
-   "deck": "border-words"
-  },
   "eel": {
    "base": "eel",
    "means": {
@@ -141,6 +123,15 @@
     "ru": "перед, накануне"
    },
    "deck": "border-words"
+  },
+  "on": {
+   "base": "olema",
+   "means": {
+    "en": "is, are; has (with mul, tal…)",
+    "az": "-dır, var",
+    "ru": "есть, является"
+   },
+   "deck": "verbs"
   },
   "reisijate": {
    "base": "reisija",
@@ -151,6 +142,14 @@
    },
    "deck": "border-words"
   },
+  "hulk": {
+   "base": "hulk",
+   "means": {
+    "en": "number, amount",
+    "az": "say, miqdar",
+    "ru": "количество"
+   }
+  },
   "kasvanud": {
    "base": "kasvama",
    "means": {
@@ -160,12 +159,150 @@
    },
    "deck": "moreverbs"
   },
+  "ligikaudu": {
+   "base": "ligikaudu",
+   "means": {
+    "en": "about, approximately",
+    "az": "təxminən",
+    "ru": "примерно"
+   }
+  },
+  "protsenti": {
+   "base": "protsent",
+   "means": {
+    "en": "per cent",
+    "az": "faiz",
+    "ru": "процентов"
+   }
+  },
+  "kuid": {
+   "base": "kuid",
+   "means": {
+    "en": "but",
+    "az": "lakin",
+    "ru": "но"
+   },
+   "deck": "everyday"
+  },
+  "üldine": {
+   "base": "üldine",
+   "means": {
+    "en": "general, overall",
+    "az": "ümumi",
+    "ru": "общий"
+   }
+  },
+  "olukord": {
+   "base": "olukord",
+   "means": {
+    "en": "situation",
+    "az": "vəziyyət",
+    "ru": "обстановка, ситуация"
+   }
+  },
+  "piiril": {
+   "base": "piir",
+   "means": {
+    "en": "at the border",
+    "az": "sərhəddə",
+    "ru": "на границе"
+   },
+   "deck": "country"
+  },
+  "püsib": {
+   "base": "püsima",
+   "means": {
+    "en": "stays, remains",
+    "az": "qalır",
+    "ru": "остаётся"
+   },
+   "deck": "moreverbs"
+  },
+  "stabiilne": {
+   "base": "stabiilne",
+   "means": {
+    "en": "stable",
+    "az": "sabit",
+    "ru": "стабильный"
+   }
+  },
+  "ja": {
+   "base": "ja",
+   "means": {
+    "en": "and",
+    "az": "və",
+    "ru": "и"
+   },
+   "deck": "everyday"
+  },
+  "rahulik": {
+   "base": "rahulik",
+   "means": {
+    "en": "calm",
+    "az": "sakit",
+    "ru": "спокойный"
+   },
+   "deck": "feelings"
+  },
+  "kagupiiri": {
+   "base": "kagupiir",
+   "means": {
+    "en": "of the south-east border",
+    "az": "cənub-şərq sərhədinin",
+    "ru": "юго-восточной границы"
+   }
+  },
+  "piiripunktid": {
+   "base": "piiripunkt",
+   "means": {
+    "en": "border crossings",
+    "az": "sərhəd-keçid məntəqələri",
+    "ru": "пункты пропуска"
+   },
+   "deck": "border-words"
+  },
+  "avatud": {
+   "base": "avatud",
+   "means": {
+    "en": "open",
+    "az": "açıq",
+    "ru": "открыты"
+   },
+   "deck": "service"
+  },
+  "viimast": {
+   "base": "viimane",
+   "means": {
+    "en": "last",
+    "az": "son",
+    "ru": "последние"
+   },
+   "deck": "time"
+  },
   "nädalavahetust": {
    "base": "nädalavahetus",
    "means": {
     "en": "weekend",
     "az": "həftəsonu",
     "ru": "выходные"
+   },
+   "deck": "time"
+  },
+  "ning": {
+   "base": "ning",
+   "means": {
+    "en": "and",
+    "az": "və",
+    "ru": "и"
+   },
+   "deck": "everyday"
+  },
+  "enne": {
+   "base": "enne",
+   "means": {
+    "en": "before",
+    "az": "əvvəl",
+    "ru": "до"
    },
    "deck": "time"
   },
@@ -178,6 +315,15 @@
    },
    "deck": "time"
   },
+  "sulgemist": {
+   "base": "sulgemine",
+   "means": {
+    "en": "closing, the closure",
+    "az": "bağlanma",
+    "ru": "закрытие"
+   },
+   "deck": "border-words"
+  },
   "liiklust": {
    "base": "liiklus",
    "means": {
@@ -186,6 +332,346 @@
     "ru": "движение"
    },
    "deck": "around"
+  },
+  "varasemast": {
+   "base": "varasem",
+   "means": {
+    "en": "than before",
+    "az": "əvvəlkindən",
+    "ru": "чем раньше"
+   }
+  },
+  "rohkem": {
+   "base": "rohkem",
+   "means": {
+    "en": "more",
+    "az": "daha çox",
+    "ru": "больше"
+   },
+   "deck": "everyday"
+  },
+  "mõlemal": {
+   "base": "mõlemad",
+   "means": {
+    "en": "both (mõlemal kohal: at both places)",
+    "az": "hər iki",
+    "ru": "обоих"
+   }
+  },
+  "suunal": {
+   "base": "suund",
+   "means": {
+    "en": "in the direction",
+    "az": "istiqamətdə",
+    "ru": "в направлении"
+   },
+   "deck": "around"
+  },
+  "liikumist": {
+   "base": "liikumine",
+   "means": {
+    "en": "movement",
+    "az": "hərəkət",
+    "ru": "движения"
+   }
+  },
+  "üsna": {
+   "base": "üsna",
+   "means": {
+    "en": "quite, fairly",
+    "az": "xeyli",
+    "ru": "довольно"
+   },
+   "deck": "plans"
+  },
+  "palju": {
+   "base": "palju",
+   "means": {
+    "en": "a lot, many, much",
+    "az": "çox",
+    "ru": "много"
+   }
+  },
+  "võrreldes": {
+   "base": "võrdlema",
+   "means": {
+    "en": "compared (with)",
+    "az": "müqayisədə",
+    "ru": "по сравнению"
+   },
+   "deck": "moreverbs"
+  },
+  "kuu": {
+   "base": "kuu",
+   "means": {
+    "en": "month",
+    "az": "ay",
+    "ru": "месяц"
+   },
+   "deck": "time"
+  },
+  "algusega": {
+   "base": "algus",
+   "means": {
+    "en": "with the beginning",
+    "az": "əvvəli ilə",
+    "ru": "с началом"
+   },
+   "deck": "time"
+  },
+  "mahud": {
+   "base": "maht",
+   "means": {
+    "en": "volumes, numbers",
+    "az": "həcmlər",
+    "ru": "объёмы"
+   }
+  },
+  "circa": {
+   "base": "circa",
+   "means": {
+    "en": "about (Latin)",
+    "az": "təxminən",
+    "ru": "около, примерно"
+   }
+  },
+  "aga": {
+   "base": "aga",
+   "means": {
+    "en": "but",
+    "az": "amma",
+    "ru": "но"
+   },
+   "deck": "everyday"
+  },
+  "üldjoontes": {
+   "base": "üldjoontes",
+   "means": {
+    "en": "on the whole",
+    "az": "ümumilikdə",
+    "ru": "в целом"
+   }
+  },
+  "kõik": {
+   "base": "kõik",
+   "means": {
+    "en": "all, everybody, everything",
+    "az": "hamı, hər şey",
+    "ru": "все, всё"
+   },
+   "deck": "everyday"
+  },
+  "kontrolli": {
+   "base": "kontroll",
+   "means": {
+    "en": "control",
+    "az": "nəzarət",
+    "ru": "контролем"
+   }
+  },
+  "all": {
+   "base": "all",
+   "means": {
+    "en": "downstairs, below",
+    "az": "aşağıda",
+    "ru": "внизу"
+   },
+   "deck": "around"
+  },
+  "selgitas": {
+   "base": "selgitama",
+   "means": {
+    "en": "explained",
+    "az": "izah etdi",
+    "ru": "пояснил"
+   }
+  },
+  "piiripunkti": {
+   "base": "piiripunkt",
+   "means": {
+    "en": "of the border crossing",
+    "az": "keçid məntəqəsinin",
+    "ru": "пункта пропуска"
+   },
+   "deck": "border-words"
+  },
+  "juht": {
+   "base": "juht",
+   "means": {
+    "en": "manager, head, boss",
+    "az": "rəhbər",
+    "ru": "руководитель"
+   }
+  },
+  "peter": {
+   "base": "Peter",
+   "means": {
+    "en": "a first name: Peter Maran, head of the crossing point",
+    "az": "ad: Peter Maran, keçid məntəqəsinin rəisi",
+    "ru": "имя: Петер Маран, начальник пункта пропуска"
+   }
+  },
+  "maran": {
+   "base": "Maran",
+   "means": {
+    "en": "a surname: Peter Maran",
+    "az": "soyad: Peter Maran",
+    "ru": "фамилия: Петер Маран"
+   }
+  },
+  "tema": {
+   "base": "tema",
+   "means": {
+    "en": "he, she (stressed)",
+    "az": "o",
+    "ru": "он, она"
+   }
+  },
+  "sõnul": {
+   "base": "sõna",
+   "means": {
+    "en": "according to (his) words",
+    "az": "sözlərinə görə",
+    "ru": "по словам"
+   },
+   "deck": "paper"
+  },
+  "kasvava": {
+   "base": "kasvav",
+   "means": {
+    "en": "growing",
+    "az": "artan",
+    "ru": "растущего"
+   }
+  },
+  "liikluse": {
+   "base": "liiklus",
+   "means": {
+    "en": "of the traffic",
+    "az": "hərəkətin",
+    "ru": "движения"
+   },
+   "deck": "around"
+  },
+  "taga": {
+   "base": "taga",
+   "means": {
+    "en": "behind (arvuti taga: at the computer)",
+    "az": "arxasında",
+    "ru": "за"
+   },
+   "deck": "around"
+  },
+  "inimeste": {
+   "base": "inimene",
+   "means": {
+    "en": "people’s, of people",
+    "az": "insanların",
+    "ru": "людей"
+   },
+   "deck": "talk"
+  },
+  "soov": {
+   "base": "soov",
+   "means": {
+    "en": "wish",
+    "az": "arzu",
+    "ru": "желание"
+   }
+  },
+  "viimased": {
+   "base": "viimane",
+   "means": {
+    "en": "the last",
+    "az": "son",
+    "ru": "последние"
+   },
+   "deck": "time"
+  },
+  "vajalikud": {
+   "base": "vajalik",
+   "means": {
+    "en": "necessary",
+    "az": "vacib",
+    "ru": "необходимые"
+   }
+  },
+  "käigud": {
+   "base": "käik",
+   "means": {
+    "en": "trips, errands",
+    "az": "gediş-gəlişlər",
+    "ru": "поездки, дела"
+   }
+  },
+  "ära": {
+   "base": "ära",
+   "means": {
+    "en": "off, away (pesen ära: wash through, finish washing; suri ära: died; ära teha: get done)",
+    "az": "tamam, bitirərək (suri ära: öldü; ära teha: başa çatdırmaq)",
+    "ru": "прочь, до конца (suri ära: умер; ära teha: успеть сделать)"
+   },
+   "deck": "everyday"
+  },
+  "teha": {
+   "base": "tegema",
+   "means": {
+    "en": "to do, to make",
+    "az": "etmək",
+    "ru": "делать"
+   },
+   "deck": "verbs"
+  },
+  "erinevalt": {
+   "base": "erinevalt",
+   "means": {
+    "en": "unlike",
+    "az": "fərqli olaraq",
+    "ru": "в отличие от"
+   }
+  },
+  "narvast": {
+   "base": "Narva",
+   "means": {
+    "en": "from Narva, a city on the border",
+    "az": "Narvadan, sərhəd şəhəri",
+    "ru": "от Нарвы, город на границе"
+   }
+  },
+  "kus": {
+   "base": "kus",
+   "means": {
+    "en": "where",
+    "az": "harada",
+    "ru": "где"
+   },
+   "deck": "asking"
+  },
+  "piiri": {
+   "base": "piir",
+   "means": {
+    "en": "of the border",
+    "az": "sərhədin",
+    "ru": "границы"
+   },
+   "deck": "country"
+  },
+  "sulgemine": {
+   "base": "sulgemine",
+   "means": {
+    "en": "closing, the closure",
+    "az": "bağlanma",
+    "ru": "закрытие"
+   },
+   "deck": "border-words"
+  },
+  "tekitanud": {
+   "base": "tekitama",
+   "means": {
+    "en": "caused",
+    "az": "yaradıb",
+    "ru": "вызвало"
+   }
   },
   "pahameelt": {
    "base": "pahameel",
@@ -196,6 +682,151 @@
    },
    "deck": "border-words"
   },
+  "koidula": {
+   "base": "Koidula",
+   "means": {
+    "en": "Koidula, a border crossing",
+    "az": "Koidula, keçid məntəqəsi",
+    "ru": "Койдула, пункт пропуска"
+   }
+  },
+  "luhamaa": {
+   "base": "Luhamaa",
+   "means": {
+    "en": "Luhamaa, a border crossing",
+    "az": "Luhamaa, keçid məntəqəsi",
+    "ru": "Лухамаа, пункт пропуска"
+   }
+  },
+  "saatse": {
+   "base": "Saatse",
+   "means": {
+    "en": "Saatse, a border crossing",
+    "az": "Saatse, keçid məntəqəsi",
+    "ru": "Саатсе, пункт пропуска"
+   }
+  },
+  "piiripunktides": {
+   "base": "piiripunkt",
+   "means": {
+    "en": "at the border crossings",
+    "az": "sərhəd-keçid məntəqələrində",
+    "ru": "в пунктах пропуска"
+   },
+   "deck": "border-words"
+  },
+  "olnud": {
+   "base": "olema",
+   "means": {
+    "en": "been",
+    "az": "olub",
+    "ru": "был"
+   },
+   "deck": "verbs"
+  },
+  "vahejuhtumeid": {
+   "base": "vahejuhtum",
+   "means": {
+    "en": "incidents",
+    "az": "insidentlər",
+    "ru": "инцидентов"
+   }
+  },
+  "ei": {
+   "base": "ei",
+   "means": {
+    "en": "not, no",
+    "az": "yox, deyil",
+    "ru": "не, нет"
+   },
+   "deck": "basics"
+  },
+  "ole": {
+   "base": "olema",
+   "means": {
+    "en": "is (after ei: ei ole, is not)",
+    "az": "deyil, yoxdur (ei ilə)",
+    "ru": "нет, не является (с ei)"
+   },
+   "deck": "verbs"
+  },
+  "esinenud": {
+   "base": "esinema",
+   "means": {
+    "en": "occurred",
+    "az": "baş verib",
+    "ru": "случалось"
+   },
+   "deck": "moreverbs"
+  },
+  "kuna": {
+   "base": "kuna",
+   "means": {
+    "en": "since, because",
+    "az": "çünki",
+    "ru": "так как"
+   }
+  },
+  "alates": {
+   "base": "alates",
+   "means": {
+    "en": "since, starting from",
+    "az": "-dan bəri",
+    "ru": "начиная с"
+   },
+   "deck": "time"
+  },
+  "idapiiri": {
+   "base": "idapiir",
+   "means": {
+    "en": "of the eastern border",
+    "az": "şərq sərhədinin",
+    "ru": "восточной границы"
+   }
+  },
+  "enam": {
+   "base": "enam",
+   "means": {
+    "en": "more; any more (ei … enam: no longer)",
+    "az": "daha",
+    "ru": "больше (ei … enam: уже не)"
+   },
+   "deck": "everyday"
+  },
+  "piirikontrolli": {
+   "base": "piirikontroll",
+   "means": {
+    "en": "border control",
+    "az": "sərhəd nəzarəti",
+    "ru": "пограничного контроля"
+   }
+  },
+  "tehta": {
+   "base": "tegema",
+   "means": {
+    "en": "is done (ei tehta, is not done)",
+    "az": "edilir (ei tehta — aparılmır)",
+    "ru": "делается (ei tehta — не проводится)"
+   },
+   "deck": "verbs"
+  },
+  "siis": {
+   "base": "siis",
+   "means": {
+    "en": "then",
+    "az": "sonra",
+    "ru": "потом"
+   },
+   "deck": "everyday"
+  },
+  "sealsed": {
+   "base": "sealne",
+   "means": {
+    "en": "the ones there",
+    "az": "oradakı",
+    "ru": "тамошние"
+   }
+  },
   "ametnikud": {
    "base": "ametnik",
    "means": {
@@ -204,6 +835,39 @@
     "ru": "сотрудники, чиновники"
    },
    "deck": "work"
+  },
+  "suunatakse": {
+   "base": "suunama",
+   "means": {
+    "en": "are directed, are moved",
+    "az": "yönəldilir",
+    "ru": "направляют"
+   }
+  },
+  "teistele": {
+   "base": "teine",
+   "means": {
+    "en": "to other",
+    "az": "başqa",
+    "ru": "на другие"
+   },
+   "deck": "numbers"
+  },
+  "ülesannetele": {
+   "base": "ülesanne",
+   "means": {
+    "en": "to tasks",
+    "az": "vəzifələrə",
+    "ru": "на задачи"
+   }
+  },
+  "piirihalduses": {
+   "base": "piirihaldus",
+   "means": {
+    "en": "in border management",
+    "az": "sərhəd idarəçiliyində",
+    "ru": "в охране границы"
+   }
   }
  },
  "deck": "border-words"

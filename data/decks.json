@@ -75459,6 +75459,558 @@
             "ru": "защита"
           },
           "deck": "culture-congress-words"
+        },
+        "loomeliitude": {
+          "base": "loomeliit",
+          "means": {
+            "en": "of the creative unions",
+            "az": "yaradıcılıq birliklərinin",
+            "ru": "творческих союзов"
+          }
+        },
+        "kultuuriorganisatsioonide": {
+          "base": "kultuuriorganisatsioon",
+          "means": {
+            "en": "of cultural organisations",
+            "az": "mədəniyyət təşkilatlarının",
+            "ru": "культурных организаций"
+          }
+        },
+        "ühendus": {
+          "base": "ühendus",
+          "means": {
+            "en": "association, union",
+            "az": "birlik",
+            "ru": "объединение"
+          }
+        },
+        "kultuuritahe": {
+          "base": "Kultuuritahe",
+          "means": {
+            "en": "Kultuuritahe, the association's name (\"the will for culture\")",
+            "az": "Kultuuritahe, birliyin adı (\"mədəniyyət iradəsi\")",
+            "ru": "Kultuuritahe, название объединения («воля к культуре»)"
+          }
+        },
+        "korraldab": {
+          "base": "korraldama",
+          "means": {
+            "en": "organises, is holding",
+            "az": "təşkil edir, keçirir",
+            "ru": "организует, проводит"
+          }
+        },
+        "pühapäeval": {
+          "base": "pühapäev",
+          "means": {
+            "en": "on Sunday",
+            "az": "bazar günü",
+            "ru": "в воскресенье"
+          }
+        },
+        "estonia": {
+          "base": "Estonia",
+          "means": {
+            "en": "Estonia, the concert hall's name",
+            "az": "Estonia, konsert zalının adı",
+            "ru": "«Эстония», название концертного зала"
+          }
+        },
+        "kontserdisaalis": {
+          "base": "kontserdisaal",
+          "means": {
+            "en": "in the concert hall",
+            "az": "konsert zalında",
+            "ru": "в концертном зале"
+          }
+        },
+        "president": {
+          "base": "president",
+          "means": {
+            "en": "president",
+            "az": "prezident",
+            "ru": "президент"
+          }
+        },
+        "ülle": {
+          "base": "Ülle",
+          "means": {
+            "en": "a first name: Ülle Madise, Estonia's president",
+            "az": "ad: Ülle Madise, Estoniyanın prezidenti",
+            "ru": "имя: Юлле Мадисе, президент Эстонии"
+          }
+        },
+        "madise": {
+          "base": "Madise",
+          "means": {
+            "en": "a surname: Ülle Madise, Estonia's president",
+            "az": "soyad: Ülle Madise, Estoniyanın prezidenti",
+            "ru": "фамилия: Юлле Мадисе, президент Эстонии"
+          }
+        },
+        "avaplokis": {
+          "base": "avaplokk",
+          "means": {
+            "en": "in the opening session",
+            "az": "açılış hissəsində",
+            "ru": "в открывающей части"
+          }
+        },
+        "pidasid": {
+          "base": "pidama",
+          "means": {
+            "en": "held, gave (a speech)",
+            "az": "söylədilər, etdilər",
+            "ru": "произнесли, держали"
+          }
+        },
+        "helilooja": {
+          "base": "helilooja",
+          "means": {
+            "en": "composer",
+            "az": "bəstəkar",
+            "ru": "композитор"
+          }
+        },
+        "esseist": {
+          "base": "esseist",
+          "means": {
+            "en": "essayist",
+            "az": "esseist",
+            "ru": "эссеист"
+          }
+        },
+        "jüri": {
+          "base": "Jüri",
+          "means": {
+            "en": "a first name: Jüri Reinvere, a composer",
+            "az": "ad: Jüri Reinvere, bəstəkar",
+            "ru": "имя: Юри Рейнвере, композитор"
+          }
+        },
+        "reinvere": {
+          "base": "Reinvere",
+          "means": {
+            "en": "a surname: Jüri Reinvere, a composer",
+            "az": "soyad: Jüri Reinvere, bəstəkar",
+            "ru": "фамилия: Юри Рейнвере, композитор"
+          }
+        },
+        "ajaloolane": {
+          "base": "ajaloolane",
+          "means": {
+            "en": "historian",
+            "az": "tarixçi",
+            "ru": "историк"
+          }
+        },
+        "kultuuriteadlane": {
+          "base": "kultuuriteadlane",
+          "means": {
+            "en": "cultural scholar",
+            "az": "mədəniyyətşünas",
+            "ru": "культуролог"
+          }
+        },
+        "marek": {
+          "base": "Marek",
+          "means": {
+            "en": "a first name: Marek Tamm, a historian",
+            "az": "ad: Marek Tamm, tarixçi",
+            "ru": "имя: Марек Тамм, историк"
+          }
+        },
+        "tamm": {
+          "base": "Tamm",
+          "means": {
+            "en": "a surname: Marek Tamm, a historian",
+            "az": "soyad: Marek Tamm, tarixçi",
+            "ru": "фамилия: Марек Тамм, историк"
+          }
+        },
+        "kõnelevad": {
+          "base": "kõnelema",
+          "means": {
+            "en": "speak, talk",
+            "az": "danışırlar",
+            "ru": "говорят, выступают"
+          }
+        },
+        "küsivad": {
+          "base": "küsima",
+          "means": {
+            "en": "ask",
+            "az": "soruşurlar",
+            "ru": "спрашивают"
+          }
+        },
+        "rolli": {
+          "base": "roll",
+          "means": {
+            "en": "role",
+            "az": "rol",
+            "ru": "роль"
+          }
+        },
+        "kultuuritegijad": {
+          "base": "kultuuritegija",
+          "means": {
+            "en": "people who make culture",
+            "az": "mədəniyyət xadimləri",
+            "ru": "деятели культуры"
+          }
+        },
+        "poliitikud": {
+          "base": "poliitik",
+          "means": {
+            "en": "politicians",
+            "az": "siyasətçilər",
+            "ru": "политики"
+          }
+        },
+        "toimumise": {
+          "base": "toimumine",
+          "means": {
+            "en": "of taking place, of being held",
+            "az": "keçirilməsinin",
+            "ru": "проведения"
+          }
+        },
+        "tõsta": {
+          "base": "tõstma",
+          "means": {
+            "en": "to raise, to lift",
+            "az": "qaldırmaq",
+            "ru": "поднять"
+          }
+        },
+        "kultuur": {
+          "base": "kultuur",
+          "means": {
+            "en": "culture",
+            "az": "mədəniyyət",
+            "ru": "культура"
+          }
+        },
+        "ühiskonnas": {
+          "base": "ühiskond",
+          "means": {
+            "en": "in society",
+            "az": "cəmiyyətdə",
+            "ru": "в обществе"
+          }
+        },
+        "fookusesse": {
+          "base": "fookus",
+          "means": {
+            "en": "into focus",
+            "az": "diqqət mərkəzinə",
+            "ru": "в центр внимания"
+          }
+        },
+        "kanda": {
+          "base": "kandma",
+          "means": {
+            "en": "to carry; kanda hoolt, to take care",
+            "az": "daşımaq; kanda hoolt — qayğı göstərmək",
+            "ru": "нести; kanda hoolt — позаботиться"
+          }
+        },
+        "hoolt": {
+          "base": "hool",
+          "means": {
+            "en": "care",
+            "az": "qayğı",
+            "ru": "забота"
+          }
+        },
+        "teema": {
+          "base": "teema",
+          "means": {
+            "en": "topic",
+            "az": "mövzu",
+            "ru": "тема"
+          }
+        },
+        "saabuvatel": {
+          "base": "saabuv",
+          "means": {
+            "en": "coming, upcoming",
+            "az": "qarşıdakı",
+            "ru": "предстоящих"
+          }
+        },
+        "võrdne": {
+          "base": "võrdne",
+          "means": {
+            "en": "equal",
+            "az": "bərabər",
+            "ru": "равный"
+          }
+        },
+        "teiste": {
+          "base": "teine",
+          "means": {
+            "en": "of the other",
+            "az": "digərlərinin",
+            "ru": "других"
+          }
+        },
+        "oluliste": {
+          "base": "oluline",
+          "means": {
+            "en": "of the important",
+            "az": "vacib",
+            "ru": "важных"
+          }
+        },
+        "teatriliidu": {
+          "base": "teatriliit",
+          "means": {
+            "en": "of the Theatre Union",
+            "az": "Teatr İttifaqının",
+            "ru": "Союза театральных деятелей"
+          }
+        },
+        "gert": {
+          "base": "Gert",
+          "means": {
+            "en": "a first name: Gert Raudsep, head of the Theatre Union",
+            "az": "ad: Gert Raudsep, Teatr İttifaqının rəhbəri",
+            "ru": "имя: Герт Раудсеп, глава Союза театральных деятелей"
+          }
+        },
+        "raudsep": {
+          "base": "Raudsep",
+          "means": {
+            "en": "a surname: Gert Raudsep",
+            "az": "soyad: Gert Raudsep",
+            "ru": "фамилия: Герт Раудсеп"
+          }
+        },
+        "kultuuritahte": {
+          "base": "Kultuuritahe",
+          "means": {
+            "en": "of Kultuuritahe, the association",
+            "az": "Kultuuritahe birliyinin",
+            "ru": "объединения Kultuuritahe"
+          }
+        },
+        "kutsel": {
+          "base": "kutse",
+          "means": {
+            "en": "at the invitation",
+            "az": "dəvəti ilə",
+            "ru": "по приглашению"
+          }
+        },
+        "tutvustavad": {
+          "base": "tutvustama",
+          "means": {
+            "en": "present, introduce",
+            "az": "təqdim edirlər",
+            "ru": "представляют"
+          }
+        },
+        "kultuuriminister": {
+          "base": "kultuuriminister",
+          "means": {
+            "en": "minister of culture",
+            "az": "mədəniyyət naziri",
+            "ru": "министр культуры"
+          }
+        },
+        "kultuurivisiooni": {
+          "base": "kultuurivisioon",
+          "means": {
+            "en": "vision for culture",
+            "az": "mədəniyyət baxışı",
+            "ru": "видение культуры"
+          }
+        },
+        "asutatud": {
+          "base": "asutama",
+          "means": {
+            "en": "founded",
+            "az": "yaradılmış",
+            "ru": "основанный"
+          }
+        },
+        "kultuurivaldkonna": {
+          "base": "kultuurivaldkond",
+          "means": {
+            "en": "of the cultural sector",
+            "az": "mədəniyyət sahəsinin",
+            "ru": "сферы культуры"
+          }
+        },
+        "koondab": {
+          "base": "koondama",
+          "means": {
+            "en": "brings together",
+            "az": "bir araya gətirir",
+            "ru": "объединяет"
+          }
+        },
+        "kultuuriasutusi": {
+          "base": "kultuuriasutus",
+          "means": {
+            "en": "cultural institutions",
+            "az": "mədəniyyət müəssisələri",
+            "ru": "учреждения культуры"
+          }
+        },
+        "ürituskorraldajaid": {
+          "base": "ürituskorraldaja",
+          "means": {
+            "en": "event organisers",
+            "az": "tədbir təşkilatçıları",
+            "ru": "организаторов мероприятий"
+          }
+        },
+        "kultuuriettevõtteid": {
+          "base": "kultuuriettevõte",
+          "means": {
+            "en": "cultural businesses",
+            "az": "mədəniyyət şirkətləri",
+            "ru": "культурные предприятия"
+          }
+        },
+        "ühendusse": {
+          "base": "ühendus",
+          "means": {
+            "en": "into the association",
+            "az": "birliyə",
+            "ru": "в объединение"
+          }
+        },
+        "organisatsiooni": {
+          "base": "organisatsioon",
+          "means": {
+            "en": "organisation(s)",
+            "az": "təşkilat",
+            "ru": "организаций"
+          }
+        },
+        "liikmesorganisatsioonide": {
+          "base": "liikmesorganisatsioon",
+          "means": {
+            "en": "of member organisations",
+            "az": "üzv təşkilatların",
+            "ru": "организаций-членов"
+          }
+        },
+        "kaudu": {
+          "base": "kaudu",
+          "means": {
+            "en": "through, by way of",
+            "az": "vasitəsilə",
+            "ru": "через"
+          }
+        },
+        "kaasatud": {
+          "base": "kaasama",
+          "means": {
+            "en": "involved, included",
+            "az": "cəlb olunub",
+            "ru": "вовлечены"
+          }
+        },
+        "sajad": {
+          "base": "sada",
+          "means": {
+            "en": "hundreds",
+            "az": "yüzlərlə",
+            "ru": "сотни"
+          }
+        },
+        "valdkonna": {
+          "base": "valdkond",
+          "means": {
+            "en": "of the field",
+            "az": "sahənin",
+            "ru": "отрасли, сферы"
+          }
+        },
+        "esindajad": {
+          "base": "esindaja",
+          "means": {
+            "en": "representatives",
+            "az": "nümayəndələr",
+            "ru": "представители"
+          }
+        },
+        "seisab": {
+          "base": "seisma",
+          "means": {
+            "en": "stands; seisab selle eest, stands for",
+            "az": "durur; seisab selle eest — tərəfdarıdır",
+            "ru": "стоит; seisab selle eest — выступает за"
+          }
+        },
+        "paremini": {
+          "base": "paremini",
+          "means": {
+            "en": "better",
+            "az": "daha yaxşı",
+            "ru": "лучше"
+          }
+        },
+        "kättesaadav": {
+          "base": "kättesaadav",
+          "means": {
+            "en": "available, within reach",
+            "az": "əlçatan",
+            "ru": "доступный"
+          }
+        },
+        "osakaal": {
+          "base": "osakaal",
+          "means": {
+            "en": "share, proportion",
+            "az": "pay",
+            "ru": "доля"
+          }
+        },
+        "väheneks": {
+          "base": "vähenema",
+          "means": {
+            "en": "would decrease",
+            "az": "azalardı",
+            "ru": "уменьшалась бы"
+          }
+        },
+        "kultuuritöötajatele": {
+          "base": "kultuuritöötaja",
+          "means": {
+            "en": "to cultural workers",
+            "az": "mədəniyyət işçilərinə",
+            "ru": "работникам культуры"
+          }
+        },
+        "tagatud": {
+          "base": "tagama",
+          "means": {
+            "en": "guaranteed, ensured",
+            "az": "təmin olunmuş",
+            "ru": "гарантированы"
+          }
+        },
+        "õiglased": {
+          "base": "õiglane",
+          "means": {
+            "en": "fair",
+            "az": "ədalətli",
+            "ru": "справедливые"
+          }
+        },
+        "sotsiaalne": {
+          "base": "sotsiaalne",
+          "means": {
+            "en": "social",
+            "az": "sosial",
+            "ru": "социальная"
+          }
         }
       },
       "deck": "culture-congress-words"
@@ -75688,6 +76240,510 @@
             "ru": "из особого положения"
           },
           "deck": "creative-work-words"
+        },
+        "komisjon": {
+          "base": "komisjon",
+          "means": {
+            "en": "commission",
+            "az": "komissiya",
+            "ru": "комиссия"
+          }
+        },
+        "parlament": {
+          "base": "parlament",
+          "means": {
+            "en": "parliament",
+            "az": "parlament",
+            "ru": "парламент"
+          }
+        },
+        "liidu": {
+          "base": "liit",
+          "means": {
+            "en": "of the Union",
+            "az": "İttifaqın",
+            "ru": "Союза"
+          }
+        },
+        "nõukogu": {
+          "base": "nõukogu",
+          "means": {
+            "en": "council",
+            "az": "şura",
+            "ru": "совет"
+          }
+        },
+        "võtsid": {
+          "base": "võtma",
+          "means": {
+            "en": "took; vastu võtma, to adopt",
+            "az": "aldılar; vastu võtma — qəbul etmək",
+            "ru": "взяли; vastu võtma — принять"
+          }
+        },
+        "ühise": {
+          "base": "ühine",
+          "means": {
+            "en": "joint, common",
+            "az": "birgə",
+            "ru": "совместную"
+          }
+        },
+        "heaks": {
+          "base": "hea",
+          "means": {
+            "en": "for the sake of, for (after a genitive)",
+            "az": "naminə",
+            "ru": "ради, в пользу"
+          }
+        },
+        "kultuur": {
+          "base": "kultuur",
+          "means": {
+            "en": "culture",
+            "az": "mədəniyyət",
+            "ru": "культура"
+          }
+        },
+        "kõrgel": {
+          "base": "kõrge",
+          "means": {
+            "en": "high",
+            "az": "yüksək",
+            "ru": "высоком"
+          }
+        },
+        "poliitilisel": {
+          "base": "poliitiline",
+          "means": {
+            "en": "political",
+            "az": "siyasi",
+            "ru": "политическом"
+          }
+        },
+        "tasemel": {
+          "base": "tase",
+          "means": {
+            "en": "at the level",
+            "az": "səviyyədə",
+            "ru": "на уровне"
+          }
+        },
+        "võetud": {
+          "base": "võtma",
+          "means": {
+            "en": "taken; vastu võetud, adopted",
+            "az": "alınmış; vastu võetud — qəbul edilmiş",
+            "ru": "взятый; vastu võetud — принятый"
+          }
+        },
+        "puudutava": {
+          "base": "puudutav",
+          "means": {
+            "en": "concerning, about",
+            "az": "aid olan",
+            "ru": "касающимся"
+          }
+        },
+        "avaldusega": {
+          "base": "avaldus",
+          "means": {
+            "en": "statement",
+            "az": "bəyanat",
+            "ru": "заявлением"
+          }
+        },
+        "lahenduste": {
+          "base": "lahendus",
+          "means": {
+            "en": "of solutions",
+            "az": "həll yollarının",
+            "ru": "решений"
+          }
+        },
+        "kahel": {
+          "base": "kaks",
+          "means": {
+            "en": "two, in two",
+            "az": "iki",
+            "ru": "двум, в двух"
+          }
+        },
+        "suunal": {
+          "base": "suund",
+          "means": {
+            "en": "in the direction",
+            "az": "istiqamətdə",
+            "ru": "в направлении"
+          }
+        },
+        "tunnustada": {
+          "base": "tunnustama",
+          "means": {
+            "en": "to recognise",
+            "az": "tanımaq",
+            "ru": "признать"
+          }
+        },
+        "töövormina": {
+          "base": "töövorm",
+          "means": {
+            "en": "as a form of work",
+            "az": "iş forması kimi",
+            "ru": "как форму труда"
+          }
+        },
+        "muuta": {
+          "base": "muutma",
+          "means": {
+            "en": "to change",
+            "az": "dəyişmək",
+            "ru": "изменить"
+          }
+        },
+        "sotsiaalkindlustuse": {
+          "base": "sotsiaalkindlustus",
+          "means": {
+            "en": "of social insurance",
+            "az": "sosial sığortanın",
+            "ru": "социального страхования"
+          }
+        },
+        "reegleid": {
+          "base": "reegel",
+          "means": {
+            "en": "rules",
+            "az": "qaydalar",
+            "ru": "правила"
+          }
+        },
+        "paindlikumaks": {
+          "base": "paindlik",
+          "means": {
+            "en": "more flexible",
+            "az": "daha çevik",
+            "ru": "более гибкими"
+          }
+        },
+        "luua": {
+          "base": "looma",
+          "means": {
+            "en": "to create",
+            "az": "yaratmaq",
+            "ru": "создать"
+          }
+        },
+        "eraldiseisev": {
+          "base": "eraldiseisev",
+          "means": {
+            "en": "separate, standalone",
+            "az": "ayrıca",
+            "ru": "отдельный"
+          }
+        },
+        "senisest": {
+          "base": "senine",
+          "means": {
+            "en": "than before, than the present one",
+            "az": "indikindən",
+            "ru": "чем прежний"
+          }
+        },
+        "märgatavalt": {
+          "base": "märgatavalt",
+          "means": {
+            "en": "noticeably, much",
+            "az": "xeyli",
+            "ru": "заметно"
+          }
+        },
+        "selgem": {
+          "base": "selge",
+          "means": {
+            "en": "clearer",
+            "az": "daha aydın",
+            "ru": "яснее"
+          }
+        },
+        "töötaja": {
+          "base": "töötaja",
+          "means": {
+            "en": "worker, employee",
+            "az": "işçi",
+            "ru": "работник"
+          }
+        },
+        "staatus": {
+          "base": "staatus",
+          "means": {
+            "en": "status",
+            "az": "status",
+            "ru": "статус"
+          }
+        },
+        "palgatöötaja": {
+          "base": "palgatöötaja",
+          "means": {
+            "en": "wage earner, employee",
+            "az": "muzdlu işçi",
+            "ru": "наёмный работник"
+          }
+        },
+        "ettevõtja": {
+          "base": "ettevõtja",
+          "means": {
+            "en": "entrepreneur",
+            "az": "sahibkar",
+            "ru": "предприниматель"
+          }
+        },
+        "tööandja": {
+          "base": "tööandja",
+          "means": {
+            "en": "employer; iseendale tööandja, self-employed",
+            "az": "işəgötürən; iseendale tööandja — özü üçün işləyən",
+            "ru": "работодатель; iseendale tööandja — самозанятый"
+          }
+        },
+        "looja": {
+          "base": "looja",
+          "means": {
+            "en": "creator",
+            "az": "yaradıcı",
+            "ru": "творец, автор"
+          }
+        },
+        "seotud": {
+          "base": "seotud",
+          "means": {
+            "en": "tied, connected",
+            "az": "bağlıdır",
+            "ru": "связан"
+          }
+        },
+        "lühiajaliste": {
+          "base": "lühiajaline",
+          "means": {
+            "en": "of short-term",
+            "az": "qısamüddətli",
+            "ru": "краткосрочных"
+          }
+        },
+        "projektide": {
+          "base": "projekt",
+          "means": {
+            "en": "of projects",
+            "az": "layihələrin",
+            "ru": "проектов"
+          }
+        },
+        "tellimustega": {
+          "base": "tellimus",
+          "means": {
+            "en": "with commissions, orders",
+            "az": "sifarişlərlə",
+            "ru": "с заказами"
+          }
+        },
+        "kuude": {
+          "base": "kuu",
+          "means": {
+            "en": "of the months",
+            "az": "ayların",
+            "ru": "месяцев"
+          }
+        },
+        "lõikes": {
+          "base": "lõige",
+          "means": {
+            "en": "by, broken down by",
+            "az": "üzrə",
+            "ru": "в разрезе, по"
+          }
+        },
+        "aastapõhine": {
+          "base": "aastapõhine",
+          "means": {
+            "en": "yearly, year-based",
+            "az": "illik",
+            "ru": "годовой"
+          }
+        },
+        "summeerimine": {
+          "base": "summeerimine",
+          "means": {
+            "en": "adding up",
+            "az": "toplanma",
+            "ru": "суммирование"
+          }
+        },
+        "võimaldaks": {
+          "base": "võimaldama",
+          "means": {
+            "en": "would allow",
+            "az": "imkan verərdi",
+            "ru": "позволило бы"
+          }
+        },
+        "perioodil": {
+          "base": "periood",
+          "means": {
+            "en": "in a period",
+            "az": "dövrdə",
+            "ru": "в период"
+          }
+        },
+        "sotsiaalmaksuga": {
+          "base": "sotsiaalmaks",
+          "means": {
+            "en": "with social tax",
+            "az": "sosial vergi ilə",
+            "ru": "социальным налогом"
+          }
+        },
+        "katta": {
+          "base": "katma",
+          "means": {
+            "en": "to cover",
+            "az": "örtmək, ödəmək",
+            "ru": "покрыть"
+          }
+        },
+        "sissetulekuga": {
+          "base": "sissetulek",
+          "means": {
+            "en": "with income",
+            "az": "gəlirli",
+            "ru": "с доходом"
+          }
+        },
+        "perioode": {
+          "base": "periood",
+          "means": {
+            "en": "periods",
+            "az": "dövrlər",
+            "ru": "периоды"
+          }
+        },
+        "peame": {
+          "base": "pidama",
+          "means": {
+            "en": "we have to; we consider",
+            "az": "məcburuq; sayırıq",
+            "ru": "должны; считаем"
+          }
+        },
+        "vajalikuks": {
+          "base": "vajalik",
+          "means": {
+            "en": "necessary",
+            "az": "zəruri",
+            "ru": "необходимой"
+          }
+        },
+        "rääkima": {
+          "base": "rääkima",
+          "means": {
+            "en": "to talk, to speak",
+            "az": "danışmaq",
+            "ru": "говорить"
+          }
+        },
+        "pensionikaitse": {
+          "base": "pensionikaitse",
+          "means": {
+            "en": "pension cover",
+            "az": "pensiya müdafiəsi",
+            "ru": "пенсионная защита"
+          }
+        },
+        "üksnes": {
+          "base": "üksnes",
+          "means": {
+            "en": "only, solely",
+            "az": "yalnız",
+            "ru": "только"
+          }
+        },
+        "traditsioonilise": {
+          "base": "traditsiooniline",
+          "means": {
+            "en": "traditional",
+            "az": "ənənəvi",
+            "ru": "традиционным"
+          }
+        },
+        "laekub": {
+          "base": "laekuma",
+          "means": {
+            "en": "comes in, arrives (of money)",
+            "az": "daxil olur",
+            "ru": "поступает"
+          }
+        },
+        "igal": {
+          "base": "iga",
+          "means": {
+            "en": "every",
+            "az": "hər",
+            "ru": "каждый"
+          }
+        },
+        "taotle": {
+          "base": "taotlema",
+          "means": {
+            "en": "ask for, seek",
+            "az": "istəmirik, tələb edirik",
+            "ru": "добиваемся"
+          }
+        },
+        "loovisikutele": {
+          "base": "loovisik",
+          "means": {
+            "en": "for creative people",
+            "az": "yaradıcı insanlar üçün",
+            "ru": "для творческих людей"
+          }
+        },
+        "privileege": {
+          "base": "privileeg",
+          "means": {
+            "en": "privileges",
+            "az": "imtiyazlar",
+            "ru": "привилегий"
+          }
+        },
+        "soovime": {
+          "base": "soovima",
+          "means": {
+            "en": "we want, we wish",
+            "az": "istəyirik",
+            "ru": "хотим"
+          }
+        },
+        "aastaid": {
+          "base": "aasta",
+          "means": {
+            "en": "for years",
+            "az": "illərlə",
+            "ru": "годами"
+          }
+        },
+        "kestnud": {
+          "base": "kestma",
+          "means": {
+            "en": "lasted",
+            "az": "davam edən",
+            "ru": "длившегося"
+          }
+        },
+        "väljuda": {
+          "base": "väljuma",
+          "means": {
+            "en": "to leave, to get out",
+            "az": "çıxmaq",
+            "ru": "выйти"
+          }
         }
       },
       "deck": "creative-work-words"
@@ -75898,6 +76954,398 @@
             "ru": "сотрудники, чиновники"
           },
           "deck": "work"
+        },
+        "kagu": {
+          "base": "kagu",
+          "means": {
+            "en": "south-east",
+            "az": "cənub-şərq",
+            "ru": "юго-восток"
+          }
+        },
+        "hulk": {
+          "base": "hulk",
+          "means": {
+            "en": "number, amount",
+            "az": "say, miqdar",
+            "ru": "количество"
+          }
+        },
+        "ligikaudu": {
+          "base": "ligikaudu",
+          "means": {
+            "en": "about, approximately",
+            "az": "təxminən",
+            "ru": "примерно"
+          }
+        },
+        "kuid": {
+          "base": "kuid",
+          "means": {
+            "en": "but",
+            "az": "lakin",
+            "ru": "но"
+          }
+        },
+        "üldine": {
+          "base": "üldine",
+          "means": {
+            "en": "general, overall",
+            "az": "ümumi",
+            "ru": "общий"
+          }
+        },
+        "olukord": {
+          "base": "olukord",
+          "means": {
+            "en": "situation",
+            "az": "vəziyyət",
+            "ru": "обстановка, ситуация"
+          }
+        },
+        "piiril": {
+          "base": "piir",
+          "means": {
+            "en": "at the border",
+            "az": "sərhəddə",
+            "ru": "на границе"
+          }
+        },
+        "püsib": {
+          "base": "püsima",
+          "means": {
+            "en": "stays, remains",
+            "az": "qalır",
+            "ru": "остаётся"
+          }
+        },
+        "stabiilne": {
+          "base": "stabiilne",
+          "means": {
+            "en": "stable",
+            "az": "sabit",
+            "ru": "стабильный"
+          }
+        },
+        "rahulik": {
+          "base": "rahulik",
+          "means": {
+            "en": "calm",
+            "az": "sakit",
+            "ru": "спокойный"
+          }
+        },
+        "kagupiiri": {
+          "base": "kagupiir",
+          "means": {
+            "en": "of the south-east border",
+            "az": "cənub-şərq sərhədinin",
+            "ru": "юго-восточной границы"
+          }
+        },
+        "avatud": {
+          "base": "avatud",
+          "means": {
+            "en": "open",
+            "az": "açıq",
+            "ru": "открыты"
+          }
+        },
+        "viimast": {
+          "base": "viimane",
+          "means": {
+            "en": "last",
+            "az": "son",
+            "ru": "последние"
+          }
+        },
+        "varasemast": {
+          "base": "varasem",
+          "means": {
+            "en": "than before",
+            "az": "əvvəlkindən",
+            "ru": "чем раньше"
+          }
+        },
+        "suunal": {
+          "base": "suund",
+          "means": {
+            "en": "in the direction",
+            "az": "istiqamətdə",
+            "ru": "в направлении"
+          }
+        },
+        "liikumist": {
+          "base": "liikumine",
+          "means": {
+            "en": "movement",
+            "az": "hərəkət",
+            "ru": "движения"
+          }
+        },
+        "võrreldes": {
+          "base": "võrdlema",
+          "means": {
+            "en": "compared (with)",
+            "az": "müqayisədə",
+            "ru": "по сравнению"
+          }
+        },
+        "algusega": {
+          "base": "algus",
+          "means": {
+            "en": "with the beginning",
+            "az": "əvvəli ilə",
+            "ru": "с началом"
+          }
+        },
+        "mahud": {
+          "base": "maht",
+          "means": {
+            "en": "volumes, numbers",
+            "az": "həcmlər",
+            "ru": "объёмы"
+          }
+        },
+        "circa": {
+          "base": "circa",
+          "means": {
+            "en": "about (Latin)",
+            "az": "təxminən",
+            "ru": "около, примерно"
+          }
+        },
+        "üldjoontes": {
+          "base": "üldjoontes",
+          "means": {
+            "en": "on the whole",
+            "az": "ümumilikdə",
+            "ru": "в целом"
+          }
+        },
+        "kontrolli": {
+          "base": "kontroll",
+          "means": {
+            "en": "control",
+            "az": "nəzarət",
+            "ru": "контролем"
+          }
+        },
+        "selgitas": {
+          "base": "selgitama",
+          "means": {
+            "en": "explained",
+            "az": "izah etdi",
+            "ru": "пояснил"
+          }
+        },
+        "piiripunkti": {
+          "base": "piiripunkt",
+          "means": {
+            "en": "of the border crossing",
+            "az": "keçid məntəqəsinin",
+            "ru": "пункта пропуска"
+          }
+        },
+        "peter": {
+          "base": "Peter",
+          "means": {
+            "en": "a first name: Peter Maran, head of the crossing point",
+            "az": "ad: Peter Maran, keçid məntəqəsinin rəisi",
+            "ru": "имя: Петер Маран, начальник пункта пропуска"
+          }
+        },
+        "maran": {
+          "base": "Maran",
+          "means": {
+            "en": "a surname: Peter Maran",
+            "az": "soyad: Peter Maran",
+            "ru": "фамилия: Петер Маран"
+          }
+        },
+        "sõnul": {
+          "base": "sõna",
+          "means": {
+            "en": "according to (his) words",
+            "az": "sözlərinə görə",
+            "ru": "по словам"
+          }
+        },
+        "kasvava": {
+          "base": "kasvav",
+          "means": {
+            "en": "growing",
+            "az": "artan",
+            "ru": "растущего"
+          }
+        },
+        "liikluse": {
+          "base": "liiklus",
+          "means": {
+            "en": "of the traffic",
+            "az": "hərəkətin",
+            "ru": "движения"
+          }
+        },
+        "viimased": {
+          "base": "viimane",
+          "means": {
+            "en": "the last",
+            "az": "son",
+            "ru": "последние"
+          }
+        },
+        "vajalikud": {
+          "base": "vajalik",
+          "means": {
+            "en": "necessary",
+            "az": "vacib",
+            "ru": "необходимые"
+          }
+        },
+        "käigud": {
+          "base": "käik",
+          "means": {
+            "en": "trips, errands",
+            "az": "gediş-gəlişlər",
+            "ru": "поездки, дела"
+          }
+        },
+        "erinevalt": {
+          "base": "erinevalt",
+          "means": {
+            "en": "unlike",
+            "az": "fərqli olaraq",
+            "ru": "в отличие от"
+          }
+        },
+        "narvast": {
+          "base": "Narva",
+          "means": {
+            "en": "from Narva, a city on the border",
+            "az": "Narvadan, sərhəd şəhəri",
+            "ru": "от Нарвы, город на границе"
+          }
+        },
+        "piiri": {
+          "base": "piir",
+          "means": {
+            "en": "of the border",
+            "az": "sərhədin",
+            "ru": "границы"
+          }
+        },
+        "tekitanud": {
+          "base": "tekitama",
+          "means": {
+            "en": "caused",
+            "az": "yaradıb",
+            "ru": "вызвало"
+          }
+        },
+        "koidula": {
+          "base": "Koidula",
+          "means": {
+            "en": "Koidula, a border crossing",
+            "az": "Koidula, keçid məntəqəsi",
+            "ru": "Койдула, пункт пропуска"
+          }
+        },
+        "luhamaa": {
+          "base": "Luhamaa",
+          "means": {
+            "en": "Luhamaa, a border crossing",
+            "az": "Luhamaa, keçid məntəqəsi",
+            "ru": "Лухамаа, пункт пропуска"
+          }
+        },
+        "saatse": {
+          "base": "Saatse",
+          "means": {
+            "en": "Saatse, a border crossing",
+            "az": "Saatse, keçid məntəqəsi",
+            "ru": "Саатсе, пункт пропуска"
+          }
+        },
+        "vahejuhtumeid": {
+          "base": "vahejuhtum",
+          "means": {
+            "en": "incidents",
+            "az": "insidentlər",
+            "ru": "инцидентов"
+          }
+        },
+        "esinenud": {
+          "base": "esinema",
+          "means": {
+            "en": "occurred",
+            "az": "baş verib",
+            "ru": "случалось"
+          }
+        },
+        "idapiiri": {
+          "base": "idapiir",
+          "means": {
+            "en": "of the eastern border",
+            "az": "şərq sərhədinin",
+            "ru": "восточной границы"
+          }
+        },
+        "piirikontrolli": {
+          "base": "piirikontroll",
+          "means": {
+            "en": "border control",
+            "az": "sərhəd nəzarəti",
+            "ru": "пограничного контроля"
+          }
+        },
+        "tehta": {
+          "base": "tegema",
+          "means": {
+            "en": "is done (ei tehta, is not done)",
+            "az": "edilir (ei tehta — aparılmır)",
+            "ru": "делается (ei tehta — не проводится)"
+          }
+        },
+        "sealsed": {
+          "base": "sealne",
+          "means": {
+            "en": "the ones there",
+            "az": "oradakı",
+            "ru": "тамошние"
+          }
+        },
+        "suunatakse": {
+          "base": "suunama",
+          "means": {
+            "en": "are directed, are moved",
+            "az": "yönəldilir",
+            "ru": "направляют"
+          }
+        },
+        "teistele": {
+          "base": "teine",
+          "means": {
+            "en": "to other",
+            "az": "başqa",
+            "ru": "на другие"
+          }
+        },
+        "ülesannetele": {
+          "base": "ülesanne",
+          "means": {
+            "en": "to tasks",
+            "az": "vəzifələrə",
+            "ru": "на задачи"
+          }
+        },
+        "piirihalduses": {
+          "base": "piirihaldus",
+          "means": {
+            "en": "in border management",
+            "az": "sərhəd idarəçiliyində",
+            "ru": "в охране границы"
+          }
         }
       },
       "deck": "border-words"
@@ -76093,6 +77541,334 @@
             "ru": "смены владельцев"
           },
           "deck": "hea-lugu-words"
+        },
+        "ekspress": {
+          "base": "Ekspress",
+          "means": {
+            "en": "Ekspress, the media group's name",
+            "az": "Ekspress, media qrupunun adı",
+            "ru": "Ekspress, название медиагруппы"
+          }
+        },
+        "kuulunud": {
+          "base": "kuuluma",
+          "means": {
+            "en": "belonged",
+            "az": "məxsus olan",
+            "ru": "принадлежавшее"
+          }
+        },
+        "senisele": {
+          "base": "senine",
+          "means": {
+            "en": "to the current, to the existing",
+            "az": "hazırkı",
+            "ru": "нынешнему"
+          }
+        },
+        "vallo": {
+          "base": "Vallo",
+          "means": {
+            "en": "a first name: Vallo Kalvik, head of Hea Lugu",
+            "az": "ad: Vallo Kalvik, Hea Lugu-nun rəhbəri",
+            "ru": "имя: Валло Калвик, глава Hea Lugu"
+          }
+        },
+        "kalvikule": {
+          "base": "Kalvik",
+          "means": {
+            "en": "to Kalvik, a surname",
+            "az": "Kalvikə, soyad",
+            "ru": "Калвику, фамилия"
+          }
+        },
+        "kirjastustele": {
+          "base": "kirjastus",
+          "means": {
+            "en": "to the publishers",
+            "az": "nəşriyyatlara",
+            "ru": "издательствам"
+          }
+        },
+        "pegasus": {
+          "base": "Pegasus",
+          "means": {
+            "en": "Pegasus, a publisher",
+            "az": "Pegasus, nəşriyyat",
+            "ru": "Pegasus, издательство"
+          }
+        },
+        "raamat": {
+          "base": "raamat",
+          "means": {
+            "en": "book; Eesti Raamat, a publisher",
+            "az": "kitab; Eesti Raamat — nəşriyyat",
+            "ru": "книга; Eesti Raamat — издательство"
+          }
+        },
+        "osapooled": {
+          "base": "osapool",
+          "means": {
+            "en": "the parties",
+            "az": "tərəflər",
+            "ru": "стороны"
+          }
+        },
+        "avalikusta": {
+          "base": "avalikustama",
+          "means": {
+            "en": "disclose, make public",
+            "az": "açıqlamır",
+            "ru": "раскрывают"
+          }
+        },
+        "grupi": {
+          "base": "grupp",
+          "means": {
+            "en": "of the group",
+            "az": "qrupun",
+            "ru": "группы"
+          }
+        },
+        "juhi": {
+          "base": "juht",
+          "means": {
+            "en": "of the head, leader",
+            "az": "rəhbərinin",
+            "ru": "руководителя"
+          }
+        },
+        "liina": {
+          "base": "Liina",
+          "means": {
+            "en": "a first name: Liina Liiv, head of Ekspress Grupp",
+            "az": "ad: Liina Liiv, Ekspress Grupp-un rəhbəri",
+            "ru": "имя: Лийна Лийв, глава Ekspress Grupp"
+          }
+        },
+        "liivi": {
+          "base": "Liiv",
+          "means": {
+            "en": "of Liiv, a surname",
+            "az": "Liiv, soyad",
+            "ru": "Лийв, фамилия"
+          }
+        },
+        "sõnul": {
+          "base": "sõna",
+          "means": {
+            "en": "according to (her) words",
+            "az": "sözlərinə görə",
+            "ru": "по словам"
+          }
+        },
+        "kontsern": {
+          "base": "kontsern",
+          "means": {
+            "en": "group, concern",
+            "az": "konsern",
+            "ru": "концерн"
+          }
+        },
+        "end": {
+          "base": "end",
+          "means": {
+            "en": "itself, oneself",
+            "az": "özünü",
+            "ru": "себя"
+          }
+        },
+        "strateegiliselt": {
+          "base": "strateegiliselt",
+          "means": {
+            "en": "strategically",
+            "az": "strateji baxımdan",
+            "ru": "стратегически"
+          }
+        },
+        "pikaajaliselt": {
+          "base": "pikaajaliselt",
+          "means": {
+            "en": "in the long term",
+            "az": "uzunmüddətli",
+            "ru": "в долгосрочной перспективе"
+          }
+        },
+        "raamatukirjastusäris": {
+          "base": "raamatukirjastusäri",
+          "means": {
+            "en": "in the book publishing business",
+            "az": "kitab nəşri biznesində",
+            "ru": "в книгоиздательском бизнесе"
+          }
+        },
+        "mistõttu": {
+          "base": "mistõttu",
+          "means": {
+            "en": "which is why",
+            "az": "buna görə də",
+            "ru": "поэтому"
+          }
+        },
+        "otsiti": {
+          "base": "otsima",
+          "means": {
+            "en": "was looked for",
+            "az": "axtarıldı",
+            "ru": "искали"
+          }
+        },
+        "heale": {
+          "base": "hea",
+          "means": {
+            "en": "to Hea (in Hea Lugu, \"Good Story\")",
+            "az": "Hea üçün (Hea Lugu — \"Yaxşı hekayə\")",
+            "ru": "для Hea (Hea Lugu — «Хорошая история»)"
+          }
+        },
+        "loole": {
+          "base": "lugu",
+          "means": {
+            "en": "to Lugu (in Hea Lugu, \"Good Story\")",
+            "az": "Lugu üçün (Hea Lugu — \"Yaxşı hekayə\")",
+            "ru": "Lugu (Hea Lugu — «Хорошая история»)"
+          }
+        },
+        "tulemusena": {
+          "base": "tulemus",
+          "means": {
+            "en": "as a result",
+            "az": "nəticəsində",
+            "ru": "в результате"
+          }
+        },
+        "jaguneb": {
+          "base": "jagunema",
+          "means": {
+            "en": "is divided, splits",
+            "az": "bölünür",
+            "ru": "делится"
+          }
+        },
+        "kolmeks": {
+          "base": "kolm",
+          "means": {
+            "en": "into three",
+            "az": "üçə",
+            "ru": "на три"
+          }
+        },
+        "osaks": {
+          "base": "osa",
+          "means": {
+            "en": "into parts",
+            "az": "hissəyə",
+            "ru": "на части"
+          }
+        },
+        "novembri": {
+          "base": "november",
+          "means": {
+            "en": "of November",
+            "az": "noyabrın",
+            "ru": "ноября"
+          }
+        },
+        "algusest": {
+          "base": "algus",
+          "means": {
+            "en": "from the beginning",
+            "az": "əvvəlindən",
+            "ru": "с начала"
+          }
+        },
+        "tegutseb": {
+          "base": "tegutsema",
+          "means": {
+            "en": "operates, works",
+            "az": "fəaliyyət göstərir",
+            "ru": "работает, действует"
+          }
+        },
+        "uute": {
+          "base": "uus",
+          "means": {
+            "en": "new",
+            "az": "yeni",
+            "ru": "новыми"
+          }
+        },
+        "jätkab": {
+          "base": "jätkama",
+          "means": {
+            "en": "continues",
+            "az": "davam edir",
+            "ru": "продолжает"
+          }
+        },
+        "tegutsenud": {
+          "base": "tegutsema",
+          "means": {
+            "en": "having operated",
+            "az": "fəaliyyət göstərən",
+            "ru": "работающее"
+          }
+        },
+        "tegevust": {
+          "base": "tegevus",
+          "means": {
+            "en": "activity, work",
+            "az": "fəaliyyət",
+            "ru": "деятельность"
+          }
+        },
+        "nime": {
+          "base": "nimi",
+          "means": {
+            "en": "name",
+            "az": "ad",
+            "ru": "название, имя"
+          }
+        },
+        "kirjastamine": {
+          "base": "kirjastamine",
+          "means": {
+            "en": "publishing",
+            "az": "nəşr",
+            "ru": "книгоиздание"
+          }
+        },
+        "kalviku": {
+          "base": "Kalvik",
+          "means": {
+            "en": "of Kalvik, a surname",
+            "az": "Kalvikin, soyad",
+            "ru": "Калвика, фамилия"
+          }
+        },
+        "kinnitusel": {
+          "base": "kinnitus",
+          "means": {
+            "en": "by the assurance (of)",
+            "az": "təsdiqinə görə",
+            "ru": "по заверению"
+          }
+        },
+        "senisel": {
+          "base": "senine",
+          "means": {
+            "en": "in the existing, the same as before",
+            "az": "əvvəlki",
+            "ru": "в прежнем"
+          }
+        },
+        "kujul": {
+          "base": "kuju",
+          "means": {
+            "en": "form, shape",
+            "az": "şəkildə",
+            "ru": "виде"
+          }
         }
       },
       "deck": "hea-lugu-words"

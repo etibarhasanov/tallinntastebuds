@@ -870,12 +870,13 @@ if (decksFile !== null) {
        is whose story it is, and is never optional: `name` (the newsroom),
        `date` (the day it was published), `url` (the story, which the page
        links to for the whole of it) and `by` where a byline names somebody.
-       Unlike a conversation's, not every word is a press: `words` says what
-       the harder ones mean, keyed the way a conversation's are, and a word
-       there that no sentence says fails. `deck`, as a song's, names the deck
-       of `news` level the story's new words are cards in, each card's
-       sentence the story's; and a word's `deck` says where it is taught, as a
-       song's word's does, and has to have a card of that front. See **News, which is read** under
+       As in a conversation, every word is a press: `words` says what each
+       means that `talkWords`, the glossary the conversations share, does
+       not, keyed the same way, so a word neither knows fails, and so does a
+       word in `words` no sentence says. `deck`, as a song's, names the deck
+       of `news` level the story's new words are cards in; and a word's
+       `deck` says where it is taught, as a song's word's does, and has to
+       have a card of that front. See **News, which is read** under
        **Flashcards** in docs/handbook.md. */
     if (decksFile.news !== undefined && !Array.isArray(decksFile.news)) {
       fail('data/decks.json', '"news" must be an array');
@@ -928,6 +929,11 @@ if (decksFile !== null) {
       });
       const own = story.words === undefined ? {} : isPlainObject(story.words) ? story.words : null;
       if (!own) { fail(where, `story "${story.id}" has "words" that is not an object`); return; }
+      for (const key of inIt) {
+        if (!isPlainObject(own[key]) && !(glossary && isPlainObject(glossary[key]))) {
+          fail(where, `"${key}" is in story "${story.id}" and neither "talkWords" nor the story's "words" says what it means`);
+        }
+      }
       for (const [key, word] of Object.entries(own)) {
         const at = `${where} → words.${key}`;
         if (!inIt.has(key)) fail(at, `"${key}" is in the story's "words" and no sentence of it says it`);

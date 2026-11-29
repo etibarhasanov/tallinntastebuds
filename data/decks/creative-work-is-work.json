@@ -98,6 +98,82 @@
   ]
  ],
  "words": {
+  "euroopa": {
+   "base": "Euroopa",
+   "means": {
+    "en": "Europe (Euroopa lähedal: near Europe)",
+    "az": "Avropa",
+    "ru": "Европа"
+   }
+  },
+  "komisjon": {
+   "base": "komisjon",
+   "means": {
+    "en": "commission",
+    "az": "komissiya",
+    "ru": "комиссия"
+   }
+  },
+  "parlament": {
+   "base": "parlament",
+   "means": {
+    "en": "parliament",
+    "az": "parlament",
+    "ru": "парламент"
+   }
+  },
+  "ja": {
+   "base": "ja",
+   "means": {
+    "en": "and",
+    "az": "və",
+    "ru": "и"
+   },
+   "deck": "everyday"
+  },
+  "liidu": {
+   "base": "liit",
+   "means": {
+    "en": "of the Union",
+    "az": "İttifaqın",
+    "ru": "Союза"
+   }
+  },
+  "nõukogu": {
+   "base": "nõukogu",
+   "means": {
+    "en": "council",
+    "az": "şura",
+    "ru": "совет"
+   }
+  },
+  "võtsid": {
+   "base": "võtma",
+   "means": {
+    "en": "took; vastu võtma, to adopt",
+    "az": "aldılar; vastu võtma — qəbul etmək",
+    "ru": "взяли; vastu võtma — принять"
+   },
+   "deck": "verbs"
+  },
+  "vastu": {
+   "base": "vastu",
+   "means": {
+    "en": "against, to; for (uue vastu: for a new one)",
+    "az": "qarşı; əvəzinə (uue vastu: yenisinə)",
+    "ru": "против; на (uue vastu: на новую)"
+   },
+   "deck": "everyday"
+  },
+  "ühise": {
+   "base": "ühine",
+   "means": {
+    "en": "joint, common",
+    "az": "birgə",
+    "ru": "совместную"
+   },
+   "deck": "tana-words"
+  },
   "deklaratsiooni": {
    "base": "deklaratsioon",
    "means": {
@@ -106,6 +182,124 @@
     "ru": "декларацию"
    },
    "deck": "creative-work-words"
+  },
+  "kultuuri": {
+   "base": "kultuur",
+   "means": {
+    "en": "culture",
+    "az": "mədəniyyət",
+    "ru": "культурой"
+   }
+  },
+  "heaks": {
+   "base": "hea",
+   "means": {
+    "en": "for the sake of, for (after a genitive)",
+    "az": "naminə",
+    "ru": "ради, в пользу"
+   },
+   "deck": "basics"
+  },
+  "kultuur": {
+   "base": "kultuur",
+   "means": {
+    "en": "culture",
+    "az": "mədəniyyət",
+    "ru": "культура"
+   }
+  },
+  "tegemist": {
+   "base": "tegemine",
+   "means": {
+    "en": "doing, things to do (palju tegemist: a lot to do)",
+    "az": "iş",
+    "ru": "дел"
+   }
+  },
+  "on": {
+   "base": "olema",
+   "means": {
+    "en": "is, are; has (with mul, tal…)",
+    "az": "-dır, var",
+    "ru": "есть, является"
+   },
+   "deck": "verbs"
+  },
+  "esimese": {
+   "base": "esimene",
+   "means": {
+    "en": "first",
+    "az": "birinci",
+    "ru": "первой"
+   },
+   "deck": "numbers"
+  },
+  "nii": {
+   "base": "nii",
+   "means": {
+    "en": "so, thus",
+    "az": "belə",
+    "ru": "так"
+   },
+   "deck": "everyday"
+  },
+  "kõrgel": {
+   "base": "kõrge",
+   "means": {
+    "en": "high",
+    "az": "yüksək",
+    "ru": "высоком"
+   }
+  },
+  "poliitilisel": {
+   "base": "poliitiline",
+   "means": {
+    "en": "political",
+    "az": "siyasi",
+    "ru": "политическом"
+   }
+  },
+  "tasemel": {
+   "base": "tase",
+   "means": {
+    "en": "at the level",
+    "az": "səviyyədə",
+    "ru": "на уровне"
+   }
+  },
+  "võetud": {
+   "base": "võtma",
+   "means": {
+    "en": "taken; vastu võetud, adopted",
+    "az": "alınmış; vastu võetud — qəbul edilmiş",
+    "ru": "взятый; vastu võetud — принятый"
+   },
+   "deck": "verbs"
+  },
+  "puudutava": {
+   "base": "puudutav",
+   "means": {
+    "en": "concerning, about",
+    "az": "aid olan",
+    "ru": "касающимся"
+   }
+  },
+  "avaldusega": {
+   "base": "avaldus",
+   "means": {
+    "en": "statement",
+    "az": "bəyanat",
+    "ru": "заявлением"
+   },
+   "deck": "work"
+  },
+  "meie": {
+   "base": "meie",
+   "means": {
+    "en": "our; we",
+    "az": "bizim",
+    "ru": "наш"
+   }
   },
   "ettepanek": {
    "base": "ettepanek",
@@ -116,6 +310,57 @@
    },
    "deck": "creative-work-words"
   },
+  "liikuda": {
+   "base": "liikuma",
+   "means": {
+    "en": "to move",
+    "az": "hərəkət etmək",
+    "ru": "двигаться"
+   }
+  },
+  "lahenduste": {
+   "base": "lahendus",
+   "means": {
+    "en": "of solutions",
+    "az": "həll yollarının",
+    "ru": "решений"
+   }
+  },
+  "poole": {
+   "base": "pool",
+   "means": {
+    "en": "half (poole kuueni: till half past five; kella poole neljasele: for half past three)",
+    "az": "yarım (kella poole neljasele: saat üç yarıma)",
+    "ru": "половина (kella poole neljasele: на половину четвёртого)"
+   },
+   "deck": "numbers"
+  },
+  "kahel": {
+   "base": "kaks",
+   "means": {
+    "en": "two, in two",
+    "az": "iki",
+    "ru": "двум, в двух"
+   },
+   "deck": "numbers"
+  },
+  "suunal": {
+   "base": "suund",
+   "means": {
+    "en": "in the direction",
+    "az": "istiqamətdə",
+    "ru": "в направлении"
+   },
+   "deck": "around"
+  },
+  "tunnustada": {
+   "base": "tunnustama",
+   "means": {
+    "en": "to recognise",
+    "az": "tanımaq",
+    "ru": "признать"
+   }
+  },
   "vabakutseliste": {
    "base": "vabakutseline",
    "means": {
@@ -125,14 +370,98 @@
    },
    "deck": "creative-work-words"
   },
-  "vabakutselise": {
-   "base": "vabakutseline",
+  "tööd": {
+   "base": "töö",
    "means": {
-    "en": "freelance, of a freelancer",
-    "az": "sərbəst işçinin",
-    "ru": "свободного работника"
+    "en": "work",
+    "az": "iş",
+    "ru": "работу"
    },
-   "deck": "creative-work-words"
+   "deck": "talk"
+  },
+  "eraldi": {
+   "base": "eraldi",
+   "means": {
+    "en": "separate, separately",
+    "az": "ayrı, ayrıca",
+    "ru": "отдельный, отдельно"
+   },
+   "deck": "service"
+  },
+  "töövormina": {
+   "base": "töövorm",
+   "means": {
+    "en": "as a form of work",
+    "az": "iş forması kimi",
+    "ru": "как форму труда"
+   }
+  },
+  "ning": {
+   "base": "ning",
+   "means": {
+    "en": "and",
+    "az": "və",
+    "ru": "и"
+   },
+   "deck": "everyday"
+  },
+  "muuta": {
+   "base": "muutma",
+   "means": {
+    "en": "to change",
+    "az": "dəyişmək",
+    "ru": "изменить"
+   }
+  },
+  "sotsiaalkindlustuse": {
+   "base": "sotsiaalkindlustus",
+   "means": {
+    "en": "of social insurance",
+    "az": "sosial sığortanın",
+    "ru": "социального страхования"
+   }
+  },
+  "reegleid": {
+   "base": "reegel",
+   "means": {
+    "en": "rules",
+    "az": "qaydalar",
+    "ru": "правила"
+   }
+  },
+  "paindlikumaks": {
+   "base": "paindlik",
+   "means": {
+    "en": "more flexible",
+    "az": "daha çevik",
+    "ru": "более гибкими"
+   }
+  },
+  "tuleb": {
+   "base": "tulema",
+   "means": {
+    "en": "comes; has to (tuleb vahetada: has to be changed)",
+    "az": "gəlir; lazımdır (tuleb vahetada: dəyişmək lazımdır)",
+    "ru": "приходит; надо (tuleb vahetada: надо сменить)"
+   },
+   "deck": "verbs"
+  },
+  "luua": {
+   "base": "looma",
+   "means": {
+    "en": "to create",
+    "az": "yaratmaq",
+    "ru": "создать"
+   }
+  },
+  "kolmas": {
+   "base": "kolmas",
+   "means": {
+    "en": "third",
+    "az": "üçüncü",
+    "ru": "третий"
+   },
+   "deck": "numbers"
   },
   "tööhõivevorm": {
    "base": "tööhõivevorm",
@@ -143,6 +472,202 @@
    },
    "deck": "creative-work-words"
   },
+  "eraldiseisev": {
+   "base": "eraldiseisev",
+   "means": {
+    "en": "separate, standalone",
+    "az": "ayrıca",
+    "ru": "отдельный"
+   }
+  },
+  "senisest": {
+   "base": "senine",
+   "means": {
+    "en": "than before, than the present one",
+    "az": "indikindən",
+    "ru": "чем прежний"
+   }
+  },
+  "märgatavalt": {
+   "base": "märgatavalt",
+   "means": {
+    "en": "noticeably, much",
+    "az": "xeyli",
+    "ru": "заметно"
+   }
+  },
+  "selgem": {
+   "base": "selge",
+   "means": {
+    "en": "clearer",
+    "az": "daha aydın",
+    "ru": "яснее"
+   },
+   "deck": "everyday"
+  },
+  "vabakutselise": {
+   "base": "vabakutseline",
+   "means": {
+    "en": "freelance, of a freelancer",
+    "az": "sərbəst işçinin",
+    "ru": "свободного работника"
+   },
+   "deck": "creative-work-words"
+  },
+  "töötaja": {
+   "base": "töötaja",
+   "means": {
+    "en": "worker, employee",
+    "az": "işçi",
+    "ru": "работник"
+   }
+  },
+  "staatus": {
+   "base": "staatus",
+   "means": {
+    "en": "status",
+    "az": "status",
+    "ru": "статус"
+   }
+  },
+  "palgatöötaja": {
+   "base": "palgatöötaja",
+   "means": {
+    "en": "wage earner, employee",
+    "az": "muzdlu işçi",
+    "ru": "наёмный работник"
+   }
+  },
+  "ettevõtja": {
+   "base": "ettevõtja",
+   "means": {
+    "en": "entrepreneur",
+    "az": "sahibkar",
+    "ru": "предприниматель"
+   },
+   "deck": "jobs"
+  },
+  "või": {
+   "base": "või",
+   "means": {
+    "en": "or",
+    "az": "və ya",
+    "ru": "или"
+   },
+   "deck": "food"
+  },
+  "iseendale": {
+   "base": "ise",
+   "means": {
+    "en": "for myself",
+    "az": "özümə",
+    "ru": "себе самой"
+   },
+   "deck": "pronouns"
+  },
+  "tööandja": {
+   "base": "tööandja",
+   "means": {
+    "en": "employer; iseendale tööandja, self-employed",
+    "az": "işəgötürən; iseendale tööandja — özü üçün işləyən",
+    "ru": "работодатель; iseendale tööandja — самозанятый"
+   },
+   "deck": "work"
+  },
+  "kõrvale": {
+   "base": "kõrvale",
+   "means": {
+    "en": "beside, to go with",
+    "az": "yanına",
+    "ru": "к, рядом"
+   },
+   "deck": "everyday"
+  },
+  "looja": {
+   "base": "looja",
+   "means": {
+    "en": "creator",
+    "az": "yaradıcı",
+    "ru": "творец, автор"
+   }
+  },
+  "töö": {
+   "base": "töö",
+   "means": {
+    "en": "work, job",
+    "az": "iş",
+    "ru": "работа"
+   },
+   "deck": "talk"
+  },
+  "seotud": {
+   "base": "seotud",
+   "means": {
+    "en": "tied, connected",
+    "az": "bağlıdır",
+    "ru": "связан"
+   }
+  },
+  "lühiajaliste": {
+   "base": "lühiajaline",
+   "means": {
+    "en": "of short-term",
+    "az": "qısamüddətli",
+    "ru": "краткосрочных"
+   }
+  },
+  "projektide": {
+   "base": "projekt",
+   "means": {
+    "en": "of projects",
+    "az": "layihələrin",
+    "ru": "проектов"
+   }
+  },
+  "tellimustega": {
+   "base": "tellimus",
+   "means": {
+    "en": "with commissions, orders",
+    "az": "sifarişlərlə",
+    "ru": "с заказами"
+   },
+   "deck": "cafe"
+  },
+  "ta": {
+   "base": "tema",
+   "means": {
+    "en": "he, she",
+    "az": "o",
+    "ru": "он, она"
+   }
+  },
+  "võib": {
+   "base": "võima",
+   "means": {
+    "en": "may (võib-olla: maybe)",
+    "az": "bilər (võib-olla: bəlkə)",
+    "ru": "может (võib-olla: может быть)"
+   },
+   "deck": "moreverbs"
+  },
+  "teha": {
+   "base": "tegema",
+   "means": {
+    "en": "to do, to make",
+    "az": "etmək",
+    "ru": "делать"
+   },
+   "deck": "verbs"
+  },
+  "mitmele": {
+   "base": "mitu",
+   "means": {
+    "en": "for how many",
+    "az": "neçə nəfərə",
+    "ru": "на скольких"
+   },
+   "deck": "asking"
+  },
   "tellijale": {
    "base": "tellija",
    "means": {
@@ -151,6 +676,14 @@
     "ru": "заказчику"
    },
    "deck": "creative-work-words"
+  },
+  "tema": {
+   "base": "tema",
+   "means": {
+    "en": "he, she (stressed)",
+    "az": "o",
+    "ru": "он, она"
+   }
   },
   "sissetulek": {
    "base": "sissetulek",
@@ -161,6 +694,40 @@
    },
    "deck": "creative-work-words"
   },
+  "kuude": {
+   "base": "kuu",
+   "means": {
+    "en": "of the months",
+    "az": "ayların",
+    "ru": "месяцев"
+   },
+   "deck": "time"
+  },
+  "lõikes": {
+   "base": "lõige",
+   "means": {
+    "en": "by, broken down by",
+    "az": "üzrə",
+    "ru": "в разрезе, по"
+   }
+  },
+  "erinev": {
+   "base": "erinev",
+   "means": {
+    "en": "different",
+    "az": "fərqli, başqa",
+    "ru": "разный"
+   },
+   "deck": "describing"
+  },
+  "aastapõhine": {
+   "base": "aastapõhine",
+   "means": {
+    "en": "yearly, year-based",
+    "az": "illik",
+    "ru": "годовой"
+   }
+  },
   "sotsiaalmaksu": {
    "base": "sotsiaalmaks",
    "means": {
@@ -170,6 +737,153 @@
    },
    "deck": "creative-work-words"
   },
+  "summeerimine": {
+   "base": "summeerimine",
+   "means": {
+    "en": "adding up",
+    "az": "toplanma",
+    "ru": "суммирование"
+   }
+  },
+  "võimaldaks": {
+   "base": "võimaldama",
+   "means": {
+    "en": "would allow",
+    "az": "imkan verərdi",
+    "ru": "позволило бы"
+   }
+  },
+  "ühel": {
+   "base": "üks",
+   "means": {
+    "en": "in one, at a",
+    "az": "bir",
+    "ru": "в одном"
+   },
+   "deck": "numbers"
+  },
+  "perioodil": {
+   "base": "periood",
+   "means": {
+    "en": "in a period",
+    "az": "dövrdə",
+    "ru": "в период"
+   }
+  },
+  "suurema": {
+   "base": "suur",
+   "means": {
+    "en": "greater (kõige suurema: the greatest)",
+    "az": "daha böyük",
+    "ru": "большее"
+   },
+   "deck": "basics"
+  },
+  "sotsiaalmaksuga": {
+   "base": "sotsiaalmaks",
+   "means": {
+    "en": "with social tax",
+    "az": "sosial vergi ilə",
+    "ru": "социальным налогом"
+   },
+   "deck": "creative-work-words"
+  },
+  "katta": {
+   "base": "katma",
+   "means": {
+    "en": "to cover",
+    "az": "örtmək, ödəmək",
+    "ru": "покрыть"
+   }
+  },
+  "teisi": {
+   "base": "teine",
+   "means": {
+    "en": "the other",
+    "az": "başqalarını",
+    "ru": "других"
+   },
+   "deck": "numbers"
+  },
+  "väiksema": {
+   "base": "väike",
+   "means": {
+    "en": "smaller, youngest (väiksema lapsega: with the youngest child)",
+    "az": "kiçik",
+    "ru": "младшим"
+   },
+   "deck": "basics"
+  },
+  "sissetulekuga": {
+   "base": "sissetulek",
+   "means": {
+    "en": "with income",
+    "az": "gəlirli",
+    "ru": "с доходом"
+   },
+   "deck": "creative-work-words"
+  },
+  "perioode": {
+   "base": "periood",
+   "means": {
+    "en": "periods",
+    "az": "dövrlər",
+    "ru": "периоды"
+   }
+  },
+  "kui": {
+   "base": "kui",
+   "means": {
+    "en": "if; when; than; how",
+    "az": "əgər; nə vaxt ki; -dan; necə",
+    "ru": "если; когда; чем; как"
+   },
+   "deck": "everyday"
+  },
+  "peame": {
+   "base": "pidama",
+   "means": {
+    "en": "we have to; we consider",
+    "az": "məcburuq; sayırıq",
+    "ru": "должны; считаем"
+   },
+   "deck": "moreverbs"
+  },
+  "vajalikuks": {
+   "base": "vajalik",
+   "means": {
+    "en": "necessary",
+    "az": "zəruri",
+    "ru": "необходимой"
+   }
+  },
+  "rääkima": {
+   "base": "rääkima",
+   "means": {
+    "en": "to talk, to speak",
+    "az": "danışmaq",
+    "ru": "говорить"
+   },
+   "deck": "verbs"
+  },
+  "sellest": {
+   "base": "see",
+   "means": {
+    "en": "on that, from that",
+    "az": "bundan",
+    "ru": "от того"
+   },
+   "deck": "pronouns"
+  },
+  "et": {
+   "base": "et",
+   "means": {
+    "en": "that (joining two sentences)",
+    "az": "ki",
+    "ru": "что (союз)"
+   },
+   "deck": "everyday"
+  },
   "loometöö": {
    "base": "loometöö",
    "means": {
@@ -178,6 +892,24 @@
     "ru": "творческий труд"
    },
    "deck": "creative-work-words"
+  },
+  "ei": {
+   "base": "ei",
+   "means": {
+    "en": "not, no",
+    "az": "yox, deyil",
+    "ru": "не, нет"
+   },
+   "deck": "basics"
+  },
+  "ole": {
+   "base": "olema",
+   "means": {
+    "en": "is (after ei: ei ole, is not)",
+    "az": "deyil, yoxdur (ei ilə)",
+    "ru": "нет, не является (с ei)"
+   },
+   "deck": "verbs"
   },
   "hobi": {
    "base": "hobi",
@@ -197,6 +929,75 @@
    },
    "deck": "creative-work-words"
   },
+  "pensionikaitse": {
+   "base": "pensionikaitse",
+   "means": {
+    "en": "pension cover",
+    "az": "pensiya müdafiəsi",
+    "ru": "пенсионная защита"
+   }
+  },
+  "tohiks": {
+   "base": "tohtima",
+   "means": {
+    "en": "may, would be allowed to",
+    "az": "olarmı, icazə varmı",
+    "ru": "можно, разрешено"
+   },
+   "deck": "moreverbs"
+  },
+  "sõltuda": {
+   "base": "sõltuma",
+   "means": {
+    "en": "to depend",
+    "az": "asılı olmaq",
+    "ru": "зависеть"
+   },
+   "deck": "moreverbs"
+  },
+  "üksnes": {
+   "base": "üksnes",
+   "means": {
+    "en": "only, solely",
+    "az": "yalnız",
+    "ru": "только"
+   }
+  },
+  "kas": {
+   "base": "kas",
+   "means": {
+    "en": "the word that opens a yes-or-no question; whether; kas … või: either … or",
+    "az": "sual sözü (bəli-xeyr); kas … või: ya … ya da",
+    "ru": "ли (вопрос «да или нет»); kas … või: либо … либо"
+   },
+   "deck": "asking"
+  },
+  "inimene": {
+   "base": "inimene",
+   "means": {
+    "en": "person",
+    "az": "insan",
+    "ru": "человек"
+   },
+   "deck": "talk"
+  },
+  "töötab": {
+   "base": "töötama",
+   "means": {
+    "en": "works",
+    "az": "işləyir",
+    "ru": "работает"
+   },
+   "deck": "verbs"
+  },
+  "traditsioonilise": {
+   "base": "traditsiooniline",
+   "means": {
+    "en": "traditional",
+    "az": "ənənəvi",
+    "ru": "традиционным"
+   }
+  },
   "töölepinguga": {
    "base": "tööleping",
    "means": {
@@ -205,6 +1006,56 @@
     "ru": "по трудовому договору"
    },
    "deck": "creative-work-words"
+  },
+  "laekub": {
+   "base": "laekuma",
+   "means": {
+    "en": "comes in, arrives (of money)",
+    "az": "daxil olur",
+    "ru": "поступает"
+   }
+  },
+  "igal": {
+   "base": "iga",
+   "means": {
+    "en": "every",
+    "az": "hər",
+    "ru": "каждый"
+   },
+   "deck": "everyday"
+  },
+  "kuul": {
+   "base": "kuu",
+   "means": {
+    "en": "month (eelmisel kuul: last month)",
+    "az": "ay",
+    "ru": "месяце"
+   },
+   "deck": "time"
+  },
+  "me": {
+   "base": "meie",
+   "means": {
+    "en": "we",
+    "az": "biz",
+    "ru": "мы"
+   }
+  },
+  "taotle": {
+   "base": "taotlema",
+   "means": {
+    "en": "ask for, seek",
+    "az": "istəmirik, tələb edirik",
+    "ru": "добиваемся"
+   }
+  },
+  "loovisikutele": {
+   "base": "loovisik",
+   "means": {
+    "en": "for creative people",
+    "az": "yaradıcı insanlar üçün",
+    "ru": "для творческих людей"
+   }
   },
   "eristaatust": {
    "base": "eristaatus",
@@ -215,6 +1066,58 @@
    },
    "deck": "creative-work-words"
   },
+  "ega": {
+   "base": "ega",
+   "means": {
+    "en": "nor; ega … ei ole?: it isn't …, is it?",
+    "az": "nə də; … deyil ki?",
+    "ru": "и не; ведь не … ?"
+   },
+   "deck": "everyday"
+  },
+  "privileege": {
+   "base": "privileeg",
+   "means": {
+    "en": "privileges",
+    "az": "imtiyazlar",
+    "ru": "привилегий"
+   }
+  },
+  "soovime": {
+   "base": "soovima",
+   "means": {
+    "en": "we want, we wish",
+    "az": "istəyirik",
+    "ru": "хотим"
+   },
+   "deck": "moreverbs"
+  },
+  "juba": {
+   "base": "juba",
+   "means": {
+    "en": "already",
+    "az": "artıq",
+    "ru": "уже"
+   },
+   "deck": "everyday"
+  },
+  "aastaid": {
+   "base": "aasta",
+   "means": {
+    "en": "for years",
+    "az": "illərlə",
+    "ru": "годами"
+   },
+   "deck": "time"
+  },
+  "kestnud": {
+   "base": "kestma",
+   "means": {
+    "en": "lasted",
+    "az": "davam edən",
+    "ru": "длившегося"
+   }
+  },
   "eristaatusest": {
    "base": "eristaatus",
    "means": {
@@ -223,6 +1126,15 @@
     "ru": "из особого положения"
    },
    "deck": "creative-work-words"
+  },
+  "väljuda": {
+   "base": "väljuma",
+   "means": {
+    "en": "to leave, to get out",
+    "az": "çıxmaq",
+    "ru": "выйти"
+   },
+   "deck": "around"
   }
  },
  "deck": "creative-work-words"

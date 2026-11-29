@@ -79,6 +79,66 @@
   ]
  ],
  "words": {
+  "loomeliitude": {
+   "base": "loomeliit",
+   "means": {
+    "en": "of the creative unions",
+    "az": "yaradıcılıq birliklərinin",
+    "ru": "творческих союзов"
+   },
+   "deck": "culture-congress-words"
+  },
+  "ja": {
+   "base": "ja",
+   "means": {
+    "en": "and",
+    "az": "və",
+    "ru": "и"
+   },
+   "deck": "everyday"
+  },
+  "kultuuriorganisatsioonide": {
+   "base": "kultuuriorganisatsioon",
+   "means": {
+    "en": "of cultural organisations",
+    "az": "mədəniyyət təşkilatlarının",
+    "ru": "культурных организаций"
+   }
+  },
+  "ühendus": {
+   "base": "ühendus",
+   "means": {
+    "en": "association, union",
+    "az": "birlik",
+    "ru": "объединение"
+   },
+   "deck": "home"
+  },
+  "kultuuritahe": {
+   "base": "Kultuuritahe",
+   "means": {
+    "en": "Kultuuritahe, the association's name (\"the will for culture\")",
+    "az": "Kultuuritahe, birliyin adı (\"mədəniyyət iradəsi\")",
+    "ru": "Kultuuritahe, название объединения («воля к культуре»)"
+   }
+  },
+  "korraldab": {
+   "base": "korraldama",
+   "means": {
+    "en": "organises, is holding",
+    "az": "təşkil edir, keçirir",
+    "ru": "организует, проводит"
+   }
+  },
+  "pühapäeval": {
+   "base": "pühapäev",
+   "means": {
+    "en": "on Sunday",
+    "az": "bazar günü",
+    "ru": "в воскресенье"
+   },
+   "deck": "time"
+  },
   "kultuurikongressi": {
    "base": "kultuurikongress",
    "means": {
@@ -87,6 +147,31 @@
     "ru": "культурный конгресс"
    },
    "deck": "culture-congress-words"
+  },
+  "estonia": {
+   "base": "Estonia",
+   "means": {
+    "en": "Estonia, the concert hall's name",
+    "az": "Estonia, konsert zalının adı",
+    "ru": "«Эстония», название концертного зала"
+   }
+  },
+  "kontserdisaalis": {
+   "base": "kontserdisaal",
+   "means": {
+    "en": "in the concert hall",
+    "az": "konsert zalında",
+    "ru": "в концертном зале"
+   }
+  },
+  "mille": {
+   "base": "mis",
+   "means": {
+    "en": "what (mille üle: about what; mille peale: at what)",
+    "az": "nə",
+    "ru": "чему, чем"
+   },
+   "deck": "asking"
   },
   "avas": {
    "base": "avama",
@@ -106,6 +191,48 @@
    },
    "deck": "culture-congress-words"
   },
+  "president": {
+   "base": "president",
+   "means": {
+    "en": "president",
+    "az": "prezident",
+    "ru": "президент"
+   },
+   "deck": "jobs"
+  },
+  "ülle": {
+   "base": "Ülle",
+   "means": {
+    "en": "a first name: Ülle Madise, Estonia's president",
+    "az": "ad: Ülle Madise, Estoniyanın prezidenti",
+    "ru": "имя: Юлле Мадисе, президент Эстонии"
+   }
+  },
+  "madise": {
+   "base": "Madise",
+   "means": {
+    "en": "a surname: Ülle Madise, Estonia's president",
+    "az": "soyad: Ülle Madise, Estoniyanın prezidenti",
+    "ru": "фамилия: Юлле Мадисе, президент Эстонии"
+   }
+  },
+  "avaplokis": {
+   "base": "avaplokk",
+   "means": {
+    "en": "in the opening session",
+    "az": "açılış hissəsində",
+    "ru": "в открывающей части"
+   }
+  },
+  "pidasid": {
+   "base": "pidama",
+   "means": {
+    "en": "held, gave (a speech)",
+    "az": "söylədilər, etdilər",
+    "ru": "произнесли, держали"
+   },
+   "deck": "moreverbs"
+  },
   "kõned": {
    "base": "kõne",
    "means": {
@@ -114,6 +241,173 @@
     "ru": "речи, выступления"
    },
    "deck": "work"
+  },
+  "ka": {
+   "base": "ka",
+   "means": {
+    "en": "also, too",
+    "az": "də, həm də",
+    "ru": "тоже, также"
+   },
+   "deck": "everyday"
+  },
+  "helilooja": {
+   "base": "helilooja",
+   "means": {
+    "en": "composer",
+    "az": "bəstəkar",
+    "ru": "композитор"
+   }
+  },
+  "esseist": {
+   "base": "esseist",
+   "means": {
+    "en": "essayist",
+    "az": "esseist",
+    "ru": "эссеист"
+   }
+  },
+  "jüri": {
+   "base": "Jüri",
+   "means": {
+    "en": "a first name: Jüri Reinvere, a composer",
+    "az": "ad: Jüri Reinvere, bəstəkar",
+    "ru": "имя: Юри Рейнвере, композитор"
+   }
+  },
+  "reinvere": {
+   "base": "Reinvere",
+   "means": {
+    "en": "a surname: Jüri Reinvere, a composer",
+    "az": "soyad: Jüri Reinvere, bəstəkar",
+    "ru": "фамилия: Юри Рейнвере, композитор"
+   }
+  },
+  "ning": {
+   "base": "ning",
+   "means": {
+    "en": "and",
+    "az": "və",
+    "ru": "и"
+   },
+   "deck": "everyday"
+  },
+  "ajaloolane": {
+   "base": "ajaloolane",
+   "means": {
+    "en": "historian",
+    "az": "tarixçi",
+    "ru": "историк"
+   }
+  },
+  "kultuuriteadlane": {
+   "base": "kultuuriteadlane",
+   "means": {
+    "en": "cultural scholar",
+    "az": "mədəniyyətşünas",
+    "ru": "культуролог"
+   }
+  },
+  "marek": {
+   "base": "Marek",
+   "means": {
+    "en": "a first name: Marek Tamm, a historian",
+    "az": "ad: Marek Tamm, tarixçi",
+    "ru": "имя: Марек Тамм, историк"
+   }
+  },
+  "tamm": {
+   "base": "Tamm",
+   "means": {
+    "en": "a surname: Marek Tamm, a historian",
+    "az": "soyad: Marek Tamm, tarixçi",
+    "ru": "фамилия: Марек Тамм, историк"
+   }
+  },
+  "päeva": {
+   "base": "päev",
+   "means": {
+    "en": "days",
+    "az": "gün",
+    "ru": "дня"
+   },
+   "deck": "time"
+  },
+  "jooksul": {
+   "base": "jooksul",
+   "means": {
+    "en": "during",
+    "az": "ərzində",
+    "ru": "в течение"
+   }
+  },
+  "kõnelevad": {
+   "base": "kõnelema",
+   "means": {
+    "en": "speak, talk",
+    "az": "danışırlar",
+    "ru": "говорят, выступают"
+   }
+  },
+  "küsivad": {
+   "base": "küsima",
+   "means": {
+    "en": "ask",
+    "az": "soruşurlar",
+    "ru": "спрашивают"
+   },
+   "deck": "verbs"
+  },
+  "kultuuri": {
+   "base": "kultuur",
+   "means": {
+    "en": "culture",
+    "az": "mədəniyyət",
+    "ru": "культурой"
+   }
+  },
+  "rolli": {
+   "base": "roll",
+   "means": {
+    "en": "role",
+    "az": "rol",
+    "ru": "роль"
+   }
+  },
+  "üle": {
+   "base": "üle",
+   "means": {
+    "en": "over (mille üle rõõmustama: to be glad about)",
+    "az": "üstündən",
+    "ru": "над, о"
+   },
+   "deck": "everyday"
+  },
+  "riigis": {
+   "base": "riik",
+   "means": {
+    "en": "in a state, in a country",
+    "az": "dövlətdə",
+    "ru": "в государстве"
+   },
+   "deck": "country"
+  },
+  "kultuuritegijad": {
+   "base": "kultuuritegija",
+   "means": {
+    "en": "people who make culture",
+    "az": "mədəniyyət xadimləri",
+    "ru": "деятели культуры"
+   }
+  },
+  "poliitikud": {
+   "base": "poliitik",
+   "means": {
+    "en": "politicians",
+    "az": "siyasətçilər",
+    "ru": "политики"
+   },
+   "deck": "jobs"
   },
   "ühiskonnategelased": {
    "base": "ühiskonnategelane",
@@ -124,6 +418,14 @@
    },
    "deck": "culture-congress-words"
   },
+  "toimumise": {
+   "base": "toimumine",
+   "means": {
+    "en": "of taking place, of being held",
+    "az": "keçirilməsinin",
+    "ru": "проведения"
+   }
+  },
   "eesmärk": {
    "base": "eesmärk",
    "means": {
@@ -132,6 +434,83 @@
     "ru": "цель"
    },
    "deck": "culture-congress-words"
+  },
+  "on": {
+   "base": "olema",
+   "means": {
+    "en": "is, are; has (with mul, tal…)",
+    "az": "-dır, var",
+    "ru": "есть, является"
+   },
+   "deck": "verbs"
+  },
+  "tõsta": {
+   "base": "tõstma",
+   "means": {
+    "en": "to raise, to lift",
+    "az": "qaldırmaq",
+    "ru": "поднять"
+   },
+   "deck": "moreverbs"
+  },
+  "kultuur": {
+   "base": "kultuur",
+   "means": {
+    "en": "culture",
+    "az": "mədəniyyət",
+    "ru": "культура"
+   }
+  },
+  "eesti": {
+   "base": "eesti",
+   "means": {
+    "en": "Estonian",
+    "az": "eston",
+    "ru": "эстонский"
+   },
+   "deck": "countries"
+  },
+  "ühiskonnas": {
+   "base": "ühiskond",
+   "means": {
+    "en": "in society",
+    "az": "cəmiyyətdə",
+    "ru": "в обществе"
+   }
+  },
+  "fookusesse": {
+   "base": "fookus",
+   "means": {
+    "en": "into focus",
+    "az": "diqqət mərkəzinə",
+    "ru": "в центр внимания"
+   }
+  },
+  "kanda": {
+   "base": "kandma",
+   "means": {
+    "en": "to carry; kanda hoolt, to take care",
+    "az": "daşımaq; kanda hoolt — qayğı göstərmək",
+    "ru": "нести; kanda hoolt — позаботиться"
+   },
+   "deck": "clothes"
+  },
+  "hoolt": {
+   "base": "hool",
+   "means": {
+    "en": "care",
+    "az": "qayğı",
+    "ru": "забота"
+   }
+  },
+  "et": {
+   "base": "et",
+   "means": {
+    "en": "that (joining two sentences)",
+    "az": "ki",
+    "ru": "что (союз)"
+   },
+   "deck": "everyday"
   },
   "kultuuripoliitika": {
    "base": "kultuuripoliitika",
@@ -142,6 +521,31 @@
    },
    "deck": "culture-congress-words"
   },
+  "teema": {
+   "base": "teema",
+   "means": {
+    "en": "topic",
+    "az": "mövzu",
+    "ru": "тема"
+   }
+  },
+  "oleks": {
+   "base": "olema",
+   "means": {
+    "en": "would be (mul oleks vaja: I would need)",
+    "az": "olardı",
+    "ru": "было бы"
+   },
+   "deck": "verbs"
+  },
+  "saabuvatel": {
+   "base": "saabuv",
+   "means": {
+    "en": "coming, upcoming",
+    "az": "qarşıdakı",
+    "ru": "предстоящих"
+   }
+  },
   "valimisel": {
    "base": "valimised",
    "means": {
@@ -150,6 +554,109 @@
     "ru": "на выборах"
    },
    "deck": "culture-congress-words"
+  },
+  "võrdne": {
+   "base": "võrdne",
+   "means": {
+    "en": "equal",
+    "az": "bərabər",
+    "ru": "равный"
+   },
+   "deck": "hea-lugu-words"
+  },
+  "teiste": {
+   "base": "teine",
+   "means": {
+    "en": "of the other",
+    "az": "digərlərinin",
+    "ru": "других"
+   },
+   "deck": "numbers"
+  },
+  "oluliste": {
+   "base": "oluline",
+   "means": {
+    "en": "of the important",
+    "az": "vacib",
+    "ru": "важных"
+   },
+   "deck": "describing"
+  },
+  "kõrval": {
+   "base": "kõrval",
+   "means": {
+    "en": "next to",
+    "az": "yanında",
+    "ru": "рядом"
+   },
+   "deck": "around"
+  },
+  "ütles": {
+   "base": "ütlema",
+   "means": {
+    "en": "said",
+    "az": "dedi",
+    "ru": "сказала"
+   },
+   "deck": "everyday"
+  },
+  "teatriliidu": {
+   "base": "teatriliit",
+   "means": {
+    "en": "of the Theatre Union",
+    "az": "Teatr İttifaqının",
+    "ru": "Союза театральных деятелей"
+   }
+  },
+  "juht": {
+   "base": "juht",
+   "means": {
+    "en": "manager, head, boss",
+    "az": "rəhbər",
+    "ru": "руководитель"
+   }
+  },
+  "gert": {
+   "base": "Gert",
+   "means": {
+    "en": "a first name: Gert Raudsep, head of the Theatre Union",
+    "az": "ad: Gert Raudsep, Teatr İttifaqının rəhbəri",
+    "ru": "имя: Герт Раудсеп, глава Союза театральных деятелей"
+   }
+  },
+  "raudsep": {
+   "base": "Raudsep",
+   "means": {
+    "en": "a surname: Gert Raudsep",
+    "az": "soyad: Gert Raudsep",
+    "ru": "фамилия: Герт Раудсеп"
+   }
+  },
+  "kultuuritahte": {
+   "base": "Kultuuritahe",
+   "means": {
+    "en": "of Kultuuritahe, the association",
+    "az": "Kultuuritahe birliyinin",
+    "ru": "объединения Kultuuritahe"
+   }
+  },
+  "kutsel": {
+   "base": "kutse",
+   "means": {
+    "en": "at the invitation",
+    "az": "dəvəti ilə",
+    "ru": "по приглашению"
+   },
+   "deck": "feasts"
+  },
+  "tutvustavad": {
+   "base": "tutvustama",
+   "means": {
+    "en": "present, introduce",
+    "az": "təqdim edirlər",
+    "ru": "представляют"
+   },
+   "deck": "feasts"
   },
   "erakondade": {
    "base": "erakond",
@@ -169,6 +676,73 @@
    },
    "deck": "culture-congress-words"
   },
+  "tänane": {
+   "base": "tänane",
+   "means": {
+    "en": "today's",
+    "az": "bugünkü",
+    "ru": "сегодняшний"
+   }
+  },
+  "kultuuriminister": {
+   "base": "kultuuriminister",
+   "means": {
+    "en": "minister of culture",
+    "az": "mədəniyyət naziri",
+    "ru": "министр культуры"
+   }
+  },
+  "oma": {
+   "base": "oma",
+   "means": {
+    "en": "own, my own (one's own)",
+    "az": "öz",
+    "ru": "свой"
+   },
+   "deck": "pronouns"
+  },
+  "kultuurivisiooni": {
+   "base": "kultuurivisioon",
+   "means": {
+    "en": "vision for culture",
+    "az": "mədəniyyət baxışı",
+    "ru": "видение культуры"
+   }
+  },
+  "aasta": {
+   "base": "aasta",
+   "means": {
+    "en": "year",
+    "az": "il",
+    "ru": "год"
+   },
+   "deck": "time"
+  },
+  "suvel": {
+   "base": "suvi",
+   "means": {
+    "en": "in summer",
+    "az": "yayda",
+    "ru": "летом"
+   },
+   "deck": "weather"
+  },
+  "asutatud": {
+   "base": "asutama",
+   "means": {
+    "en": "founded",
+    "az": "yaradılmış",
+    "ru": "основанный"
+   }
+  },
+  "kultuurivaldkonna": {
+   "base": "kultuurivaldkond",
+   "means": {
+    "en": "of the cultural sector",
+    "az": "mədəniyyət sahəsinin",
+    "ru": "сферы культуры"
+   }
+  },
   "ühisalgatus": {
    "base": "ühisalgatus",
    "means": {
@@ -177,6 +751,23 @@
     "ru": "совместная инициатива"
    },
    "deck": "culture-congress-words"
+  },
+  "mis": {
+   "base": "mis",
+   "means": {
+    "en": "what; which",
+    "az": "nə; hansı ki",
+    "ru": "что; который"
+   },
+   "deck": "asking"
+  },
+  "koondab": {
+   "base": "koondama",
+   "means": {
+    "en": "brings together",
+    "az": "bir araya gətirir",
+    "ru": "объединяет"
+   }
   },
   "loomeliite": {
    "base": "loomeliit",
@@ -187,6 +778,164 @@
    },
    "deck": "culture-congress-words"
   },
+  "kultuuriasutusi": {
+   "base": "kultuuriasutus",
+   "means": {
+    "en": "cultural institutions",
+    "az": "mədəniyyət müəssisələri",
+    "ru": "учреждения культуры"
+   }
+  },
+  "ürituskorraldajaid": {
+   "base": "ürituskorraldaja",
+   "means": {
+    "en": "event organisers",
+    "az": "tədbir təşkilatçıları",
+    "ru": "организаторов мероприятий"
+   }
+  },
+  "kultuuriettevõtteid": {
+   "base": "kultuuriettevõte",
+   "means": {
+    "en": "cultural businesses",
+    "az": "mədəniyyət şirkətləri",
+    "ru": "культурные предприятия"
+   }
+  },
+  "ühendusse": {
+   "base": "ühendus",
+   "means": {
+    "en": "into the association",
+    "az": "birliyə",
+    "ru": "в объединение"
+   },
+   "deck": "home"
+  },
+  "kuulub": {
+   "base": "kuuluma",
+   "means": {
+    "en": "belongs, is part of",
+    "az": "daxildir",
+    "ru": "входит"
+   }
+  },
+  "organisatsiooni": {
+   "base": "organisatsioon",
+   "means": {
+    "en": "organisation(s)",
+    "az": "təşkilat",
+    "ru": "организаций"
+   }
+  },
+  "liikmesorganisatsioonide": {
+   "base": "liikmesorganisatsioon",
+   "means": {
+    "en": "of member organisations",
+    "az": "üzv təşkilatların",
+    "ru": "организаций-членов"
+   }
+  },
+  "kaudu": {
+   "base": "kaudu",
+   "means": {
+    "en": "through, by way of",
+    "az": "vasitəsilə",
+    "ru": "через"
+   }
+  },
+  "kaasatud": {
+   "base": "kaasama",
+   "means": {
+    "en": "involved, included",
+    "az": "cəlb olunub",
+    "ru": "вовлечены"
+   }
+  },
+  "aga": {
+   "base": "aga",
+   "means": {
+    "en": "but",
+    "az": "amma",
+    "ru": "но"
+   },
+   "deck": "everyday"
+  },
+  "sajad": {
+   "base": "sada",
+   "means": {
+    "en": "hundreds",
+    "az": "yüzlərlə",
+    "ru": "сотни"
+   },
+   "deck": "numbers"
+  },
+  "valdkonna": {
+   "base": "valdkond",
+   "means": {
+    "en": "of the field",
+    "az": "sahənin",
+    "ru": "отрасли, сферы"
+   }
+  },
+  "esindajad": {
+   "base": "esindaja",
+   "means": {
+    "en": "representatives",
+    "az": "nümayəndələr",
+    "ru": "представители"
+   }
+  },
+  "seisab": {
+   "base": "seisma",
+   "means": {
+    "en": "stands; seisab selle eest, stands for",
+    "az": "durur; seisab selle eest — tərəfdarıdır",
+    "ru": "стоит; seisab selle eest — выступает за"
+   },
+   "deck": "moreverbs"
+  },
+  "selle": {
+   "base": "see",
+   "means": {
+    "en": "this, that",
+    "az": "bu",
+    "ru": "это"
+   },
+   "deck": "pronouns"
+  },
+  "eest": {
+   "base": "eest",
+   "means": {
+    "en": "for, instead of (minu eest: for me)",
+    "az": "əvəzinə, üçün",
+    "ru": "за"
+   }
+  },
+  "paremini": {
+   "base": "paremini",
+   "means": {
+    "en": "better",
+    "az": "daha yaxşı",
+    "ru": "лучше"
+   },
+   "deck": "naera-words"
+  },
+  "kättesaadav": {
+   "base": "kättesaadav",
+   "means": {
+    "en": "available, within reach",
+    "az": "əlçatan",
+    "ru": "доступный"
+   }
+  },
+  "osakaal": {
+   "base": "osakaal",
+   "means": {
+    "en": "share, proportion",
+    "az": "pay",
+    "ru": "доля"
+   }
+  },
   "riigieelarves": {
    "base": "riigieelarve",
    "means": {
@@ -196,6 +945,56 @@
    },
    "deck": "culture-congress-words"
   },
+  "ei": {
+   "base": "ei",
+   "means": {
+    "en": "not, no",
+    "az": "yox, deyil",
+    "ru": "не, нет"
+   },
+   "deck": "basics"
+  },
+  "väheneks": {
+   "base": "vähenema",
+   "means": {
+    "en": "would decrease",
+    "az": "azalardı",
+    "ru": "уменьшалась бы"
+   }
+  },
+  "kõigile": {
+   "base": "kõik",
+   "means": {
+    "en": "everybody, to everybody (kõigile meeldib: everybody likes)",
+    "az": "hamıya",
+    "ru": "всем"
+   },
+   "deck": "everyday"
+  },
+  "kultuuritöötajatele": {
+   "base": "kultuuritöötaja",
+   "means": {
+    "en": "to cultural workers",
+    "az": "mədəniyyət işçilərinə",
+    "ru": "работникам культуры"
+   }
+  },
+  "tagatud": {
+   "base": "tagama",
+   "means": {
+    "en": "guaranteed, ensured",
+    "az": "təmin olunmuş",
+    "ru": "гарантированы"
+   }
+  },
+  "õiglased": {
+   "base": "õiglane",
+   "means": {
+    "en": "fair",
+    "az": "ədalətli",
+    "ru": "справедливые"
+   }
+  },
   "töötingimused": {
    "base": "töötingimused",
    "means": {
@@ -204,6 +1003,14 @@
     "ru": "условия труда"
    },
    "deck": "culture-congress-words"
+  },
+  "sotsiaalne": {
+   "base": "sotsiaalne",
+   "means": {
+    "en": "social",
+    "az": "sosial",
+    "ru": "социальная"
+   }
   },
   "kaitse": {
    "base": "kaitse",
