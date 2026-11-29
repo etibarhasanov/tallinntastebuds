@@ -3300,6 +3300,35 @@
    ]
   },
   {
+   "id": "korsakov-words",
+   "added": "2026-11-29",
+   "name": {
+    "en": "The words of Korsakov",
+    "az": "Korsakov mahnısının sözləri",
+    "ru": "Слова из песни про Корсакова"
+   },
+   "why": {
+    "en": "The words from the song the other decks do not have yet, each with its line",
+    "az": "Mahnıdan digər dəstlərdə hələ olmayan sözlər, hər biri öz misrası ilə",
+    "ru": "Слова из песни, которых ещё нет в других колодах, каждое со своей строкой"
+   },
+   "level": "song",
+   "cards": [
+    "murduma",
+    "torkama",
+    "looma",
+    "pooleks",
+    "onnetult",
+    "tugevasti",
+    "maha",
+    "ratastool",
+    "tonn",
+    "joumees",
+    "patt",
+    "ment"
+   ]
+  },
+  {
    "id": "cases-three-cards",
    "added": "2026-10-06",
    "name": {
@@ -3885,6 +3914,23 @@
     "music": "Gustav Ernesaks, 1944"
    },
    "deck": "arm-words"
+  },
+  {
+   "id": "korsakov",
+   "added": "2026-11-29",
+   "name": {
+    "en": "Meiecundimees üks Korsakov läks eile Lätti — our man Korsakov went to Latvia",
+    "az": "Meiecundimees üks Korsakov läks eile Lätti — bizim Korsakov dünən Latviyaya getdi",
+    "ru": "Meiecundimees üks Korsakov läks eile Lätti — наш Корсаков вчера поехал в Латвию"
+   },
+   "why": {
+    "en": "Winny Puhh at Eesti Laul 2013: a strongman who breaks a bone every couplet, line by line",
+    "az": "Winny Puhh Eesti Laul 2013-də: hər beytdə bir sümüyünü sındıran pəhləvan, misra-misra",
+    "ru": "Winny Puhh на Eesti Laul 2013: силач, который в каждом двустишии ломает кость, строка за строкой"
+   },
+   "taste": "Meiecundi mees üks Korsakov",
+   "video": "2dllo85ZSUk",
+   "deck": "korsakov-words"
   }
  ],
  "talks": [

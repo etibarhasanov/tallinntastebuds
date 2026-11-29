@@ -1328,7 +1328,8 @@
     "en": "hits (lööb värava: scores a goal)",
     "az": "vurur",
     "ru": "забивает"
-   }
+   },
+   "deck": "korsakov-words"
   },
   "jalgpallis": {
    "base": "jalgpall",
