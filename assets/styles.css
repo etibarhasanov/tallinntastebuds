@@ -5192,6 +5192,13 @@ body:has(.way-strip:not([hidden])) .filter-bar { visibility: hidden; }
 .way-note:empty { display: none; }
 .way-rows[hidden] { display: none; }
 .way-rows { margin: 0 0 4px; padding: 0; list-style: none; }
+.way-list { position: relative; }
+/* The way back out of a field on a phone, the line saying what the other end
+   is, and the list's own scroll bar: all three are the full-screen field's,
+   and away until body.way-typing — the phone's media query below. */
+.way-back,
+.way-other,
+.way-thumb { display: none; }
 .way-row { padding: 11px 2px; }
 .way-row .menu-name { font-size: 15px; }
 .way-far {
@@ -5297,6 +5304,90 @@ body:has(.way-strip:not([hidden])) .filter-bar { visibility: hidden; }
     top: calc(var(--gap) + var(--safe-t) + 36px + 12px + var(--find-h) + 8px);
   }
   .way-card { max-height: calc(100vh - 170px - var(--kbd, 0px)); }
+
+  /* A field being typed in is the whole screen above the keyboard —
+     TYPING ON A PHONE in assets/app.js. --vph is the window and --kbd what
+     the keys cover, both kept by wireKeyboard(), so the rows end where the
+     keyboard begins rather than behind it. Over the brand, the find bar and
+     the route bar: nothing else is being used while a street is typed. */
+  body.way-typing .way-card {
+    z-index: 2700;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--vph, 100vh) - var(--kbd, 0px));
+    max-height: none;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    align-content: start;
+    gap: 0 4px;
+    padding: calc(10px + var(--safe-t)) 12px 0 6px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+  }
+  body.way-typing .way-title,
+  body.way-typing .way-close,
+  body.way-typing .way-swap,
+  body.way-typing .way-card[data-typing="to"] .way-field[data-end="from"],
+  body.way-typing .way-card[data-typing="from"] .way-field[data-end="to"] { display: none; }
+  body.way-typing .way-back {
+    display: grid;
+    place-items: center;
+    grid-column: 1;
+    grid-row: 1;
+    width: 40px;
+    height: 46px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+  }
+  .way-back svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  body.way-typing .way-form { grid-column: 2; grid-row: 1; }
+  body.way-typing .way-field { padding-right: 12px; }
+  body.way-typing .way-other:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    grid-column: 2;
+    grid-row: 2;
+    margin: 8px 2px 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .way-other.is-me .way-dot { border: 0; background: var(--here); }
+  body.way-typing .way-note { grid-column: 2; grid-row: 3; margin: 8px 2px; }
+  body.way-typing .way-note.is-hint { display: none; }
+  body.way-typing .way-list { grid-column: 1 / -1; grid-row: 4; min-height: 0; margin: 4px -12px 0 -6px; }
+  body.way-typing .way-rows {
+    height: 100%;
+    margin: 0;
+    padding: 0 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.way-typing .way-thumb:not([hidden]) {
+    display: block;
+    position: absolute;
+    right: 3px;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--muted);
+    opacity: .6;
+    pointer-events: none;
+  }
 }
 
 /* ---------- a list being walked ----------

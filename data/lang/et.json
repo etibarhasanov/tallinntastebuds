@@ -1447,7 +1447,8 @@
   "routeToday": "Täna",
   "routeTomorrow": "Homme",
   "routeNoBusAt": "Sel ajal ei sõida bussi ega trammi. Proovi muud aega või mine jala.",
-  "routeNoBusBy": "Ükski buss ega tramm ei jõua selleks ajaks kohale. Proovi muud aega või mine jala."
+  "routeNoBusBy": "Ükski buss ega tramm ei jõua selleks ajaks kohale. Proovi muud aega või mine jala.",
+  "wayBack": "Tagasi"
  },
  "blurbs": {
   "180-degrees": "Ainus kahe Michelini tärniga restoran Baltikumis. Väga vahva eksperimentaalne koht Noblessneri rannapromenaadil, kus degustatsioonimenüü üllatab sind käigu haaval.",

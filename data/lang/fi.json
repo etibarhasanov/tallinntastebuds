@@ -1447,7 +1447,8 @@
   "routeToday": "Tänään",
   "routeTomorrow": "Huomenna",
   "routeNoBusAt": "Siihen aikaan ei kulje bussia eikä raitiovaunua. Kokeile toista aikaa tai kävele.",
-  "routeNoBusBy": "Mikään bussi tai raitiovaunu ei ehdi perille siihen mennessä. Kokeile toista aikaa tai kävele."
+  "routeNoBusBy": "Mikään bussi tai raitiovaunu ei ehdi perille siihen mennessä. Kokeile toista aikaa tai kävele.",
+  "wayBack": "Takaisin"
  },
  "blurbs": {
   "180-degrees": "Baltian ainoa kahden Michelin-tähden ravintola. Todella hieno kokeileva paikka Noblessnerin rannassa, jossa maistelumenu on rakennettu yllättämään ruokalajista toiseen.",

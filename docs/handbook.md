@@ -3444,6 +3444,18 @@ of D1 of its own, and costs Photon at most one call a pause and one a pin.
 What it deliberately does not do: stops between the two ends, a way saved for
 later, or a pin pressed on the map to fill a field while the panel is up.
 
+**Typing on a phone is the whole screen.** With the keyboard up an iPhone
+shows about 350 pixels of the page, and the panel — its title, two fields and
+a line — was all of them: the rows that answer a field were drawn behind the
+keys, on a card that scrolled with no bar to say so, which the owner sent a
+picture of the night it shipped. So below 860px the panel opens without the
+keyboard, and a field tapped takes everything the keyboard leaves: an arrow
+back, the one field, a line saying what the other end is, and the rows filling
+the rest with a scroll bar of their own, since iOS draws none until a list is
+moving. Back, or both ends chosen, is the panel again. `enterWayTyping()` in
+`assets/app.js`, sized by the `--vph` and `--kbd` that `wireKeyboard()` keeps.
+A computer has the room and is as it was.
+
 **And when.** The bus and, by bike, the train are timetables, so on those two
 tabs the bar carries *Leave now* under the tabs, whichever way it was opened —
 this panel or a place's arrow. Pressed, it offers **Now**, **Leave at** or
@@ -22288,6 +22300,7 @@ The map, `assets/app.js`:
 | `way_go` | `mode` — both ends chosen and the way asked for |
 | `way_change` | — the strip over a drawn way pressed, which is the panel again |
 | `way_close` | — the panel shut by its cross |
+| `way_back` | — the arrow back out of a field typed in full-screen on a phone |
 | `way_menu` | `by` (`hold`, `click`) — the menu over a spot on the map, opened by a long press or a right click |
 | `way_menu_pick` | `end` (`from`, `to`) — *Directions from here* or *to here* on that menu |
 | `route_when_open` | `mode` — *Leave now*, or the time chosen, pressed on the route's bar to choose when — **Directions, from A to B** |

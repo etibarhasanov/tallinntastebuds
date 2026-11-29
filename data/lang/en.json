@@ -1447,7 +1447,8 @@
   "routeToday": "Today",
   "routeTomorrow": "Tomorrow",
   "routeNoBusAt": "No bus or tram around that time. Try another time, or walk.",
-  "routeNoBusBy": "No bus or tram gets there by then. Try another time, or walk."
+  "routeNoBusBy": "No bus or tram gets there by then. Try another time, or walk.",
+  "wayBack": "Back"
  },
  "blurbs": {
   "180-degrees": "The only two Michelin star restaurant in the Baltics. A really nice experimental place on the Noblessner waterfront, where the tasting menu is built to surprise you course after course.",

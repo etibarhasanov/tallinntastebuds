@@ -1489,7 +1489,7 @@
     var token = ++routeToken;
     var mode = routeMode;
     if (!again) {
-      if (!plan && routePlanned) { wayEnds = { from: null, to: null }; forgetWayPin(); }
+      if (!plan && routePlanned) { forgetWay(); forgetWayPin(); }
       routePlanned = !!plan;
       routeStart = plan ? plan.start : null;
     }
@@ -1805,7 +1805,7 @@
     routeFor = null;
     routeTo = null;
     routeStart = null;
-    if (routePlanned && !wayIsOpen()) { wayEnds = { from: null, to: null }; forgetWayPin(); }
+    if (routePlanned && !wayIsOpen()) { forgetWay(); forgetWayPin(); }
     routePlanned = false;
     routeWhen = null;
     closeWhenPick();
@@ -1849,6 +1849,12 @@
 
   function wayIsOpen() { return !dom.wayCard.hidden; }
 
+  function forgetWay() {
+    wayEnds = { from: null, to: null };
+    dom.wayFrom.value = '';
+    dom.wayTo.value = '';
+  }
+
   function openWay(end, point) {
     closeWayMenu();
     if (end) wayEnds[end] = point;
@@ -1858,16 +1864,47 @@
     document.body.classList.add('way-on');
     paintWayPanel();
     if (wayEnds.from && wayEnds.to) { goWay(); return; }
-    wayFocus(wayEnds.from || wayLocating ? 'to' : 'from');
+    if (!isNarrow()) wayFocus(wayEnds.from || wayLocating ? 'to' : 'from');
     findLoad().then(function () { if (wayIsOpen()) renderWayRows(); });
+  }
+
+  function enterWayTyping(end) {
+    wayField = end;
+    if (!isNarrow()) return;
+    document.body.classList.add('way-typing');
+    dom.wayCard.setAttribute('data-typing', end);
+    var other = wayEnds[end === 'from' ? 'to' : 'from'];
+    dom.wayOther.hidden = !other;
+    dom.wayOther.classList.toggle('is-me', !!(other && other.me));
+    dom.wayOtherSay.textContent = other ? t(end === 'from' ? 'wayTo' : 'wayFrom') + ': ' + wayName(other) : '';
+  }
+
+  function leaveWayTyping() {
+    if (!document.body.classList.contains('way-typing')) return;
+    document.body.classList.remove('way-typing');
+    dom.wayCard.removeAttribute('data-typing');
+    dom.wayOther.hidden = true;
+    dom.wayThumb.hidden = true;
+    if (document.activeElement === dom.wayFrom || document.activeElement === dom.wayTo) document.activeElement.blur();
+  }
+
+  function paintWayThumb() {
+    var list = dom.wayRows;
+    var fits = !document.body.classList.contains('way-typing') || list.hidden || list.scrollHeight <= list.clientHeight + 1;
+    dom.wayThumb.hidden = fits;
+    if (fits) return;
+    var share = list.clientHeight / list.scrollHeight;
+    dom.wayThumb.style.height = Math.max(28, Math.round(list.clientHeight * share)) + 'px';
+    dom.wayThumb.style.top = Math.round(list.scrollTop * share) + 'px';
   }
 
   function closeWay() {
     clearTimeout(wayTimer);
+    leaveWayTyping();
     dom.wayCard.hidden = true;
     document.body.classList.remove('way-on');
     if (routePlanned && !dom.routeBar.hidden) { dom.wayStrip.hidden = false; return; }
-    wayEnds = { from: null, to: null };
+    forgetWay();
     forgetWayPin();
   }
 
@@ -1893,7 +1930,7 @@
     ['from', 'to'].forEach(function (end) {
       var input = fields[end];
       var it = wayEnds[end];
-      if (document.activeElement !== input || it) input.value = wayName(it);
+      if (it) input.value = wayName(it);
       input.parentNode.classList.toggle('is-me', !!(it && it.me));
     });
     dom.wayFrom.placeholder = t(wayLocating && !wayEnds.from ? 'wayFinding' : 'wayFromHint');
@@ -1964,8 +2001,10 @@
       dom.wayRows.appendChild(el('li', { className: 'menu-item' }, [node]));
     });
     dom.wayRows.hidden = !wayRows.length;
+    paintWayThumb();
     if (typed && !wayRows.length && (typed.length < WAY_STREET || wayStreets[typed.toLowerCase()])) {
       dom.wayNote.textContent = t('wayNone');
+      dom.wayNote.classList.remove('is-hint');
     }
   }
 
@@ -1990,7 +2029,7 @@
     TTBTrack.event('way_pick', { end: end, kind: row.me ? 'me' : row.end.id === null ? 'street' : 'place' });
     if (row.me) {
       if (hereMarker) wayEnds[end] = wayMe();
-      else { wayNoFix = false; wayEnds[end] = null; askWayDevice(end); }
+      else { wayNoFix = false; wayEnds[end] = null; (end === 'from' ? dom.wayFrom : dom.wayTo).value = ''; askWayDevice(end); }
     } else {
       wayEnds[end] = row.end;
     }
@@ -2023,6 +2062,7 @@
     }
     TTBTrack.event('way_go', { mode: routeMode });
     paintWayStrip();
+    leaveWayTyping();
     dom.wayCard.hidden = true;
     document.body.classList.remove('way-on');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -2060,8 +2100,10 @@
   }
 
   function paintWayNote() {
-    dom.wayNote.textContent = !wayEnds.from && wayNoFix ? t('wayNoFix')
+    var failed = !wayEnds.from && wayNoFix;
+    dom.wayNote.textContent = failed ? t('wayNoFix')
       : t(window.matchMedia('(hover: hover) and (pointer: fine)').matches ? 'wayHintMouse' : 'wayHintTouch');
+    dom.wayNote.classList.toggle('is-hint', !failed);
   }
 
   function wireWayMenu() {
@@ -2168,7 +2210,7 @@
     TTBTrack.event('way_menu_pick', { end: end });
     dom.wayMenu.spot = null;
     dom.wayMenu.hidden = true;
-    if (!wayIsOpen() && !routePlanned) wayEnds = { from: null, to: null };
+    if (!wayIsOpen() && !routePlanned) forgetWay();
     openWay(end, spot);
   }
 
@@ -7966,7 +8008,7 @@
       closeHint('way');
       if (wayIsOpen()) { closeWay(); return; }
       TTBTrack.event('way_open');
-      if (!routePlanned) wayEnds = { from: null, to: null };
+      if (!routePlanned) forgetWay();
       openWay();
     });
     dom.wayClose.addEventListener('click', function () {
@@ -7974,13 +8016,20 @@
       closeWay();
     });
     dom.waySwap.addEventListener('click', swapWay);
+    dom.wayBack.addEventListener('click', function () {
+      TTBTrack.event('way_back');
+      leaveWayTyping();
+      paintWayPanel();
+    });
+    dom.wayRows.addEventListener('scroll', paintWayThumb);
+    window.addEventListener('resize', paintWayThumb);
     dom.wayStrip.addEventListener('click', function () {
       TTBTrack.event('way_change');
       openWay();
     });
     [['from', dom.wayFrom], ['to', dom.wayTo]].forEach(function (pair) {
       pair[1].addEventListener('focus', function () {
-        wayField = pair[0];
+        enterWayTyping(pair[0]);
         renderWayRows();
         if (wayEnds[pair[0]]) pair[1].select();
       });
@@ -8115,6 +8164,7 @@
         if (!dom.whereScrim.hidden) { closeWhere(); return; }
         if (!dom.wayMenu.hidden) { closeWayMenu(); return; }
         if (!dom.routePick.hidden) { closeWhenPick(); dom.routeWhen.focus(); return; }
+        if (document.body.classList.contains('way-typing')) { leaveWayTyping(); paintWayPanel(); return; }
         if (wayIsOpen()) { closeWay(); dom.btnWay.focus(); return; }
         if (!dom.lightbox.hidden) { closeLightbox(); return; }
         if (dom.langSwitch.classList.contains('is-open')) { closeLangMenu(); return; }
@@ -8689,6 +8739,10 @@
       waySwap: $('way-swap'),
       wayNote: $('way-note'),
       wayRows: $('way-rows'),
+      wayBack: $('way-back'),
+      wayOther: $('way-other'),
+      wayOtherSay: $('way-other-say'),
+      wayThumb: $('way-thumb'),
       wayStrip: $('way-strip'),
       wayStripFrom: $('way-strip-from'),
       wayStripTo: $('way-strip-to'),

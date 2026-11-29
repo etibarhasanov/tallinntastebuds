@@ -2505,7 +2505,7 @@
     var token = ++routeToken;
     var mode = routeMode;
     if (!again) {
-      if (!plan && routePlanned) { wayEnds = { from: null, to: null }; forgetWayPin(); }
+      if (!plan && routePlanned) { forgetWay(); forgetWayPin(); }
       routePlanned = !!plan;
       routeStart = plan ? plan.start : null;
     }
@@ -2902,7 +2902,7 @@
     routeFor = null;
     routeTo = null;
     routeStart = null;
-    if (routePlanned && !wayIsOpen()) { wayEnds = { from: null, to: null }; forgetWayPin(); }
+    if (routePlanned && !wayIsOpen()) { forgetWay(); forgetWayPin(); }
     routePlanned = false;
     routeWhen = null;
     closeWhenPick();
@@ -2994,6 +2994,13 @@
 
   function wayIsOpen() { return !dom.wayCard.hidden; }
 
+  /* Both ends let go, and what was typed towards them. */
+  function forgetWay() {
+    wayEnds = { from: null, to: null };
+    dom.wayFrom.value = '';
+    dom.wayTo.value = '';
+  }
+
   /* `end` and `point` fill one end on the way in — the menu's rows. */
   function openWay(end, point) {
     closeWayMenu();
@@ -3004,8 +3011,53 @@
     document.body.classList.add('way-on');
     paintWayPanel();
     if (wayEnds.from && wayEnds.to) { goWay(); return; }
-    wayFocus(wayEnds.from || wayLocating ? 'to' : 'from');
+    /* Not on a phone: a field with the focus is the whole screen there —
+       TYPING ON A PHONE below — and the panel is worth seeing first. */
+    if (!isNarrow()) wayFocus(wayEnds.from || wayLocating ? 'to' : 'from');
     findLoad().then(function () { if (wayIsOpen()) renderWayRows(); });
+  }
+
+  /* TYPING ON A PHONE. With the keyboard up an iPhone shows about 350
+     pixels of the page, and the panel as it stands — its title, two fields
+     and a line — is all of them: the rows that answer the field were drawn
+     behind the keys, on a card that scrolled with no bar to say so. The
+     owner's screenshot of 2026-11-29 is the record. So below 860px a field
+     with the focus takes the whole of what the keyboard leaves
+     (body.way-typing; --vph less --kbd, which wireKeyboard() keeps): an
+     arrow back, the one field, a line saying what the other end is, and the
+     rows filling the rest, the way every map app answers a tap on a field.
+     Back, or both ends chosen, is the panel again. iOS draws no scroll bar
+     on a list until it is moving, so the list has a thumb of its own. */
+  function enterWayTyping(end) {
+    wayField = end;
+    if (!isNarrow()) return;
+    document.body.classList.add('way-typing');
+    dom.wayCard.setAttribute('data-typing', end);
+    var other = wayEnds[end === 'from' ? 'to' : 'from'];
+    dom.wayOther.hidden = !other;
+    dom.wayOther.classList.toggle('is-me', !!(other && other.me));
+    dom.wayOtherSay.textContent = other ? t(end === 'from' ? 'wayTo' : 'wayFrom') + ': ' + wayName(other) : '';
+  }
+
+  function leaveWayTyping() {
+    if (!document.body.classList.contains('way-typing')) return;
+    document.body.classList.remove('way-typing');
+    dom.wayCard.removeAttribute('data-typing');
+    dom.wayOther.hidden = true;
+    dom.wayThumb.hidden = true;
+    if (document.activeElement === dom.wayFrom || document.activeElement === dom.wayTo) document.activeElement.blur();
+  }
+
+  /* The list's own scroll bar: as tall as the share of the rows on screen,
+     as far down as the list has been scrolled, and gone when they all fit. */
+  function paintWayThumb() {
+    var list = dom.wayRows;
+    var fits = !document.body.classList.contains('way-typing') || list.hidden || list.scrollHeight <= list.clientHeight + 1;
+    dom.wayThumb.hidden = fits;
+    if (fits) return;
+    var share = list.clientHeight / list.scrollHeight;
+    dom.wayThumb.style.height = Math.max(28, Math.round(list.clientHeight * share)) + 'px';
+    dom.wayThumb.style.top = Math.round(list.scrollTop * share) + 'px';
   }
 
   /* Shut by the cross or Escape. A way the panel drew stays drawn, and the
@@ -3013,10 +3065,11 @@
      the next press starts clean from the dot. */
   function closeWay() {
     clearTimeout(wayTimer);
+    leaveWayTyping();
     dom.wayCard.hidden = true;
     document.body.classList.remove('way-on');
     if (routePlanned && !dom.routeBar.hidden) { dom.wayStrip.hidden = false; return; }
-    wayEnds = { from: null, to: null };
+    forgetWay();
     forgetWayPin();
   }
 
@@ -3046,7 +3099,10 @@
     ['from', 'to'].forEach(function (end) {
       var input = fields[end];
       var it = wayEnds[end];
-      if (document.activeElement !== input || it) input.value = wayName(it);
+      /* A field with no end keeps what was typed in it: Back out of the
+         full-screen field, or a row that did not suit, is not a reason to
+         type the street again. forgetWay() is what empties one. */
+      if (it) input.value = wayName(it);
       input.parentNode.classList.toggle('is-me', !!(it && it.me));
     });
     dom.wayFrom.placeholder = t(wayLocating && !wayEnds.from ? 'wayFinding' : 'wayFromHint');
@@ -3123,8 +3179,10 @@
       dom.wayRows.appendChild(el('li', { className: 'menu-item' }, [node]));
     });
     dom.wayRows.hidden = !wayRows.length;
+    paintWayThumb();
     if (typed && !wayRows.length && (typed.length < WAY_STREET || wayStreets[typed.toLowerCase()])) {
       dom.wayNote.textContent = t('wayNone');
+      dom.wayNote.classList.remove('is-hint');
     }
   }
 
@@ -3152,7 +3210,7 @@
     TTBTrack.event('way_pick', { end: end, kind: row.me ? 'me' : row.end.id === null ? 'street' : 'place' });
     if (row.me) {
       if (hereMarker) wayEnds[end] = wayMe();
-      else { wayNoFix = false; wayEnds[end] = null; askWayDevice(end); }
+      else { wayNoFix = false; wayEnds[end] = null; (end === 'from' ? dom.wayFrom : dom.wayTo).value = ''; askWayDevice(end); }
     } else {
       wayEnds[end] = row.end;
     }
@@ -3189,6 +3247,7 @@
     }
     TTBTrack.event('way_go', { mode: routeMode });
     paintWayStrip();
+    leaveWayTyping();
     dom.wayCard.hidden = true;
     document.body.classList.remove('way-on');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -3235,8 +3294,12 @@
   /* What the line under the fields says when the rows have nothing to: the
      device would not answer, or that the map itself is a way to pick. */
   function paintWayNote() {
-    dom.wayNote.textContent = !wayEnds.from && wayNoFix ? t('wayNoFix')
+    var failed = !wayEnds.from && wayNoFix;
+    dom.wayNote.textContent = failed ? t('wayNoFix')
       : t(window.matchMedia('(hover: hover) and (pointer: fine)').matches ? 'wayHintMouse' : 'wayHintTouch');
+    /* The hint about the map is away while a field has the phone's whole
+       screen: there is no map to press there, and the line costs a row. */
+    dom.wayNote.classList.toggle('is-hint', !failed);
   }
 
   /* THE MENU ON THE MAP. A right click, or a finger held still on the map
@@ -3357,7 +3420,7 @@
     dom.wayMenu.hidden = true;
     /* Directions from here keeps a To already chosen, and to here a From,
        so a pin can change one end of a way already drawn. */
-    if (!wayIsOpen() && !routePlanned) wayEnds = { from: null, to: null };
+    if (!wayIsOpen() && !routePlanned) forgetWay();
     openWay(end, spot);
   }
 
@@ -13403,7 +13466,7 @@
       closeHint('way');
       if (wayIsOpen()) { closeWay(); return; }
       TTBTrack.event('way_open');
-      if (!routePlanned) wayEnds = { from: null, to: null };
+      if (!routePlanned) forgetWay();
       openWay();
     });
     dom.wayClose.addEventListener('click', function () {
@@ -13411,13 +13474,20 @@
       closeWay();
     });
     dom.waySwap.addEventListener('click', swapWay);
+    dom.wayBack.addEventListener('click', function () {
+      TTBTrack.event('way_back');
+      leaveWayTyping();
+      paintWayPanel();
+    });
+    dom.wayRows.addEventListener('scroll', paintWayThumb);
+    window.addEventListener('resize', paintWayThumb);
     dom.wayStrip.addEventListener('click', function () {
       TTBTrack.event('way_change');
       openWay();
     });
     [['from', dom.wayFrom], ['to', dom.wayTo]].forEach(function (pair) {
       pair[1].addEventListener('focus', function () {
-        wayField = pair[0];
+        enterWayTyping(pair[0]);
         renderWayRows();
         if (wayEnds[pair[0]]) pair[1].select();
       });
@@ -13579,6 +13649,7 @@
         if (!dom.whereScrim.hidden) { closeWhere(); return; }
         if (!dom.wayMenu.hidden) { closeWayMenu(); return; }
         if (!dom.routePick.hidden) { closeWhenPick(); dom.routeWhen.focus(); return; }
+        if (document.body.classList.contains('way-typing')) { leaveWayTyping(); paintWayPanel(); return; }
         if (wayIsOpen()) { closeWay(); dom.btnWay.focus(); return; }
         if (!dom.lightbox.hidden) { closeLightbox(); return; }
         if (dom.langSwitch.classList.contains('is-open')) { closeLangMenu(); return; }
@@ -14486,6 +14557,10 @@
       waySwap: $('way-swap'),
       wayNote: $('way-note'),
       wayRows: $('way-rows'),
+      wayBack: $('way-back'),
+      wayOther: $('way-other'),
+      wayOtherSay: $('way-other-say'),
+      wayThumb: $('way-thumb'),
       wayStrip: $('way-strip'),
       wayStripFrom: $('way-strip-from'),
       wayStripTo: $('way-strip-to'),
