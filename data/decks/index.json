@@ -4394,6 +4394,27 @@
  ],
  "news": [
   {
+   "id": "culture-congress",
+   "added": "2026-11-29",
+   "title": "Kultuuritahte kongress toob kokku kõigi valdkondade loomeinimesed",
+   "name": {
+    "en": "Kultuuritahe's congress brings together creative people from every field",
+    "az": "Kultuuritahe konqresi bütün sahələrin yaradıcı insanlarını bir araya gətirir",
+    "ru": "Конгресс Kultuuritahe собирает творческих людей из всех областей"
+   },
+   "why": {
+    "en": "Estonia's creative unions held a culture congress at the Estonia concert hall, opened by President Ülle Madise, so that culture is not forgotten in the coming election.",
+    "az": "Estoniyanın yaradıcılıq birlikləri Estonia konsert zalında mədəniyyət konqresi keçirdi; konqresi prezident Ülle Madise açdı. Məqsəd mədəniyyətin qarşıdakı seçkilərdə unudulmamasıdır.",
+    "ru": "Творческие союзы Эстонии провели культурный конгресс в концертном зале «Эстония»; его открыла президент Юлле Мадисе. Цель — чтобы о культуре не забыли на предстоящих выборах."
+   },
+   "source": {
+    "name": "ERR",
+    "by": "Mari Peegel, Karmen Rebane",
+    "date": "2026-11-29",
+    "url": "https://kultuur.err.ee/1610210356/galerii-kultuuritahte-kongress-toob-kokku-koigi-valdkondade-loomeinimesed"
+   }
+  },
+  {
    "id": "border-southeast",
    "added": "2026-11-29",
    "title": "Sulgemise eel on liikluskoormus kagupiiril veidi tõusnud",
