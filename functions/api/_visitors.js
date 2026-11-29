@@ -213,7 +213,7 @@
  * here under the `rail` kind, by the pill's id, so a change to the rail can
  * be read before and after. countRail() below, called by ./stats.js once the
  * id has been checked against that list, which is what makes it a closed
- * kind: nine ids a day at the most, and the same nine again for phones. It
+ * kind: eleven ids a day at the most, and the same eleven again for phones. It
  * began on 2026-11-05, with the short rail for everybody; nothing before
  * that has a day.
  *
@@ -346,7 +346,7 @@
  * with the same pages in them are the same number of rows. The pages, the
  * visitor kinds, the colours and the facts counted under them are lists
  * written here — twelve ids a day at the most for the `cohort` kind,
- * another sixty-four for `style`, twenty-four for `stay`, nine for `rail`
+ * another sixty-four for `style`, twenty-four for `stay`, eleven for `rail`
  * and ten for `ask` — and so
  * are the steps of SIGNING UP,
  * a page's worth of them for each page that has a form; the languages are

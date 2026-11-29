@@ -72,7 +72,7 @@
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin="">
-<link rel="stylesheet" href="assets/styles.lean.css?v=854efa09">
+<link rel="stylesheet" href="assets/styles.lean.css?v=45c62856">
 </head>
 <body>
 
@@ -155,6 +155,20 @@
       <circle cx="15" cy="15" r="1.35" class="pip"/>
     </svg>
     <span class="rail-label" data-i18n="randomPick">Surprise me</span>
+  </button>
+  <!-- Directions from anywhere to anywhere, under the die. The arrow on a
+       place's card draws the way from where you are to that place; this is
+       the way between any two points — a place, a street, the dot, or a pin
+       dropped by a long press or a right click — on the panel openWay() in
+       assets/app.js fills. **Directions, from A to B** in docs/handbook.md.
+       Counted as `way`, the way every pill here is. -->
+  <button type="button" class="rail-btn" id="btn-way" data-i18n-title="directions" data-i18n-aria-label="directions"
+          aria-label="Directions" title="Directions">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 3.2 20.8 12 12 20.8 3.2 12z" stroke-linejoin="round"/>
+      <path d="M9.2 14.6v-2.4a1.4 1.4 0 0 1 1.4-1.4h4.2M13 8.8l2 2-2 2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="rail-label" data-i18n="directions">Directions</span>
   </button>
   <!-- Under the die, and the door to the rest of what the map can do: the
        account, Ask, the flashcards, the colour, feedback, each a row in the
@@ -629,6 +643,50 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
 </div>
+<!-- Directions from A to B: two fields, the rows that answer the one being
+     typed in, and Swap. openWay() in assets/app.js opens it from the rail,
+     and from the menu a long press or a right click on the map draws; once
+     both ends are chosen it steps aside for the route bar above and leaves
+     the strip under it, which is the two ends and the way back in. -->
+<div class="way-card" id="way-card" role="dialog" aria-labelledby="way-title" hidden>
+  <h2 class="way-title" id="way-title" data-i18n="directions">Directions</h2>
+  <button type="button" class="panel-close way-close" id="way-close" data-i18n-aria-label="close" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <form class="way-form" id="way-form" autocomplete="off">
+    <label class="way-field" data-end="from">
+      <span class="way-label" data-i18n="wayFrom">From</span>
+      <span class="way-dot is-from" aria-hidden="true"></span>
+      <input type="text" class="way-input" id="way-from" enterkeyhint="next" spellcheck="false"
+             data-i18n-placeholder="wayFromHint" placeholder="Where you start">
+    </label>
+    <label class="way-field" data-end="to">
+      <span class="way-label" data-i18n="wayTo">To</span>
+      <span class="way-dot is-to" aria-hidden="true"></span>
+      <input type="text" class="way-input" id="way-to" enterkeyhint="go" spellcheck="false"
+             data-i18n-placeholder="wayToHint" placeholder="A place, street or address">
+    </label>
+    <button type="button" class="way-swap" id="way-swap" data-i18n-aria-label="waySwap" aria-label="Swap start and end" data-i18n-title="waySwap" title="Swap start and end">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4v15M4.5 7.5 8 4l3.5 3.5M16 20V5M12.5 16.5 16 20l3.5-3.5"/></svg>
+    </button>
+  </form>
+  <p class="way-note" id="way-note" role="status" aria-live="polite"></p>
+  <ul class="menu way-rows" id="way-rows" hidden></ul>
+</div>
+<button type="button" class="way-strip" id="way-strip" data-i18n-aria-label="wayChange" aria-label="Change" hidden>
+  <span class="way-ends">
+    <span class="way-end"><span class="way-dot is-from" aria-hidden="true"></span><span id="way-strip-from"></span></span>
+    <span class="way-end"><span class="way-dot is-to" aria-hidden="true"></span><span id="way-strip-to"></span></span>
+  </span>
+  <span class="way-change" data-i18n="wayChange" aria-hidden="true">Change</span>
+</button>
+<!-- What a long press on a phone, or a right click, offers about the spot
+     under it: which street it is, and Directions from or to there. -->
+<div class="way-menu" id="way-menu" role="menu" aria-labelledby="way-menu-at" hidden>
+  <p class="way-menu-at" id="way-menu-at"></p>
+  <button type="button" class="way-menu-row" role="menuitem" id="way-menu-from" data-i18n="wayFromHere">Directions from here</button>
+  <button type="button" class="way-menu-row" role="menuitem" id="way-menu-to" data-i18n="wayToHere">Directions to here</button>
+</div>
 <!-- A list being walked, on the map: how far through, the nearest place
      left, the button that checks in and the way to it. Empty here — its
      contents are assets/walk.js's, the same ones the list's own page shows,
@@ -774,6 +832,6 @@
      page's own script and deferred like it, so the global is in place when
      the map mounts it. -->
 <script src="assets/discover.js?v=3688a4c7" defer></script>
-<script src="assets/app.lean.js?v=987e0782" defer></script>
+<script src="assets/app.lean.js?v=6fe83c06" defer></script>
 </body>
 </html>

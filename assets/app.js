@@ -256,7 +256,10 @@
   var hereMarker = null;
   var hereAccuracy = null;
   var routeLine = null;   // the way drawn on the map, while the bar is up: a feature group
-  var routeFor = null;    // the place it is the way to
+  var routeFor = null;    // the place it is the way to, when the way was asked from its card
+  var routeTo = null;     // what the way drawn goes to: that place, or an end picked on the Directions panel
+  var routeStart = null;  // where it sets off when that is not the dot: an end picked on the panel
+  var routePlanned = false; // whether the panel asked for it, rather than a place's card
   var routeMode = /^(foot|bike|bus|car)$/.test(storeGet('ttb.routeMode') || '') ? storeGet('ttb.routeMode') : 'foot';
   var routeTrips = null;  // the bus journeys last answered, while Bus is up
   var routeWays = null;   // the ways last answered for a walk, a ride or a drive: the first, then `others`, then by bike `trains`
@@ -2492,21 +2495,34 @@
      has arrived, the bar keeps the sentence it had rather than saying it is
      looking, the map is not refitted under a thumb, and an answer that does
      not come leaves the old line where it was. */
-  function showRoute(place, again) {
+  /* `plan` is the Directions panel's: `start` the end it sets off from, or
+     null for the dot, and the way belongs to no place's card — a card
+     opened or shut under it leaves it drawn, and the strip with its two
+     ends stands above it. Asked again by a moving dot, the plan it was
+     asked with holds. */
+  function showRoute(place, again, plan) {
     var token = ++routeToken;
     var mode = routeMode;
-    routeFor = place.id;
+    if (!again) {
+      if (!plan && routePlanned) { wayEnds = { from: null, to: null }; forgetWayPin(); }
+      routePlanned = !!plan;
+      routeStart = plan ? plan.start : null;
+    }
+    routeTo = place;
+    routeFor = routePlanned ? null : place.id;
     if (!again) clearRouteLine();
     paintRouteModes();
     dom.routeOut.href = mode === 'car'
       ? 'https://waze.com/ul?ll=' + place.lat + ',' + place.lng + '&navigate=yes'
-      : googleWay(place) + '&travelmode=' + ROUTE_TRAVEL[mode];
+      : googleWay(place) + '&travelmode=' + ROUTE_TRAVEL[mode] +
+        (routeStart ? '&origin=' + routeStart.lat + ',' + routeStart.lng : '');
+    dom.wayStrip.hidden = !routePlanned;
     dom.routeOut.textContent = t(mode === 'car' ? 'routeWaze' : 'routeGoogle');
     if (!again) dom.routeSay.textContent = t('routeFinding');
     dom.routeBar.hidden = false;
     document.body.classList.add('route-on');
 
-    var here = hereMarker ? hereMarker.getLatLng() : null;
+    var here = routeStart || (hereMarker ? hereMarker.getLatLng() : null);
     var got = here ? Promise.resolve({ lat: here.lat, lng: here.lng }) : (hereQuiet = true, locateOnce());
     got.then(function (from) {
       if (token !== routeToken) return null;
@@ -2564,10 +2580,9 @@
   var ROUTE_REST = 20000;
 
   function rerouteIfMoved() {
-    if (!routeFor || routeMode === 'bus' || !routeFrom || !hereMarker) return;
+    if (!routeTo || routeStart || routeMode === 'bus' || !routeFrom || !hereMarker) return;
     if (hereMarker.getLatLng().distanceTo(routeFrom) < ROUTE_MOVED || Date.now() - routeAsked < ROUTE_REST) return;
-    var place = byId(routeFor);
-    if (place) showRoute(place, true);
+    showRoute(routeTo, true);
   }
 
   function paintRouteModes() {
@@ -2759,12 +2774,463 @@
   function clearRoute() {
     routeToken++;
     routeFor = null;
+    routeTo = null;
+    routeStart = null;
+    if (routePlanned && !wayIsOpen()) { wayEnds = { from: null, to: null }; forgetWayPin(); }
+    routePlanned = false;
+    dom.wayStrip.hidden = true;
     routeFrom = null;
     routeTrips = null;
     routeWays = null;
     clearRouteLine();
     dom.routeBar.hidden = true;
     document.body.classList.remove('route-on');
+  }
+
+  /* ------------------------------------------------ directions, from A to B
+   *
+   * The arrow on a place's card draws the way from where you are to that
+   * place, and that was the only way to ask for one. This is the other
+   * question — from here to there, for any two ends — and it ends on the
+   * same bar and the same /api/v1/route, through showRoute() with a plan.
+   *
+   * It opens three ways: the Directions pill on the rail, and the two rows
+   * of the menu a long press on a phone or a right click on a computer
+   * draws over the spot under it — the gesture Google Maps taught everybody,
+   * which says which street it is and offers Directions from here or to
+   * here.
+   *
+   * WHERE IT STARTS
+   *
+   * From is the dot if the map already has one. If not, the device is asked
+   * once, quietly — the browser's own prompt is the right thing to see for
+   * exactly this — and From says it is looking. Refused, no fix or no
+   * geolocation at all, and From is an empty field with a line saying so:
+   * the visitor types both ends, or presses the map. Use my location stays
+   * on offer under an empty field for whoever changes their mind. "Your
+   * location" is the dot wherever it is when the way is asked, so the way
+   * follows it as a place's way does; any other end is a point that stays
+   * put.
+   *
+   * WHAT ANSWERS A FIELD, AND WHAT IT COSTS
+   *
+   * Two halves, cheapest first. The places come from the first letter, out
+   * of the find bar's own roll — the map's places and Google's venues,
+   * fetched once a page through findLoad() and searched here in the browser
+   * by findHits(), so a field typed letter by letter reads nothing on the
+   * server past that one answer, which the find bar would have asked for
+   * anyway and which is cached at the edge. Streets and addresses are
+   * /api/v1/geocode, which is Photon and no database: from WAY_STREET
+   * letters, after a pause in the typing, and each answer kept here for the
+   * life of the page — and a day at the edge, where the same prefix typed
+   * by everybody is fetched once. The street under a dropped pin is the
+   * same route asked the other way, `?at=`, once a pin, kept the same way.
+   * So the panel adds no read of D1 to anything, and at most one call to
+   * Photon per pause and per pin.
+   */
+  var WAY_STREET = 4;   // letters before the streets are asked: the places answer from the first
+  var WAY_PAUSE = 350;  // a pause in the typing before they are
+  var WAY_ROWS = 6;     // places at most, then streets — FIND_CITY's half is a directory, this is a choice
+  var WAY_HOLD = 550;   // how long a finger holds still on the map before the menu opens
+  var WAY_SLIP = 10;    // and how far it may wander, in pixels, and still be holding
+  /* What the panel searches inside: the country, which is what
+     /api/v1/route answers inside — inEstonia() in functions/api/_lib.js —
+     handed to findHits() so the zoom of the map does not narrow it the way
+     it narrows the find bar. */
+  var WAY_BOUNDS = [[57.5, 21.6], [59.9, 28.3]];
+
+  var wayEnds = { from: null, to: null }; // { lat, lng, name, address, id, google } or { me: true }
+  var wayField = 'to';    // the field the rows under the panel answer
+  var wayLocating = false;
+  var wayNoFix = false;
+  var wayStreets = {};    // /api/v1/geocode's answers by the words, for the life of the page
+  var wayTimer = null;
+  var wayPin = null;      // the pin a long press or a right click dropped
+  var wayAt = {};         // /api/v1/geocode?at= answers, by the rounded point
+  var wayHeld = 0;        // when a finger last opened the menu, so the click after it does not shut it
+  var wayRows = [];
+
+  function wayMe() { return { me: true }; }
+
+  /* The end as a field says it. */
+  function wayName(end) { return end ? (end.me ? t('wayMe') : end.name) : ''; }
+
+  /* The end as /api/v1/route and the link out read it: the dot is wherever
+     it is now. Null for the dot when there is none. */
+  function wayPoint(end) {
+    if (!end || !end.me) return end;
+    if (!hereMarker) return null;
+    var at = hereMarker.getLatLng();
+    return { lat: at.lat, lng: at.lng, name: t('wayMe') };
+  }
+
+  function wayIsOpen() { return !dom.wayCard.hidden; }
+
+  /* `end` and `point` fill one end on the way in — the menu's rows. */
+  function openWay(end, point) {
+    closeWayMenu();
+    if (end) wayEnds[end] = point;
+    if (!wayEnds.from && !(wayEnds.to && wayEnds.to.me)) wayStartHere();
+    dom.wayStrip.hidden = true;
+    dom.wayCard.hidden = false;
+    document.body.classList.add('way-on');
+    paintWayPanel();
+    if (wayEnds.from && wayEnds.to) { goWay(); return; }
+    wayFocus(wayEnds.from || wayLocating ? 'to' : 'from');
+    findLoad().then(function () { if (wayIsOpen()) renderWayRows(); });
+  }
+
+  /* Shut by the cross or Escape. A way the panel drew stays drawn, and the
+     strip is how to come back to it; with none, the ends are forgotten, so
+     the next press starts clean from the dot. */
+  function closeWay() {
+    clearTimeout(wayTimer);
+    dom.wayCard.hidden = true;
+    document.body.classList.remove('way-on');
+    if (routePlanned && !dom.routeBar.hidden) { dom.wayStrip.hidden = false; return; }
+    wayEnds = { from: null, to: null };
+    forgetWayPin();
+  }
+
+  /* From is the dot when there is one, and asked for once when there is
+     not — WHERE IT STARTS in the header. */
+  function wayStartHere() {
+    if (hereMarker) { wayEnds.from = wayMe(); return; }
+    if (wayLocating) return;
+    if (wayNoFix || !navigator.geolocation) { wayNoFix = true; return; }
+    wayLocating = true;
+    hereQuiet = true;
+    locateOnce().then(function (point) {
+      wayLocating = false;
+      if (!point) wayNoFix = true;
+      else if (!wayEnds.from && !(wayEnds.to && wayEnds.to.me) && !dom.wayFrom.value) wayEnds.from = wayMe();
+      if (!wayIsOpen()) return;
+      paintWayPanel();
+      if (wayEnds.from && wayEnds.to) goWay();
+      /* Refused, and nothing typed yet: the field that needs typing now is
+         From. */
+      else if (!point && !dom.wayTo.value && !dom.wayFrom.value) wayFocus('from');
+    });
+  }
+
+  function paintWayPanel() {
+    var fields = { from: dom.wayFrom, to: dom.wayTo };
+    ['from', 'to'].forEach(function (end) {
+      var input = fields[end];
+      var it = wayEnds[end];
+      if (document.activeElement !== input || it) input.value = wayName(it);
+      input.parentNode.classList.toggle('is-me', !!(it && it.me));
+    });
+    dom.wayFrom.placeholder = t(wayLocating && !wayEnds.from ? 'wayFinding' : 'wayFromHint');
+    renderWayRows();
+  }
+
+  function wayFocus(end) {
+    wayField = end;
+    var input = end === 'from' ? dom.wayFrom : dom.wayTo;
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    if (wayEnds[end]) input.select();
+  }
+
+  /* The rows under the panel: what the field being typed in reaches. Use
+     my location first while the field is empty, then the places, then the
+     streets once there are WAY_STREET letters — WHAT ANSWERS A FIELD in the
+     header. */
+  function renderWayRows() {
+    paintWayNote();
+    clear(dom.wayRows);
+    wayRows = [];
+    var input = wayField === 'from' ? dom.wayFrom : dom.wayTo;
+    var typed = wayEnds[wayField] ? '' : input.value.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+    var other = wayEnds[wayField === 'from' ? 'to' : 'from'];
+
+    if (!typed && !wayEnds[wayField] && navigator.geolocation && !(other && other.me)) {
+      wayRows.push({ me: true, label: t('wayUseMe'), line: wayNoFix ? t('wayAgain') : '' });
+    }
+    if (typed) {
+      var hits = findHits(typed, L.latLngBounds(WAY_BOUNDS));
+      hits.mine.concat(hits.city).slice(0, WAY_ROWS).forEach(function (place) {
+        var mine = !!byMapId(place.id);
+        wayRows.push({
+          label: place.name,
+          line: place.address || '',
+          lat: place.lat,
+          lng: place.lng,
+          end: mine ? place : { id: place.id, google: true, name: place.name, address: place.address, lat: place.lat, lng: place.lng }
+        });
+      });
+      var q = typed.toLowerCase();
+      if (typed.length >= WAY_STREET) {
+        if (wayStreets[q]) {
+          wayStreets[q].forEach(function (hit) {
+            if (wayRows.some(function (row) { return row.label === hit.label; })) return;
+            wayRows.push({
+              label: hit.label,
+              line: hit.where || '',
+              lat: hit.lat,
+              lng: hit.lng,
+              end: { id: null, name: hit.label, address: hit.where || '', lat: hit.lat, lng: hit.lng }
+            });
+          });
+        } else {
+          wayAskStreets(q);
+        }
+      }
+    }
+
+    wayRows.forEach(function (row, i) {
+      var far = row.lat !== undefined && hereMarker ? routeDistance(hereMarker.getLatLng().distanceTo([row.lat, row.lng])) : '';
+      var node = el('button', { type: 'button', className: 'menu-row way-row' + (row.me ? ' is-me' : '') }, [
+        el('span', { className: 'way-dot ' + (row.me ? 'is-me' : 'is-' + wayField), 'aria-hidden': 'true' }),
+        el('span', { className: 'menu-say' }, [
+          el('span', { className: 'menu-name', textContent: row.label }),
+          row.line ? el('span', { className: 'menu-why', textContent: row.line }) : null
+        ]),
+        far ? el('span', { className: 'way-far', textContent: far }) : null
+      ]);
+      /* A row is pressed before the field loses the focus, so the field
+         does not shut the rows under the finger on its way out. */
+      node.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+      node.addEventListener('click', function () { pickWay(i); });
+      dom.wayRows.appendChild(el('li', { className: 'menu-item' }, [node]));
+    });
+    dom.wayRows.hidden = !wayRows.length;
+    if (typed && !wayRows.length && (typed.length < WAY_STREET || wayStreets[typed.toLowerCase()])) {
+      dom.wayNote.textContent = t('wayNone');
+    }
+  }
+
+  /* The streets for the words, once a pause in the typing says they are the
+     words — and never twice for the same words in a page. An answer to
+     words the field has since left is kept and not drawn. */
+  function wayAskStreets(q) {
+    clearTimeout(wayTimer);
+    wayTimer = setTimeout(function () {
+      getJSON('/api/v1/geocode?q=' + encodeURIComponent(q)).then(function (a) {
+        return a && Array.isArray(a.results) ? a.results : [];
+      }, function () { return []; }).then(function (list) {
+        wayStreets[q] = list;
+        var input = wayField === 'from' ? dom.wayFrom : dom.wayTo;
+        if (wayIsOpen() && input.value.replace(/\s+/g, ' ').trim().toLowerCase() === q) renderWayRows();
+      });
+    }, WAY_PAUSE);
+  }
+
+  function pickWay(i) {
+    var row = wayRows[i];
+    if (!row) return;
+    var end = wayField;
+    var other = end === 'from' ? 'to' : 'from';
+    TTBTrack.event('way_pick', { end: end, kind: row.me ? 'me' : row.end.id === null ? 'street' : 'place' });
+    if (row.me) {
+      if (hereMarker) wayEnds[end] = wayMe();
+      else { wayNoFix = false; wayEnds[end] = null; askWayDevice(end); }
+    } else {
+      wayEnds[end] = row.end;
+    }
+    paintWayPanel();
+    if (wayEnds.from && wayEnds.to) { goWay(); return; }
+    wayFocus(wayEnds[other] ? end : other);
+  }
+
+  /* Use my location pressed with no dot: the device asked for this field,
+     which is a press, so a refusal says so on the panel. */
+  function askWayDevice(end) {
+    wayLocating = true;
+    paintWayPanel();
+    hereQuiet = true;
+    locateOnce().then(function (point) {
+      wayLocating = false;
+      if (point) wayEnds[end] = wayMe();
+      else wayNoFix = true;
+      if (!wayIsOpen()) return;
+      paintWayPanel();
+      if (wayEnds.from && wayEnds.to) goWay();
+    });
+  }
+
+  /* Both ends, so the way: the panel steps aside for the bar, and the strip
+     says from where to where. Two ends on one spot is nowhere to go. */
+  function goWay() {
+    var from = wayPoint(wayEnds.from);
+    var to = wayPoint(wayEnds.to);
+    if (!from || !to) { wayNoFix = true; paintWayPanel(); return; }
+    if (L.latLng(from.lat, from.lng).distanceTo([to.lat, to.lng]) < 20) {
+      dom.wayNote.textContent = t('waySame');
+      return;
+    }
+    TTBTrack.event('way_go', { mode: routeMode });
+    paintWayStrip();
+    dom.wayCard.hidden = true;
+    document.body.classList.remove('way-on');
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    /* The dot as the start is no start at all to showRoute(): it reads the
+       dot itself, and follows it. The dot as the end is a point where it is
+       now. */
+    showRoute(wayEnds.to.me ? to : wayEnds.to, false, { start: wayEnds.from.me ? null : from });
+  }
+
+  /* The two ends on the strip over a drawn way, the dot's blue on the one
+     that is you. */
+  function paintWayStrip() {
+    [[dom.wayStripFrom, wayEnds.from], [dom.wayStripTo, wayEnds.to]].forEach(function (pair) {
+      pair[0].textContent = wayName(pair[1]);
+      pair[0].parentNode.classList.toggle('is-me', !!(pair[1] && pair[1].me));
+    });
+  }
+
+  function swapWay() {
+    TTBTrack.event('way_swap');
+    var from = wayEnds.from;
+    wayEnds.from = wayEnds.to;
+    wayEnds.to = from;
+    var typedFrom = wayEnds.to ? '' : dom.wayFrom.value;
+    var typedTo = wayEnds.from ? '' : dom.wayTo.value;
+    dom.wayFrom.value = typedTo;
+    dom.wayTo.value = typedFrom;
+    wayField = wayField === 'from' ? 'to' : 'from';
+    paintWayPanel();
+    if (wayEnds.from && wayEnds.to) goWay();
+  }
+
+  /* Typing in a field lets go of the end it held: the field is a question
+     again. */
+  function wayTyped(end) {
+    wayField = end;
+    wayEnds[end] = null;
+    var input = end === 'from' ? dom.wayFrom : dom.wayTo;
+    input.parentNode.classList.remove('is-me');
+    if (end === 'from') dom.wayFrom.placeholder = t('wayFromHint');
+    renderWayRows();
+  }
+
+  /* What the line under the fields says when the rows have nothing to: the
+     device would not answer, or that the map itself is a way to pick. */
+  function paintWayNote() {
+    dom.wayNote.textContent = !wayEnds.from && wayNoFix ? t('wayNoFix')
+      : t(window.matchMedia('(hover: hover) and (pointer: fine)').matches ? 'wayHintMouse' : 'wayHintTouch');
+  }
+
+  /* THE MENU ON THE MAP. A right click, or a finger held still on the map
+     for WAY_HOLD — iOS has no contextmenu event for a long press, so the
+     finger is timed here, and a second finger, a drag or a lift before then
+     is a pinch, a pan or a tap. Not on a pin or a control: those are their
+     own presses. The pin it drops stays while the menu is up, and for as
+     long as the way it was picked for is drawn. */
+  function wireWayMenu() {
+    var held = null;
+    var start = null;
+    var box = map.getContainer();
+
+    function letGo() {
+      clearTimeout(held);
+      held = null;
+    }
+
+    function onAMark(target) {
+      return !!(target && target.closest && target.closest('.leaflet-marker-icon, .leaflet-control, .leaflet-popup, .leaflet-interactive'));
+    }
+
+    box.addEventListener('touchstart', function (ev) {
+      letGo();
+      if (ev.touches.length !== 1 || onAMark(ev.target)) return;
+      var touch = ev.touches[0];
+      start = { x: touch.clientX, y: touch.clientY };
+      held = setTimeout(function () {
+        held = null;
+        wayHeld = Date.now();
+        var rect = box.getBoundingClientRect();
+        openWayMenu(map.containerPointToLatLng([start.x - rect.left, start.y - rect.top]), start.x, start.y, 'hold');
+      }, WAY_HOLD);
+    }, { passive: true });
+    box.addEventListener('touchmove', function (ev) {
+      if (!held) return;
+      var touch = ev.touches[0];
+      if (ev.touches.length !== 1 || Math.abs(touch.clientX - start.x) > WAY_SLIP || Math.abs(touch.clientY - start.y) > WAY_SLIP) letGo();
+    }, { passive: true });
+    box.addEventListener('touchend', letGo, { passive: true });
+    box.addEventListener('touchcancel', letGo, { passive: true });
+
+    /* Android raises contextmenu for the same long press the timer above
+       has already answered; a mouse's right click is the only one taken. */
+    map.on('contextmenu', function (ev) {
+      if (ev.originalEvent) ev.originalEvent.preventDefault();
+      if (Date.now() - wayHeld < 1500 || onAMark(ev.originalEvent && ev.originalEvent.target)) return;
+      openWayMenu(ev.latlng, ev.originalEvent.clientX, ev.originalEvent.clientY, 'click');
+    });
+    map.on('click movestart zoomstart', function () {
+      if (Date.now() - wayHeld > 700) closeWayMenu();
+    });
+  }
+
+  function openWayMenu(latlng, x, y, how) {
+    TTBTrack.event('way_menu', { by: how });
+    var spot = { id: null, name: t('wayPinned'), address: '', lat: latlng.lat, lng: latlng.lng };
+    forgetWayPin();
+    wayPin = L.marker(latlng, {
+      icon: L.divIcon({ className: 'way-pin', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 22] }),
+      interactive: false,
+      keyboard: false
+    }).addTo(map);
+    dom.wayMenu.spot = spot;
+    dom.wayMenuAt.textContent = t('wayLooking');
+    dom.wayMenu.hidden = false;
+    /* Under the finger and clear of it, kept on the screen. */
+    var w = dom.wayMenu.offsetWidth;
+    var h = dom.wayMenu.offsetHeight;
+    var left = Math.max(8, Math.min(x - w / 2, window.innerWidth - w - 8));
+    var top = y + 16 + h > window.innerHeight - 8 ? y - h - 30 : y + 16;
+    dom.wayMenu.style.left = left + 'px';
+    dom.wayMenu.style.top = Math.max(8, top) + 'px';
+    try { dom.wayMenuFrom.focus({ preventScroll: true }); } catch (e) { /* a focus that cannot be placed is no menu lost */ }
+    wayStreetAt(spot);
+  }
+
+  /* The street at the spot, once a rounded point: the menu says it, and
+     the end picked from it carries it. Nothing found keeps "Dropped pin". */
+  function wayStreetAt(spot) {
+    var key = spot.lat.toFixed(4) + ',' + spot.lng.toFixed(4);
+    var got = wayAt[key] || (wayAt[key] = getJSON('/api/v1/geocode?at=' + key).then(function (a) {
+      return a && a.results && a.results[0] ? a.results[0] : null;
+    }, function () { return null; }));
+    got.then(function (hit) {
+      if (hit) {
+        spot.name = hit.label;
+        spot.address = hit.where || '';
+      }
+      if (dom.wayMenu.spot === spot && !dom.wayMenu.hidden) {
+        dom.wayMenuAt.textContent = [spot.name, spot.address].filter(Boolean).join(' · ');
+      }
+      /* Picked before the street was known: the field and the strip catch up. */
+      if (wayEnds.from === spot || wayEnds.to === spot) {
+        if (wayIsOpen()) paintWayPanel();
+        paintWayStrip();
+      }
+    });
+  }
+
+  function closeWayMenu() {
+    if (dom.wayMenu.hidden) return;
+    dom.wayMenu.hidden = true;
+    var spot = dom.wayMenu.spot;
+    dom.wayMenu.spot = null;
+    if (spot !== wayEnds.from && spot !== wayEnds.to) forgetWayPin();
+  }
+
+  function forgetWayPin() {
+    if (wayPin) { map.removeLayer(wayPin); wayPin = null; }
+  }
+
+  function pickWayMenu(end) {
+    var spot = dom.wayMenu.spot;
+    if (!spot) return;
+    TTBTrack.event('way_menu_pick', { end: end });
+    dom.wayMenu.spot = null;
+    dom.wayMenu.hidden = true;
+    /* Directions from here keeps a To already chosen, and to here a From,
+       so a pin can change one end of a way already drawn. */
+    if (!wayIsOpen() && !routePlanned) wayEnds = { from: null, to: null };
+    openWay(end, spot);
   }
 
   /* Whether there is a link worth handing over, which is nearly always and
@@ -4497,33 +4963,34 @@
 
   /* THE RAIL IS COUNTED EVERY PRESS, AND THAT IS THE DIFFERENCE
    * A place and a chip are one question asked once — see above. A pill is a
-   * press: the question /admin/stats answers about the rail is which of the nine
+   * press: the question /admin/stats answers about the rail is which of the eleven
    * doors people actually push and how often, and pressing the die four
    * times is somebody asking for four restaurants.
    *
-   * One listener on the rail rather than four on the buttons, because the
+   * One listener on the rail rather than five on the buttons, because the
    * lists door is a link that leaves the page and is hidden until
-   * /api/v1/account answers. Delegation takes all four, whenever they are
+   * /api/v1/account answers. Delegation takes all five, whenever they are
    * shown, and takes the next one for free.
    *
    * The ids are the ones RAIL_PILLS in functions/api/stats.js names, which is
    * the list this half has to be kept in step with: a pill counted here and
    * not named there is a press the route answers {ok:false} to. Nothing in
-   * #rail but these four is counted, and the radio is outside it — it stands
+   * #rail but these five is counted, and the radio is outside it — it stands
    * next to the language switch now — so it is not in this table.
    *
-   * RAIL_PILLS names ten, and five of the others are the rows behind More:
+   * RAIL_PILLS names eleven, and five of the others are the rows behind More:
    * the account, Learn Estonian, Ask, the colour and feedback, each counted
    * under the id it had when it was a pill of its own, through postPress() in
    * renderMore(), so the numbers from before the rail was cut short and
    * after it are one column. More itself is a pill and counts as one. The
-   * tenth is ride, the bike button the map had until 2026-11-17, when
+   * eleventh is ride, the bike button the map had until 2026-11-17, when
    * recording a ride moved to the account page alone; nothing presses it
    * now, and it stays named there so its column keeps the counts it has.
    */
   var RAIL_PRESS = {
     'btn-lists': 'lists',
     'btn-random': 'random',
+    'btn-way': 'way',
     'btn-more': 'more',
     'btn-locate': 'locate'
   };
@@ -5342,23 +5809,26 @@
      a corner it shares with the language switch, which says what it is
      without being told; this one is leaving for an empty corner nobody has
      seen it in before, and the one reading of the cascade that matters is the
-     stranger's first. Last of four, so it opens after the pills above it
+     stranger's first. Last of five, so it opens after the pills above it
      have named themselves and the eye has somewhere to be sent. The label
      grows leftwards out of the corner, because the pill is anchored by its
      right edge down here.
 
-     Four, and the cascade is over inside two seconds — which is half of why
-     the rail is this short. The column of eight it replaced took 7.45s. The
-     die is one of them: it was left out of this list for an afternoon,
-     which made it the one button a stranger was never told the meaning of. */
-  var HINT_KEYS = ['lists', 'random', 'more', 'locate'];
+     Five, and the cascade is over inside two and a half seconds — which is
+     half of why the rail is this short. The column of eight it replaced took
+     7.45s. The die is one of them: it was left out of this list for an
+     afternoon, which made it the one button a stranger was never told the
+     meaning of. Directions, under it, came in on 2026-11-29 and paid the
+     fifth's 300ms below, on the same argument: an arrow in a diamond is not
+     a word anybody reads without being told it once. */
+  var HINT_KEYS = ['lists', 'random', 'way', 'more', 'locate'];
   var hintTimers = {};
 
   /* The first pill waits a little over a second, so the map has
-     settled before the buttons start naming themselves. Four pills 300ms
-     apart and held for 4.2s each are all open by 2.05s and gone by 6.25s,
+     settled before the buttons start naming themselves. Five pills 300ms
+     apart and held for 4.2s each are all open by 2.35s and gone by 6.55s,
      and every pill added puts another 300ms on how long the corner spends
-     talking — which is the cost of a fifth, and a real one. */
+     talking — which is the cost of a sixth, and a real one. */
   var RAIL_IN = 1150;
   /* An introduction owed to a visitor who has had a sheet standing open ever
      since it was due. Paid off by closePanel. */
@@ -5400,6 +5870,7 @@
     if (key === 'more') return dom.btnMore;
     if (key === 'radio') return dom.btnRadio;
     if (key === 'locate') return dom.btnLocate;
+    if (key === 'way') return dom.btnWay;
     return dom.btnRandom;
   }
 
@@ -12798,6 +13269,41 @@
       randomPick();
     });
 
+    /* Directions from A to B — openWay(). A press with the panel up shuts
+       it, the way a second press of More shuts its sheet. */
+    dom.btnWay.addEventListener('click', function () {
+      closeHint('way');
+      if (wayIsOpen()) { closeWay(); return; }
+      TTBTrack.event('way_open');
+      if (!routePlanned) wayEnds = { from: null, to: null };
+      openWay();
+    });
+    dom.wayClose.addEventListener('click', function () {
+      TTBTrack.event('way_close');
+      closeWay();
+    });
+    dom.waySwap.addEventListener('click', swapWay);
+    dom.wayStrip.addEventListener('click', function () {
+      TTBTrack.event('way_change');
+      openWay();
+    });
+    [['from', dom.wayFrom], ['to', dom.wayTo]].forEach(function (pair) {
+      pair[1].addEventListener('focus', function () {
+        wayField = pair[0];
+        renderWayRows();
+        if (wayEnds[pair[0]]) pair[1].select();
+      });
+      pair[1].addEventListener('input', function () { wayTyped(pair[0]); });
+    });
+    /* Enter takes the first row, as the Where sheet's does. */
+    dom.wayForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (wayRows.length) pickWay(0);
+      else if (wayEnds.from && wayEnds.to) goWay();
+    });
+    dom.wayMenuFrom.addEventListener('click', function () { pickWayMenu('from'); });
+    dom.wayMenuTo.addEventListener('click', function () { pickWayMenu('to'); });
+
     dom.askForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
       /* Blurring puts the phone's keyboard away over the answer that is
@@ -12830,12 +13336,12 @@
     dom.routeClose.addEventListener('click', clearRoute);
     dom.routeModes.addEventListener('click', function (ev) {
       var tab = ev.target.closest ? ev.target.closest('.route-mode') : null;
-      var place = routeFor ? byId(routeFor) : null;
+      var place = routeTo;
       if (!tab || !place) return;
       routeMode = tab.getAttribute('data-mode');
       storeSet('ttb.routeMode', routeMode);
       TTBTrack.event('route_mode', { mode: routeMode, place: place.name });
-      showRoute(place);
+      showRoute(place, false, routePlanned ? { start: routeStart } : null);
     });
     dom.routeOut.addEventListener('click', function () {
       TTBTrack.event(routeMode === 'car' ? 'route_waze' : 'route_google');
@@ -12935,6 +13441,8 @@
         if (!dom.accountScrim.hidden) { closeAccount(); return; }
         if (!dom.moreScrim.hidden) { closeMore(); return; }
         if (!dom.whereScrim.hidden) { closeWhere(); return; }
+        if (!dom.wayMenu.hidden) { closeWayMenu(); return; }
+        if (wayIsOpen()) { closeWay(); dom.btnWay.focus(); return; }
         if (!dom.lightbox.hidden) { closeLightbox(); return; }
         if (dom.langSwitch.classList.contains('is-open')) { closeLangMenu(); return; }
         /* The find bar goes ahead of the filter drawer, and it is the only
@@ -13832,6 +14340,22 @@
       btnFilters: $('btn-filters'),
       rail: $('rail'),
       btnRandom: $('btn-random'),
+      btnWay: $('btn-way'),
+      wayCard: $('way-card'),
+      wayClose: $('way-close'),
+      wayForm: $('way-form'),
+      wayFrom: $('way-from'),
+      wayTo: $('way-to'),
+      waySwap: $('way-swap'),
+      wayNote: $('way-note'),
+      wayRows: $('way-rows'),
+      wayStrip: $('way-strip'),
+      wayStripFrom: $('way-strip-from'),
+      wayStripTo: $('way-strip-to'),
+      wayMenu: $('way-menu'),
+      wayMenuAt: $('way-menu-at'),
+      wayMenuFrom: $('way-menu-from'),
+      wayMenuTo: $('way-menu-to'),
       panel: $('panel'),
       panelBand: $('panel-band'),
       panelScroll: $('panel-scroll'),
@@ -14002,6 +14526,7 @@
       initMap();
       wireFindMoved();
       wireLocation();
+      wireWayMenu();
       buildMarkers();
       renderFilters();
       /* Before loadAccount answers, and whether or not it ever does: what

@@ -3391,6 +3391,59 @@ JSON-LD and the text stay the map's, the way a closed place's do, because a
 thousand addresses whose every word is Google's would be a thousand thin
 pages under this site's name, and none of them is somewhere it vouches for.
 
+## Directions, from A to B
+
+The arrow on a place draws the way from where you are to that place, and for
+most of a year that was the only way to ask the map for one. A visitor who
+wanted the way from the hotel to the restaurant, or from a friend's flat to
+the station, had no door. Since 2026-11-29 there are two.
+
+**The Directions pill on the rail**, under the die, opens a panel where the
+chips stand: **From** and **To**, a swap button between them, and the rows
+that answer the field being typed in. **A long press on a phone, or a right
+click on a computer**, anywhere on the map that is not a pin, drops a pin and
+opens a small menu over it: which street it is, then *Directions from here*
+and *Directions to here* — the gesture Google Maps taught everybody. Either
+row opens the panel with that end filled; with the panel already up, or a way
+already drawn, it changes the one end and keeps the other. `openWay()` and
+`openWayMenu()` in `assets/app.js`.
+
+**From starts as you.** If the map already has the dot, From says *Your
+location* and the cursor goes straight to To. If not, the device is asked
+once, quietly — the browser's own prompt is the right thing to see for exactly
+this — and From says *Finding where you are…*. Refused, no fix, or no
+geolocation at all, and From is an empty field under the line *We couldn't get
+your location. Type where you start, or press the map.*, with *Use my location*
+left on offer under it for whoever changes their mind. *Your location* is the
+dot wherever it is when the way is asked, so the way follows the dot as a
+place's way does; any other end is a point that stays put.
+
+**Both ends chosen, the panel steps aside** for the bar every way already
+ends on — Walk, Bike, Bus or Car, `GET /api/v1/route`, the ways on offer, the
+link out to Google or Waze — and a strip stands where the panel was with the
+two ends on it; pressing it is the panel again. `showRoute()` takes the plan
+as its third argument: `routeStart` is where the way sets off when it is not
+the dot, `routeTo` what it goes to, and `routePlanned` keeps a card opened or
+shut under it from taking the way away, which is what happens to a place's
+own way. The link out carries `origin=` when the start is not the dot.
+
+**What answers a field, and what it costs.** The owner's rule for it was
+that a field should not reach the server on every letter. So the places
+answer from the first letter out of the find bar's own roll —
+`/api/v1/find`, the map's places and Google's venues, fetched once a page and
+kept at the edge for five minutes, the same answer the find bar would have
+asked for anyway — matched in the browser by `findHits()`, held to Estonia
+rather than to the part of the map on screen. Streets and addresses are
+`/api/v1/geocode`, which is Photon and no database: only from four letters,
+after a pause in the typing, each answer kept for the life of the page and a
+day at the edge. The street under a dropped pin is the same route asked the
+other way, `?at=lat,lng`, rounded to eleven metres so a pin dropped twice on
+one doorstep is asked once, and kept the same way. So the panel reads no row
+of D1 of its own, and costs Photon at most one call a pause and one a pin.
+
+What it deliberately does not do: stops between the two ends, a way saved for
+later, or a pin pressed on the map to fill a field while the panel is up.
+
 ## Recorded rides
 
 A bike ride somebody has really cycled is better evidence that a way can be
@@ -22271,6 +22324,14 @@ The map, `assets/app.js`:
 | `where_pick` | — a typed place taken as the dot |
 | `where_device` | — *Use my device instead* on the Where sheet |
 | `where_close` | — the Where sheet shut by the cross or the scrim |
+| `way_open` | — the Directions pill on the rail, opening the panel — **Directions, from A to B** |
+| `way_pick` | `end` (`from`, `to`), `kind` (`place`, `street`, `me`) — a row under a field of the panel taken as that end |
+| `way_swap` | — the swap button between From and To |
+| `way_go` | `mode` — both ends chosen and the way asked for |
+| `way_change` | — the strip over a drawn way pressed, which is the panel again |
+| `way_close` | — the panel shut by its cross |
+| `way_menu` | `by` (`hold`, `click`) — the menu over a spot on the map, opened by a long press or a right click |
+| `way_menu_pick` | `end` (`from`, `to`) — *Directions from here* or *to here* on that menu |
 | `language_open` | — |
 | `language_select` | `language` |
 | `style_select` | `style` |
