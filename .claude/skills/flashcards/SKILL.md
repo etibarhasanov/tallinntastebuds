@@ -178,8 +178,9 @@ sentences of it, never reworded. `id`, `added`; `title`, the headline as it
 was printed, Estonian; `name` and `why`, packs — what the headline means and
 what the story is about, which the page shows as **In short**; `source`,
 required, `{ name, date, url, by? }`; `paras`, `[[{ et, …pack }]]`; and
-`words`, optional, `{ base, means, deck? }` for the harder words only, keyed
-by the word as written, lowercased — a gloss no sentence says fails; and
+`words`, `{ base, means, deck? }` for every word `talkWords` does not
+already say, keyed by the word as written, lowercased — a word neither has
+fails, as in a conversation, and so does a gloss no sentence says; and
 `deck`, a deck of level `news` holding the glossed words the shelf does not
 teach yet, each card's sentence the few words around it in the story, cut
 with "…" — a whole sentence of news is too long for a card. A word's `deck` names its story's deck or the shelf's deck that has a

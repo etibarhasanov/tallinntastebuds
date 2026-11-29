@@ -53,7 +53,7 @@ ref: assets/shell.js</bpmn:documentation>
       <bpmn:outgoing>flashcards-e19</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="deck" name="Opens a deck, a lesson, a song, a conversation or a news story">
-      <bpmn:documentation>A stranger's front door opens on the first card of Hello and goodbye; anybody coming back is put back where they left off. Deeper stages open as the count of known words grows. A case lesson's Got it goes straight on into the deck that follows it. A song is listened to, and every word in it pressed for what it means. A conversation is read sentence by sentence, each sentence heard by pressing its speaker and every word in it pressed for what it means. A news story is read the same way, but what each sentence means is shown only when the sentence is tapped, or all at once with Show all, and only its harder words are presses. A lesson's every sentence and every form in its tables is heard by pressing it.
+      <bpmn:documentation>A stranger's front door opens on the first card of Hello and goodbye; anybody coming back is put back where they left off. Deeper stages open as the count of known words grows. A case lesson's Got it goes straight on into the deck that follows it. A song is listened to, and every word in it pressed for what it means. A conversation is read sentence by sentence, each sentence heard by pressing its speaker and every word in it pressed for what it means. A news story is read the same way, but what each sentence means is shown only when the button beside it is pressed, or all at once with Show all. A lesson's every sentence and every form in its tables is heard by pressing it.
 when: flash_open
 when: flash_lesson_open
 when: flash_song_open

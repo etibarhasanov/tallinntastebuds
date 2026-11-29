@@ -26,16 +26,16 @@
  *                            the source has, in the source's order.
  *
  *   data/decks/<id>.json     one deck, lesson, song, conversation or news
- *                            story, whole,
- *                            exactly as it is in the source — except that a
- *                            conversation carries what each of its words
- *                            means, out of the glossary every conversation
- *                            shares, `talkWords`, and where on the shelf the
- *                            word is taught, which the source never says:
- *                            talkFile() below. The five share
- *                            one folder because they share one address —
- *                            ?d=<id> — and tools/validate.mjs keeps their ids
- *                            apart.
+ *                            story, whole, exactly as it is in the source —
+ *                            except that a conversation and a story carry
+ *                            what each of their words means, out of the
+ *                            glossary every conversation shares,
+ *                            `talkWords`, where their own `words` do not
+ *                            say, and where on the shelf the word is
+ *                            taught, which the source never says: glossed()
+ *                            below. The five share one folder because they
+ *                            share one address — ?d=<id> — and
+ *                            tools/validate.mjs keeps their ids apart.
  *
  *   data/decks/spoken.json   every string the voice may say, sorted: the front
  *                            of every card and the Estonian of its sentence,
@@ -279,28 +279,46 @@ function deckFor(found, means) {
   return best.deck;
 }
 
-/* A conversation as its own file carries it: the source's, with `words`
-   being what every word it uses means — out of the shared glossary,
-   `talkWords`, unless the conversation says something else about a word in
-   its own `words` — and the deck the word's base is taught in, where one
-   is. */
-function talkFile(talk, file, where) {
+/* What every word of some lines means, keyed by the word as it is written,
+   lowercased: the thing's own `words` first and the glossary the
+   conversations share, `talkWords`, after it — with the deck the word's
+   base is taught in, where the source has not named one already. */
+function glossed(lines, own, file, where) {
   const glossary = file.talkWords && typeof file.talkWords === 'object' ? file.talkWords : {};
-  const own = talk.words && typeof talk.words === 'object' ? talk.words : {};
   const words = {};
-  for (const scene of talk.scenes || []) {
-    const turns = (scene && scene.turns) || [];
-    for (const line of [scene && scene.ask].concat(...turns.map((turn) => (turn && turn.lines) || []))) {
-      for (const found of String((line && line.et) || '').match(WORD) || []) {
-        const key = found.toLowerCase();
-        const word = own[key] || glossary[key];
-        if (!word || words[key]) continue;
-        const deck = deckFor(where.get(bare(word.base)), word.means);
-        words[key] = deck ? { ...word, deck } : { ...word };
-      }
+  for (const line of lines) {
+    for (const found of String((line && line.et) || '').match(WORD) || []) {
+      const key = found.toLowerCase();
+      const word = own[key] || glossary[key];
+      if (!word || words[key]) continue;
+      const deck = word.deck || deckFor(where.get(bare(word.base)), word.means);
+      words[key] = deck ? { ...word, deck } : { ...word };
     }
   }
-  return { ...talk, words };
+  return words;
+}
+
+/* A conversation as its own file carries it: the source's, with `words`
+   being what every word it uses means — out of the shared glossary unless
+   the conversation says something else about a word in its own `words` —
+   and the deck the word's base is taught in, where one is. */
+function talkFile(talk, file, where) {
+  const own = talk.words && typeof talk.words === 'object' ? talk.words : {};
+  const lines = [];
+  for (const scene of talk.scenes || []) {
+    lines.push(scene && scene.ask);
+    for (const turn of (scene && scene.turns) || []) lines.push(...((turn && turn.lines) || []));
+  }
+  return { ...talk, words: glossed(lines, own, file, where) };
+}
+
+/* And a news story the same way: every word of it a press, its own `words`
+   saying what the ones the glossary has not got mean, and the deck it names
+   for its new words left where the source put it. */
+function storyFile(story, file, where) {
+  const own = story.words && typeof story.words === 'object' ? story.words : {};
+  const lines = [].concat(...(story.paras || []).map((para) => para || []));
+  return { ...story, words: glossed(lines, own, file, where) };
 }
 
 /* How many wrong answers a question that is picked carries, for the route to
@@ -407,7 +425,9 @@ export function build() {
     for (const one of list) {
       const id = String(one.id || '');
       if (!WRITTEN.test(id) || RESERVED_FILES.includes(id)) continue;
-      out[join(DIR, id + '.json')] = serialise(kind === 'talks' ? talkFile(one, file, where) : one);
+      out[join(DIR, id + '.json')] = serialise(kind === 'talks' ? talkFile(one, file, where)
+        : kind === 'news' ? storyFile(one, file, where)
+        : one);
     }
   }
   out[join(DIR, 'index.json')] = serialise(index);

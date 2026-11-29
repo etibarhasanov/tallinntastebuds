@@ -99,12 +99,13 @@
  * Last, a part of its own: stories from an Estonian newsroom, shortened,
  * each with whose it is and a link to the whole. A story is read sentence by
  * sentence like a conversation, but its translation is hidden until the
- * sentence is tapped — a headline's worth of Estonian is the thing being
- * practised, and a translation sitting under every line is read instead of
- * it — with Show all for somebody who wants them all at once. Only the
- * harder words are presses. I read it at the foot is Got it again, under the
- * deck id NEWS. storyCard() is the drawing, and **News, which is read** under
- * **Flashcards** in docs/handbook.md is the reasoning.
+ * button beside it is pressed — a headline's worth of Estonian is the thing
+ * being practised, and a translation sitting under every line is read
+ * instead of it — with Show all for somebody who wants them all at once.
+ * Every word is a press, as a conversation's is. I read it at the foot is
+ * Got it again, under the deck id NEWS. storyCard() is the drawing, and
+ * **News, which is read** under **Flashcards** in docs/handbook.md is the
+ * reasoning.
  *
  * WHERE YOU LEFT OFF
  *
@@ -3881,17 +3882,14 @@
      the punctuation between them left as it is. A pressed word's box opens
      at the end of `row`; `track` is what the press is counted as — the
      event, and the song, conversation or story it was in — and gets the
-     word. A story glosses only its harder words, so with `glossedOnly` a
-     word its `words` does not have stays text. */
-  function pressLine(one, row, said, et, track, glossedOnly) {
+     word. */
+  function pressLine(one, row, said, et, track) {
     var at = 0;
     var found;
     WORD.lastIndex = 0;
     while ((found = WORD.exec(et))) {
       if (found.index > at) said.appendChild(document.createTextNode(et.slice(at, found.index)));
-      said.appendChild(glossedOnly && !one.words[found[0].toLowerCase()]
-        ? document.createTextNode(found[0])
-        : wordPress(one, row, found[0], track));
+      said.appendChild(wordPress(one, row, found[0], track));
       at = found.index + found[0].length;
     }
     if (at < et.length) said.appendChild(document.createTextNode(et.slice(at)));
@@ -4102,18 +4100,20 @@
 
   /* ----------------------------------------------------------- a news story
    * A story from an Estonian newsroom, shortened, read the way a
-   * conversation is — sentence by sentence, each with its speaker — but with
-   * what a sentence means hidden until the sentence is tapped. A translation
-   * under every line is what the eye reads instead of the Estonian, and a
-   * story is long enough for that to be the whole of the reading; the tap
-   * is the reader saying they tried. Show all, over the first paragraph, is
-   * for somebody who would rather read the two side by side, and is the
-   * page's to forget: every story opens with the translations hidden.
+   * conversation is — sentence by sentence, each with its speaker, every
+   * word a press that opens what it means — but with what a sentence means
+   * hidden until the button beside it is pressed. A translation under every
+   * line is what the eye reads instead of the Estonian, and a story is long
+   * enough for that to be the whole of the reading; the press is the reader
+   * saying they tried. Show all, over the first paragraph, is for somebody
+   * who would rather read the two side by side, and is the page's to
+   * forget: every story opens with the translations hidden.
    *
-   * Only the harder words are presses, the ones the story's `words` glosses:
-   * a story has a hundred words and most are on the shelf already. A tap on
-   * one opens its box and does not open the sentence, so a reader can look
-   * a word up and still try the sentence.
+   * Every word is a press because the owner tapped one that was not and got
+   * the sentence: the first stories glossed only their harder words, and the
+   * rest of a line looked exactly as tappable. The words come out of the
+   * story's own `words` and, failing that, the glossary the conversations
+   * share — tools/decks.mjs writes them into the story's file.
    *
    * Whose story it is is said three times, because it is somebody else's: on
    * its tile, under its headline, and at the foot with a link to the whole of
@@ -4136,33 +4136,32 @@
     ]);
   }
 
-  /* One sentence: the Estonian, its speaker, and what it means under it,
-     hidden until the Estonian is tapped. The Estonian is the press rather
-     than a button around it, because the words glossed inside it are
-     buttons of their own; a press on one of those, or on the speaker, is
-     theirs and not the sentence's. */
+  /* One sentence: the Estonian as a row of presses, a word each, and beside
+     it two buttons — the language the meaning is in, which shows what the
+     sentence means under it, and the speaker. The meaning was the sentence's
+     own press until every word became one: a tap on a word is that word's,
+     so the sentence's is a button of its own, named by the code of the
+     language it would answer in, the way the switch in the header names
+     one. */
   function storyLine(story, line) {
     var row = el('div', { className: 'flash-news-line' });
-    var said = pressLine(story, row, el('p', {
-      className: 'flash-news-et', lang: 'et', role: 'button', tabindex: '0', 'aria-expanded': 'false'
-    }), line.et, { event: 'flash_news_word', props: { story_id: story.id } }, true);
-    var open = function () {
+    row.appendChild(pressLine(story, row, el('p', { className: 'flash-news-et', lang: 'et' }), line.et,
+      { event: 'flash_news_word', props: { story_id: story.id } }));
+    var code = state.lang !== 'et' && line[state.lang] ? state.lang : DEFAULT_LANG;
+    var meaning = el('button', {
+      type: 'button',
+      className: 'alt flash-news-mean mono',
+      'aria-expanded': 'false',
+      'aria-label': t('flashNewsMeaning'),
+      textContent: code.toUpperCase()
+    });
+    meaning.addEventListener('click', function () {
       var shown = !row.classList.contains('is-open');
       row.classList.toggle('is-open', shown);
-      said.setAttribute('aria-expanded', shown ? 'true' : 'false');
+      meaning.setAttribute('aria-expanded', shown ? 'true' : 'false');
       if (shown) TTBTrack.event('flash_news_line', { story_id: story.id });
-    };
-    said.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('button')) return;
-      open();
     });
-    said.addEventListener('keydown', function (e) {
-      if (e.target !== said || (e.key !== 'Enter' && e.key !== ' ')) return;
-      e.preventDefault();
-      open();
-    });
-    row.appendChild(said);
-    row.appendChild(speaker(line.et, 'news', 'flash-news-say'));
+    row.appendChild(el('div', { className: 'flash-news-acts' }, [meaning, speaker(line.et, 'news', 'flash-news-say')]));
     row.appendChild(el('p', { className: 'flash-news-means', textContent: means(line) }));
     return row;
   }
