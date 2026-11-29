@@ -181,8 +181,8 @@ required, `{ name, date, url, by? }`; `paras`, `[[{ et, …pack }]]`; and
 `words`, optional, `{ base, means, deck? }` for the harder words only, keyed
 by the word as written, lowercased — a gloss no sentence says fails; and
 `deck`, a deck of level `news` holding the glossed words the shelf does not
-teach yet, each card's sentence the story's sentence, as a song's deck is
-built. A word's `deck` names its story's deck or the shelf's deck that has a
+teach yet, each card's sentence the few words around it in the story, cut
+with "…" — a whole sentence of news is too long for a card. A word's `deck` names its story's deck or the shelf's deck that has a
 card of its base. Whose story it
 is goes on the tile, under the headline and at the foot, and the address is
 served noindex and left out of the sitemap: the words are the newsroom's.
