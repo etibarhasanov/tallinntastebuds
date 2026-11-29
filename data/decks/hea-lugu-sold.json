@@ -1,0 +1,180 @@
+{
+ "id": "hea-lugu-sold",
+ "added": "2026-11-29",
+ "title": "Ekspress Grupp müüs raamatukirjastuse Hea Lugu",
+ "name": {
+  "en": "Ekspress Grupp sold the book publisher Hea Lugu",
+  "az": "Ekspress Grupp Hea Lugu kitab nəşriyyatını satdı",
+  "ru": "Ekspress Grupp продала книжное издательство Hea Lugu"
+ },
+ "why": {
+  "en": "One of Estonia's biggest media groups sold its book publisher to the publisher's director and two other publishers. The name stays, and so do the Estonian authors.",
+  "az": "Estoniyanın ən böyük media qruplarından biri kitab nəşriyyatını onun direktoruna və daha iki nəşriyyata satdı. Adı qalır, eston müəllifləri də.",
+  "ru": "Одна из крупнейших медиагрупп Эстонии продала своё книжное издательство его директору и двум другим издательствам. Название остаётся, как и эстонские авторы."
+ },
+ "source": {
+  "name": "ERR",
+  "date": "2026-11-29",
+  "url": "https://www.err.ee/1610210398/ekspress-grupp-muus-raamatukirjastuse-hea-lugu"
+ },
+ "paras": [
+  [
+   {
+    "et": "Ekspress Grupp müüs talle kuulunud kirjastuse Hea Lugu senisele tegevjuhile Vallo Kalvikule ning kirjastustele Pegasus ja Eesti Raamat.",
+    "en": "Ekspress Grupp sold the publisher Hea Lugu, which it owned, to its managing director Vallo Kalvik and to the publishers Pegasus and Eesti Raamat.",
+    "az": "Ekspress Grupp ona məxsus Hea Lugu nəşriyyatını onun hazırkı icraçı direktoru Vallo Kalvikə, həmçinin Pegasus və Eesti Raamat nəşriyyatlarına satdı.",
+    "ru": "Ekspress Grupp продала принадлежавшее ей издательство Hea Lugu его нынешнему исполнительному директору Валло Калвику, а также издательствам Pegasus и Eesti Raamat."
+   },
+   {
+    "et": "Tehingu osapooled hinda ei avalikusta.",
+    "en": "The parties to the deal are not disclosing the price.",
+    "az": "Sövdələşmənin tərəfləri qiyməti açıqlamır.",
+    "ru": "Стороны сделки цену не раскрывают."
+   }
+  ],
+  [
+   {
+    "et": "Ekspress Grupi juhi Liina Liivi sõnul ei näe kontsern end strateegiliselt pikaajaliselt raamatukirjastusäris, mistõttu otsiti Heale Loole uus omanik.",
+    "en": "According to Ekspress Grupp's head, Liina Liiv, the group does not see itself staying in book publishing in the long term, which is why a new owner was looked for for Hea Lugu.",
+    "az": "Ekspress Grupp-un rəhbəri Liina Liivin sözlərinə görə, konsern strateji baxımdan özünü uzunmüddətli perspektivdə kitab nəşri biznesində görmür, buna görə də Hea Lugu üçün yeni sahib axtarılıb.",
+    "ru": "По словам руководителя Ekspress Grupp Лийны Лийв, концерн стратегически не видит себя в книгоиздательском бизнесе в долгосрочной перспективе, поэтому для Hea Lugu искали нового владельца."
+   }
+  ],
+  [
+   {
+    "et": "Tehingu tulemusena jaguneb kirjastuse omandisuhe kolmeks võrdseks osaks.",
+    "en": "As a result of the deal, ownership of the publisher is split into three equal parts.",
+    "az": "Sövdələşmə nəticəsində nəşriyyatın mülkiyyəti üç bərabər hissəyə bölünür.",
+    "ru": "В результате сделки собственность издательства делится на три равные части."
+   },
+   {
+    "et": "Tehing on juba jõustunud ning novembri algusest tegutseb kirjastus uute omanikega.",
+    "en": "The deal has already taken effect, and since the beginning of November the publisher has been working with its new owners.",
+    "az": "Sövdələşmə artıq qüvvəyə minib və noyabrın əvvəlindən nəşriyyat yeni sahibləri ilə fəaliyyət göstərir.",
+    "ru": "Сделка уже вступила в силу, и с начала ноября издательство работает с новыми владельцами."
+   }
+  ],
+  [
+   {
+    "et": "Hoolimata omanikevahetusest jätkab 15 aastat tegutsenud kirjastus tegevust nime all Hea Lugu ning kirjastamine läheb Kalviku kinnitusel edasi senisel kujul.",
+    "en": "Despite the change of owners, the publisher, which has been running for 15 years, carries on under the name Hea Lugu, and Kalvik says the publishing will go on as before.",
+    "az": "Sahiblərin dəyişməsinə baxmayaraq, 15 ildir fəaliyyət göstərən nəşriyyat Hea Lugu adı ilə işini davam etdirir və Kalvikin sözlərinə görə nəşr işi əvvəlki kimi davam edəcək.",
+    "ru": "Несмотря на смену владельцев, издательство, работающее уже 15 лет, продолжит работу под названием Hea Lugu, и, по заверению Калвика, книги будут выходить так же, как прежде."
+   }
+  ]
+ ],
+ "words": {
+  "müüs": {
+   "base": "müüma",
+   "means": {
+    "en": "sold",
+    "az": "satdı",
+    "ru": "продал(а)"
+   }
+  },
+  "kirjastuse": {
+   "base": "kirjastus",
+   "means": {
+    "en": "the publisher, the publishing house",
+    "az": "nəşriyyat",
+    "ru": "издательство"
+   }
+  },
+  "kirjastus": {
+   "base": "kirjastus",
+   "means": {
+    "en": "publisher, publishing house",
+    "az": "nəşriyyat",
+    "ru": "издательство"
+   }
+  },
+  "tegevjuhile": {
+   "base": "tegevjuht",
+   "means": {
+    "en": "to the managing director",
+    "az": "icraçı direktora",
+    "ru": "исполнительному директору"
+   }
+  },
+  "tehingu": {
+   "base": "tehing",
+   "means": {
+    "en": "of the deal",
+    "az": "sövdələşmənin",
+    "ru": "сделки"
+   }
+  },
+  "tehing": {
+   "base": "tehing",
+   "means": {
+    "en": "deal, transaction",
+    "az": "sövdələşmə",
+    "ru": "сделка"
+   }
+  },
+  "hinda": {
+   "base": "hind",
+   "means": {
+    "en": "price",
+    "az": "qiyməti",
+    "ru": "цену"
+   }
+  },
+  "omanik": {
+   "base": "omanik",
+   "means": {
+    "en": "owner",
+    "az": "sahib",
+    "ru": "владелец"
+   }
+  },
+  "omanikega": {
+   "base": "omanik",
+   "means": {
+    "en": "with the owners",
+    "az": "sahibləri ilə",
+    "ru": "с владельцами"
+   }
+  },
+  "omandisuhe": {
+   "base": "omandisuhe",
+   "means": {
+    "en": "ownership",
+    "az": "mülkiyyət",
+    "ru": "право собственности"
+   }
+  },
+  "võrdseks": {
+   "base": "võrdne",
+   "means": {
+    "en": "equal",
+    "az": "bərabər",
+    "ru": "равный"
+   }
+  },
+  "jõustunud": {
+   "base": "jõustuma",
+   "means": {
+    "en": "taken effect",
+    "az": "qüvvəyə minib",
+    "ru": "вступил(а) в силу"
+   }
+  },
+  "hoolimata": {
+   "base": "hoolimata",
+   "means": {
+    "en": "despite",
+    "az": "baxmayaraq",
+    "ru": "несмотря на"
+   }
+  },
+  "omanikevahetusest": {
+   "base": "omanikevahetus",
+   "means": {
+    "en": "the change of owners",
+    "az": "sahib dəyişikliyinə",
+    "ru": "смены владельцев"
+   }
+  }
+ }
+}

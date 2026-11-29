@@ -94,6 +94,18 @@
  * the drawing, and **Conversations, which are read** under **Flashcards** in
  * docs/handbook.md is the reasoning.
  *
+ * AND THE NEWS, WHICH IS READ TOO
+ *
+ * Last, a part of its own: stories from an Estonian newsroom, shortened,
+ * each with whose it is and a link to the whole. A story is read sentence by
+ * sentence like a conversation, but its translation is hidden until the
+ * sentence is tapped — a headline's worth of Estonian is the thing being
+ * practised, and a translation sitting under every line is read instead of
+ * it — with Show all for somebody who wants them all at once. Only the
+ * harder words are presses. I read it at the foot is Got it again, under the
+ * deck id NEWS. storyCard() is the drawing, and **News, which is read** under
+ * **Flashcards** in docs/handbook.md is the reasoning.
+ *
  * WHERE YOU LEFT OFF
  *
  * The front door reopens what this device had open — the deck a run was going
@@ -281,6 +293,8 @@
     song: null,      // the one being listened to, whole, with its words
     talks: [],       // the conversations on the shelf: id, name, why, read
     talk: null,      // the one being read, whole, with its scenes
+    news: [],        // the news stories on the shelf: id, title, name, why, source, read
+    story: null,     // the one being read, whole, with its paragraphs
     run: null,       // the cards left to turn over, and where in them we are
     gated: false,    // whether the gate stands in place of the next card
     words: 0,        // how many shipped cards this person knows, all decks
@@ -299,12 +313,13 @@
   var asked = new URLSearchParams(window.location.search).get('d') || '';
 
   /* And which part of the shelf is open: Start, the words, the grammar, the
-     songs or the conversations — the menu across the top of it, partsMenu()
-     below. The address carries it as ?part=, so a link can open straight into
-     the songs and the back button walks between them; anything it does not
-     name is Start, which is where the front door opens. Kept while a deck is
-     open, so the way out of one is back to the part it was opened from. */
-  var PARTS = ['start', 'words', 'grammar', 'songs', 'talks'];
+     songs, the conversations or the news — the menu across the top of it,
+     partsMenu() below. The address carries it as ?part=, so a link can open
+     straight into the songs and the back button walks between them; anything
+     it does not name is Start, which is where the front door opens. Kept while
+     a deck is open, so the way out of one is back to the part it was opened
+     from. */
+  var PARTS = ['start', 'words', 'grammar', 'songs', 'talks', 'news'];
 
   function partFrom(search) {
     var said = new URLSearchParams(search).get('part') || '';
@@ -467,6 +482,8 @@
     state.song = out.song || null;
     state.talks = out.talks || [];
     state.talk = out.talk || null;
+    state.news = out.news || [];
+    state.story = out.story || null;
     state.words = state.wordsIn = out.words || 0;
     if (out.days) userDays = out.days;
     state.gates = out.gates || {};
@@ -521,8 +538,8 @@
       state.locked = !!(state.user && gateFor(state.deck.level));
     }
 
-    /* And a lesson read, a song heard or a conversation read in this tab
-       before there was an account: the same store, under the deck id the
+    /* And a lesson read, a song heard or a conversation or story read in this
+       tab before there was an account: the same store, under the deck id the
        route files each under, read back on to its tile and on to the page
        itself. */
     state.lessons.forEach(function (l) { if (sent[GRAMMAR + '/' + l.id]) l.read = true; });
@@ -531,6 +548,8 @@
     if (state.song && sent[SONGS + '/' + state.song.id]) state.song.heard = true;
     state.talks.forEach(function (c) { if (sent[TALKS + '/' + c.id]) c.read = true; });
     if (state.talk && sent[TALKS + '/' + state.talk.id]) state.talk.read = true;
+    state.news.forEach(function (n) { if (sent[NEWS + '/' + n.id]) n.read = true; });
+    if (state.story && sent[NEWS + '/' + state.story.id]) state.story.read = true;
 
     /* A deck of your own with nothing in it yet opens as the editor rather
        than as a deck. There is nothing to turn over, and anything else would
@@ -538,12 +557,12 @@
        way to fill it. */
     if (state.deck && state.deck.own && !state.deck.cards.length) state.editing = true;
 
-    /* Which deck, lesson, song or conversation is open, for the site's own
-       count — WHAT IT WAS ABOUT in functions/api/_visitors.js. Once a load,
-       however many answers come back for it. A deck of somebody's own is
+    /* Which deck, lesson, song, conversation or story is open, for the site's
+       own count — WHAT IT WAS ABOUT in functions/api/_visitors.js. Once a
+       load, however many answers come back for it. A deck of somebody's own is
        theirs alone and is left out, and so is anything data/decks.json does
        not ship, which the route checks. */
-    var open = state.deck || state.lesson || state.song || state.talk;
+    var open = state.deck || state.lesson || state.song || state.talk || state.story;
     if (open && !open.own) TTBTrack.about('deck', open.id);
 
     /* And whether the gate is already up. One case here, and mark() has the
@@ -662,6 +681,9 @@
   /* And the one a conversation read is filed under: TALK_DECK there. */
   var TALKS = 'talks';
 
+  /* And the one a news story read is filed under: NEWS_DECK there. */
+  var NEWS = 'news';
+
   /* How many words a tab may answer signed out before the gate goes up —
      see gateCard(). Five words to a tab, not five a deck.
 
@@ -677,13 +699,13 @@
   var FREE_WORDS = 5;
 
   /* How many cards the tab has answered, as opposed to lessons read, songs
-     heard or conversations read. The free words are spent by answers — see
-     gateCard() — and reading or listening is not an answer, so none of those
-     done signed out brings the gate nearer. A card answered twice is one
-     word. */
+     heard or conversations and stories read. The free words are spent by
+     answers — see gateCard() — and reading or listening is not an answer, so
+     none of those done signed out brings the gate nearer. A card answered
+     twice is one word. */
   function answered(sent) {
     return Object.keys(sent).filter(function (k) {
-      return k.indexOf(GRAMMAR + '/') !== 0 && k.indexOf(SONGS + '/') !== 0 && k.indexOf(TALKS + '/') !== 0;
+      return [GRAMMAR, SONGS, TALKS, NEWS].every(function (filed) { return k.indexOf(filed + '/') !== 0; });
     }).length;
   }
 
@@ -1573,13 +1595,15 @@
   }
 
   /* A tile for something that is read or heard rather than turned over — a
-     lesson, a song, a conversation: the same tile a deck gets, with one word
-     at its foot saying whether it has been done. No rule and no count — there
-     is nothing to be part-way through — and it never sinks: standing() sorts
-     by what a deck is asking for, and these ask for nothing but a read. `done`
-     is whether it has been, `word` is the word that says so either way, and
-     `press` is the event the tap reports with the id under `key`. It was
-     three copies of one function, one a kind, until the third arrived. */
+     lesson, a song, a conversation, a news story: the same tile a deck gets,
+     with one word at its foot saying whether it has been done. No rule and no
+     count — there is nothing to be part-way through — and it never sinks:
+     standing() sorts by what a deck is asking for, and these ask for nothing
+     but a read. `done` is whether it has been, `word` is the word that says so
+     either way, and `press` is the event the tap reports with the id under
+     `key`. It was three copies of one function, one a kind, until the third
+     arrived. A story is named by its headline, which is Estonian and never
+     translated, with what it means as the line under it. */
   function readTile(thing, done, word, press, key) {
     var said = el('span', { className: 'lists-count mono' + (done ? ' is-read' : ''), textContent: word });
     var params = {};
@@ -1588,8 +1612,12 @@
       TTBTrack.click(
         inPage(el('a', { className: 'menu-row', href: deckHref(thing.id) }, [
           el('span', { className: 'menu-say' }, [
-            el('span', { className: 'menu-name', textContent: means(thing.name) }),
-            thing.why ? el('span', { className: 'flash-why', textContent: means(thing.why) }) : null
+            thing.title
+              ? el('span', { className: 'menu-name', lang: 'et', textContent: thing.title })
+              : el('span', { className: 'menu-name', textContent: means(thing.name) }),
+            thing.title
+              ? el('span', { className: 'flash-why', textContent: means(thing.name) + ' · ' + storySource(thing) })
+              : thing.why ? el('span', { className: 'flash-why', textContent: means(thing.why) }) : null
           ]),
           el('span', { className: 'menu-go', 'aria-hidden': 'true',
                        html: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>' }),
@@ -1612,6 +1640,10 @@
 
   function talkRow(talk) {
     return readTile(talk, talk.read, t(talk.read ? 'flashRead' : 'flashUnread'), 'flash_talk_open', 'talk_id');
+  }
+
+  function storyRow(story) {
+    return readTile(story, story.read, t(story.read ? 'flashRead' : 'flashUnread'), 'flash_news_open', 'story_id');
   }
 
   function lessonList(lessons) {
@@ -1652,12 +1684,13 @@
      file gives it, which tools/validate.mjs holds to being a real day. */
   var NEW_DAYS = 14;
 
-  /* Written out rather than looked up, so tools/validate.mjs sees all five. */
+  /* Written out rather than looked up, so tools/validate.mjs sees all six. */
   function partName(which) {
     return which === 'words' ? t('flashPartWords')
          : which === 'grammar' ? t('flashGrammar')
          : which === 'songs' ? t('flashSongs')
          : which === 'talks' ? t('flashTalks')
+         : which === 'news' ? t('flashNews')
          : t('flashPartStart');
   }
 
@@ -1740,8 +1773,9 @@
   }
 
   /* A card on Start: what the part is, how much is in it, one thing out of
-     it, and the way in. `what` is deck, lesson, song or talk, which is how
-     the thing is named and what the tap reports. */
+     it, and the way in. `what` is deck, lesson, song, talk or story, which is
+     how the thing is named and what the tap reports. A story has no taste:
+     its headline, as it was printed, is the line of Estonian it shows. */
   function partCard(which, things, what, count, say, lead) {
     var pick = newest(things);
     var thing = pick && pick.thing;
@@ -1749,7 +1783,9 @@
     var go = what === 'song' ? t('flashTasteSong')
            : what === 'lesson' ? t('flashTasteLesson')
            : what === 'talk' ? t('flashTasteTalk')
+           : what === 'story' ? t('flashTasteNews')
            : t('flashTasteDeck');
+    var line = thing && (thing.taste || thing.title);
     return el('li', { className: 'flash-part' }, [
       el('p', { className: 'flash-part-head' }, [
         el('span', { className: 'flash-part-name', textContent: partName(which) }),
@@ -1762,8 +1798,8 @@
             pick.fresh ? el('span', { className: 'flash-new', textContent: t('flashIsNew') }) : null,
             el('span', { textContent: name })
           ]),
-          thing.taste
-            ? el('span', { className: 'flash-part-word', lang: 'et', textContent: thing.taste })
+          line
+            ? el('span', { className: 'flash-part-word', lang: 'et', textContent: line })
             : el('span', { className: 'flash-why', textContent: means(thing.why) || '' }),
           el('span', { className: 'flash-part-go mono', textContent: go })
         ]), thing.id),
@@ -1837,9 +1873,9 @@
   function underCases(lesson) { return lesson.heading === 'cases'; }
 
   /* The decks the site ships, the lessons, the songs and the conversations:
-     the shelf, drawn as whichever of its five parts is open, under the menu
+     the shelf, drawn as whichever of its six parts is open, under the menu
      that picks one. The eyebrow, the title and the menu are the same on all
-     five, so moving between them changes what is under the menu and nothing
+     six, so moving between them changes what is under the menu and nothing
      above it. */
   function shippedCard() {
     var ours = state.decks.filter(function (d) { return !d.own && !gathered(d); });
@@ -1858,6 +1894,7 @@
     var drawn = part === 'grammar' ? grammarPart(ours)
               : part === 'songs' ? songsPart(ours)
               : part === 'talks' ? talksPart()
+              : part === 'news' ? newsPart()
               : part === 'words' ? wordsPart(ours)
               : startPart(ours);
     return card(kids.concat(drawn));
@@ -1903,7 +1940,7 @@
     return ours.filter(function (d) { return d.level !== SONG_LEVEL && d.level !== CASE_LEVEL; });
   }
 
-  /* Start: one card for each of the other four parts. See partCard(). */
+  /* Start: one card for each of the other five parts. See partCard(). */
   function startPart(ours) {
     var words = wordDecks(ours);
     var placedLine = state.level ? testCard() : null;
@@ -1916,7 +1953,9 @@
       state.songs.length ? partCard('songs', state.songs, 'song',
                t('flashSongCount', { n: state.songs.length }), t('flashSongsSay'), t('flashGoSongs')) : null,
       state.talks.length ? partCard('talks', state.talks, 'talk',
-               t('flashTalkCount', { n: state.talks.length }), t('flashTalksSay'), t('flashGoTalks')) : null
+               t('flashTalkCount', { n: state.talks.length }), t('flashTalksSay'), t('flashGoTalks')) : null,
+      state.news.length ? partCard('news', state.news, 'story',
+               t('flashNewsCount', { n: state.news.length }), t('flashNewsSay'), t('flashGoNews')) : null
     ]);
     return [
       el('p', { className: 'lists-say', textContent: t('flashStartSay') }),
@@ -2115,6 +2154,17 @@
     var list = el('ul', { className: 'menu flash-shelf' });
     state.talks.forEach(function (talk) { list.appendChild(talkRow(talk)); });
     return [el('p', { className: 'lists-say', textContent: t('flashTalkHow') }), list];
+  }
+
+  /* The news: a tile each, in the order of the file, which puts the newest
+     first. */
+  function newsPart() {
+    if (!state.news.length) {
+      return [el('p', { className: 'lists-none', textContent: t('flashNoneShipped') })];
+    }
+    var list = el('ul', { className: 'menu flash-shelf' });
+    state.news.forEach(function (story) { list.appendChild(storyRow(story)); });
+    return [el('p', { className: 'lists-say', textContent: t('flashNewsHow') }), list];
   }
 
   /* And the ones somebody wrote. Signed out this card is not drawn at all —
@@ -3124,7 +3174,7 @@
     paintSay();
 
     TTBTrack.event('flash_say', {
-      deck_id: state.deck ? state.deck.id : state.song ? state.song.id : state.lesson ? state.lesson.id : state.talk ? state.talk.id : '',
+      deck_id: (state.deck || state.song || state.lesson || state.talk || state.story || { id: '' }).id,
       what: what
     });
   }
@@ -3819,14 +3869,18 @@
   /* The Estonian of a line as a row of presses, written into `said`, with
      the punctuation between them left as it is. A pressed word's box opens
      at the end of `row`; `track` is what the press is counted as — the
-     event, and the song or conversation it was in — and gets the word. */
-  function pressLine(one, row, said, et, track) {
+     event, and the song, conversation or story it was in — and gets the
+     word. A story glosses only its harder words, so with `glossedOnly` a
+     word its `words` does not have stays text. */
+  function pressLine(one, row, said, et, track, glossedOnly) {
     var at = 0;
     var found;
     WORD.lastIndex = 0;
     while ((found = WORD.exec(et))) {
       if (found.index > at) said.appendChild(document.createTextNode(et.slice(at, found.index)));
-      said.appendChild(wordPress(one, row, found[0], track));
+      said.appendChild(glossedOnly && !one.words[found[0].toLowerCase()]
+        ? document.createTextNode(found[0])
+        : wordPress(one, row, found[0], track));
       at = found.index + found[0].length;
     }
     if (at < et.length) said.appendChild(document.createTextNode(et.slice(at)));
@@ -4035,6 +4089,128 @@
     markRead(TALKS, talk.id, '');
   }
 
+  /* ----------------------------------------------------------- a news story
+   * A story from an Estonian newsroom, shortened, read the way a
+   * conversation is — sentence by sentence, each with its speaker — but with
+   * what a sentence means hidden until the sentence is tapped. A translation
+   * under every line is what the eye reads instead of the Estonian, and a
+   * story is long enough for that to be the whole of the reading; the tap
+   * is the reader saying they tried. Show all, over the first paragraph, is
+   * for somebody who would rather read the two side by side, and is the
+   * page's to forget: every story opens with the translations hidden.
+   *
+   * Only the harder words are presses, the ones the story's `words` glosses:
+   * a story has a hundred words and most are on the shelf already. A tap on
+   * one opens its box and does not open the sentence, so a reader can look
+   * a word up and still try the sentence.
+   *
+   * Whose story it is is said three times, because it is somebody else's: on
+   * its tile, under its headline, and at the foot with a link to the whole of
+   * it. The headline is the newsroom's, printed as it was and never
+   * translated; what it means is the line under it. See **News, which is
+   * read** under **Flashcards** in docs/handbook.md.
+   */
+
+  /* The newsroom, the byline where there is one, and the day, as a line:
+     names, so never translated, and the day as Estonia writes one. */
+  function storySource(story) {
+    var day = String(story.source.date).split('-').reverse().join('.');
+    return [story.source.name, story.source.by, day].filter(Boolean).join(' · ');
+  }
+
+  function storyHead() {
+    return el('div', { className: 'flash-deck' }, [
+      el('span', { className: 'eyebrow', textContent: t('flashNews') }),
+      backOut({ story_id: state.story.id })
+    ]);
+  }
+
+  /* One sentence: the Estonian, its speaker, and what it means under it,
+     hidden until the Estonian is tapped. The Estonian is the press rather
+     than a button around it, because the words glossed inside it are
+     buttons of their own; a press on one of those, or on the speaker, is
+     theirs and not the sentence's. */
+  function storyLine(story, line) {
+    var row = el('div', { className: 'flash-news-line' });
+    var said = pressLine(story, row, el('p', {
+      className: 'flash-news-et', lang: 'et', role: 'button', tabindex: '0', 'aria-expanded': 'false'
+    }), line.et, { event: 'flash_news_word', props: { story_id: story.id } }, true);
+    var open = function () {
+      var shown = !row.classList.contains('is-open');
+      row.classList.toggle('is-open', shown);
+      said.setAttribute('aria-expanded', shown ? 'true' : 'false');
+      if (shown) TTBTrack.event('flash_news_line', { story_id: story.id });
+    };
+    said.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('button')) return;
+      open();
+    });
+    said.addEventListener('keydown', function (e) {
+      if (e.target !== said || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      open();
+    });
+    row.appendChild(said);
+    row.appendChild(speaker(line.et, 'news', 'flash-news-say'));
+    row.appendChild(el('p', { className: 'flash-news-means', textContent: means(line) }));
+    return row;
+  }
+
+  function storyCard() {
+    var story = state.story;
+    var node;
+    var all = el('button', { type: 'button', className: 'alt flash-news-all', 'aria-pressed': 'false', textContent: t('flashNewsShow') });
+    all.addEventListener('click', function () {
+      var shown = !node.classList.contains('is-all');
+      node.classList.toggle('is-all', shown);
+      all.setAttribute('aria-pressed', shown ? 'true' : 'false');
+      all.textContent = t(shown ? 'flashNewsHide' : 'flashNewsShow');
+      if (shown) TTBTrack.event('flash_news_all', { story_id: story.id });
+    });
+
+    var kids = [
+      el('h1', { className: 'lists-title', lang: 'et', textContent: story.title }),
+      el('p', { className: 'flash-news-means-title', textContent: means(story.name) }),
+      el('p', { className: 'flash-news-source mono' }, [
+        storySource(story) + ' · ',
+        el('a', { href: story.source.url, target: '_blank', rel: 'noopener', textContent: t('flashNewsWhole', { who: story.source.name }) })
+      ]),
+      story.why ? el('div', { className: 'flash-news-gist' }, [
+        el('p', { className: 'flash-news-gist-head mono', textContent: t('flashNewsShort') }),
+        el('p', { textContent: means(story.why) })
+      ]) : null,
+      el('div', { className: 'flash-news-bar' }, [
+        el('p', { className: 'flash-news-tap', textContent: t('flashNewsTap') }),
+        all
+      ])
+    ];
+    story.paras.forEach(function (para) {
+      var box = el('div', { className: 'flash-news-para' });
+      para.forEach(function (line) { box.appendChild(storyLine(story, line)); });
+      kids.push(box);
+    });
+    kids.push(el('p', { className: 'flash-news-cut', textContent: t('flashNewsCut', { who: story.source.name }) }));
+
+    var read = el('button', { type: 'button', className: 'go', textContent: t('flashReadIt') });
+    read.addEventListener('click', function () {
+      if (read.disabled) return;
+      read.disabled = true;
+      readStory(story);
+    });
+    kids.push(foot([read]));
+
+    node = card(kids);
+    node.classList.add('flash-news');
+    return node;
+  }
+
+  /* I read it: readLesson() again, under the news's own deck id. */
+  function readStory(story) {
+    story.read = true;
+    TTBTrack.event('flash_news_read', { story_id: story.id });
+    markRead(NEWS, story.id, '');
+  }
+
   /* ------------------------------------------------- where you left off
    * What this device had open, so the front door can reopen it: the deck a
    * run is going in, or the lesson being read, or the song being heard, or
@@ -4082,6 +4258,7 @@
     var here = state.lesson ? state.lesson.id
              : state.song ? state.song.id
              : state.talk ? state.talk.id
+             : state.story ? state.story.id
              : state.deck && current() && !state.gated && !state.locked && !state.editing ? state.deck.id
              : '';
     if (here) storeSet(LAST_KEY, here);
@@ -4648,6 +4825,7 @@
     else if (state.lesson) document.title = means(state.lesson.name);
     else if (state.song) document.title = means(state.song.name);
     else if (state.talk) document.title = means(state.talk.name);
+    else if (state.story) document.title = state.story.title;
     else document.title = t('flashDocumentTitle');
 
     var wrap = el('div', { className: 'lists-stack' });
@@ -4664,7 +4842,7 @@
            opens with — the line on the result card says so. */
         if (test.phase === 'done' && state.ready && !state.user && gateFor(test.placed)) add(authCard());
       }
-    } else if (asked && !state.deck && !state.lesson && !state.song && !state.talk) {
+    } else if (asked && !state.deck && !state.lesson && !state.song && !state.talk && !state.story) {
       add(goneCard());
     } else if (state.lesson) {
       add(lessonHead());
@@ -4675,6 +4853,9 @@
     } else if (state.talk) {
       add(talkHead());
       add(talkCard());
+    } else if (state.story) {
+      add(storyHead());
+      add(storyCard());
     } else if (state.deck && state.editing) {
       add(editView());
     } else if (state.deck) {
@@ -4734,7 +4915,7 @@
     }
   }
 
-  /* The open part, scrolled into view in a menu too narrow for all five —
+  /* The open part, scrolled into view in a menu too narrow for all six —
      the Conversations pill sits off the right edge in Azerbaijani, and a
      page opened at ?part=talks would otherwise open with its own pill out of
      sight. Only the row moves, never the page. */
@@ -4874,7 +5055,7 @@
         go(id, false);
       });
 
-      var found = !!(state.deck || state.lesson || state.song || state.talk);
+      var found = !!(state.deck || state.lesson || state.song || state.talk || state.story);
       storeSet(BEEN_KEY, '1');
 
       if (fresh && state.user) {

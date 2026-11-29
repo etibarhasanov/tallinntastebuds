@@ -1823,10 +1823,10 @@ CREATE TABLE IF NOT EXISTS flashcard_known (
   -- somebody has read is a row under that id with the lesson's id as the
   -- card — GRAMMAR_DECK in functions/api/flashcard.js, reserved by the
   -- validator so no shipped deck takes the name — and the route keeps it out
-  -- of every count of cards. "songs" and "talks" are the same for a song
-  -- heard and a conversation read, and "level" for where Find your level put
-  -- somebody, with the stage as the card: LEVEL_DECK in
-  -- functions/api/_level.js. A stage named there is open to them whatever
+  -- of every count of cards. "songs", "talks" and "news" are the same for a
+  -- song heard, a conversation read and a news story read, and "level" for
+  -- where Find your level put somebody, with the stage as the card:
+  -- LEVEL_DECK in functions/api/_level.js. A stage named there is open to them whatever
   -- they know.
   deck_id TEXT    NOT NULL,
   card_id TEXT    NOT NULL,
@@ -1863,7 +1863,7 @@ CREATE INDEX IF NOT EXISTS idx_flashcard_known_box ON flashcard_known (user_id, 
 -- tallied() in functions/api/flashcard.js sends every write that moves a card
 -- in one batch with the statement that moves its deck's row here, so the two
 -- cannot disagree. The rows filed under a deck id that is no deck — grammar,
--- songs, talks, level — have no tally: nothing counts them.
+-- songs, talks, news, level — have no tally: nothing counts them.
 --
 -- Until the table is there the route answers the old way, from every row,
 -- and its writes go without the tally.
@@ -1887,7 +1887,7 @@ CREATE TABLE IF NOT EXISTS flashcard_progress (
 INSERT OR REPLACE INTO flashcard_progress (user_id, deck_id, known, missed)
   SELECT user_id, deck_id, SUM(box > 0), SUM(box = 0)
   FROM flashcard_known
-  WHERE deck_id NOT IN ('grammar', 'songs', 'talks', 'level')
+  WHERE deck_id NOT IN ('grammar', 'songs', 'talks', 'news', 'level')
   GROUP BY user_id, deck_id;
 
 -- One row is one reader saying a shipped card is wrong: a word that does not

@@ -4391,5 +4391,48 @@
    "taste": "Mängime lauatennist.",
    "source": "Keeletee"
   }
+ ],
+ "news": [
+  {
+   "id": "border-southeast",
+   "added": "2026-11-29",
+   "title": "Sulgemise eel on liikluskoormus kagupiiril veidi tõusnud",
+   "name": {
+    "en": "Traffic on the south-east border has risen a little before it closes",
+    "az": "Bağlanmadan əvvəl cənub-şərq sərhədində hərəkət bir az artıb",
+    "ru": "Перед закрытием нагрузка на юго-восточной границе немного выросла"
+   },
+   "why": {
+    "en": "Before Estonia's south-eastern crossings into Russia close on Tuesday, 20–30% more people are crossing, but the border is calm.",
+    "az": "Cənub-Şərqi Estoniyadakı Rusiya ilə sərhəd-keçid məntəqələri çərşənbə axşamı bağlanmazdan əvvəl sərhədi keçənlər 20–30% çoxalıb, amma sərhəddə vəziyyət sakitdir.",
+    "ru": "Перед закрытием во вторник пунктов пропуска на юго-востоке Эстонии людей, пересекающих границу с Россией, стало на 20–30% больше, но на границе спокойно."
+   },
+   "source": {
+    "name": "ERR",
+    "by": "Kai Vare",
+    "date": "2026-11-29",
+    "url": "https://www.err.ee/1610210419/sulgemise-eel-on-liikluskoormus-kagupiiril-veidi-tousnud"
+   }
+  },
+  {
+   "id": "hea-lugu-sold",
+   "added": "2026-11-29",
+   "title": "Ekspress Grupp müüs raamatukirjastuse Hea Lugu",
+   "name": {
+    "en": "Ekspress Grupp sold the book publisher Hea Lugu",
+    "az": "Ekspress Grupp Hea Lugu kitab nəşriyyatını satdı",
+    "ru": "Ekspress Grupp продала книжное издательство Hea Lugu"
+   },
+   "why": {
+    "en": "One of Estonia's biggest media groups sold its book publisher to the publisher's director and two other publishers. The name stays, and so do the Estonian authors.",
+    "az": "Estoniyanın ən böyük media qruplarından biri kitab nəşriyyatını onun direktoruna və daha iki nəşriyyata satdı. Adı qalır, eston müəllifləri də.",
+    "ru": "Одна из крупнейших медиагрупп Эстонии продала своё книжное издательство его директору и двум другим издательствам. Название остаётся, как и эстонские авторы."
+   },
+   "source": {
+    "name": "ERR",
+    "date": "2026-11-29",
+    "url": "https://www.err.ee/1610210398/ekspress-grupp-muus-raamatukirjastuse-hea-lugu"
+   }
+  }
  ]
 }

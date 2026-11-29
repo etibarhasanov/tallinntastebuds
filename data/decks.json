@@ -74480,6 +74480,383 @@
       }
     }
   },
+  "news": [
+    {
+      "id": "border-southeast",
+      "added": "2026-11-29",
+      "title": "Sulgemise eel on liikluskoormus kagupiiril veidi tõusnud",
+      "name": {
+        "en": "Traffic on the south-east border has risen a little before it closes",
+        "az": "Bağlanmadan əvvəl cənub-şərq sərhədində hərəkət bir az artıb",
+        "ru": "Перед закрытием нагрузка на юго-восточной границе немного выросла"
+      },
+      "why": {
+        "en": "Before Estonia's south-eastern crossings into Russia close on Tuesday, 20–30% more people are crossing, but the border is calm.",
+        "az": "Cənub-Şərqi Estoniyadakı Rusiya ilə sərhəd-keçid məntəqələri çərşənbə axşamı bağlanmazdan əvvəl sərhədi keçənlər 20–30% çoxalıb, amma sərhəddə vəziyyət sakitdir.",
+        "ru": "Перед закрытием во вторник пунктов пропуска на юго-востоке Эстонии людей, пересекающих границу с Россией, стало на 20–30% больше, но на границе спокойно."
+      },
+      "source": {
+        "name": "ERR",
+        "by": "Kai Vare",
+        "date": "2026-11-29",
+        "url": "https://www.err.ee/1610210419/sulgemise-eel-on-liikluskoormus-kagupiiril-veidi-tousnud"
+      },
+      "paras": [
+        [
+          {
+            "et": "Kagu-Eesti piiripunktide sulgemise eel on reisijate hulk kasvanud ligikaudu 20–30 protsenti, kuid üldine olukord piiril püsib stabiilne ja rahulik.",
+            "en": "Ahead of the closure of the border crossings in south-east Estonia, the number of travellers has grown by about 20–30 per cent, but the overall situation at the border remains stable and calm.",
+            "az": "Cənub-Şərqi Estoniyadakı sərhəd-keçid məntəqələrinin bağlanması ərəfəsində səyahətçilərin sayı təxminən 20–30 faiz artıb, lakin sərhəddə ümumi vəziyyət sabit və sakit olaraq qalır.",
+            "ru": "Перед закрытием пунктов пропуска на юго-востоке Эстонии число путешественников выросло примерно на 20–30 процентов, но в целом обстановка на границе остаётся стабильной и спокойной."
+          },
+          {
+            "et": "Kagupiiri piiripunktid on avatud viimast nädalavahetust ning enne teisipäevast sulgemist on liiklust varasemast rohkem mõlemal suunal.",
+            "en": "The crossings on the south-east border are open for their last weekend, and before Tuesday's closure there is more traffic than before in both directions.",
+            "az": "Cənub-şərq sərhədindəki keçid məntəqələri son həftəsonu açıqdır və çərşənbə axşamı bağlanmazdan əvvəl hər iki istiqamətdə hərəkət əvvəlkindən çoxdur.",
+            "ru": "Пункты пропуска на юго-восточной границе открыты последние выходные, и перед закрытием во вторник движение в обоих направлениях стало оживлённее, чем раньше."
+          }
+        ],
+        [
+          {
+            "et": "\"Liikumist on üsna palju.",
+            "en": "\"There is quite a lot of movement.",
+            "az": "\"Hərəkət kifayət qədər çoxdur.",
+            "ru": "«Движение довольно оживлённое."
+          },
+          {
+            "et": "Võrreldes kuu algusega on reisijate mahud kasvanud circa 20–30 protsenti.",
+            "en": "Compared with the start of the month, passenger numbers have grown by about 20–30 per cent.",
+            "az": "Ayın əvvəli ilə müqayisədə sərnişinlərin sayı təxminən 20–30 faiz artıb.",
+            "ru": "По сравнению с началом месяца пассажиропоток вырос примерно на 20–30 процентов."
+          },
+          {
+            "et": "Aga üldjoontes on kõik stabiilne ja kontrolli all,\" selgitas Kagu piiripunkti juht Peter Maran.",
+            "en": "But on the whole everything is stable and under control,\" explained Peter Maran, head of the South-East border point.",
+            "az": "Amma ümumilikdə hər şey sabitdir və nəzarət altındadır\", — deyə Cənub-Şərq sərhəd məntəqəsinin rəisi Peter Maran izah edib.",
+            "ru": "Но в целом всё стабильно и под контролем», — пояснил руководитель Юго-Восточного пункта пропуска Петер Маран."
+          }
+        ],
+        [
+          {
+            "et": "Tema sõnul on kasvava liikluse taga inimeste soov viimased vajalikud käigud ära teha.",
+            "en": "He says the growing traffic comes from people wanting to make the last trips they need to make.",
+            "az": "Onun sözlərinə görə, artan hərəkətin arxasında insanların son vacib gediş-gəlişlərini edib çatdırmaq istəyi dayanır.",
+            "ru": "По его словам, за ростом движения стоит желание людей успеть совершить последние необходимые поездки."
+          }
+        ],
+        [
+          {
+            "et": "Erinevalt Narvast, kus piiri sulgemine on tekitanud pahameelt, on olukord Koidula, Luhamaa ja Saatse piiripunktides olnud rahulik ning vahejuhtumeid ei ole esinenud.",
+            "en": "Unlike in Narva, where closing the border has caused anger, things at the Koidula, Luhamaa and Saatse crossings have been calm and there have been no incidents.",
+            "az": "Sərhədin bağlanmasının narazılıq yaratdığı Narvadan fərqli olaraq, Koidula, Luhamaa və Saatse keçid məntəqələrində vəziyyət sakit olub və heç bir insident baş verməyib.",
+            "ru": "В отличие от Нарвы, где закрытие границы вызвало недовольство, в пунктах пропуска Койдула, Лухамаа и Саатсе обстановка спокойная, и инцидентов не было."
+          }
+        ],
+        [
+          {
+            "et": "Kuna alates teisipäevast idapiiri piiripunktides enam piirikontrolli ei tehta, siis sealsed ametnikud suunatakse teistele ülesannetele piirihalduses.",
+            "en": "As there will be no more border checks at the eastern border's crossings from Tuesday, the officers there are being moved to other tasks in border management.",
+            "az": "Çərşənbə axşamından etibarən şərq sərhədinin keçid məntəqələrində artıq sərhəd nəzarəti aparılmayacağı üçün oradakı əməkdaşlar sərhəd idarəçiliyində başqa vəzifələrə yönəldilir.",
+            "ru": "Поскольку со вторника пограничный контроль на пунктах пропуска восточной границы больше не проводится, тамошних сотрудников направят на другие задачи в сфере охраны границы."
+          }
+        ]
+      ],
+      "words": {
+        "piiripunktide": {
+          "base": "piiripunkt",
+          "means": {
+            "en": "of the border crossings",
+            "az": "sərhəd-keçid məntəqələrinin",
+            "ru": "пунктов пропуска"
+          }
+        },
+        "piiripunktid": {
+          "base": "piiripunkt",
+          "means": {
+            "en": "border crossings",
+            "az": "sərhəd-keçid məntəqələri",
+            "ru": "пункты пропуска"
+          }
+        },
+        "piiripunktides": {
+          "base": "piiripunkt",
+          "means": {
+            "en": "at the border crossings",
+            "az": "sərhəd-keçid məntəqələrində",
+            "ru": "в пунктах пропуска"
+          }
+        },
+        "sulgemise": {
+          "base": "sulgemine",
+          "means": {
+            "en": "of the closing",
+            "az": "bağlanmasının",
+            "ru": "закрытия"
+          }
+        },
+        "sulgemist": {
+          "base": "sulgemine",
+          "means": {
+            "en": "closing, the closure",
+            "az": "bağlanma",
+            "ru": "закрытие"
+          }
+        },
+        "sulgemine": {
+          "base": "sulgemine",
+          "means": {
+            "en": "closing, the closure",
+            "az": "bağlanma",
+            "ru": "закрытие"
+          }
+        },
+        "eel": {
+          "base": "eel",
+          "means": {
+            "en": "before, ahead of (after a genitive)",
+            "az": "ərəfəsində, qabaq",
+            "ru": "перед, накануне"
+          }
+        },
+        "reisijate": {
+          "base": "reisija",
+          "means": {
+            "en": "of travellers",
+            "az": "səyahətçilərin, sərnişinlərin",
+            "ru": "путешественников, пассажиров"
+          }
+        },
+        "kasvanud": {
+          "base": "kasvama",
+          "means": {
+            "en": "grown",
+            "az": "artıb",
+            "ru": "вырос"
+          }
+        },
+        "nädalavahetust": {
+          "base": "nädalavahetus",
+          "means": {
+            "en": "weekend",
+            "az": "həftəsonu",
+            "ru": "выходные"
+          }
+        },
+        "teisipäevast": {
+          "base": "teisipäev",
+          "means": {
+            "en": "Tuesday's; from Tuesday",
+            "az": "çərşənbə axşamı",
+            "ru": "вторника; со вторника"
+          }
+        },
+        "liiklust": {
+          "base": "liiklus",
+          "means": {
+            "en": "traffic",
+            "az": "hərəkət, nəqliyyat",
+            "ru": "движение"
+          }
+        },
+        "pahameelt": {
+          "base": "pahameel",
+          "means": {
+            "en": "anger, resentment",
+            "az": "narazılıq, hiddət",
+            "ru": "недовольство, возмущение"
+          }
+        },
+        "ametnikud": {
+          "base": "ametnik",
+          "means": {
+            "en": "officials, officers",
+            "az": "məmurlar, əməkdaşlar",
+            "ru": "сотрудники, чиновники"
+          }
+        }
+      }
+    },
+    {
+      "id": "hea-lugu-sold",
+      "added": "2026-11-29",
+      "title": "Ekspress Grupp müüs raamatukirjastuse Hea Lugu",
+      "name": {
+        "en": "Ekspress Grupp sold the book publisher Hea Lugu",
+        "az": "Ekspress Grupp Hea Lugu kitab nəşriyyatını satdı",
+        "ru": "Ekspress Grupp продала книжное издательство Hea Lugu"
+      },
+      "why": {
+        "en": "One of Estonia's biggest media groups sold its book publisher to the publisher's director and two other publishers. The name stays, and so do the Estonian authors.",
+        "az": "Estoniyanın ən böyük media qruplarından biri kitab nəşriyyatını onun direktoruna və daha iki nəşriyyata satdı. Adı qalır, eston müəllifləri də.",
+        "ru": "Одна из крупнейших медиагрупп Эстонии продала своё книжное издательство его директору и двум другим издательствам. Название остаётся, как и эстонские авторы."
+      },
+      "source": {
+        "name": "ERR",
+        "date": "2026-11-29",
+        "url": "https://www.err.ee/1610210398/ekspress-grupp-muus-raamatukirjastuse-hea-lugu"
+      },
+      "paras": [
+        [
+          {
+            "et": "Ekspress Grupp müüs talle kuulunud kirjastuse Hea Lugu senisele tegevjuhile Vallo Kalvikule ning kirjastustele Pegasus ja Eesti Raamat.",
+            "en": "Ekspress Grupp sold the publisher Hea Lugu, which it owned, to its managing director Vallo Kalvik and to the publishers Pegasus and Eesti Raamat.",
+            "az": "Ekspress Grupp ona məxsus Hea Lugu nəşriyyatını onun hazırkı icraçı direktoru Vallo Kalvikə, həmçinin Pegasus və Eesti Raamat nəşriyyatlarına satdı.",
+            "ru": "Ekspress Grupp продала принадлежавшее ей издательство Hea Lugu его нынешнему исполнительному директору Валло Калвику, а также издательствам Pegasus и Eesti Raamat."
+          },
+          {
+            "et": "Tehingu osapooled hinda ei avalikusta.",
+            "en": "The parties to the deal are not disclosing the price.",
+            "az": "Sövdələşmənin tərəfləri qiyməti açıqlamır.",
+            "ru": "Стороны сделки цену не раскрывают."
+          }
+        ],
+        [
+          {
+            "et": "Ekspress Grupi juhi Liina Liivi sõnul ei näe kontsern end strateegiliselt pikaajaliselt raamatukirjastusäris, mistõttu otsiti Heale Loole uus omanik.",
+            "en": "According to Ekspress Grupp's head, Liina Liiv, the group does not see itself staying in book publishing in the long term, which is why a new owner was looked for for Hea Lugu.",
+            "az": "Ekspress Grupp-un rəhbəri Liina Liivin sözlərinə görə, konsern strateji baxımdan özünü uzunmüddətli perspektivdə kitab nəşri biznesində görmür, buna görə də Hea Lugu üçün yeni sahib axtarılıb.",
+            "ru": "По словам руководителя Ekspress Grupp Лийны Лийв, концерн стратегически не видит себя в книгоиздательском бизнесе в долгосрочной перспективе, поэтому для Hea Lugu искали нового владельца."
+          }
+        ],
+        [
+          {
+            "et": "Tehingu tulemusena jaguneb kirjastuse omandisuhe kolmeks võrdseks osaks.",
+            "en": "As a result of the deal, ownership of the publisher is split into three equal parts.",
+            "az": "Sövdələşmə nəticəsində nəşriyyatın mülkiyyəti üç bərabər hissəyə bölünür.",
+            "ru": "В результате сделки собственность издательства делится на три равные части."
+          },
+          {
+            "et": "Tehing on juba jõustunud ning novembri algusest tegutseb kirjastus uute omanikega.",
+            "en": "The deal has already taken effect, and since the beginning of November the publisher has been working with its new owners.",
+            "az": "Sövdələşmə artıq qüvvəyə minib və noyabrın əvvəlindən nəşriyyat yeni sahibləri ilə fəaliyyət göstərir.",
+            "ru": "Сделка уже вступила в силу, и с начала ноября издательство работает с новыми владельцами."
+          }
+        ],
+        [
+          {
+            "et": "Hoolimata omanikevahetusest jätkab 15 aastat tegutsenud kirjastus tegevust nime all Hea Lugu ning kirjastamine läheb Kalviku kinnitusel edasi senisel kujul.",
+            "en": "Despite the change of owners, the publisher, which has been running for 15 years, carries on under the name Hea Lugu, and Kalvik says the publishing will go on as before.",
+            "az": "Sahiblərin dəyişməsinə baxmayaraq, 15 ildir fəaliyyət göstərən nəşriyyat Hea Lugu adı ilə işini davam etdirir və Kalvikin sözlərinə görə nəşr işi əvvəlki kimi davam edəcək.",
+            "ru": "Несмотря на смену владельцев, издательство, работающее уже 15 лет, продолжит работу под названием Hea Lugu, и, по заверению Калвика, книги будут выходить так же, как прежде."
+          }
+        ]
+      ],
+      "words": {
+        "müüs": {
+          "base": "müüma",
+          "means": {
+            "en": "sold",
+            "az": "satdı",
+            "ru": "продал(а)"
+          }
+        },
+        "kirjastuse": {
+          "base": "kirjastus",
+          "means": {
+            "en": "the publisher, the publishing house",
+            "az": "nəşriyyat",
+            "ru": "издательство"
+          }
+        },
+        "kirjastus": {
+          "base": "kirjastus",
+          "means": {
+            "en": "publisher, publishing house",
+            "az": "nəşriyyat",
+            "ru": "издательство"
+          }
+        },
+        "tegevjuhile": {
+          "base": "tegevjuht",
+          "means": {
+            "en": "to the managing director",
+            "az": "icraçı direktora",
+            "ru": "исполнительному директору"
+          }
+        },
+        "tehingu": {
+          "base": "tehing",
+          "means": {
+            "en": "of the deal",
+            "az": "sövdələşmənin",
+            "ru": "сделки"
+          }
+        },
+        "tehing": {
+          "base": "tehing",
+          "means": {
+            "en": "deal, transaction",
+            "az": "sövdələşmə",
+            "ru": "сделка"
+          }
+        },
+        "hinda": {
+          "base": "hind",
+          "means": {
+            "en": "price",
+            "az": "qiyməti",
+            "ru": "цену"
+          }
+        },
+        "omanik": {
+          "base": "omanik",
+          "means": {
+            "en": "owner",
+            "az": "sahib",
+            "ru": "владелец"
+          }
+        },
+        "omanikega": {
+          "base": "omanik",
+          "means": {
+            "en": "with the owners",
+            "az": "sahibləri ilə",
+            "ru": "с владельцами"
+          }
+        },
+        "omandisuhe": {
+          "base": "omandisuhe",
+          "means": {
+            "en": "ownership",
+            "az": "mülkiyyət",
+            "ru": "право собственности"
+          }
+        },
+        "võrdseks": {
+          "base": "võrdne",
+          "means": {
+            "en": "equal",
+            "az": "bərabər",
+            "ru": "равный"
+          }
+        },
+        "jõustunud": {
+          "base": "jõustuma",
+          "means": {
+            "en": "taken effect",
+            "az": "qüvvəyə minib",
+            "ru": "вступил(а) в силу"
+          }
+        },
+        "hoolimata": {
+          "base": "hoolimata",
+          "means": {
+            "en": "despite",
+            "az": "baxmayaraq",
+            "ru": "несмотря на"
+          }
+        },
+        "omanikevahetusest": {
+          "base": "omanikevahetus",
+          "means": {
+            "en": "the change of owners",
+            "az": "sahib dəyişikliyinə",
+            "ru": "смены владельцев"
+          }
+        }
+      }
+    }
+  ],
   "level": [
     {
       "stage": "start",

@@ -25,6 +25,12 @@
  * out of the database needs a session that no crawler has and is served with a
  * noindex — see indexable below.
  *
+ * A news story is the other noindex, for a different reason: its words are
+ * a newsroom's, shortened and lent to learners with a link to the whole, and
+ * a search for them should find the newsroom rather than this page. It gets
+ * its head — the headline, and what it is about — so a link to it unfurls as
+ * itself, and nothing in the <main>.
+ *
  * Somebody searching for what "Kas see laud on vaba?" means should find this
  * site answering, and until this file existed the answer was a page with an
  * empty <main> and a script a crawler may or may not run.
@@ -536,6 +542,7 @@ export async function onRequest(context) {
   const lesson = found && found.kind === 'lesson' ? found.one : null;
   const song = found && found.kind === 'song' ? found.one : null;
   const talk = found && found.kind === 'talk' ? found.one : null;
+  const story = found && found.kind === 'story' ? found.one : null;
 
   /* The site's own words, for the head: which languages there are, out of
      data/lang/index.json, and then the one file of the language the link
@@ -559,7 +566,7 @@ export async function onRequest(context) {
      what one would file is a page of nothing under a title it was not given,
      and what an unfurled link should say about an address whose contents are
      not the sender's to share is the page rather than the deck. */
-  const own = asked !== '' && deck === null && lesson === null && song === null && talk === null;
+  const own = asked !== '' && deck === null && lesson === null && song === null && talk === null && story === null;
 
   const tags = deck
     ? head({
@@ -580,6 +587,14 @@ export async function onRequest(context) {
         type: 'article',
         image: CARD
       })
+    : story
+    ? head({
+        title: story.title,
+        description: inLanguage(story.why, lang) || DESCRIPTION,
+        url: where(request, PATH + '?d=' + story.id),
+        type: 'article',
+        image: CARD
+      })
     : head({
         title: ui.flashDoor || TITLE,
         /* The line the page itself opens with, rather than a second sentence
@@ -596,15 +611,16 @@ export async function onRequest(context) {
     : lesson ? lessonWords(lesson)
     : song ? songWords(song)
     : talk ? talkWords(talk)
-    : own ? '' : deckList(decks, lessons, songs, talks);
+    : own || story ? '' : deckList(decks, lessons, songs, talks);
 
   /* And the same thing as data, on everything that is indexed. A deck out of
      the database gets none: its words are behind a session, so what this would
-     describe is the empty page the noindex above is for. */
-  const said = own || (!deck && decks.length === 0)
+     describe is the empty page the noindex above is for. A news story gets
+     none either, being noindexed for the reason the header gives. */
+  const said = own || story || (!deck && decks.length === 0)
     ? tags
     : tags + '\n<script type="application/ld+json">' +
       seed(structuredData(request, decks, deck, lesson, song, talk)) + '</script>';
 
-  return page(fill(rehead(html, said), EMPTY[FILE.slice(1)], unscripted(words)), 200, !own);
+  return page(fill(rehead(html, said), EMPTY[FILE.slice(1)], unscripted(words)), 200, !own && !story);
 }

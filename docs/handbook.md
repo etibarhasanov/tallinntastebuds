@@ -14689,6 +14689,65 @@ site. There are twenty-five. And the text is Keeletee's: it is credited under ev
 title, and printing every line of it is the owner's call, which has been put
 to them, as the songs' was.
 
+### News, which is read
+
+A conversation is Estonian written for learners; the news is Estonian written
+for Estonians. So the shelf has a sixth part, **News**, after
+**Conversations**: stories from an Estonian newsroom, shortened, read
+sentence by sentence. The first two, added on 2026-11-29, are ERR's of that
+morning — the south-east border crossings busier before they close, and
+Ekspress Grupp selling the publisher Hea Lugu — chosen by the owner, who
+asked for a part where "they can click and see the translation".
+
+**A story is `news` in `data/decks.json`**, after `talkWords`: `id`, `added`,
+`title` — the headline as the newsroom printed it, Estonian, never
+translated — `name`, what the headline means, `why`, what the story is about
+in a line or two, and `paras`, paragraphs of sentences each `{ et, …pack }`,
+a conversation's line in shape. `source` is required: `name` (the newsroom),
+`date`, `url` (the story itself) and `by` where it has a byline. `words`
+glosses the harder words only, keyed as a conversation's are, `{ base,
+means }`; the validator fails a gloss no sentence says, and nothing fails a
+word left unglossed. `tools/decks.mjs` writes each story to its own file and
+into the index without its paragraphs or words, and every sentence into the
+voice's list. The route answers the shelf's stories as `news` and one whole
+as `story`, and I read it is a `knew` under `news`, the one row a story read
+costs — `NEWS_DECK` in `functions/api/flashcard.js`, beside `TALK_DECK` in
+`FILED`, so the shelf's one read of the filed rows now names five deck ids
+rather than four and reads the same rows by the same key.
+
+**The translation waits for a tap.** A conversation prints what every
+sentence means under it; a story does not, because a story is long enough
+that the translation becomes what is read, and the point of a story is the
+Estonian. A tap on a sentence — or Enter on it — shows what it means and
+turns it the accent; **Show all**, over the first paragraph, shows every one
+at once for somebody who would rather read them side by side, and every story
+opens hidden again. Only the glossed words are presses, dotted the way a
+song's are, and a press on one opens its box without opening the sentence.
+
+**It is somebody else's, and says so three times**: the newsroom, byline and
+day on the tile, again under the headline with **The whole story on ERR**,
+and *Shortened for learners* over I read it. A story is shortened to six or
+eight whole sentences of the original, never reworded, and links to the
+rest. `functions/flashcard.js` gives a story's address its headline as the
+title and its `why` as the description, so a link unfurls as the story, and
+**serves it noindex with nothing in the `<main>`**: what a search for those
+sentences should find is the newsroom. `tools/sitemap.mjs` leaves the news
+out for the same reason. The owner has not asked ERR; ERR's terms of reuse
+were not found from a session, and a whole story reprinted would want them.
+
+Counted as `flash_news_open`, `flash_news_read`, `flash_news_word`,
+`flash_news_line` — a sentence's meaning shown — and `flash_news_all`, each
+with `story_id`; `flash_say` with `what: news`, and `flash_taste` and
+`flash_part` with `story` and `news`. A story opened is counted under **What
+was opened** on `/admin/visitors` with the rest of the shelf.
+
+**What it does not do.** No feed: a story is added by hand, like a
+conversation, and nothing fetches a newsroom. No translation into the other
+seven languages, as the cards have none. No story taken off the shelf on a
+day: an old story stays, read or not, until somebody removes it. Kohuke has
+no News part yet; the route's answer carries `news` and `story` beside what
+it always did, which an installed app ignores.
+
 ### This card is wrong
 
 Under the two answers, on a turned-over card in a deck the site ships, one
@@ -22305,8 +22364,8 @@ Flashcards, `assets/flashcard.js`:
 | `account_try_up`, `_in`, `account_err_<error>`, `account_done_up`, `_in` | as on the map; there is no sheet here to open or shut, so nothing else of the map's sign-up funnel |
 | `page_view` | one per deck opened or closed in the page: `page_title` is the deck, `page_location` its `?d=` URL. The tag counts the load and `TTBTrack.view()` counts the walks, because opening a deck stopped being a load — see **Opening a deck does not load the page** |
 | `flash_open` | `deck_id`, `own` — a row on the decks page |
-| `flash_taste` | `deck_id`, `what` (`deck`, `song`, `lesson` or `talk`) — the deck, lesson, song or conversation shown on a card on Start. **The menu, and Start** under **Flashcards** |
-| `flash_part` | `part` (`start`, `words`, `grammar`, `songs` or `talks`), `from` (`menu` or `start`) — a part of the flashcards' shelf opened. **The menu, and Start** under **Flashcards** |
+| `flash_taste` | `deck_id`, `what` (`deck`, `song`, `lesson`, `talk` or `story`) — the deck, lesson, song or conversation shown on a card on Start. **The menu, and Start** under **Flashcards** |
+| `flash_part` | `part` (`start`, `words`, `grammar`, `songs`, `talks` or `news`), `from` (`menu` or `start`) — a part of the flashcards' shelf opened. **The menu, and Start** under **Flashcards** |
 | `flash_lesson_open` | `lesson_id` — a lesson's tile under the Grammar heading |
 | `flash_lesson_read` | `lesson_id` — Got it at the foot of a lesson, read before or not — see **Grammar, which is read rather than turned over** |
 | `flash_song_open` | `song_id` — a song's tile under the Songs heading |
@@ -22315,6 +22374,11 @@ Flashcards, `assets/flashcard.js`:
 | `flash_talk_open` | `talk_id` — a conversation's tile under the Conversations heading |
 | `flash_talk_read` | `talk_id` — Read it at the foot of a conversation, read before or not — see **Conversations, which are read** |
 | `flash_talk_word` | `talk_id`, `word` — a word of a conversation pressed and its box opened, as it is written and lowercased; a press that shuts the box is not counted — see **Conversations, which are read** |
+| `flash_news_open` | `story_id` — a news story's tile under the News heading |
+| `flash_news_read` | `story_id` — Read it at the foot of a news story, read before or not — see **News, which is read** |
+| `flash_news_word` | `story_id`, `word` — a glossed word of a story pressed and its box opened, as it is written and lowercased |
+| `flash_news_line` | `story_id` — a sentence of a story tapped and what it means shown; tapping it shut again is not counted |
+| `flash_news_all` | `story_id` — Show all pressed on a story, every translation shown; Hide all is not counted |
 | `flash_resume` | `deck_id` — the front door reopening the deck, the lesson, the song or the conversation this device was closed on, which is its id, signed in or out — see **Where you left off** |
 | `flash_first` | `deck_id` — the front door putting a stranger in front of the first card of `FIRST_DECK`, on a device that has never opened the flashcards; against `flash_knew` with the same `deck_id`, how many of them turn it over — see **The front door** under **Flashcards** |
 | `flash_test_open` | `from` (`door`, `words`, `start`, `again`, `link` or `back`) — Find your level opened. **Find your level** under **Flashcards** |
@@ -22323,7 +22387,7 @@ Flashcards, `assets/flashcard.js`:
 | `flash_undo` | `deck_id`, `was` (`knew`/`again`) — the last answer taken back, which is how anybody will find out whether the throw is misfiring in one direction more than the other — see **Undo** under **Flashcards** |
 | `flash_turn` | `deck_id` — the first card turned over in a load, and only the first: every turn after it is said by the answer that follows. Before it, a visitor who turned cards and answered none counted as a view with nothing pressed |
 | `flash_hint` | `deck_id` — the first letters of a meaning asked for, once per card at most. Against `flash_knew` with `hint: 1`, this is what says whether a hint leads to knowing the word — see **The hint** under **Flashcards** |
-| `flash_say` | `deck_id`, `what` (`word`/`sentence`/`line`/`lesson`/`form`/`turn`) — a card's Estonian asked for aloud, by a button under the card or the S key, or a line of a song by the speaker beside it, when `deck_id` is the song's, or a sentence or a paradigm form of a grammar lesson, when it is the lesson's, or a sentence of a conversation, when it is the conversation's; a second press that stops it is not counted. Nothing says whether it was heard: a voice that failed is still one of these — see **Hearing it** under **Flashcards** |
+| `flash_say` | `deck_id`, `what` (`word`/`sentence`/`line`/`lesson`/`form`/`turn`/`news`) — a card's Estonian asked for aloud, by a button under the card or the S key, or a line of a song by the speaker beside it, when `deck_id` is the song's, or a sentence or a paradigm form of a grammar lesson, when it is the lesson's, or a sentence of a conversation or a news story, when it is theirs; a second press that stops it is not counted. Nothing says whether it was heard: a voice that failed is still one of these — see **Hearing it** under **Flashcards** |
 | `flash_again_deck`, `flash_anyway`, `flash_reset` | `deck_id` — going through a finished deck again, going through one with nothing due, and forgetting one. `deck_id` is `missed` for the deck of what you got wrong |
 | `flash_deck`, `flash_card`, `flash_editcard`, `flash_uncard`, `flash_drop` | `deck_id` — writing a deck of your own |
 | `flash_wrong` | `deck_id`, `lang` — a card reported wrong, and which of the three backs was on screen when it was. The row it writes is in `flashcard_reports`; this is the same press counted where every other press on this site is counted |

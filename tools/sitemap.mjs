@@ -242,7 +242,9 @@ function languages() {
    which is the order it is drawn in: the decks, then the grammar lessons, the
    songs and the conversations, which open at the same kind of address. The
    decks people write for themselves are not here and never will be: they
-   need their owner's session to read at all. */
+   need their owner's session to read at all. Nor is the news, which is a
+   newsroom's words lent to learners and served with a noindex —
+   functions/flashcard.js says why. */
 function shelfIds() {
   if (!existsSync(DECKS)) return [];
   const file = JSON.parse(readFileSync(DECKS, 'utf8'));
