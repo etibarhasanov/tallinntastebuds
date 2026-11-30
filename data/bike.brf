@@ -234,6 +234,13 @@ assign onewaypenalty =
          else if ( highway=primary|primary_link              ) then 50
          else if ( highway=secondary|secondary_link          ) then 30
          else if ( highway=tertiary|tertiary_link            ) then 20
+         # Tastebuds: a car park's or a petrol station's exit, ridden in
+         # against the cars coming out, is priced as a tertiary road is.
+         # At BRouter's four, eleven metres up Circle K's exit on
+         # Juhkentali joined a driveway to the bike track behind it, and
+         # the way crossed Juhkentali's lanes there with no crossing at all
+         # rather than at the zebra a block east — 2026-11-30.
+         else if ( highway=service                           ) then 20
          else 4.0
        )
        else 0.0
@@ -398,11 +405,18 @@ assign costfactor
   # actuals roads are o.k. if we have a bike hint
   #
   # Tastebuds: a main road costs more with a lane as well as without one,
-  # since the lane is on the road. Its noise is counted on top.
+  # since the lane is on the road. Its noise is counted on top. And a
+  # tertiary road with no lane is ridden in the cars' lanes, priced as a
+  # secondary one is, where BRouter's own has 1.4: at that, seventy metres
+  # in Juhkentali's lanes beat the bike track beside them, and the zebra a
+  # block east was not among the two ways asked for — 2026-11-30. Only for
+  # a rider who keeps off main roads, which is what consider_noise being on
+  # says: one who has that switch off does not mind the cars, the owner
+  # said, and is priced as BRouter prices them.
        if ( highway=trunk|trunk_link         ) then ( if isbike then 2.0 else 10  )
   else if ( highway=primary|primary_link     ) then ( if isbike then 1.5 else  3  )
   else if ( highway=secondary|secondary_link ) then ( if isbike then 1.25 else 1.8 )
-  else if ( highway=tertiary|tertiary_link   ) then ( if isbike then 1.05 else 1.4 )
+  else if ( highway=tertiary|tertiary_link   ) then ( if isbike then 1.05 else if consider_noise then 1.8 else 1.4 )
   else if ( highway=unclassified             ) then ( if isbike then 1.0 else 1.2 )
 
   #

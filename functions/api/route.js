@@ -1560,7 +1560,8 @@ function afloat(route) {
  *
  *   Quiet first, always, and beside traffic next: the owner's order, given
  *   on seeing ten trips drawn. The ways are put by how much of each is
- *   beside traffic, to the QUIET_STEP — less than that apart they are as
+ *   beside traffic or in a road's lanes — `loud` in ./_brouter.js — to the
+ *   QUIET_STEP — less than that apart they are as
  *   quiet as each other — and then the shorter first. Three at the most,
  *   and a way through a door is one of the three. A rider who does not
  *   keep off main roads has them quickest first — A RIDER'S OWN RULES.

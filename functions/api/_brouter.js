@@ -47,8 +47,9 @@
  * not said. A tunnel is a step where the way goes into one, and the arrival
  * is the last. No step has a street's name: BRouter's map carries none.
  * `loud` is the metres of the way beside traffic, the stretches BRouter's
- * map marks at LOUD_FROM or louder, which is what ./route.js orders the
- * ways by and never answers. `totals` is, for each point of the line, the
+ * map marks at LOUD_FROM or louder and those in the cars' lanes of a road
+ * with no room for a bike, ROAD, which is what ./route.js orders the ways
+ * by and never answers. `totals` is, for each point of the line, the
  * metres, seconds, cost under the rules and metres beside traffic up to
  * it, which ./route.js prices one way's stretch against another's by and
  * never answers either; null where BRouter's rows did not fit the line.
@@ -145,6 +146,16 @@ const KEPT = 7 * 86400;
 /* The noise class, of BRouter's six, from which a stretch is beside
    traffic: a main road, its pavement and the path along it. */
 const LOUD_FROM = 4;
+
+/* And a stretch in the cars' own lanes is in traffic however quiet the map
+   makes it: a road from tertiary up, with no lane or track for a bike and
+   not a bike's to ride. On 2026-11-30 the way the owner was given first
+   turned off a driveway into seventy metres of Juhkentali's lanes, noise
+   class one to three, and came before the bike track to the zebra a block
+   east, whose path beside Liivalaia is class four: counted by noise
+   alone, the lanes were the quiet way. */
+const ROAD = /(^| )highway=(trunk|primary|secondary|tertiary)(_link)?( |$)/;
+const BIKE_ON_ROAD = /cycleway(:left|:right|:both)?=(lane|track|shared_lane|share_busway|opposite\w*)|bicycle=designated|bicycle_road=yes/;
 
 /* Stretches of tunnel nearer than this are one tunnel, said once: the same
    hundred metres as TUNNEL_GAP in ./route.js, and for its reason. */
@@ -256,7 +267,8 @@ export function brouterWay(body) {
 
   /* The way stretch by stretch, under a row of headings: where each ends,
      how long it is, what it costs under the rules, its tags and the seconds
-     so far. A stretch is loud by its noise class, and a tunnel begins where
+     so far. A stretch is loud by its noise class or by being a road's
+     lanes, and a tunnel begins where
      the stretch before it ended.
 
      Each stretch ends on a point of the line, and `totals` carries the
@@ -276,7 +288,7 @@ export function brouterWay(body) {
     const far = Number(row[3]) || 0;
     const tags = String(row[9] || '');
     const noise = /estimated_noise_class=(\d)/.exec(tags);
-    if (noise && Number(noise[1]) >= LOUD_FROM) loud += far;
+    if ((noise && Number(noise[1]) >= LOUD_FROM) || (ROAD.test(tags) && !BIKE_ON_ROAD.test(tags))) loud += far;
     for (const word in AVOID) {
       if (AVOID[word].tags && AVOID[word].tags.test(tags)) avoided[word] = (avoided[word] || 0) + far;
     }
