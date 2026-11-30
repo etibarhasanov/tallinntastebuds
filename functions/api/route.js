@@ -234,7 +234,9 @@
  * street that changes its name under a rider going straight on. Corners
  * closer together than KNOT are one step, said as the turn they make
  * between them, since a phone says a corner forty metres out and would
- * otherwise be saying the next while the rider is in this one. It is a
+ * otherwise be saying the next while the rider is in this one; and one of
+ * OSRM's corners on its own is said as its line bends, or not where it
+ * goes straight on (A CORNER ON ITS OWN, by untie()). It is a
  * field added beside `line` in each way and nothing else moves, so the map
  * and an app installed before it read what they always did.
  *
@@ -2343,7 +2345,24 @@ const KNOT = 30;
    is the arrival, so neither is folded into anything. */
 const KNOTTED = new Set(['left', 'right', 'keep-left', 'keep-right', 'straight', 'around']);
 
-function untie(steps, line) {
+/* A CORNER ON ITS OWN is held to the line as a knot is, where it says a
+   side: the router names a corner by the streets that meet there, and
+   where two of them meet a third a few metres apart that name can be
+   nothing like the bend. On 2026-11-30 the owner rode down Väike-Kloostri
+   into Rataskaevu, nearly straight on across the end of Pikk, and was told
+   "Turn left": OSRM had the last metres before the corner along Pikk,
+   heading 104°, and called the 180° after it a left. So a lone left,
+   right or keep is said only where the line bends to that side, CORNER
+   metres either side of it; the other side, and it is said as the line
+   bends; straight on, and it is not said at all. A straight, a turning
+   round, a roundabout and the arrival are left as the router said them.
+   OSRM's ways alone, `lone` in way(): BRouter reads its corners off its
+   own line, and held to this its pinned ways lost or turned round a
+   dozen corners that were right. */
+const SIDED = /^(keep-)?(left|right)$/;
+const side = (turn) => turn.replace('keep-', '');
+
+function untie(steps, line, lone = false) {
   if (steps.length < 2 || line.length < 2) return steps;
   const along = [0];
   for (let i = 1; i < line.length; i++) along.push(along[i - 1] + metres(line[i - 1], line[i]));
@@ -2361,7 +2380,7 @@ function untie(steps, line) {
     let j = i;
     while (j + 1 < steps.length && KNOTTED.has(steps[i].turn) && KNOTTED.has(steps[j + 1].turn) &&
       steps[j + 1].meters - steps[j].meters < KNOT && steps[j + 1].meters - steps[i].meters < KNOT * 2) j++;
-    if (j === i) {
+    if (j === i && !(lone && SIDED.test(steps[i].turn))) {
       out.push(steps[i++]);
       continue;
     }
@@ -2377,7 +2396,10 @@ function untie(steps, line) {
       out.push(...steps.slice(i, j + 1));
     } else {
       const turn = bend([line[back], line[first]], [line[last], line[ahead]]);
-      if (turn) out.push(Object.assign({}, steps[i], { turn: turn, name: steps[j].name }));
+      /* A corner on its own keeps the router's word where the line bends
+         to the same side, keep or turn as it said. */
+      if (j === i && turn && side(turn) === side(steps[i].turn)) out.push(steps[i]);
+      else if (turn) out.push(Object.assign({}, steps[i], { turn: turn, name: steps[j].name }));
     }
     i = j + 1;
   }
@@ -2397,7 +2419,7 @@ function way(route) {
     meters: Math.round(Number(route.distance)),
     seconds: Math.round(Number(route.duration)),
     line: thin(line, MAX_POINTS),
-    steps: untie(turns(route), line)
+    steps: untie(turns(route), line, true)
   };
 }
 
