@@ -6534,6 +6534,10 @@
   function standOnDiscover(on) {
     if (!discover || discover.up() === on) return;
     if (on) {
+      /* A field of the directions panel taking the whole phone would stand
+         over the page, and its keyboard with it; the panel itself is hidden
+         by body.is-discover in assets/styles.css. */
+      leaveWayTyping();
       seatDiscover();
       discover.show();
       dom.map.setAttribute('inert', '');

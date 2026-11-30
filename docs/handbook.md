@@ -21159,7 +21159,11 @@ to the cross once something is typed, and on the map it is not drawn, because
 the rail is there. The rail,
 the chips, the arrow and *Search this area* belong to a map nobody is looking
 at and go while it is up (`body.is-discover` in `assets/styles.css`), and the
-map is inert.
+map is inert. So do directions — the panel, the strip and the way's bar —
+which until 2026-11-30 stood over the page when Back or the name in the
+corner left a way open on the map, with the map they answered hidden
+underneath; they are hidden rather than shut, so Forward finds the way as it
+was, and a field that had taken the whole phone lets go when the page comes up.
 
 **Leaving is a step, so Back is the way back.** The entry the visitor arrived
 on is marked as Discover's. Whatever leaves — **Open map**, a place on a shelf,
