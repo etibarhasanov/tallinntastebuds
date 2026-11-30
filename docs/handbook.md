@@ -4277,6 +4277,28 @@ BRouter rests for a minute in that isolate, and the rider gets the
 router's way. Answers kept at the edge do not count. If the site outgrows
 that, BRouter is open source and one small server runs it.
 
+**A street crossed where there is no crossing**, 2026-11-30. The owner was
+sent over Juhkentali by Circle K: up a driveway, straight across the
+cars' lanes, eleven metres up the petrol station's exit against the cars,
+and onto the bike track behind it. BRouter cannot see that as a crossing
+at all — the driveway and the exit meet at one point of Juhkentali that
+has no tags, and going straight on at a junction costs nothing — so what
+was priced is what made it cheap. The wrong way up a service road costs
+what it costs on a tertiary road, 20 where BRouter's own is 4, for every
+rider. A tertiary road with no lane for a bike costs 1.8 where BRouter has
+1.4, for a rider who keeps off main roads only: the owner's point was that
+one with that switch off does not mind the cars, so the price holds while
+`consider_noise` is on and the answer with it off is what it was. And a
+stretch in such a road's lanes counts as beside traffic when the ways are
+put in order, `ROAD` in `functions/api/_brouter.js`, since by noise alone
+seventy metres of Juhkentali's lanes were quieter than the track beside
+Liivalaia. Making traffic lights free was tried and left out: the way in
+the lanes has lights too, and won. The first way on that trip now crosses
+Juhkentali at Veski and Liivalaia at the lights by Imanta, the way in the
+lanes is the second, and `juhkentali-circle-k` in `data/bike-trips.json`
+holds it. Ten of the nineteen trips moved; the owner looked at the first
+way of each.
+
 ## A rider's own rules
 
 The owner's rules are every rider's until the rider says otherwise. On
