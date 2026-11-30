@@ -5156,7 +5156,26 @@ wrong, in their own words — a step of its own, one field. That a trip
 tried is worth holding, which pins it, with a name and one of the three:
 right, wrong, not decided. That the live answer is the right one now,
 which pins that. And that a pin is not wanted. A row is a `.menu-row`, the
-account sheet's, with a line under it saying what it does.
+account sheet's, with a line under it saying what happens when it is
+pressed — the owner said on 2026-11-30 that the page did not explain
+itself, so the top of it is three numbered steps, try, judge and save, a
+key under the map says which line is which, and the trip's panel ends by
+saying that nothing on the page changes what riders get.
+
+**And draw how it should go**, since the same day. The owner could point
+at the right streets faster than name them, so a trip's **Draw how it
+should go** takes taps on the map in order from A to B, each a numbered
+point that drags, with Undo last point and Clear. Every time the points
+change, `snap()` asks brouter.de from the browser for the way through
+them, under BRouter's own trekking rules, so the line follows streets —
+and where its map has no way through, the page says so, which is often
+the whole answer to why a way did not go there. It is `should` on the
+trip — `via`, the points, and `line`, the way found, left out where none
+was — kept beside `wrong`, with *It should go the way I drew.* for words
+where the owner gave none, and gone when the ways are confirmed. It moves
+no way: `tools/routecheck.mjs` prints the points beside the words every
+time it runs, and the fix is made toward them. Dragging the line itself
+was left out for a finger's sake.
 
 **Nothing is written when it is said.** A verdict is kept on the phone, in
 `localStorage`, and its row says *not saved yet*; the bar at the foot of
@@ -5188,7 +5207,9 @@ never while a finger moves: three requests to BRouter the first time that
 day, and the one lookup of `ride_sections` a bike route always makes, six
 hundred rows at the very worst — twenty trips an afternoon are twelve
 thousand of the day's five million at that worst, and a few hundred as
-measured. A save is four requests to GitHub and one deploy.
+measured. A way drawn is one request to brouter.de from the owner's own
+browser for each point put down, moved or taken back, and reads nothing
+of the site's. A save is four requests to GitHub and one deploy.
 
 **What it does not do.** Draw the stretch a way should take: a door made
 by hand would change what every rider is given and move other pinned
