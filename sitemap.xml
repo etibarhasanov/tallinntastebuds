@@ -1259,6 +1259,21 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://tallinntastebuds.ee/?spot=laboratooriumi-23&amp;lang=uk"/>
   </url>
   <url>
+    <loc>https://tallinntastebuds.ee/?spot=lokaal-tilk</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tallinntastebuds.ee/?spot=lokaal-tilk"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=az"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tallinntastebuds.ee/?spot=lokaal-tilk"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=es"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=et"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=fi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tallinntastebuds.ee/?spot=lokaal-tilk&amp;lang=uk"/>
+  </url>
+  <url>
     <loc>https://tallinntastebuds.ee/?spot=magussoolane</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tallinntastebuds.ee/?spot=magussoolane"/>
     <xhtml:link rel="alternate" hreflang="az" href="https://tallinntastebuds.ee/?spot=magussoolane&amp;lang=az"/>
