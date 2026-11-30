@@ -3909,6 +3909,7 @@
   function standOnDiscover(on) {
     if (!discover || discover.up() === on) return;
     if (on) {
+      leaveWayTyping();
       seatDiscover();
       discover.show();
       dom.map.setAttribute('inert', '');

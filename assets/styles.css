@@ -4033,6 +4033,14 @@ body.is-discover .rail,
 body.is-discover .filter-bar,
 body.is-discover .find-area,
 body.is-discover #btn-locate { display: none; }
+/* Directions belong to the map too. Opened there and left by Back or the
+   name in the corner, the panel and the way's bar stood over this page and
+   the map they answer was hidden under it (2026-11-30). Hidden, not shut,
+   so Forward to the map finds the way as it was left. */
+body.is-discover .way-card,
+body.is-discover .way-strip,
+body.is-discover .way-menu,
+body.is-discover .route-bar { display: none; }
 
 .discover-map {
   position: relative;

@@ -2659,6 +2659,11 @@ body.is-discover .filter-bar,
 body.is-discover .find-area,
 body.is-discover #btn-locate { display: none; }
 
+body.is-discover .way-card,
+body.is-discover .way-strip,
+body.is-discover .way-menu,
+body.is-discover .route-bar { display: none; }
+
 .discover-map {
   position: relative;
   margin: 0 var(--gap);
