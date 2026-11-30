@@ -357,6 +357,44 @@ const CLOCK = new Intl.DateTimeFormat('en-GB', {
    not change while somebody reads it, and the address carries the time. */
 const WHEN_AHEAD = 14;
 const WHEN_CACHE = 600;
+
+/* THE WAYS ARE KEPT, THE TIMETABLE IS ASKED. A time is in the address, so a
+   rider trying 07:00, then 07:30, then Arrive by 09:00 is three addresses
+   and three misses at the edge — and every one of them used to work the
+   bike ways out again: BRouter asked again (from Cloudflare's cache, for
+   the most part, but asked), and up to SCORE_ROWS, AREA_KEYS and
+   PLACE_KEYS rows read again to name the ridden way, about a thousand,
+   for ways that had not changed. The hour moves the train and nothing
+   else, the router having no traffic. The owner's words on 2026-11-30:
+   the time is all that changed, so why ask anything else?
+
+   So by bike with no heading — every question a plan asks, and the card
+   before a ride — the ways, as they are answered, are kept in this colo's
+   cache for WAYS_KEPT under the two points and the rider's rules, and a
+   question that differs only in its time takes them from there and asks
+   peatus.ee alone, beside the bike legs to and from the station, which
+   are BRouter's or the router's own cached answers. Ten minutes, as an
+   answer for a time is kept: long enough for somebody to try every hour
+   of tomorrow morning, short enough that a change to data/bike.brf or to
+   what riders have ridden shows within the quarter-hour. With a heading
+   the ways are where somebody is going, mid-ride, and are never kept. */
+const WAYS_KEPT = 600;
+
+function waysKey(from, to, prefer) {
+  return new Request('https://ways.route.internal/bike?from=' + from.lat + ',' + from.lng +
+    '&to=' + to.lat + ',' + to.lng + '&avoid=' + ((prefer && prefer.avoid) || []).join(','));
+}
+
+/* The ways kept for this trip, or null. */
+async function heldWays(key) {
+  if (!key || typeof caches === 'undefined') return null;
+  try {
+    const hit = await caches.default.match(key);
+    return hit ? await hit.json() : null;
+  } catch (e) {
+    return null;
+  }
+}
 const TALLINN_WALL = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Europe/Tallinn', hourCycle: 'h23',
   year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'
@@ -444,17 +482,28 @@ async function street(context, mode, from, to, heading, at) {
      only where it beats them. TRAINS below. */
   const asked = mode === 'bike' ? departures(from, to, at).then((found) => ({ found: found, at: at })) : null;
 
+  /* The same trip asked a moment ago, at another time or none: its ways
+     as they were — THE WAYS ARE KEPT, THE TIMETABLE IS ASKED above. */
+  context.waysKey = mode === 'bike' && heading === null ? waysKey(from, to, context.prefer) : null;
+  const held = await heldWays(context.waysKey);
+  if (held) {
+    context.held = true;
+    context.brouter = held.brouter;
+    context.unkept = held.unkept;
+    return answered(context, from, to, held.ways, asked, held.nice ? (a, b) => niceRide(context, a, b) : ride);
+  }
+
   /* By bike from one city to another, the ends are refined and the middle
      is kept — LONG RIDES below. Anything it cannot do is the ride as
      below. */
   const long = mode === 'bike' && heading === null ? await longRide(context, from, to) : null;
-  if (long) return answered(from, to, long, asked);
+  if (long) return answered(context, from, to, long, asked);
 
   /* By bike the ways are BRouter's, found by the owner's rules — NICE WAYS
      below. Where it has none the ride is the router's, as below; with a
      heading it is not asked, and a ride between cities has gone above. */
   const nice = mode === 'bike' && heading === null ? await niceWays(context, from, to) : null;
-  if (nice) return answered(from, to, nice, asked, (a, b) => niceRide(context, a, b));
+  if (nice) return answered(context, from, to, nice, asked, (a, b) => niceRide(context, a, b));
 
   /* By bike the ways round either side need nothing but the two ends, so
      they are asked now, beside the router — ONE ROUND AT A TIME in the
@@ -516,7 +565,7 @@ async function street(context, mode, from, to, heading, at) {
         const back = arriving(one.line.slice().reverse());
         return back !== null && Math.abs((back - heading + 360) % 360 - 180) <= 90;
       };
-      return answered(from, to, nice.filter(ahead).concat(nice.filter((one) => !ahead(one))), asked,
+      return answered(context, from, to, nice.filter(ahead).concat(nice.filter((one) => !ahead(one))), asked,
         (a, b) => niceRide(context, a, b));
     }
     if (open.length) found = open;
@@ -577,7 +626,7 @@ async function street(context, mode, from, to, heading, at) {
      through a wall the router's own kept out of: not offered where another
      way is — WALLS below. */
   if (mode === 'bike' && !ways.every(walled)) ways = ways.filter((one) => !walled(one));
-  return answered(from, to, ways, asked);
+  return answered(context, from, to, ways, asked);
 }
 
 /* A way as it is answered: the fields the pages and the apps read, and
@@ -588,8 +637,16 @@ const shown = (way) => Object.assign({ meters: way.meters, seconds: way.seconds,
 
 /* The ways as the answer: the first at the top level, the rest as
    `others`, and by bike the trains that beat them — their rides to and
-   from the station by `leg`, the router the ways came from. */
-async function answered(from, to, ways, asked, leg = ride) {
+   from the station by `leg`, the router the ways came from. Worked out
+   afresh, by bike with no heading, they are kept for the next time asked
+   of the same trip — THE WAYS ARE KEPT, THE TIMETABLE IS ASKED above. */
+async function answered(context, from, to, ways, asked, leg = ride) {
+  if (context.waysKey && !context.held && ways.length && typeof caches !== 'undefined' && context.waitUntil) {
+    const kept = { ways: ways.map(shown), nice: leg !== ride, brouter: Boolean(context.brouter), unkept: Boolean(context.unkept) };
+    context.waitUntil(caches.default.put(context.waysKey, new Response(JSON.stringify(kept), {
+      headers: { 'content-type': 'application/json', 'cache-control': 'max-age=' + WAYS_KEPT }
+    })).catch(() => {}));
+  }
   const best = ways[0];
   const answer = { meters: best.meters, seconds: best.seconds, line: best.line, steps: best.steps, others: ways.slice(1).map(shown) };
   if (best.ridden) answer.ridden = true;
