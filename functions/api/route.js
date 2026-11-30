@@ -14,8 +14,8 @@
  *   there by rather than the time to set off — for the bus, and by bike for
  *   the train, which are the two answers a timetable decides. A walk, a
  *   ride and a drive take as long at midnight as at noon here, so they read
- *   neither. Left out, or already past, it is now; more than WHEN_AHEAD
- *   days ahead is `400 bad-time`. LEAVING LATER below.
+ *   neither. Left out, it is now; past or ahead, it is that time, and more
+ *   than WHEN_AHEAD days either way is `400 bad-time`. LEAVING LATER below.
  *
  *   Every answer, refusals included, says `"version": 1` and carries an
  *   `API-Version: 1` header — A VERSION ON EVERY ANSWER below.
@@ -375,12 +375,12 @@ function when(q) {
   const wall = {};
   for (const part of TALLINN_WALL.formatToParts(new Date(asUtc))) wall[part.type] = Number(part.value);
   const ms = 2 * asUtc - Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute);
-  const now = Date.now();
-  if (ms > now + WHEN_AHEAD * 86400000) return { bad: true };
-  const arrive = q.get('arrive') === '1';
-  /* Past is now, but a time to be there by is a time whatever it is. */
-  if (ms < now - 60000 && !arrive) return null;
-  return { ms: ms, date: raw.slice(0, 10), time: raw.slice(11) + ':00', arrive: arrive };
+  /* A time already gone is a time too: somebody asking what ran at eight
+     this morning wants the eight o'clock buses, not the next ones. Until
+     2026-11-30 a past time to leave was taken for now, and the answer
+     looked like the time had been ignored. The fortnight holds both ways. */
+  if (Math.abs(ms - Date.now()) > WHEN_AHEAD * 86400000) return { bad: true };
+  return { ms: ms, date: raw.slice(0, 10), time: raw.slice(11) + ':00', arrive: q.get('arrive') === '1' };
 }
 
 /* The same moment as peatus.ee's plan() reads it, or nothing for now. */
@@ -2528,7 +2528,8 @@ async function departures(from, to, at) {
    be caught within TRAIN_WAIT, kept where it beats `quickest`, the best
    bike way's seconds — and of those, the quickest TRAINS. With `at` the
    wait is counted from then; asked to be there by then, it is the last
-   departure that still gets there, and one that can still be caught. */
+   departure that still gets there, and one that can still be caught where
+   that time is still to come. */
 async function byTrain(from, to, found, quickest, leg, at) {
   const pairs = new Map();
   for (const d of found) {
@@ -2538,6 +2539,9 @@ async function byTrain(from, to, found, quickest, leg, at) {
   }
   const now = Date.now();
   const from0 = at && !at.arrive ? at.ms : now;
+  /* "Can still be caught" is about a moment still to come: asked to be
+     there by a time already gone, any train that got there counts. */
+  const catchable = at && at.arrive && at.ms < now ? 0 : now;
   const out = [];
   for (const list of Array.from(pairs.values()).slice(0, TRAIN_PAIRS)) {
     const first = list[0];
@@ -2549,7 +2553,7 @@ async function byTrain(from, to, found, quickest, leg, at) {
     const setOff = (d) => d.at - (head.seconds + TRAIN_BOARD) * 1000;
     const go = at && at.arrive
       ? list.slice().sort((a, b) => b.at - a.at)
-        .find((d) => setOff(d) >= now && d.until + tail.seconds * 1000 <= at.ms)
+        .find((d) => setOff(d) >= catchable && d.until + tail.seconds * 1000 <= at.ms)
       : list.slice().sort((a, b) => a.at - b.at)
         .find((d) => setOff(d) >= from0 && setOff(d) - from0 <= TRAIN_WAIT * 1000);
     if (!go) continue;

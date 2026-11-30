@@ -2723,12 +2723,11 @@
   }
 
   /* Show departures: the choice taken, and the way asked again for it. A
-     time to leave that has already gone today is now. */
+     time already gone today is asked as it is, so the departures are the
+     ones that ran then — until 2026-11-30 it was taken for now. */
   function takeWhen() {
     var time = dom.routeTime.value;
     routeWhen = whenKind === 'now' || !/^\d{2}:\d{2}$/.test(time) ? null : { kind: whenKind, day: whenDay, time: time };
-    if (routeWhen && routeWhen.kind === 'leave' && routeWhen.day === tallinnDate(0) &&
-        routeWhen.time <= TALLINN_CLOCK.format(new Date())) routeWhen = null;
     TTBTrack.event('route_when', { kind: routeWhen ? routeWhen.kind : 'now', mode: routeMode });
     closeWhenPick();
     if (routeTo) showRoute(routeTo, false, routePlanned ? { start: routeStart } : null);

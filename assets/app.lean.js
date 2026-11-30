@@ -1663,8 +1663,6 @@
   function takeWhen() {
     var time = dom.routeTime.value;
     routeWhen = whenKind === 'now' || !/^\d{2}:\d{2}$/.test(time) ? null : { kind: whenKind, day: whenDay, time: time };
-    if (routeWhen && routeWhen.kind === 'leave' && routeWhen.day === tallinnDate(0) &&
-        routeWhen.time <= TALLINN_CLOCK.format(new Date())) routeWhen = null;
     TTBTrack.event('route_when', { kind: routeWhen ? routeWhen.kind : 'now', mode: routeMode });
     closeWhenPick();
     if (routeTo) showRoute(routeTo, false, routePlanned ? { start: routeStart } : null);

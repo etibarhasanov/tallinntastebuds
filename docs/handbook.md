@@ -3466,8 +3466,10 @@ Tallinn's clock because the timetables are. *Show departures* asks again with
 hands to peatus.ee as the day, the time and `arriveBy`; for the train it picks
 the departure against that moment, and to be there by then, the last train
 that still makes it. The button then says *Leave at 18:30 · Tomorrow* in the
-bus's amber. A time to leave that has already gone is now; nothing at that
-time says so and suggests another time, or walking. Walk, Bike's own ways and
+bus's amber. A time already gone today is asked as it is and answers the
+departures that ran then — until 2026-11-30 it was taken for now, which looked
+like the time being ignored; nothing at that time says so and suggests another
+time, or walking. Walk, Bike's own ways and
 Car take as long at any hour here — there is no traffic in the router — so
 the owner said on 2026-11-29 that their tabs do not ask. The choice holds
 across the tabs, goes with the bar, and a way planned for later does not
