@@ -3555,7 +3555,11 @@ site. Rattatee lists the rides on its own phone and asks the site for
 neither list. **NO LIST AND NO MAP OF RIDES** in `functions/api/rides.js`.
 
 **Nobody's name is on a ride.** The points are sent once, on Save, and the
-server takes 200 m off each end before it stores anything — that is where a
+ends come off before anything is stored — 150 to 300 m each, a random
+amount drawn afresh for every end, since a cut that is always 200 m is one
+a reader can measure back to the door; Rattatee cuts them on the phone and
+says `trimmed: true`, and the server cuts any line that does not say so,
+`ENDS_MIN` and `ENDS_MAX` in `functions/api/rides.js` — that is where a
 home or a workplace would be — works the length out itself, refuses a point
 outside the four cities' boxes — since 2026-11-20 fourteen kilometres
 around Tallinn, Tartu, Pärnu and Narva, `CITIES` in `functions/api/_lib.js` — an average past 45 km/h and a twenty-first ride in a
@@ -3686,7 +3690,7 @@ cities never reaches the site at all, so a ride to Keila is kept as the
 part of it inside Tallinn's box. Since 2026-11-22 Rattatee sends the whole
 ride worked out as well, as `summary` beside the line — its distance, its
 riding time and its time Start to Finish, how long it stood, its top speed,
-its fastest whole kilometre, and where it was 200 m in from each end, never
+its fastest whole kilometre, and where it was 150–300 m in from each end, never
 where it began or finished. A save made signed in keeps that as a row of
 `ride_stats` and adds it to the account's one row of `ride_totals`, in the
 same batch; a save with no summary, the map app's, has its numbers worked
@@ -3793,7 +3797,7 @@ in `functions/api/_sections.js`, the same `pieces()` the doors tool now
 borrows; the longest honest step in those rides was 150 m — and keeps each
 run as a ride of its own: a row
 each, the ride's name on both, the seconds shared out by length, the first
-and last 200 m off **every** run, since where somebody stopped recording is
+and last 150–300 m off **every** run, since where somebody stopped recording is
 as likely to be a door as where they began. A run under 300 m after that is
 dropped, and a ride with none left is `short`. The answer is still one
 `ride`, the first run's id with the metres of them all, so nothing an
@@ -3832,10 +3836,10 @@ taken out before it shipped. What the app in everybody's pocket already
 does is enough, and `functions/api/_seen.js` reads the spot off two things
 it sends anyway:
 
-- **A saved ride.** A ride saved from an account is kept with 200 m off
-  each end — `ENDS` in `functions/api/rides.js`, **Recorded rides** above —
-  and `rideSeen()` puts the pin on the last point that is left: where the
-  rider was 200 m of riding before they stopped. That is always safe, it is
+- **A saved ride.** A ride saved from an account is kept with 150–300 m
+  off each end — `ENDS_MIN` and `ENDS_MAX` in `functions/api/rides.js`,
+  **Recorded rides** above — and `rideSeen()` puts the pin on the last point
+  that is left: where the rider was that far of riding before they stopped. That is always safe, it is
   where the pin rests between rides, and it is the only thing a ride with
   nowhere to go ever says.
 - **A way asked by bike.** `GET /api/v1/route` carries `from`, where the
@@ -3845,16 +3849,16 @@ it sends anyway:
   `watchWay()` reads that `from` as a spot, after the answer has gone, and
   changes nothing about the way.
 
-**Never the first or the last 200 m, as far as a server can tell.** A ride
-begins and ends at somebody's door. A saved ride's end is 200 m short by
+**Never the first or the last 300 m, as far as a server can tell.** A ride
+begins and ends at somebody's door. A saved ride's end is 150–300 m short by
 construction. A way asked is where the rider is now, so one rule stands in
 for the two ends a server cannot see: the first way asked after an hour of
 none is where the outing set off from, usually the door. It is kept as the
 `seen_ask` row of `meta`, never answered by any route, and every later way
-is shown only when it is 200 m from it and from the place it leads to,
+is shown only when it is 300 m from it and from the place it leads to,
 usually where the ride stops. What this cannot cover, and the owner was told
 so before it was built: a ride that stops somewhere other than where its
-way led can have shown a spot closer than 200 m to where it stopped, until
+way led can have shown a spot closer than 300 m to where it stopped, until
 Save moves the pin; and a way asked an hour before setting off is not the
 door, so the first way asked on the ride is taken for it and not shown.
 
@@ -3868,7 +3872,7 @@ needs nothing of either.
 
 **It stays for ever.** The first design had the pin go three hours after
 the ride. The owner's answer was that last seen can stay: the last spot is
-already 200 m short of where the ride ended, so taking it away an hour or a
+already 150–300 m short of where the ride ended, so taking it away an hour or a
 week later protects nobody further, and *last seen here* stays true until
 the next ride says otherwise.
 

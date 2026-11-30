@@ -8,11 +8,11 @@
  * owner's word on 2026-11-24 was that an app update was not on the table.
  * It is written as a side effect of two things Rattatee already does.
  *
- *  - It saves the ride. A ride saved from an account is kept with 200 m
- *    taken off each end (ENDS in ./rides.js), and rideSeen() puts the pin on
- *    the last point that is left: where the rider was 200 m of riding before
- *    they stopped. That spot is always safe, and the pin stays there until
- *    the next ride.
+ *  - It saves the ride. A ride saved from an account is kept with 150–300 m
+ *    taken off each end, a random amount each (ENDS_MIN and ENDS_MAX in
+ *    ./rides.js), and rideSeen() puts the pin on the last point that is
+ *    left: where the rider was that far of riding before they stopped. That
+ *    spot is always safe, and the pin stays there until the next ride.
  *  - It asks for the way somewhere by bike: GET /api/v1/route with `from`,
  *    where the rider is, and its cookie — Rattatee when its rider leaves the
  *    way, and the map's own directions each time they are drawn again from
@@ -28,9 +28,9 @@
  * must never be what puts somebody on the map. Unset, nothing is read or
  * written here at all.
  *
- * NOT THE FIRST OR THE LAST 200 M, AS FAR AS A SERVER CAN TELL
+ * NOT THE FIRST OR THE LAST 300 M, AS FAR AS A SERVER CAN TELL
  *
- * A saved ride's end is 200 m short by construction. A way asked is where
+ * A saved ride's end is 150–300 m short by construction. A way asked is where
  * the rider is now, so one rule stands in for the two ends a server cannot
  * see: the first way asked after an hour of none — GAP_SECONDS — is where
  * the outing set off from, usually the door. It is kept as `seen_ask`, never
@@ -45,7 +45,7 @@
  *
  * What that cannot cover, and the owner was told so before it was built: a
  * ride that stops somewhere other than where its way led can have shown a
- * spot closer than 200 m to where it stopped, until Save moves the pin; and
+ * spot closer than 300 m to where it stopped, until Save moves the pin; and
  * a way asked an hour before setting off is not the door, so the first way
  * asked on the ride is taken for it and not shown.
  *
@@ -65,9 +65,9 @@ import { sessionUser, sessionTokens, wrongDatabase, nearTallinn, km } from './_l
 export const SEEN = 'seen';
 const ASKED = 'seen_ask';
 
-/* How far from each end a new way's spot has to be to be shown: the 200 m
-   the site takes off each end of a kept ride, ENDS in ./rides.js. */
-const ENDS_KM = 0.2;
+/* How far from each end a new way's spot has to be to be shown: the most
+   the site takes off each end of a kept ride, ENDS_MAX in ./rides.js. */
+const ENDS_KM = 0.3;
 /* Ways asked less than this far apart are one outing, and the first of them
    is where it set off from. An hour: longer than any wait between two
    redraws of a way on a ride, shorter than the gap between two rides. */
@@ -141,7 +141,7 @@ async function wayAsked(context, from, to) {
 }
 
 /* A ride the rider saved and the site kept: the pin goes on the last point
-   of the last run kept, 200 m of riding short of where the ride stopped.
+   of the last run kept, 150–300 m of riding short of where the ride stopped.
    Its time is the save's — the phone sends no clock — which is a minute or
    two after the rider was there, the save card coming up at Finish. Called
    by keep() in ./rides.js once the ride is written. */

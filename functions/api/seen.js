@@ -24,7 +24,7 @@
  * `meta` has been in every database since the split.
  *
  * It does not run out. The owner's word on the day was that last seen can
- * stay for ever: a saved ride's spot is already 200 m short of where the
+ * stay for ever: a saved ride's spot is already 150–300 m short of where the
  * ride ended, so it protects nobody further to take it away after an hour or
  * a week, and "last seen here" is true until the next ride says otherwise.
  * The map's card gives an old one its date — seenWhen() in assets/app.js.

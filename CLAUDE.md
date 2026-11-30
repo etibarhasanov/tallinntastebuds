@@ -844,11 +844,21 @@ remove one** — and its door is `Rattatee/Core/API.swift`.
 - Signing in, as above: `/api/v1/apple` has to accept its bundle id — `APP_IDS`
   in `functions/api/_apple.js` — and the Google trip ends at
   `tallinntastebuds://signin`, which it listens for under that name.
-- Numbers it restates, to be changed in both places: its 700 m, which is
-  `MIN_METERS` and twice `ENDS` in `functions/api/rides.js`; `MAX_NAME`,
+- Its own cut of a ride's ends, written on 2026-11-30 and in no release
+  yet: a random 150–300 m off the start and the finish, drawn once a ride
+  and kept with it, taken on the phone so the doors never leave it, and the
+  save says `trimmed: true`. The site then cuts nothing more off those two
+  ends, and still cuts the ends of the runs inside a ride; a save without
+  it, every build before, has each end cut here by a random 150–300 m
+  where it was 200. `summary`'s `start` and `end` are where the phone cut.
+  A build before it that saves a ride of 700 to 900 m can now be told
+  `short`, final to it.
+- Numbers it restates, to be changed in both places: its 900 m, which is
+  `MIN_METERS` and twice `ENDS_MAX` in `functions/api/rides.js` (700 m and
+  a fixed 200 before 2026-11-30); `ENDS_MIN` and `ENDS_MAX`; `MAX_NAME`,
   `MAX_POINTS` and the four cities' boxes, `CITIES` in `functions/api/_lib.js` —
-  `nearTallinn()`'s alone until 2026-11-20; and the 200 m in the sentence on
-  its save card. How far apart its points are, how sure a fix has to be and
+  `nearTallinn()`'s alone until 2026-11-20; and the 150–300 m in the
+  sentences on its save card. How far apart its points are, how sure a fix has to be and
   how fast a jump may be are its own now: the website's recorder, which
   they were copied from, was taken out on 2026-11-18.
 - Strings: none asked for. Its words are compiled in, in English, Estonian,

@@ -46,6 +46,7 @@
  *
  * POST /api/v1/rides  { action: 'save', name, seconds, line, summary }  a session
  * POST /api/v1/rides  { action: 'save', anon: true, … }                  nobody
+ *   either with `trimmed: true` where the phone took the ends off itself
  * POST /api/v1/rides  { action: 'rename', id, name }           its rider
  * POST /api/v1/rides  { action: 'drop', id }                   its rider
  *
@@ -98,9 +99,25 @@
  * of it. Who rode it, and what they called it, are stored and never answered:
  * a GPS trace with a username on it says where somebody goes, which is not
  * the site's to publish. And the ends come off before anything is stored —
- * ENDS metres from the start and from the finish, which is where a home or a
- * workplace would be. The middle of a ride says which streets are rideable;
- * its ends would say who.
+ * somewhere between ENDS_MIN and ENDS_MAX metres from the start and from the
+ * finish, which is where a home or a workplace would be. The middle of a
+ * ride says which streets are rideable; its ends would say who.
+ *
+ * Until 2026-11-30 it was 200 m each end, always, and a fixed cut is one a
+ * reader can undo: every kept ride from one door stops 200 m of riding from
+ * it, so the door is the point those ends all lie 200 m from. Since then each
+ * end comes off by its own amount, drawn afresh — cutEnd() — and the door
+ * is somewhere in a band a hundred and fifty metres deep.
+ *
+ * And the exact ends need not reach the site at all. Rattatee, from that
+ * day, takes its own random 150–300 m off the start and the finish on the
+ * phone and says so with `trimmed: true`; the site then takes nothing more
+ * off those two ends, so a ride loses 150–300 m at each and not twice that.
+ * The ends of the runs inside a ride — A RIDE WITH A GAP IN IT — are cut
+ * here as before, since the phone sends those whole. A build that does not
+ * say `trimmed` sends its doors, and the site cuts them as it always did,
+ * only now by a random amount. A client could say `trimmed` and send its
+ * door anyway; it would be giving away its own, which is its business.
  *
  * A RIDE WITHOUT AN ACCOUNT IS COUNTED, NOT KEPT
  *
@@ -244,8 +261,8 @@
  *
  * So the line is cut wherever two points are more than GAP apart — pieces()
  * in ./_sections.js — and each run is kept as a ride of its own: its own
- * row, the ride's name on each, the seconds shared out by length. ENDS
- * comes off both ends of every run, not only the ride's, because where
+ * row, the ride's name on each, the seconds shared out by length. The ends
+ * come off both ends of every run, not only the ride's, because where
  * somebody stopped recording is as likely to be a door as where they began.
  * A run under MIN_METERS after that is dropped, and a ride with no run left
  * is `short`. One row a run and not one row with several lines, because
@@ -323,16 +340,22 @@ import {
 } from './_ridestats.js';
 
 /* Metres taken off each end of a ride before it is stored — NOBODY'S NAME
-   IS ON A RIDE. Two hundred is a block or two: enough that a line stopping
-   short of a door does not point at it, short enough that a ride across
-   town keeps nearly all of itself. Restated in the sentence the save card
-   prints (rideSaveWhy in data/ui.json), in words. */
-const ENDS = 200;
+   IS ON A RIDE — drawn between these two for every end, so no two rides
+   stop the same distance from a door. A block or two: enough that a line
+   stopping short of a door does not point at it, short enough that a ride
+   across town keeps nearly all of itself. Restated by Rattatee as `Geo.ends`
+   in Rattatee/Core/Ride.swift, which cuts the same band on the phone, and
+   in the sentences of its save card. */
+const ENDS_MIN = 150;
+const ENDS_MAX = 300;
 
 /* The shortest ride worth keeping once the ends are off: a ride round the
-   block is not a route. Restated by each recorder as the 700 it has to
-   record — this and ENDS twice — so it can say so before the save rather
-   than after it: Rattatee's `shortest` in Rattatee/Core/Store.swift. */
+   block is not a route. Rattatee restates it as the 900 it has to record —
+   this and ENDS_MAX twice, so whatever the draw the ride is kept — and says
+   so before the save rather than after it: `shortest` in
+   Rattatee/Core/Store.swift. Its builds before 2026-11-30 say 700, this
+   and the old 200 twice, so a ride of theirs between 700 and 900 m can now
+   come back `short`, which they read as final. */
 const MIN_METERS = 300;
 
 /* The most points one line may carry. The page keeps one every twelve
@@ -373,7 +396,7 @@ export async function onRequestGet(context) {
   if (query.has('since')) {
     /* THE OWNER'S ALONE. It answered anybody until 2026-11-26: every kept
        ride's line and the moment it was saved, with no name on them, to any
-       program that asked. The ends are 200 m short, but rides that start at
+       program that asked. The ends are 150–300 m short, but rides that start at
        one door day after day bracket it, and nobody but the tool that looks
        for doors had a use for the answer. Never kept in a cache, now that
        it is one person's. */
@@ -518,7 +541,9 @@ export async function onRequestPost(context) {
    A session's save with numbers may bring an empty line, or one too short
    to keep: a ride ridden outside the four cities, whose numbers are kept
    and nothing else — A RIDE IN NUMBERS. It is still held to the shortest
-   ride the recorders save, MIN_METERS and ENDS twice. */
+   ride the recorders have ever saved, MIN_METERS and ENDS_MIN twice: no
+   line of it is kept, so there is no end to hide, and an installed build
+   that let a 700 m ride be saved is not told `short` for it. */
 function riddenOf(body, user) {
   const nowhere = user && Array.isArray(body.line) && body.line.length === 0;
   const points = nowhere ? [] : cleanLine(body.line);
@@ -528,9 +553,10 @@ function riddenOf(body, user) {
   /* A RIDE WITH A GAP IN IT: the runs that were ridden, each without its
      ends, and only those still long enough to be a route. */
   const ridden = pieces(points);
+  const trimmed = body.trimmed === true;
   const runs = ridden
-    .map((run) => {
-      const kept = trimEnds(run);
+    .map((run, i) => {
+      const kept = trimEnds(run, trimmed && i === 0, trimmed && i === ridden.length - 1);
       const line = kept.map((p) => [p[0], p[1]]);
       /* WHEN EACH POINT WAS PASSED: every point carried the pair, or none
          is kept; and HOW HIGH EACH POINT WAS, every height or none. */
@@ -547,7 +573,7 @@ function riddenOf(body, user) {
   if (rode / 1000 / (seconds / 3600) > FASTEST) return { error: 'fast' };
   const meters = runs.reduce((sum, run) => sum + run.meters, 0);
   const summary = user ? summaryOf(body.summary, meters, FASTEST) : null;
-  if (!runs.length && !(summary && summary.meters >= MIN_METERS + 2 * ENDS)) {
+  if (!runs.length && !(summary && summary.meters >= MIN_METERS + 2 * ENDS_MIN)) {
     return { error: nowhere && !summary ? 'malformed' : 'short' };
   }
   return { runs, seconds, meters, summary };
@@ -648,7 +674,7 @@ async function keep(context, user, body, ride) {
     await env.DB.batch(statsStatements(env, user.id, rows[0][0], now, numbers));
   } catch (e) { /* No ride_stats or ride_totals yet. */ }
   /* The site's own account's ride is where Tallinn Tastebuds was last seen:
-     the end of the line just kept, 200 m short of where it stopped —
+     the end of the line just kept, 150–300 m short of where it stopped —
      rideSeen() in ./_seen.js. A pin that did not move costs nothing else. */
   try {
     await rideSeen(context, user, runs);
@@ -684,19 +710,24 @@ function cleanLine(raw) {
   return out;
 }
 
-/* The line with ENDS metres taken off the start and the finish. */
-function trimEnds(line) {
-  const from = cut(line);
-  const to = line.length - cut(line.slice().reverse());
+/* The line with its start and finish taken off — each by its own random
+   amount, or not at all where the phone already took it (`trimmed`). */
+function trimEnds(line, keepStart, keepEnd) {
+  const from = keepStart ? 0 : cutEnd(line);
+  const to = line.length - (keepEnd ? 0 : cutEnd(line.slice().reverse()));
   return from < to ? line.slice(from, to) : [];
 }
 
-/* How many points from the front lie within ENDS metres of riding. */
-function cut(line) {
+/* How many points from the front lie within a random ENDS_MIN to ENDS_MAX
+   metres of riding. Drawn again for every end, so a ride sent twice is cut
+   twice differently; the account's copy is found again by its summary, not
+   its line — THE SAME RIDE AGAIN in ./_ridestats.js. */
+function cutEnd(line) {
+  const ends = ENDS_MIN + Math.random() * (ENDS_MAX - ENDS_MIN);
   let run = 0;
   for (let i = 1; i < line.length; i++) {
     run += leg(line[i - 1], line[i]);
-    if (run >= ENDS) return i;
+    if (run >= ends) return i;
   }
   return line.length;
 }

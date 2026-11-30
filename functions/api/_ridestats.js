@@ -2,7 +2,7 @@
  * Tallinn Tastebuds — a member's riding in numbers: each ride's, and all of
  * them added up.
  *
- * ./rides.js keeps a signed-in member's ride as its line, less ENDS metres
+ * ./rides.js keeps a signed-in member's ride as its line, less 150–300 metres
  * at each end and less anything outside the four cities, because the line
  * is evidence about streets. What a rider wants to know about their own
  * riding is something else — how far, how long, how fast, how long standing
@@ -41,10 +41,10 @@
  *   rideInsight() in ./_rides.js calls standing;
  * - `top`, the fastest half a minute, in km/h, and `fastest`, the seconds
  *   the quickest whole kilometre took, each null where there was none;
- * - `start` and `end`, where the ride was 200 metres of riding in from each
- *   end — not where it began and finished, which is somebody's door. The
- *   same ENDS the line is cut by, so the one promise covers both: where you
- *   start and stop is not kept.
+ * - `start` and `end`, where the ride was 150–300 metres of riding in from
+ *   each end, a random amount each — not where it began and finished, which
+ *   is somebody's door. Rattatee takes them where it cut the line it sends,
+ *   so the one promise covers both: where you start and stop is not kept.
  *
  * A save with no summary — the map app's, or a Rattatee from before — is
  * worked out here from what it did send: the kept runs' metres and the
@@ -73,11 +73,16 @@
  * no list of rides seen, since the numbers kept here already say which
  * ride a ride is. Two saves of one ride carry the same numbers to the
  * metre, the second and the point — the phone works them out of the same
- * recording, and summaryFromRuns() out of the same line — and two
+ * recording, and keeps the random cut of its ends with the ride so a ride
+ * sent again is cut where it was the first time — and two
  * different rides of one account do not. So sameRide() asks this table for
  * a row of the account's with exactly these numbers before anything is
  * written, and a save that finds one is answered as the first was, with
- * that ride's id, and writes nothing.
+ * that ride's id, and writes nothing. A save with no summary, whose numbers
+ * summaryFromRuns() works out of the kept line, is not found again since
+ * 2026-11-30: the site cuts each end of that line by a random amount, so
+ * the same ride sent twice is two lines of different lengths. Those are
+ * Rattatee's builds from before 2026-11-22, and a lost answer is rare.
  *
  * It is found by a key: idx_ride_stats_meters is (user_id, meters), so the
  * lookup reads the account's rides of exactly that many metres, which is

@@ -27,7 +27,7 @@
  * time on a split is that moving time, which is what a rider means by how
  * long a kilometre took.
  *
- * The first and last ENDS metres of a ride are not stored (NOBODY'S NAME IS
+ * The first and last 150–300 metres of a ride are not stored (NOBODY'S NAME IS
  * ON A RIDE in ./rides.js), so the line is that much shorter than the ride
  * was, and `meters` is the line's. The splits are the line's kilometres.
  */
