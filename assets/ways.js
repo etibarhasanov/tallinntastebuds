@@ -31,6 +31,17 @@
  * worth holding, which pins it. That the live answer is the right one now,
  * which pins that. And that a pin is not wanted.
  *
+ * And, since 2026-11-30, how a way should go, drawn: the owner had said
+ * what was wrong with a way in a sentence, been shown pictures of what a
+ * session made of it, and could point at the right streets faster than
+ * name them. Draw how it should go takes taps on the map, in order from A
+ * to B, and BRouter is asked for the way through them so the line follows
+ * streets — and so a place its map has no way through says so on the
+ * spot, which is often the whole answer to "why did it not go there". It
+ * is `should` on the trip, the points tapped and the line found, kept
+ * beside `wrong` and gone with it when the ways are confirmed. It moves
+ * no way by itself: it is what the fix is made toward.
+ *
  * None of it is written when it is said. It is kept on the phone, in
  * localStorage, shown on the rows as not saved yet, and written all at once
  * by Save — the one filled button on the page — because a save is a commit
@@ -59,8 +70,13 @@
  * or asked again is one /api/v1/route, asked when the second pin lands or
  * the row is pressed and never while a finger is moving: three requests to
  * BRouter the first time that day and one lookup of `ride_sections`, 600
- * rows at the very worst — RIDDEN in functions/api/route.js. A save is
- * four requests to GitHub and a deploy.
+ * rows at the very worst — RIDDEN in functions/api/route.js. A way drawn
+ * is one request to brouter.de from the owner's own browser each time a
+ * point is put down, moved or taken back, under BRouter's own trekking
+ * rules and not the site's, which are what is being argued with; it
+ * refuses an address that asks faster than about four a minute after the
+ * first thirty, and a line it would not snap is kept as the points alone.
+ * A save is four requests to GitHub and a deploy.
  *
  * IN ENGLISH ALONE, like /admin.html and Doors: it is one person's page,
  * and its words are here rather than in data/ui.json.
@@ -86,6 +102,14 @@
      takes a colour and not a class; the number beside each says it twice. */
   var COLOURS = ['#c2410c', '#1d4ed8', '#15803d'];
   var PINNED = '#1c1917';
+  /* The way the owner drew, in a colour no numbered way has. */
+  var SHOULD = '#7c3aed';
+
+  /* Where a drawn way is snapped to streets: BRouter, asked from the
+     browser, which it allows from any origin. */
+  var SNAP = 'https://brouter.de/brouter?profile=trekking&alternativeidx=0&format=geojson&lonlats=';
+  /* What a trip drawn on and never put into words is said to be. */
+  var AS_DRAWN = 'It should go the way I drew.';
 
   /* Nearer than this to a way's line along its whole length, a door is one
      the way goes through. */
@@ -93,7 +117,7 @@
 
   /* The fields of a trip in the order the file keeps them: KEYS in
      tools/routecheck.mjs, which writes the same file. */
-  var KEYS = ['id', 'name', 'from', 'to', 'heading', 'why', 'confirmed', 'wrong', 'said', 'fixed', 'saw', 'fresh', 'ways'];
+  var KEYS = ['id', 'name', 'from', 'to', 'heading', 'why', 'confirmed', 'wrong', 'said', 'should', 'fixed', 'saw', 'fresh', 'ways'];
 
   var CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
@@ -105,7 +129,8 @@
   var note = null;
 
   /* What the panel under the map is showing: `kind` is idle, start, asking,
-     tried, pinning, trip or saying, and the rest is that view's own. */
+     tried, pinning, trip, saying or drawing, and the rest is that view's
+     own. */
   var view = { kind: 'idle' };
 
   var under = document.getElementById('ways-under');
@@ -281,8 +306,10 @@
   }
 
   /* A change laid over the trips: `confirm`, `wrong`, `drop`, `fresh` on a
-     trip that is there, and `pin`, which brings its own. The same function
-     writes the file on a save and draws the rows before it. */
+     trip that is there, and `pin`, which brings its own. A `wrong` carries
+     the way drawn with it, or none, and a trip confirmed keeps neither.
+     The same function writes the file on a save and draws the rows before
+     it. */
   function lay(list, id, change) {
     var at = -1;
     list.forEach(function (t, i) { if (t.id === id) at = i; });
@@ -297,12 +324,14 @@
     } else if (change.op === 'wrong') {
       trip.wrong = change.wrong;
       trip.said = change.on;
+      if (change.should) trip.should = change.should; else delete trip.should;
       delete trip.confirmed;
       delete trip.fixed;
     } else {
       trip.confirmed = change.on;
       delete trip.wrong;
       delete trip.said;
+      delete trip.should;
       delete trip.fixed;
       if (change.op === 'fresh') {
         trip.fresh = true;
@@ -316,7 +345,7 @@
     var trip = (trips || []).filter(function (t) { return t.id === id; })[0];
     if (change.op === 'drop') return !trip;
     if (!trip) return false;
-    if (change.op === 'wrong') return trip.wrong === change.wrong;
+    if (change.op === 'wrong') return trip.wrong === change.wrong && JSON.stringify(trip.should) === JSON.stringify(change.should);
     if (change.op === 'pin') return true;
     return trip.confirmed === change.on;
   }
@@ -387,7 +416,60 @@
     map.fitBounds(bounds, { padding: [26, 26], maxZoom: 17 });
   }
 
+  /* The way the owner drew: its line dashed, straight from point to point
+     where no streets were found for it, and each point numbered. With
+     `moved`, a point can be dragged and says where it was let go. */
+  function drawShould(should, from, to, moved) {
+    var line = should.line ? decode(should.line) : [from].concat(should.via, [to]);
+    L.polyline(line, { color: SHOULD, weight: 4, opacity: 0.95, dashArray: '8 7', lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(drawn);
+    should.via.forEach(function (at, i) {
+      var marker = L.marker(at, {
+        draggable: !!moved, interactive: !!moved,
+        icon: L.divIcon({ className: '', html: '<div class="ways-badge ways-via" style="background:' + SHOULD + '">' + (i + 1) + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] })
+      }).addTo(drawn);
+      if (moved) marker.on('dragend', function () { moved(i, round(marker.getLatLng())); });
+    });
+  }
+
+  /* BRouter's way from `from` through `via` to `to`: its line and metres,
+     or `none` where its map has no way through them and `busy` where it
+     did not answer — it refuses an address that asks too fast. */
+  function snap(from, via, to) {
+    var q = SNAP + [from].concat(via, [to]).map(function (p) { return p[1] + ',' + p[0]; }).join('|');
+    return fetch(q).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (text) {
+          return { problem: /not mapped|no track|not found/i.test(text) ? 'none' : 'busy' };
+        });
+      }
+      return res.json().then(function (body) {
+        var feature = body.features[0];
+        return {
+          meters: Number(feature.properties['track-length']),
+          line: feature.geometry.coordinates.map(function (c) { return [Number(c[1].toFixed(5)), Number(c[0].toFixed(5))]; })
+        };
+      });
+    }).catch(function () {
+      return { problem: 'busy' };
+    });
+  }
+
   /* ------------------------------------------------------- the panel's parts */
+
+  /* What the lines on the map are, under it: [colour, words] each. */
+  function key(items) {
+    return el('p', { className: 'ways-key' }, items.map(function (item) {
+      var swatch = el('i', {});
+      swatch.style.background = item[0];
+      return el('span', {}, [swatch, item[1]]);
+    }));
+  }
+
+  function wayKey(ways, should) {
+    return key(ways.slice(0, COLOURS.length).map(function (way, i) {
+      return [COLOURS[i], i ? (i + 1) + ' · another button' : '1 · the way a rider is given'];
+    }).concat(should ? [[SHOULD, 'the way you drew']] : []));
+  }
 
   function say(strong, rest) {
     return el('p', { className: 'ways-say' }, [el('strong', { textContent: strong }), rest ? ' ' + rest : null]);
@@ -493,6 +575,8 @@
       paintTrip();
     } else if (view.kind === 'saying') {
       paintSaying();
+    } else if (view.kind === 'drawing') {
+      paintDrawing();
     }
     paintList();
     paintSave();
@@ -511,12 +595,13 @@
       return;
     }
     draw(view.ways, view.from, view.to, null, tried);
+    under.appendChild(wayKey(view.ways));
     panel([
       el('p', { className: 'eyebrow', textContent: 'A trip tried' }),
       el('h2', { className: 'ways-name', textContent: view.ways.length === 1 ? '1 way, as a rider is given it now' : view.ways.length + ' ways, as a rider is given them now' }),
       el('p', { className: 'ways-why', textContent: 'The first is the one a rider gets; the others are the buttons beside it. Drag A or B to move an end.' }),
       rows(view.ways),
-      choices([row('Pin this trip', 'Hold these ways still, or say what is wrong with them', function () {
+      choices([row('Pin this trip', 'Keep it on the list below, to say it is right, or say or draw what is wrong', function () {
         show(Object.assign({}, view, { kind: 'pinning' }));
       })].concat(again))
     ]);
@@ -571,7 +656,7 @@
       back('Back to the ways', function () { show(Object.assign({}, view, { kind: 'tried' })); }),
       el('p', { className: 'eyebrow', textContent: 'Pin this trip' }),
       el('h2', { className: 'ways-name', textContent: 'Name it, and say how it looks' }),
-      el('p', { className: 'ways-why', textContent: 'A pinned trip is checked on every change to the bike route. Its two points go into the public repository: pin a corner, not a door.' }),
+      el('p', { className: 'ways-why', textContent: 'A pinned trip is checked on every later change to the bike rules, and changes nothing a rider gets. Its two points go into the public repository: pin a corner, not a door.' }),
       err,
       el('div', { className: 'ways-form' }, [name.box, picks, words.box]),
       go,
@@ -594,6 +679,8 @@
 
     if (shown.length) draw(shown, trip.from, trip.to, lost);
     else { pin(trip.from, 'A', false); pin(trip.to, 'B', true); map.fitBounds([trip.from, trip.to], { padding: [60, 60], maxZoom: 16 }); }
+    if (trip.should) drawShould(trip.should, trip.from, trip.to);
+    under.appendChild(wayKey(shown, trip.should));
 
     var stands = standing(trip);
     var kids = [
@@ -620,27 +707,34 @@
     }
 
     var wrongly = function () { show({ kind: 'saying', id: trip.id, words: trip.wrong || '' }); };
+    var drawing = row(trip.should ? 'Draw it again' : 'Draw how it should go', 'Tap the streets it should take. Kept with the trip, for whoever fixes it', function () {
+      var via = trip.should ? trip.should.via.slice() : [];
+      show({ kind: 'drawing', id: trip.id, via: via, fit: true });
+      if (via.length) resnap();
+    });
     var list = [];
     if (trip.dropped) {
       list.push(row('Put the pin back', 'Go on holding this trip', function () { change(trip.id, null); paint(); }));
     } else if (differs) {
-      list.push(row('These are right', 'Pin what is answered now, confirmed today', function () {
+      list.push(row('These are right', 'Hold the trip to what is answered now: a change to the bike rules that moves them is stopped until you have looked', function () {
         change(trip.id, { op: 'fresh', on: today(), saw: live.ways.map(function (way) { return [way.meters, way.seconds]; }) });
         show({ kind: 'trip', id: trip.id });
       }));
-      list.push(row('Something is wrong', 'Say what, for whoever fixes the route next', wrongly));
+      list.push(row('Something is wrong', 'Say what. It stays on the list of work until the ways are fixed', wrongly));
+      list.push(drawing);
     } else {
       if (!trip.confirmed && ways.length) {
-        list.push(row('The ways are right', trip.wrong ? 'Confirm them as of today, and drop what was said' : 'Confirm them as of today', function () {
+        list.push(row('The ways are right', (trip.wrong ? 'Drops what you said was wrong. ' : '') + 'A change to the bike rules that moves them is stopped until you have looked', function () {
           change(trip.id, trip.mark === 'unsaved' && kept.changes[trip.id].op === 'pin'
-            ? { op: 'pin', trip: Object.assign({}, kept.changes[trip.id].trip, { confirmed: today(), wrong: undefined, said: undefined }) }
+            ? { op: 'pin', trip: Object.assign({}, kept.changes[trip.id].trip, { confirmed: today(), wrong: undefined, said: undefined, should: undefined }) }
             : { op: 'confirm', on: today() });
           paint();
         }));
       }
-      list.push(row(trip.wrong ? 'Say it differently' : 'Something is wrong', trip.wrong ? 'Change what is wrong with it' : 'Say what, for whoever fixes the route next', wrongly));
+      list.push(row(trip.wrong ? 'Say it differently' : 'Something is wrong', trip.wrong ? 'Change your words. They stay on the list of work until the ways are fixed' : 'Say what. It stays on the list of work until the ways are fixed', wrongly));
+      list.push(drawing);
       if (trip.ways && !live.ways) {
-        list.push(row('Ask the route now', 'What the live site answers this minute', function () {
+        list.push(row('Ask the route now', 'Check whether the live site still answers these ways', function () {
           show({ kind: 'trip', id: trip.id, live: { asking: true } });
           ask(trip.from, trip.to, trip.heading).then(function (got) {
             if (view.kind === 'trip' && view.id === trip.id) show({ kind: 'trip', id: trip.id, live: got });
@@ -653,10 +747,11 @@
           show(trips && trips.some(function (t) { return t.id === trip.id; }) ? { kind: 'trip', id: trip.id } : { kind: 'idle' });
         }));
       } else {
-        list.push(row('Take the pin out', 'Stop holding this trip', function () { change(trip.id, { op: 'drop' }); paint(); }, true));
+        list.push(row('Take the pin out', 'Stop checking this trip', function () { change(trip.id, { op: 'drop' }); paint(); }, true));
       }
     }
     kids.push(choices(list));
+    kids.push(el('p', { className: 'ways-why', textContent: 'Nothing here changes what riders get. What you say is kept on this phone until you press Save.' }));
     panel(kids);
     if (location.hash !== '#' + trip.id) history.replaceState(null, '', '#' + trip.id);
   }
@@ -675,7 +770,7 @@
       var pending = kept.changes[trip.id];
       change(trip.id, pending && pending.op === 'pin'
         ? { op: 'pin', trip: Object.assign({}, pending.trip, { wrong: wrong, said: today(), confirmed: undefined }) }
-        : { op: 'wrong', wrong: wrong, on: today() });
+        : { op: 'wrong', wrong: wrong, on: today(), should: trip.should });
       show({ kind: 'trip', id: trip.id });
     });
     panel([
@@ -688,6 +783,79 @@
       go,
       el('p', { className: 'ways-why', textContent: 'Kept on this phone until you press Save.' })
     ]);
+  }
+
+  /* The way through the points as they now stand, asked of BRouter and
+     drawn when it answers — unless the owner has moved on since. */
+  function resnap() {
+    var asked = view;
+    var trip = current().filter(function (t) { return t.id === asked.id; })[0];
+    asked.found = null;
+    asked.problem = '';
+    asked.asking = asked.via.length > 0;
+    paint();
+    if (!asked.asking) return;
+    var via = asked.via.slice();
+    snap(trip.from, via, trip.to).then(function (got) {
+      if (view !== asked || JSON.stringify(asked.via) !== JSON.stringify(via)) return;
+      asked.asking = false;
+      asked.problem = got.problem || '';
+      asked.found = got.problem ? null : got;
+      paint();
+    });
+  }
+
+  function paintDrawing() {
+    var trip = current().filter(function (t) { return t.id === view.id; })[0];
+    if (!trip) { show({ kind: 'idle' }); return; }
+    var ways = trip.ways ? trip.ways.map(fromPin) : (seen[trip.id] || []);
+    ways.forEach(function (way, i) {
+      L.polyline(way.line, { color: COLOURS[i % COLOURS.length], weight: 4, opacity: 0.35, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(drawn);
+    });
+    var should = { via: view.via, line: view.found ? encode(view.found.line) : undefined };
+    drawShould(should, trip.from, trip.to, function (i, at) { view.via[i] = at; resnap(); });
+    pin(trip.from, 'A', false);
+    pin(trip.to, 'B', true);
+    /* Once, on the way in: a map that moved under every tap could not be
+       tapped twice in the same place. */
+    if (view.fit) {
+      view.fit = false;
+      map.fitBounds(ways.reduce(function (all, way) { return all.concat(way.line); }, [trip.from, trip.to].concat(view.via)), { padding: [26, 26], maxZoom: 17 });
+    }
+    under.appendChild(key([[SHOULD, 'the way you are drawing'], [COLOURS[0], 'what is offered now, faint']]));
+
+    var n = view.via.length;
+    var stands = !n ? state('', 'No points yet')
+      : view.asking ? state('', n + (n === 1 ? ' point' : ' points') + ' · finding the streets…')
+        : view.problem === 'none' ? state('no', 'The router’s map has no way through these points')
+          : view.problem ? state('no', 'The router did not answer, so the line is straight between your points')
+            : state('yes', n + (n === 1 ? ' point' : ' points') + ' · ' + (view.found.meters / 1000).toFixed(1) + ' km along streets');
+    var undo = el('button', { className: 'chip', type: 'button', textContent: 'Undo last point', disabled: !n });
+    undo.addEventListener('click', function () { view.via.pop(); resnap(); });
+    var wipe = el('button', { className: 'chip', type: 'button', textContent: 'Clear', disabled: !n });
+    wipe.addEventListener('click', function () { view.via = []; resnap(); });
+    var go = el('button', { className: 'go', type: 'button', textContent: n || !trip.should ? 'Keep this line' : 'Keep it with no line', disabled: view.asking || (!n && !trip.should) });
+    go.addEventListener('click', function () {
+      var line = n ? JSON.parse(JSON.stringify(should)) : undefined;
+      var pending = kept.changes[trip.id];
+      change(trip.id, pending && pending.op === 'pin'
+        ? { op: 'pin', trip: Object.assign({}, pending.trip, { wrong: trip.wrong || AS_DRAWN, said: trip.said || today(), should: line, confirmed: undefined }) }
+        : { op: 'wrong', wrong: trip.wrong || AS_DRAWN, on: trip.said || today(), should: line });
+      show({ kind: 'trip', id: trip.id });
+    });
+    var kids = [
+      back('Back to the trip', function () { show({ kind: 'trip', id: trip.id }); }),
+      el('p', { className: 'eyebrow', textContent: trip.name }),
+      el('h2', { className: 'ways-name', textContent: 'Draw how it should go' }),
+      el('p', { className: 'ways-why', textContent: 'Tap the map along the streets the way should take, in order from A to B. Drag a point to move it. A few points are enough: the line follows the streets between them.' }),
+      stands
+    ];
+    if (view.problem === 'none') kids.push(el('p', { className: 'ways-why', textContent: 'That is often the answer to why a way does not go there: the map the router reads is missing a path. Move the last point, or keep the points as they are and they are kept as a straight line.' }));
+    if (view.problem === 'busy') kids.push(el('p', { className: 'ways-why', textContent: 'It takes about four questions a minute. Your points are kept either way; wait a little and move one to try again.' }));
+    kids.push(el('div', { className: 'ways-tools' }, [undo, wipe]));
+    kids.push(go);
+    kids.push(el('p', { className: 'ways-why', textContent: 'Kept with the trip beside your words, on this phone until you press Save. It goes into the public repository with the trip, and moves no way by itself.' }));
+    panel(kids);
   }
 
   /* ---------------------------------------------------------------- the list */
@@ -775,7 +943,7 @@
       var c = changes[id];
       var name = names[id] || id;
       if (c.op === 'drop') return name + ' is taken out.';
-      if (c.op === 'wrong') return name + ' is wrong: "' + c.wrong + '"';
+      if (c.op === 'wrong') return name + ' is wrong: "' + c.wrong + '"' + (c.should ? ', with the way it should go drawn.' : '');
       if (c.op === 'fresh') return name + ' is pinned again as the live site answers it, and confirmed.';
       if (c.op === 'confirm') return name + ' is confirmed.';
       return name + ' is pinned' + (c.trip.confirmed ? ', and confirmed.' : c.trip.wrong ? ', and wrong: "' + c.trip.wrong + '"' : '.');
@@ -853,6 +1021,7 @@
     map.on('click', function (e) {
       if (view.kind === 'idle') show({ kind: 'start', from: round(e.latlng) });
       else if (view.kind === 'start') tried(view.from, round(e.latlng));
+      else if (view.kind === 'drawing') { view.via.push(round(e.latlng)); resnap(); }
     });
     document.getElementById('ways-go').addEventListener('click', save);
 

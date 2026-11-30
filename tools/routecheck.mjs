@@ -65,6 +65,11 @@
  *   said       the day they said it. It is the work to do: this lists every
  *              one each time it runs, and it stays until the ways are
  *              confirmed
+ *   should     how the owner drew the way it should go, on the page: `via`,
+ *              the [lat, lng] points they tapped from the one end to the
+ *              other, and `line`, BRouter's way through them as an encoded
+ *              polyline, left out where it found none. It moves no way: it
+ *              is what the fix is made toward, and goes with `wrong`
  *   fixed      the day the ways changed after that was said. The owner has
  *              not looked yet: the page asks them to
  *   ways       the pin: each way the route answered, first to last, as its
@@ -218,7 +223,7 @@ if ((PIN || CONFIRM) && !named.length) stop('routecheck: --pin and --confirm tak
 
 /* -------------------------------------------------------------- the pins */
 
-const KEYS = ['id', 'name', 'from', 'to', 'heading', 'why', 'confirmed', 'wrong', 'said', 'fixed', 'saw', 'fresh', 'ways'];
+const KEYS = ['id', 'name', 'from', 'to', 'heading', 'why', 'confirmed', 'wrong', 'said', 'should', 'fixed', 'saw', 'fresh', 'ways'];
 const isDay = (d) => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d);
 const isPoint = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
 
@@ -239,6 +244,8 @@ function readTrips() {
       if (trip[day] !== undefined && !isDay(trip[day])) stop(where + ': ' + day + ' is a day, 2026-11-23');
     }
     if (trip.wrong !== undefined && (typeof trip.wrong !== 'string' || !trip.wrong || !trip.said)) stop(where + ': wrong is the owner\'s words, with the day they were said');
+    if (trip.should !== undefined && !(trip.wrong && trip.should && Array.isArray(trip.should.via) && trip.should.via.length && trip.should.via.every(isPoint) &&
+      (trip.should.line === undefined || typeof trip.should.line === 'string'))) stop(where + ': should is the way the owner drew, its points in `via`, on a trip that is wrong');
     if (trip.saw !== undefined && !(Array.isArray(trip.saw) && trip.saw.every(isPoint))) stop(where + ': saw is [meters, seconds] of each way');
     if (trip.fresh !== undefined && trip.fresh !== true) stop(where + ': fresh is true or left out');
     const extra = Object.keys(trip).filter((k) => !KEYS.includes(k));
@@ -646,6 +653,7 @@ for (const trip of chosen) {
     trip.confirmed = today;
     delete trip.wrong;
     delete trip.said;
+    delete trip.should;
     delete trip.fixed;
   } else if (CONFIRM) {
     lines.push('not confirmed: only a trip whose ways are the pin can be.');
@@ -677,6 +685,7 @@ console.log('\n' + chosen.length + ' trip' + (chosen.length === 1 ? '' : 's') + 
 /* The work to do, in the owner's words, every time this runs. */
 for (const trip of said) {
   console.log('  ' + trip.id + ' — said ' + trip.said + ': "' + trip.wrong + '"' +
+    (trip.should ? ' — and drew how it should go, through ' + trip.should.via.map((p) => p.join(',')).join(' · ') : '') +
     (trip.fixed ? ' — its ways changed on ' + trip.fixed + ', and the owner has not looked since.' : ''));
 }
 if (drawn.some((d) => d.state === 'CHANGED')) {

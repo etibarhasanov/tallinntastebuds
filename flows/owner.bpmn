@@ -158,8 +158,8 @@ ref: tools/generate.mjs</bpmn:documentation>
     <bpmn:endEvent id="discount-live" name="Offer live">
       <bpmn:incoming>owner-e25</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:userTask id="ways" name="Tries a bike trip on /admin/ways, and says which ways are right and which are wrong">
-      <bpmn:documentation>Two taps on the map are a trip; the ways are the ones a rider is given. A verdict is kept on the phone until Save.
+    <bpmn:userTask id="ways" name="Tries a bike trip on /admin/ways, says which ways are right and which are wrong, and draws how a wrong one should go">
+      <bpmn:documentation>Two taps on the map are a trip; the ways are the ones a rider is given. A way drawn is taps along its streets, snapped to them by BRouter. A verdict is kept on the phone until Save.
 ref: admin/ways.html
 ref: assets/ways.js
 ref: data/bike-trips.json</bpmn:documentation>
