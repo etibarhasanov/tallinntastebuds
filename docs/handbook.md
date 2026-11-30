@@ -3474,7 +3474,13 @@ Car take as long at any hour here — there is no traffic in the router — so
 the owner said on 2026-11-29 that their tabs do not ask. The choice holds
 across the tabs, goes with the bar, and a way planned for later does not
 follow the dot. An answer for a time is kept ten minutes at the edge rather
-than one. `paintWhen()` and `takeWhen()` in `assets/app.js`, LEAVING LATER in
+than one. And the time moves the train and nothing else, so by bike the ways
+of a trip are kept ten minutes too, under its two points and the rider's
+rules: a second time asked of the same trip — on the map or on Rattatee's
+card — asks peatus.ee alone, where until 2026-11-30 it worked every way out
+again, BRouter and the thousand-odd rows that name the ridden one included.
+THE WAYS ARE KEPT, THE TIMETABLE IS ASKED in `functions/api/route.js`.
+`paintWhen()` and `takeWhen()` in `assets/app.js`, LEAVING LATER in
 `functions/api/route.js`.
 
 ## Recorded rides
