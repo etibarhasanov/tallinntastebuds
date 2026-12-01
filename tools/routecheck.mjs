@@ -70,6 +70,13 @@
  *              other, and `line`, BRouter's way through them as an encoded
  *              polyline, left out where it found none. It moves no way: it
  *              is what the fix is made toward, and goes with `wrong`
+ *   tune       how the owner priced the way on the page, under Price it,
+ *              stretch by stretch: `numbers`, those of the six in KNOBS in
+ *              assets/ways.js they set otherwise than data/bike.brf — a
+ *              knob that scales as its times, one that does not as its
+ *              number — and `marks`, stretches of BRouter's first way, each
+ *              { at, meters, what, ask } with `ask` off, dearer or cheaper.
+ *              Like `should`, it moves no way, and goes with `wrong`
  *   fixed      the day the ways changed after that was said. The owner has
  *              not looked yet: the page asks them to
  *   ways       the pin: each way the route answered, first to last, as its
@@ -223,9 +230,16 @@ if ((PIN || CONFIRM) && !named.length) stop('routecheck: --pin and --confirm tak
 
 /* -------------------------------------------------------------- the pins */
 
-const KEYS = ['id', 'name', 'from', 'to', 'heading', 'why', 'confirmed', 'wrong', 'said', 'should', 'fixed', 'saw', 'fresh', 'ways'];
+const KEYS = ['id', 'name', 'from', 'to', 'heading', 'why', 'confirmed', 'wrong', 'said', 'should', 'tune', 'fixed', 'saw', 'fresh', 'ways'];
 const isDay = (d) => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d);
 const isPoint = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+const KNOB_IDS = ['loud', 'green', 'footway', 'street', 'mainroad', 'lane'];
+const MARK_ASKS = ['off', 'dearer', 'cheaper'];
+const isTune = (t) => t && typeof t === 'object' && (t.numbers || t.marks) &&
+  Object.keys(t).every((k) => k === 'numbers' || k === 'marks') &&
+  (t.numbers === undefined || (Object.keys(t.numbers).length && Object.entries(t.numbers).every(([k, v]) => KNOB_IDS.includes(k) && Number.isFinite(v)))) &&
+  (t.marks === undefined || (Array.isArray(t.marks) && t.marks.length && t.marks.every((m) =>
+    isPoint(m.at) && Number.isFinite(m.meters) && typeof m.what === 'string' && MARK_ASKS.includes(m.ask))));
 
 function readTrips() {
   let trips;
@@ -246,6 +260,7 @@ function readTrips() {
     if (trip.wrong !== undefined && (typeof trip.wrong !== 'string' || !trip.wrong || !trip.said)) stop(where + ': wrong is the owner\'s words, with the day they were said');
     if (trip.should !== undefined && !(trip.wrong && trip.should && Array.isArray(trip.should.via) && trip.should.via.length && trip.should.via.every(isPoint) &&
       (trip.should.line === undefined || typeof trip.should.line === 'string'))) stop(where + ': should is the way the owner drew, its points in `via`, on a trip that is wrong');
+    if (trip.tune !== undefined && !(trip.wrong && isTune(trip.tune))) stop(where + ': tune is the numbers and marks the owner priced the way with, on a trip that is wrong');
     if (trip.saw !== undefined && !(Array.isArray(trip.saw) && trip.saw.every(isPoint))) stop(where + ': saw is [meters, seconds] of each way');
     if (trip.fresh !== undefined && trip.fresh !== true) stop(where + ': fresh is true or left out');
     const extra = Object.keys(trip).filter((k) => !KEYS.includes(k));
@@ -654,6 +669,7 @@ for (const trip of chosen) {
     delete trip.wrong;
     delete trip.said;
     delete trip.should;
+    delete trip.tune;
     delete trip.fixed;
   } else if (CONFIRM) {
     lines.push('not confirmed: only a trip whose ways are the pin can be.');
@@ -686,6 +702,8 @@ console.log('\n' + chosen.length + ' trip' + (chosen.length === 1 ? '' : 's') + 
 for (const trip of said) {
   console.log('  ' + trip.id + ' — said ' + trip.said + ': "' + trip.wrong + '"' +
     (trip.should ? ' — and drew how it should go, through ' + trip.should.via.map((p) => p.join(',')).join(' · ') : '') +
+    (trip.tune && trip.tune.numbers ? ' — and priced it with ' + Object.entries(trip.tune.numbers).map(([k, v]) => k + ' ' + v).join(', ') : '') +
+    (trip.tune && trip.tune.marks ? ' — and marked ' + trip.tune.marks.map((m) => m.ask + ' ' + m.what + ' (' + m.meters + ' m) at ' + m.at.join(',')).join(' · ') : '') +
     (trip.fixed ? ' — its ways changed on ' + trip.fixed + ', and the owner has not looked since.' : ''));
 }
 if (drawn.some((d) => d.state === 'CHANGED')) {
