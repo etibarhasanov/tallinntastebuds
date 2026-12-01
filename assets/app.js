@@ -14392,9 +14392,12 @@
   var SEEN_FRESH = 10 * 60000;
   var SEEN_EVERY = 30000;
   var SEEN_IDLE = 5 * 60000;
-  /* Where the card's Rattatee goes: the app's page in the App Store, as the
-     owner gave it, Estonia's shelf. */
-  var RATTATEE = 'https://apps.apple.com/ee/app/rattatee/id6838259864';
+  /* Where the card's Rattatee goes: the app's own page on this site, which
+     says what it is in the reader's language and links on to the App Store.
+     It went straight to the App Store until 2026-12-01; the page is what a
+     search engine can find, and the shell opens it over the map like any
+     other page, so it needs no new tab. */
+  var RATTATEE = '/rattatee';
 
   var seenSpot = null;      /* { lat, lng, at } with `at` in milliseconds */
   var seenMarker = null;
@@ -14557,7 +14560,7 @@
       : '';
     var said = t('seenTitle').split('{app}');
     var app = TTBTrack.click(el('a', {
-      className: 'seen-app', href: RATTATEE, target: '_blank', rel: 'noopener', textContent: 'Rattatee'
+      className: 'seen-app', href: RATTATEE, textContent: 'Rattatee'
     }), 'seen_app');
     return el('div', { className: 'seen-card' }, [
       el('p', { className: 'seen-eyebrow' }, [

@@ -44,6 +44,8 @@ export const PAGES = [
   'index.html', 'lists.html', 'account.html', 'blog.html', 'feedback.html', 'azeri.html',
   'deal.html', 'verify.html', 'staff.html',
   'flashcard.html', 'edit.html', 'write.html', 'insights.html', '404.html', 'privacy.html',
+  /* The app's page, which shares the privacy page's frame and script. */
+  'rattatee.html',
   /* The public API's page and the map other sites frame — functions/api/v1/. */
   'developers.html', 'embed.html',
   /* The owner's seven, under admin/ — see functions/_middleware.js. */

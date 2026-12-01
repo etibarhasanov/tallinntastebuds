@@ -2081,66 +2081,90 @@ if (existsSync(CLIPS_DIR)) {
   }
 }
 
-/* --------------------------------------------------------------- privacy.json
-   The privacy policy at /privacy, which functions/privacy.js writes into the
-   page in one language per address. Unlike a blog post it is held to every
-   language the site speaks: it is the page that says what the site keeps
-   about the person reading it, and a reader sent to the English because their
-   own was never written is a reader the policy did not speak to. So every
-   piece is a string in all of them — `translated` may be empty in English
-   alone, which is the version that counts and needs no note — and every
-   section's paragraphs come in the same number in each, so no language is a
-   paragraph short. A link in a paragraph goes to this site or to https. */
-{
-  const where = 'data/privacy.json';
+/* ----------------------------------------------- privacy.json, rattatee.json
+   The two pages written out of a file of prose, one language per address:
+   the privacy policy at /privacy, which functions/privacy.js writes, and
+   Rattatee's page at /rattatee, which functions/rattatee.js does. Unlike a
+   blog post each is held to every language the site speaks. The policy is
+   the page that says what the site keeps about the person reading it, and a
+   reader sent to the English because their own was never written is a reader
+   the policy did not speak to; the app's page is written to be found in every
+   one of them, and an address whose words are English is not. So every piece
+   is a string in all of them — the policy's `translated` may be empty in
+   English alone, which is the version that counts and needs no note — and
+   every section's paragraphs come in the same number in each, so no language
+   is a paragraph short. A link in a paragraph goes to this site or to https,
+   the two shapes prose() in functions/_shell.js makes a link of. */
+function proseFile(name, route, pieces, reserved, more) {
+  const where = 'data/' + name;
   const LINKED = /\[[^\]]+\]\(([^)\s]*)\)/g;
-  let policy = null;
-  try { policy = JSON.parse(readFileSync(join(ROOT, 'data', 'privacy.json'), 'utf8')); } catch (e) {
-    fail(where, 'is missing or is not JSON — /privacy would answer with an empty page');
+  let doc = null;
+  try { doc = JSON.parse(readFileSync(join(ROOT, 'data', name), 'utf8')); } catch (e) {
+    fail(where, `is missing or is not JSON — ${route} would answer with an empty page`);
+    return;
   }
-  if (policy) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(policy.updated || '')) fail(where, '"updated" is not a YYYY-MM-DD date');
-    const whole = (pack, at, emptyEnglish) => {
-      for (const lang of languages) {
-        const s = pack && pack[lang];
-        if (typeof s !== 'string' || (!s && !(emptyEnglish && lang === 'en'))) fail(where, `${at} has no ${lang}`);
+  const whole = (pack, at, emptyEnglish) => {
+    for (const lang of languages) {
+      const s = pack && pack[lang];
+      if (typeof s !== 'string' || (!s && !(emptyEnglish && lang === 'en'))) fail(where, `${at} has no ${lang}`);
+    }
+  };
+  const linked = (text, at, lang) => {
+    for (const m of String(text).matchAll(LINKED)) {
+      if (!/^(\/(?!\/)|https:\/\/)/.test(m[1])) fail(where, `${at} in ${lang} links to "${m[1]}", which is neither a path on this site nor https`);
+    }
+  };
+  for (const [key, emptyEnglish] of pieces) whole(doc[key], key, emptyEnglish);
+  const ids = new Set();
+  for (const section of Array.isArray(doc.sections) ? doc.sections : []) {
+    const at = 'section "' + (section && section.id) + '"';
+    if (!section || !/^[a-z][a-z0-9-]*$/.test(section.id || '') || reserved.includes(section.id) || ids.has(section.id)) fail(where, `${at} has a missing, malformed or repeated id`);
+    ids.add(section && section.id);
+    whole(section && section.title, at + ' title');
+    const english = section && section.body && section.body.en;
+    for (const lang of languages) {
+      const paras = section && section.body && section.body[lang];
+      if (!Array.isArray(paras) || !paras.length || paras.some((p) => typeof p !== 'string' || !p)) {
+        fail(where, `${at} body has no ${lang}`);
+      } else if (Array.isArray(english) && paras.length !== english.length) {
+        fail(where, `${at} body in ${lang} has ${paras.length} paragraphs where English has ${english.length}`);
+      } else {
+        for (const p of paras) linked(p, at, lang);
       }
-    };
-    whole(policy.title, 'title');
-    whole(policy.lead, 'lead');
-    whole(policy.updatedLabel, 'updatedLabel');
-    whole(policy.translated, 'translated', true);
-    whole(policy.contents, 'contents');
+    }
+  }
+  if (!ids.size) fail(where, 'has no sections');
+  more(doc, where, whole, linked);
+}
+
+proseFile('privacy.json', '/privacy',
+  [['title'], ['lead'], ['updatedLabel'], ['translated', true], ['contents']], ['contents'],
+  (policy, where) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(policy.updated || '')) fail(where, '"updated" is not a YYYY-MM-DD date');
     for (const lang of languages) {
       if (typeof (policy.updatedLabel || {})[lang] === 'string' && !policy.updatedLabel[lang].includes('{date}')) {
         fail(where, `updatedLabel in ${lang} has no {date}`);
       }
     }
+  });
+
+/* The app's page also answers questions, each its question and its answer
+   in every language, which functions/rattatee.js writes into the page and
+   again as an FAQPage. Their card is #questions, so no section takes it. */
+proseFile('rattatee.json', '/rattatee',
+  [['title'], ['description'], ['eyebrow'], ['lead'], ['store'], ['note'], ['questionsTitle']], ['questions'],
+  (doc, where, whole, linked) => {
     const ids = new Set();
-    for (const section of Array.isArray(policy.sections) ? policy.sections : []) {
-      const at = 'section "' + (section && section.id) + '"';
-      if (!section || !/^[a-z][a-z0-9-]*$/.test(section.id || '') || section.id === 'contents' || ids.has(section.id)) fail(where, `${at} has a missing, malformed or repeated id`);
-      ids.add(section && section.id);
-      whole(section && section.title, at + ' title');
-      const english = section && section.body && section.body.en;
-      for (const lang of languages) {
-        const paras = section && section.body && section.body[lang];
-        if (!Array.isArray(paras) || !paras.length || paras.some((p) => typeof p !== 'string' || !p)) {
-          fail(where, `${at} body has no ${lang}`);
-        } else if (Array.isArray(english) && paras.length !== english.length) {
-          fail(where, `${at} body in ${lang} has ${paras.length} paragraphs where English has ${english.length}`);
-        } else {
-          for (const p of paras) {
-            for (const m of p.matchAll(LINKED)) {
-              if (!/^(\/(?!\/)|https:\/\/)/.test(m[1])) fail(where, `${at} in ${lang} links to "${m[1]}", which is neither a path on this site nor https`);
-            }
-          }
-        }
-      }
+    for (const q of Array.isArray(doc.questions) ? doc.questions : []) {
+      const at = 'question "' + (q && q.id) + '"';
+      if (!q || !/^[a-z][a-z0-9-]*$/.test(q.id || '') || ids.has(q.id)) fail(where, `${at} has a missing, malformed or repeated id`);
+      ids.add(q && q.id);
+      whole(q && q.q, at);
+      whole(q && q.a, at + ' answer');
+      for (const lang of languages) if (q && q.a && typeof q.a[lang] === 'string') linked(q.a[lang], at, lang);
     }
-    if (!ids.size) fail(where, 'has no sections');
-  }
-}
+    if (!ids.size) fail(where, 'has no questions');
+  });
 
 /* ---------------------------------------------------- azeri/data/guide/*.json
    The home and the guide on /azeri: Home, Estonia, Studying and Estonian, a
@@ -3036,14 +3060,14 @@ for (const ref of staleStamps()) {
    Seven pages are served through a Function that swaps the block between
    their PAGE-HEAD markers for a head of that address's own — the map in the
    language ?lang= names, a list, a person, the directory, a deck, a
-   post on the blog, the privacy policy and the Azerbaijani corner in the
-   language their addresses name. rehead()
+   post on the blog, the privacy policy, Rattatee's page and the Azerbaijani
+   corner in the language their addresses name. rehead()
    in functions/_shell.js leaves a page alone when it cannot find both
    markers, so a page that lost one would go on answering at every address
    with its static head and nothing would say so. Exactly one of each, the
    opening one first. */
 
-for (const page of ['index.html', 'lists.html', 'flashcard.html', 'blog.html', 'privacy.html', 'azeri.html']) {
+for (const page of ['index.html', 'lists.html', 'flashcard.html', 'blog.html', 'privacy.html', 'rattatee.html', 'azeri.html']) {
   const html = readFileSync(join(ROOT, page), 'utf8');
   const open = html.indexOf('<!--PAGE-HEAD-->');
   const close = html.indexOf('<!--/PAGE-HEAD-->');
@@ -3057,8 +3081,8 @@ for (const page of ['index.html', 'lists.html', 'flashcard.html', 'blog.html', '
 /* Most of those pages have a second thing written into them, outside the
    head: what the page is about, as text, into an element the page ships
    empty — the map's places into #list-body, a list or the directory or a
-   person into the list page's <main>, a deck, a post and the policy into
-   theirs, and the corner's home into the shelf under its tabs — EMPTY in
+   person into the list page's <main>, a deck, a post, the policy and the
+   app's page into theirs, and the corner's home into the shelf under its tabs — EMPTY in
    functions/_shell.js is the list. fill() in functions/_shell.js matches
    the element's exact markup and does nothing when it is not there, so the
    spelling is held here rather than trusted. */

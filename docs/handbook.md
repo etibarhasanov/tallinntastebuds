@@ -19,7 +19,7 @@ which is Google's directory of the city rather than mine, which nothing links
 to. See **On "no scores, stars or rankings"**, **Google, on a place of mine**
 and **The directory**.
 
-Static files, fifty-five small Functions, no build step and no npm install. Adding a
+Static files, fifty-six small Functions, no build step and no npm install. Adding a
 place means editing one JSON file and pushing.
 
 Two things are not static. The save count — a bookmark keeps a place and says
@@ -3882,7 +3882,10 @@ however old the spot is, and nothing else. Pressing it — or Enter on it —
 opens a card: *🚲 On a bike · 14:32 · 2 min ago*, on Tallinn's clock whoever
 is reading and with the date before the time from an earlier day, then
 *According to Rattatee, Tallinn Tastebuds passed through here*, the owner's
-own words, with Rattatee a link to the app's page in the App Store. Each
+own words, with Rattatee a link to the app's own page, `/rattatee` —
+**Rattatee's page** — which the shell opens over the map like any page,
+and which links on to the App Store; until 2026-12-01 it went to the App
+Store itself, in a new tab. Each
 language puts the name where its sentence wants it, as `{app}` in
 `seenTitle`. The card says who and when and nothing of the 200 m; the
 owner's word was that it does not have to. A press anywhere else puts it
@@ -16101,7 +16104,7 @@ that is neither a path on this site nor https.
 writes the policy into `privacy.html` in the language `?lang=` names, with
 that language's head — English, the version that counts, at the bare address
 — so it reads with scripts off and nothing in the browser draws it again.
-`assets/privacy.js` only wears the visitor's style, sends a visitor who reads
+`assets/prose.js`, which Rattatee's page shares, only wears the visitor's style, sends a visitor who reads
 in another language from the bare address to theirs, the way the map is read
 at `?lang=`, and puts the frame's two words into that language. Every
 translation says at the top that it is one. The page wears the lists page's
@@ -16130,6 +16133,55 @@ found they kept theirs for as long as the row lived; that is what the
 function is for, and a new table that files a fingerprint joins `FORGET`
 there. The notes under a game of chess were a fourth, for a day, until
 chess was taken out on 2026-11-26.
+
+## Rattatee's page
+
+`/rattatee` — what Rattatee, the iPhone app that records a ride and finds a
+way by bike, is, in every language the site speaks, with the App Store under
+its name. It is here to be found: on 2026-12-01 the owner found that Google
+answered nothing for the app, and the site had nothing it could have
+answered with.
+
+**It describes the app and nothing more.** The website has no bike pages of
+its own — no recorder, no rides, no figures or pictures of them, the owner's
+word on 2026-11-23, and **No list and no map of rides** above — and the
+owner made this page the one exception on 2026-12-01, on those terms: what
+the app does, why it exists, what it keeps, five questions with their
+answers, and where to get it. Nothing on it is read from the database, and
+no ride is drawn.
+
+**Built as the privacy page is.** The words are in `data/rattatee.json`, a
+piece of every one in all eleven languages — held there by
+`tools/validate.mjs` exactly as the policy is, with the questions besides —
+and `functions/rattatee.js` writes them into `rattatee.html` in the language
+`?lang=` names, English at the bare address, with the lists page's frame and
+the blog's prose classes and no stylesheet of its own; `assets/prose.js`,
+the policy's script under a name that fits both, wears the visitor's style
+and sends a reader who reads in another language from the bare address to
+theirs. Where the app speaks the reader's language — Estonian, Russian,
+Azerbaijani — the page names its buttons as the app does, *Alusta*, *Старт*,
+*Başla*; elsewhere the app is in English, and so are the button names.
+Unlike the policy, no version counts more than another, so none says it is
+a translation, and the sitemap lists all eleven rather than the English
+alone.
+
+**For a search engine** each address carries its own title and description,
+the eleven alternates and the English as `x-default`, a share card drawn from
+the app's icon — `assets/rattatee/` — and JSON-LD: the app as a
+`MobileApplication`, free, for iOS 17 and later, with the App Store as where
+to get it and the repository as the same thing; and the questions as an
+`FAQPage`. No rating is claimed, since there is none to claim. The
+`apple-itunes-app` tag has Safari on an iPhone offer the app in a banner.
+**The app, as text** under **Getting found** is why.
+
+**Where it is linked.** Rattatee in the last-seen pin's card, which went to
+the App Store until this page; the privacy page's first section, where the
+app is named; the sitemap, eleven times. Not the map's rail or its More
+sheet: those are the map's chrome and a change to them is drawn first.
+
+**Counted** as the page `rattatee` in `PAGES` in `functions/api/_visitors.js`,
+and **Download on the App Store** as `rattatee_store`. What happens after the
+App Store opens is Apple's to count, in App Store Connect.
 
 ## The blog
 
@@ -20019,6 +20071,8 @@ functions/blog/sitemap.js  /blog/sitemap — every member's published post,
                            which no file in the repository can name
 functions/privacy.js       /privacy — the whole policy written into the page,
                            one language per address, out of data/privacy.json
+functions/rattatee.js      /rattatee — the bike app's page written into it,
+                           one language per address, out of data/rattatee.json
 functions/mcp.js           /mcp — the map and the public lists as an AI
                            assistant reads them, through the Model Context
                            Protocol: four read-only tools — places, lists,
@@ -20151,8 +20205,12 @@ edit.html                  /edit — the page of links under somebody's name,
 assets/edit.js             built where it is read rather than on the account
                            page; noindex
 privacy.html               /privacy, served by functions/privacy.js; the
-assets/privacy.js          script only wears the style and the frame words
+assets/prose.js            script, shared with /rattatee, only wears the
+                           style and the frame words
 data/privacy.json          the policy, in all eleven languages
+rattatee.html              /rattatee, served by functions/rattatee.js, the
+data/rattatee.json         bike app's page in all eleven languages, and its
+assets/rattatee/           icon and share card
 404.html                   the page at an address nothing answers, in the
 assets/notfound.js         reader's language and style
 feedback.html              what people would change about this site, at
@@ -22565,7 +22623,7 @@ The map, `assets/app.js`:
 | `route_train` | `n`, `mode` — a train by bike pressed, `n` counted among the ways before it — **By bike, a train too** |
 | `ride_save` | — a ride the server kept, counted by `functions/api/rides.js` itself. The website's recorder reported `ride_open`, `ride_record`, `ride_start`, `ride_pause`, `ride_resume`, `ride_finish`, `ride_throw` and `ride_signin` beside it until it was taken out on 2026-11-18 |
 | `seen_open` | — the pin that says where Tallinn Tastebuds was last seen on a bike, pressed open — **Last seen, on a bike** |
-| `seen_app` | — Rattatee, in that pin's card, pressed: the app's page in the App Store — **Last seen, on a bike** |
+| `seen_app` | — Rattatee, in that pin's card, pressed: the app's page, `/rattatee` — **Last seen, on a bike** |
 | `call_place` | `place` — the button and the number in the facts alike |
 | `deal_open` | `place` |
 | `deal_signin` | `place` — the button a discount shows instead, signed out; it opens the sign-in sheet |
@@ -22712,6 +22770,14 @@ The not-found page, `404.html` (written into its markup as `data-track`):
 | --- | --- |
 | `home` | the wordmark and **Back to the map** |
 | `notfound_lists` | — **Everybody's lists**, the second way on |
+
+Rattatee's page, `/rattatee` (written into it as `data-track`, the store link
+by `functions/rattatee.js`):
+
+| event | parameters |
+| --- | --- |
+| `rattatee_store` | — **Download on the App Store**, under the app's name: the one way off the page that matters — **Rattatee's page** |
+| `home` | the wordmark |
 
 The directory, `assets/venues.js`:
 
@@ -23041,6 +23107,18 @@ Caucasian kitchens, Google's top tens — are written for the questions under
 **The words** that a map cannot answer in a title: *bakeries in Tallinn*,
 *craft beer Tallinn*, *cheap eats Tallinn*, *Georgian food Tallinn*. **Found
 as text** under [The blog](#the-blog).
+
+**The app, as text.** Until 2026-12-01 a search for Rattatee by name found
+other apps: its one mention here was the label of the last-seen pin, drawn by
+script. `/rattatee` is the answer — the app written into the page in each of
+the eleven languages by `functions/rattatee.js`, with a head of that
+language's own, the eleven as alternates, a `MobileApplication` and an
+`FAQPage` in JSON-LD, the App Store's banner tag and a share card of its own;
+eleven entries in the sitemap; and a link from the privacy page and the pin.
+Its titles lead with the name and then what people type — *bike app
+Tallinn*, *rattaäpp Tallinn*, *велоприложение Таллинн* — since the name alone
+is the Estonian for a bike path and a search for the word will always find
+paths first. [Rattatee's page](#rattatees-page) is the rest.
 
 **Kept in the colo.** Each of these pages is put in the Cache API —
 `caches.default`, the same per-location cache `/api/v1/saves` keeps its counts

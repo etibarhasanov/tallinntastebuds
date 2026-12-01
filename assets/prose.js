@@ -1,12 +1,15 @@
-/* Tallinn Tastebuds — /privacy.
+/* Tallinn Tastebuds — /privacy and /rattatee, the two pages of prose.
  *
- * The policy itself is written into the page by functions/privacy.js, in the
- * language the address names, and nothing here draws it again. This file does
- * what only the browser can: wears the style the visitor chose, sends a
- * visitor who reads in another language from the bare address to theirs —
- * /privacy?lang=et and the rest, the way the map is read — and puts the
- * page's few frame words, the skip link and the way home, into the language
- * the page is in. **Privacy** in docs/handbook.md.
+ * Each page's text is written into it by the server — functions/privacy.js
+ * and functions/rattatee.js — in the language the address names, and nothing
+ * here draws it again. This file does what only the browser can, the same
+ * for both: wears the style the visitor chose, sends a visitor who reads in
+ * another language from the bare address to theirs — ?lang=et and the rest,
+ * the way the map is read — and puts the page's few frame words, the skip
+ * link and the way home, into the language the page is in. It was the
+ * policy's alone, as assets/privacy.js, until the app's page arrived on
+ * 2026-12-01 wanting exactly this and nothing more. **Privacy** and
+ * **Rattatee's page** in docs/handbook.md.
  *
  * Plain browser JavaScript, one IIFE, ES5, like every file in assets/.
  */
