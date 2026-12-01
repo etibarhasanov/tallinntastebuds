@@ -1244,11 +1244,21 @@ const KEEP_OFF = [
        from Herne to Tondiraba. From the Konstantin Türnpu end to where it
        comes out at the Väo junction; the line is the middle of the router's
        two carriageways, each at most 21 m from it, so forty metres takes
-       both. */
+       both.
+
+       In two lines, with a gap of 150 m where Ilvesesild goes over it: the
+       bridge down from Majaka to Gonsiori is nowhere near a car, and with
+       the band under it BRouter paid for the crossing as it would for one
+       on the carriageway, and took the owner's ride of 2026-11-30 from T1
+       to Balti jaama turg another way down the hill — 2026-12-01. */
     name: 'Laagna tee',
     width: 40,
-    line: [[59.43025, 24.77945], [59.43055, 24.78095], [59.43074, 24.78156], [59.43175, 24.78434],
-      [59.43214, 24.78576], [59.43254, 24.7869], [59.43437, 24.79196], [59.43477, 24.79344],
+    line: [[59.43025, 24.77945], [59.43055, 24.78095], [59.43074, 24.78156], [59.43175, 24.78434]]
+  },
+  {
+    name: 'Laagna tee',
+    width: 40,
+    line: [[59.43254, 24.7869], [59.43437, 24.79196], [59.43477, 24.79344],
       [59.43496, 24.79468], [59.43509, 24.79627], [59.43508, 24.79742], [59.43485, 24.80212],
       [59.4349, 24.80341], [59.43508, 24.8049], [59.43537, 24.80615], [59.43868, 24.8181],
       [59.43911, 24.81996], [59.43929, 24.822], [59.44032, 24.84649], [59.44041, 24.849],
