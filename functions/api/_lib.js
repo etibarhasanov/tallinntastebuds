@@ -1050,7 +1050,7 @@ export async function eatOnly(env) {
  * `venues_at` has moved, and puts the result back for the next one. The
  * table is read whole once a colo: after the week's ranking or an export,
  * when the day is up — the time it was read whole travels with the copy —
- * or when the colo lets the copy go. 824 KB as JSON for the export's 1,112
+ * or when the colo lets the copy go. 824 KB as JSON for the export's 1,113
  * rows, under two milliseconds to parse, measured in Node on 2026-11-21.
  *
  * The day's worst, per isolate awake all day: 96 reads of two rows and the
