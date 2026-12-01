@@ -4192,11 +4192,18 @@ Two ways and the train is still what the owner chose, and said so the
 same day when that trip came back with one. So where leaving a way out
 leaves one — or where every way rides some roadway — BRouter is asked
 again for two, told to stay out of each
-stretch of roadway the ways left out rode — a band four metres either
-side of it, sent with no weight, which BRouter does not enter and which
-is too narrow to take the pavement with it — and a way that rides none
-takes the empty place. Weighted, the band was a price paid once on the
-way in, and BRouter rode the same 98 m of Toompuiestee's lane again.
+stretch of roadway the ways rode — cut into pieces of twenty-five metres,
+each a band four metres either side of it, too narrow to take the
+pavement with it, and each weighted four hundred — and a way that rides
+none takes the empty place. BRouter pays an area's weight once on the way
+in, so riding along a stretch pays at every piece and crossing it pays
+once. One weighted band a stretch was paid once either way, and BRouter
+rode the same 98 m of Toompuiestee's lane again. A band with no weight,
+which BRouter will not enter at all, shut the crossings too: from Balti
+jaam the second way to Võllamägi went 240 m down Pärnu maantee and back,
+the corner where it should have crossed being inside a band, and the
+owner asked why it did not take the pedestrian passage. Sixty a piece,
+and a hundred and fifty, still rode the lane.
 Where the ways it finds ride roadway of their own, that is kept out too
 and it is asked once more: on that trip 26 m of the slip lane at the
 same corner, and then a way of 2.2 km with none. Two requests a round
