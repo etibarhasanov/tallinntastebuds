@@ -4167,7 +4167,10 @@ rider's own rules** says why). Shown ten trips drawn both ways, the owner chose 
 order: the quiet one first, always, and the one beside traffic next. So the
 ways are put by how many metres of each run beside traffic — BRouter's
 noise class four and up — to the hundred metres, and the shorter first
-where two are as quiet as each other.
+where two are as quiet as each other. From Mustamäe to Vabaduse väljak that
+puts a way of 7.0 km with 0.1 km beside traffic ahead of one of 6.5 km with
+1.7. A way more than a quarter longer than the shortest is not offered at
+all, and neither is one that is another over again.
 
 **Not beside the cars at all.** For a rider who keeps off main roads — the
 default — a way that rides more of a main road's own roadway, a painted
@@ -4177,13 +4180,25 @@ first way rode 180 m of Liivalaia's lane and the second the pavement
 beside it, the two equally loud by the map, and the shorter won. The
 owner's words: avoid is avoid; the pavement next to the road is fine,
 riding next to the cars is not, and a way that does is not to be offered.
-So a trip can have one way where it had two. Where every way rides some
-roadway, the ones riding least of it are offered, since a way there has
-to be. A way through a door and the way where people ride are held to the
-same. A rider with the switch off is offered every way, quickest first. From Mustamäe to Vabaduse väljak that
-puts a way of 7.0 km with 0.1 km beside traffic ahead of one of 6.5 km with
-1.7. A way more than a quarter longer than the shortest is not offered at
-all, and neither is one that is another over again.
+
+Two ways and the train is still what the owner chose, and said so the
+same day when that trip came back with one. So where leaving a way out
+leaves one, BRouter is asked again for two, told to stay out of each
+stretch of roadway the ways left out rode — a band four metres either
+side of it, sent with no weight, which BRouter does not enter and which
+is too narrow to take the pavement with it — and a way that rides none
+takes the empty place. Weighted, the band was a price paid once on the
+way in, and BRouter rode the same 98 m of Toompuiestee's lane again.
+Where the ways it finds ride roadway of their own, that is kept out too
+and it is asked once more: on that trip 26 m of the slip lane at the
+same corner, and then a way of 2.2 km with none. Two requests a round
+and two rounds at the most, on a trip that lost a way and only then. Of
+the six pinned trips that had lost one, five have two again; Vabaduse
+väljak to Pärnu maantee 67 has none to give back. Where every way rides
+some roadway, the ones riding least of it are offered, since a way there
+has to be. A way through a door and the way where people ride are held
+to the same. A rider with the switch off is offered every way, quickest
+first.
 
 **No way round for nothing.** BRouter's second and third ways are not its
 second and third best: each is found to be different from the ones before
