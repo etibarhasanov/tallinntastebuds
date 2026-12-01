@@ -80,7 +80,12 @@
  * where the score puts it, the week and the listing. See **Google, on a place
  * of mine** in docs/handbook.md for why a map that ranks nothing now prints that.
  *
- * Same row shape again, with one field only this half carries: `of`, how many
+ * Same row shape again, with three fields only a card carries — this half,
+ * and `?ids=` naming exactly one venue, which is the map dressing the card of
+ * a place that is not on it: `month` and `pace`, the reviews it gathers in
+ * thirty days and whether that is `ahead`, `pace` or `behind` for a place its
+ * size, out of paceOf() in ./admin/growth.js and absent until Google has
+ * answered about it twice; and `of`, how many
  * places the week's ranking gave a position to, so the panel can say "#42 of
  * 1,110". It is `ranked` on the newest finished row of `google_reranks`, which
  * rerankIfDue() in _rank.js writes in the same batch as the ranks themselves,
@@ -126,6 +131,7 @@
  */
 
 import { json, wrongDatabase, venueHours, tagsOf, eatOnly } from './_lib.js';
+import { LINE_KEY, paceOf } from './admin/growth.js';
 
 /* Google's words for what a place cooks, in ids the site can say in ten
  * languages. data/cuisines.json carries the labels; this is the only thing
@@ -340,8 +346,12 @@ function entry(row) {
      ALTER has not reached yet, and absent on a row Google gave no numbers
      for; the page prints nothing either way. */
   if (typeof row.rank === 'number') out.rank = row.rank;
-  /* Only `?map=` asks for this — see the note at the top. */
+  /* Only a card asks for this — `?map=`, and `?ids=` naming one venue — see
+     the note at the top. */
   if (typeof row.ranked === 'number') out.of = row.ranked;
+  /* Reviews a month and what that is against the usual, on a card only and
+     only where Google has answered about the place twice — pace() below. */
+  if (typeof row.month === 'number') { out.month = row.month; out.pace = row.verdict; }
   /* Google's "$" to "$$$$" as the map's band of four, which is the one place
      this conversion is needed — db/schema.sql keeps the string verbatim so the
      mirror does not store an opinion. */
@@ -404,14 +414,17 @@ let ranks;
    not one of the city's restaurants. `kind` is ', kind' where the table has
    the column, so the other two halves can say what such a row is. */
 function roll(env, withRank, ids, mine, only, kind) {
+  const card = mine || (ids && ids.length === 1);
   const sql =
     'SELECT place_id, name, category, cuisine, tags, rating, reviews, price, status, ' +
     'address, postal_code, city, phone, website, opening_hours, latitude, longitude, map_id' + kind +
     (withRank ? ', rank' : '') +
-    (withRank && mine
+    (withRank && card
       /* One row of google_reranks by its key — see the header for why not a
-         COUNT(*). A week still being made has `ranked` NULL and is skipped. */
-      ? ", (SELECT ranked FROM google_reranks WHERE ranked IS NOT NULL ORDER BY week DESC LIMIT 1) AS ranked"
+         COUNT(*). A week still being made has `ranked` NULL and is skipped.
+         And the day the row was first loaded, which dates the pair the export loaded
+         for paceOf(). */
+      ? ", first_seen_at, (SELECT ranked FROM google_reranks WHERE ranked IS NOT NULL ORDER BY week DESC LIMIT 1) AS ranked"
       : '') + ' ' +
     'FROM google_venues ' +
     (mine
@@ -460,6 +473,32 @@ async function readingRanks(env, ids, mine) {
   }
 }
 
+/* How fast one place is gathering reviews, for the card that is opening on
+   it: `month` and `verdict`, or nothing. Two reads in one batch. The newest
+   three lines of its google_scores by idx_google_scores_place (place_id, at)
+   — the undated pair the export loaded sorts last, so it is among them only
+   while it is one of the last two points, which is when paceOf() needs it.
+   And the line the Growth tab last fitted, one row of `meta` by its key.
+   Four rows read a card at the most (3 and 1 measured, and 2 for the row
+   with its rank and total, 2026-12-01), behind the five minutes the answer
+   is cached for: a thousand cards opened cold in a day is six thousand rows
+   of the five million. A database without the table is a card without the
+   number. */
+async function pace(env, row) {
+  try {
+    const [scores, line] = await env.DB.batch([
+      env.DB
+        .prepare('SELECT at, reviews FROM google_scores WHERE place_id = ? ORDER BY at DESC LIMIT 3')
+        .bind(row.place_id),
+      env.DB.prepare('SELECT value FROM meta WHERE key = ?').bind(LINE_KEY)
+    ]);
+    const fitted = line.results && line.results[0] ? JSON.parse(line.results[0].value) : null;
+    return paceOf(row, scores.results || [], fitted) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
 /* What `?ids=` is allowed to ask for. A Google key is letters, digits, hyphens
    and underscores — 215 of the 1,110 carry one — so anything else in the list
    is dropped rather than bound, and the whole parameter is worth at most fifty
@@ -484,6 +523,9 @@ function wantedIds(raw) {
    drifting into different shapes. */
 export async function venueRows(env, ids, mine) {
   const { results } = await readingRanks(env, ids, mine);
+  if (results && results.length === 1 && (mine || (ids && ids.length === 1))) {
+    Object.assign(results[0], await pace(env, results[0]));
+  }
 
   /* In whatever order the database hands them back, and deliberately not
      sorted here. The page offers three orders and applies one of them to every

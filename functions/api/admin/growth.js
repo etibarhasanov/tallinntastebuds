@@ -7,6 +7,7 @@
  *           at: 1794300000000,             when this was worked out, ms
  *           last: 1794233735739,           the newest answer in it, ms
  *           forecastAt: 1798675200000,     the day `forecast` is for, ms
+ *           line: { a, b },                the fit `usual` is read off
  *           counts: { all: 138, ahead: 40, pace: 53, behind: 43, check: 2 },
  *           places: [{
  *             id, name, rank, mapId?,
@@ -161,6 +162,36 @@ function fit(rows) {
   return { a: my - b * mx, b };
 }
 
+/* A row's pace held against the line: what a place its size gathers, how
+   far off that it is, and the word for it. */
+function judge(row, line) {
+  const usual = Math.max(0, Math.exp(line.a + line.b * Math.log(Math.max(1, row.size))) - 1);
+  const ratio = (row.monthRaw + 1) / (usual + 1);
+  const verdict = row.check ? 'check' : ratio >= AHEAD ? 'ahead' : ratio <= BEHIND ? 'behind' : 'pace';
+  return { usual, ratio, verdict };
+}
+
+/* One place's pace for its card on the map — ../venues.js, for `?map=` and
+   a single `?ids=` — out of its newest few lines of google_scores: reviews a
+   month over the last interval, whole, and the verdict. Null where the place
+   has not been asked about twice, where the count fell, and on a jump, which
+   is no pace at all.
+
+   `line` is the fit the Growth tab last made, which the tab leaves in `meta`
+   under LINE_KEY each time it is opened: a fit reads both tables whole,
+   which the owner's tab may and a card anybody opens may not, so the card
+   borrows the tab's. It is as old as the tab's last opening, and FALLBACK
+   before the first — held against FALLBACK, Pirosmani read "behind" on its
+   card on a day the tab said "on pace" (2026-12-01). */
+export const LINE_KEY = 'growth_line';
+
+export function paceOf(venue, lines, line) {
+  const row = rowOf(venue, lines);
+  if (!row || row.check || row.monthRaw < 0) return null;
+  const fitted = line && Number.isFinite(line.a) && Number.isFinite(line.b) ? line : FALLBACK;
+  return { month: Math.round(row.monthRaw), verdict: judge(row, fitted).verdict };
+}
+
 /* The whole answer, from the two tables' rows. Apart from the request so
    that it can be run over rows that did not come out of a database. */
 export function growth(venues, scores, now) {
@@ -183,9 +214,7 @@ export function growth(venues, scores, now) {
   let newest = 0;
 
   const places = rows.map((row) => {
-    const usual = Math.max(0, Math.exp(line.a + line.b * Math.log(Math.max(1, row.size))) - 1);
-    const ratio = (row.monthRaw + 1) / (usual + 1);
-    const verdict = row.check ? 'check' : ratio >= AHEAD ? 'ahead' : ratio <= BEHIND ? 'behind' : 'pace';
+    const { usual, ratio, verdict } = judge(row, line);
     counts[verdict]++;
     if (row.last.at > newest) newest = row.last.at;
     const { size, monthRaw, check, ...kept } = row;
@@ -200,7 +229,7 @@ export function growth(venues, scores, now) {
     };
   });
 
-  return { ready: true, at: now, last: newest || null, forecastAt, counts, places };
+  return { ready: true, at: now, last: newest || null, forecastAt, line, counts, places };
 }
 
 export async function onRequestGet(context) {
@@ -219,7 +248,16 @@ export async function onRequestGet(context) {
         .prepare('SELECT place_id, at, reviews FROM google_scores ORDER BY place_id, at')
         .all()
     ]);
-    return json(growth(venues.results || [], scores.results || [], Date.now()));
+    const answer = growth(venues.results || [], scores.results || [], Date.now());
+    /* The line, left for the cards — paceOf() above. One row written an
+       opening of the tab, after the answer, and a failure costs the cards a
+       fresher line and nothing else. */
+    context.waitUntil(env.DB
+      .prepare('INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+      .bind(LINE_KEY, JSON.stringify(answer.line))
+      .run()
+      .catch(() => {}));
+    return json(answer);
   } catch (e) {
     /* google_scores not applied to this database yet. */
     return json({ ready: false });

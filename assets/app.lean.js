@@ -253,11 +253,10 @@
   }
 
   function standInNote(place) {
-    if (place && (holds(state.foundPlaces, place.id) || holds(state.savedPlaces, place.id) ||
-        holds(state.dealPlaces, place.id))) {
-      return t('findNotMine');
+    if (state.answer || (place && (holds(state.foundPlaces, place.id) ||
+        holds(state.savedPlaces, place.id) || holds(state.dealPlaces, place.id)))) {
+      return '';
     }
-    if (state.answer) return t('askNotMine');
     return state.list && state.list.by
       ? t('listNotMineBy', { name: state.list.by })
       : t('listNotMine');
@@ -4727,9 +4726,7 @@
 
     TTBTrack.view(place.name);
     countPress('place', place.id);
-    if (holds(state.foundPlaces, id) || holds(state.savedPlaces, id) || holds(state.dealPlaces, id)) {
-      dressFound(place);
-    }
+    if (place.google) dressFound(place);
   }
 
   function showList(focus, opts) {
@@ -4993,14 +4990,17 @@
       deal ? el('div', { className: 'head-meta' }, [dealMark(deal)]) : null
     ]));
 
-    dom.detail.appendChild(el('p', { className: 'muted-note', textContent: standInNote(place) }));
+    var note = standInNote(place);
+    if (note) dom.detail.appendChild(el('p', { className: 'muted-note', textContent: note }));
 
     var said = listSay(place.id);
     if (said) {
       dom.detail.appendChild(el('p', { className: 'blurb', textContent: said }));
     }
 
-    var source = sourceLine(place);
+    dom.detail.appendChild(googleNumbers(place) ||
+      el('p', { className: 'muted-note', textContent: t('googleNoRating') }));
+    var source = sourceLine(place, true);
     if (source) dom.detail.appendChild(source);
 
     if (deal) dom.detail.appendChild(dealBlock(place, deal));
@@ -5047,15 +5047,42 @@
     if (ways.length) dom.detail.appendChild(el('div', { className: 'link-row' }, ways));
   }
 
-  function sourceLine(place) {
+  function sourceLine(place, scoreAbove) {
     if (!place.google) return null;
     var kinds = googleKinds(place).join(' \u00b7 ');
-    if (!kinds && !place.price && !place.rating) return null;
+    var rating = scoreAbove ? null : place.rating;
+    if (!kinds && !place.price && !rating && !scoreAbove) return null;
     return el('span', { className: 'place-source mono' }, [
       el('span', { textContent: t('googleSays') }),
-      place.rating ? scoreMark(place) : null,
+      rating ? scoreMark(place) : null,
       place.price ? priceGauge(place.price) : null,
       kinds ? el('span', { textContent: kinds }) : null
+    ]);
+  }
+
+  function googleNumbers(row) {
+    if (typeof row.rating !== 'number') return null;
+    var cells = [numberCell(formatDecimal(row.rating, 1), row.reviews
+      ? t(row.reviews === 1 ? 'googleReviewsOne' : 'googleReviews', { n: formatDecimal(row.reviews, 0) })
+      : '')];
+    if (typeof row.rank === 'number' && typeof row.of === 'number') {
+      var total = formatDecimal(row.of, 0);
+      var rank = numberCell('#' + formatDecimal(row.rank, 0), t('googleRankOf', { total: total }));
+      rank.className += ' is-rank';
+      rank.title = t('venuesRankTitle', { n: formatDecimal(row.rank, 0), total: total });
+      cells.push(rank);
+    }
+    if (typeof row.month === 'number' && PACE_WORDS[row.pace]) {
+      cells.push(numberCell('+' + formatDecimal(row.month, 0),
+        t('googleMonth') + ' \u00b7 ' + t(PACE_WORDS[row.pace])));
+    }
+    return el('div', { className: 'google-nums' }, cells);
+  }
+
+  function numberCell(number, caption) {
+    return el('div', { className: 'google-num' }, [
+      el('b', { textContent: number }),
+      caption ? el('span', { textContent: caption }) : null
     ]);
   }
 
@@ -5128,6 +5155,8 @@
   var googleFor = {};
   var ASKING = {};
 
+  var PACE_WORDS = { ahead: 'growthIsAhead', pace: 'growthIsPace', behind: 'growthIsBehind' };
+
   function googleBlock(place, holder) {
     var row = googleFor[place.id];
     if (row === ASKING || row === null) return;
@@ -5152,19 +5181,8 @@
     if (dir) dir.href = directionsUrl(place, row.id);
     paintDirections();
 
-    if (typeof row.rating === 'number') {
-      kids.push(el('p', { className: 'google-line' }, [scoreMark(row)]));
-    }
-
-    if (typeof row.rank === 'number' && typeof row.of === 'number') {
-      kids.push(el('p', {
-        className: 'google-line google-rank',
-        textContent: t('venuesRankTitle', {
-          n: formatDecimal(row.rank, 0),
-          total: formatDecimal(row.of, 0)
-        })
-      }));
-    }
+    var numbers = googleNumbers(row);
+    if (numbers) kids.push(numbers);
 
     var now = row.closed ? { text: t('venuesShutFor'), open: false } : openingNow(row.hours);
     if (now) {
@@ -6215,6 +6233,10 @@
       place.phone = row.phone || '';
       place.website = row.website || '';
       place.hours = row.hours || [];
+      place.rank = row.rank;
+      place.of = row.of;
+      place.month = row.month;
+      place.pace = row.pace;
       if (state.selected === place.id) renderPanel({ keepList: true });
     }).catch(function () { /* the card stands without it */ });
   }
@@ -6685,13 +6707,14 @@
     var offer = deal ? window.TTBPass.offerText(deal, state.lang) : '';
     var distance = far ? el('span', { className: 'list-far', textContent: far }) : null;
     var kept = isKept(place);
+    var note = standInNote(place);
 
     var row = el('button', {
       type: 'button',
       className: 'list-row' + (described ? '' : ' is-from-list') + (kept ? ' is-kept' : ''),
       'data-id': place.id,
       'aria-current': kept ? 'true' : null,
-      'aria-label': t('openPlace', { name: place.name }) + ', ' + standInNote(place) +
+      'aria-label': t('openPlace', { name: place.name }) + (note ? ', ' + note : '') +
         (deal ? ', ' + (offer || t('filterDiscount')) : '') +
         (place.rating ? ', ' + t('googleSays') + ' ' + scoreMark(place).textContent : '') +
         (far ? ', ' + far : '')

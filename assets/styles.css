@@ -3189,16 +3189,52 @@ body.panel-detail .panel {
 .facts.is-hours .is-today { color: var(--ink); }
 .facts.is-hours dt.is-today { color: var(--accent); }
 
-/* Google's half of a panel for a place of mine: the score, where it stands,
-   whether the door is open this minute, and then the week and the listing.
-   Three short lines rather than one wrapped one, because each is its own
-   claim, and all of it in the muted voice — the heading above says whose it
+/* Google's half of a panel for a place of mine: its numbers as a strip,
+   whether the door is open this minute, and then the week and the listing,
+   all of it in the muted voice — the heading above says whose it
    is, and nothing here should be louder than what I wrote over it. The score
    is in ink for the reason .place-source gives, and "open" in the accent for
    the reason the directory's .venue-when gives. */
 .google-block { display: grid; gap: 4px; }
+
+/* Google's numbers, up to three across — the score, the rank, the reviews a
+   month — on the card of a place off the export and at the top of the block
+   above. Cells on the wash with a hairline between, so they read as one
+   strip set into the card; the rank is the one in the accent, being the one
+   that is a position and not a measurement. One cell or two keep their
+   third of the width rather than stretching: a lone "4.4" across the card
+   would shout. */
+.google-nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin: 4px 0 10px;
+}
+.google-num {
+  padding: 10px 9px;
+  background: var(--wash);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.google-num:first-child { border-radius: 12px 0 0 12px; }
+.google-num:last-child { border-radius: 0 12px 12px 0; }
+.google-num:only-child { border-radius: 12px; }
+.google-num b {
+  display: block;
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.google-num.is-rank b { color: var(--accent); }
+.google-num span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
 .google-line { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
-.google-line .score { color: var(--ink); font-variant-numeric: tabular-nums; }
 .google-now.is-open { color: var(--accent); }
 .google-block .facts.is-hours { margin-top: 8px; }
 .google-block .link-row { margin-top: 10px; }
