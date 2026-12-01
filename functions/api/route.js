@@ -1626,10 +1626,15 @@ function afloat(route) {
  *   beside it, the two as loud as each other by the map, and the owner
  *   said "avoid is avoid", and then that a way riding beside the cars is
  *   not to be offered to that rider at all: the pavement is fine, the
- *   roadway is not. So a trip can have one way where it had two, and
- *   where every way rides some of a roadway the ones riding least of it
- *   are offered — a way there has to be. The way through a door and the
- *   way through where people ride are held to the same.
+ *   roadway is not. Where that leaves one way, BRouter is asked again
+ *   for two, kept out of the roadway the ways left out rode, and one of
+ *   those that rides none takes the empty place — offCars() below — since
+ *   two ways and the train is what the owner chose on 2026-11-28; from
+ *   Balti jaam to Võllamägi that turned the way along Toompuiestee's lane
+ *   into one along its pavement. Where every way rides some of a roadway
+ *   the ones riding least of it are offered — a way there has to be. The
+ *   way through a door and the way through where people ride are held to
+ *   the same.
  *
  *   Quiet first, always, and beside traffic next: the owner's order, given
  *   on seeing ten trips drawn. The ways left are put by how much of each is
@@ -1668,6 +1673,8 @@ const ROUGH_SPARE = 20;
 const NICE_LONGER = 1.25;
 const QUIET_STEP = 100;
 const SHOULDER_STEP = 25;
+const ROADWAY_HALF = 4;
+const OFF_CARS_ROUNDS = 2;
 const AREA_PIECE = 300;
 const AREA_EXTRA = 5;
 const AREA_WEIGHT = 50;
@@ -1887,7 +1894,12 @@ async function niceWays(context, from, to, look = true) {
     ? shoulder(a) - shoulder(b) || step(a.loud, QUIET_STEP) - step(b.loud, QUIET_STEP) || a.meters - b.meters
     : a.seconds - b.seconds || a.meters - b.meters);
   const fewest = shoulder(ways[0]);
+  const beside = quiet ? ways.filter((way) => shoulder(way) > fewest) : [];
   if (quiet) ways = ways.filter((way) => shoulder(way) <= fewest);
+  if (beside.length && ways.length < 1 + OTHERS) {
+    const instead = await offCars(context, start, end, beside, ways, shortest, least);
+    if (instead) ways.push(instead);
+  }
   const offered = ways.slice(0, 1 + OTHERS);
   if (through && ways.includes(through) && !offered.includes(through)) offered[OTHERS] = through;
 
@@ -1906,6 +1918,42 @@ async function niceWays(context, from, to, look = true) {
     offered[best] = Object.assign({}, offered[best], { ridden: true });
   }
   return offered;
+}
+
+/* A way in place of the ones left out for riding beside the cars, where
+   that left fewer than two — SHOULDERS above: BRouter asked again for its
+   two ways, told to keep out of each stretch of roadway the ways left out
+   rode as well as what the trip keeps out of, and the first of them that
+   rides no more roadway than the ways kept, is not one of them and is no
+   round trip. On 2026-12-01 the owner said two ways and the train is what
+   was agreed, and from Balti jaam to Võllamägi there was one: the way left
+   out rode 98 m of Toompuiestee's lane.
+
+   A stretch of roadway is a band ROADWAY_HALF metres either side of its
+   line, sent with no weight, which BRouter does not enter at all and which
+   is too narrow to take the pavement beside it along: weighted, an area is
+   a price paid once on the way in, and BRouter rode the same 98 m. Where
+   the ways found ride roadway of their own — on that trip 26 m of the slip
+   lane beside it — that is kept out of as well and asked once more, up to
+   OFF_CARS_ROUNDS. Two requests a round, on a trip that lost a way and
+   only then. `roadway` is where BRouter's own answer rode, so a way that
+   took a stretch of another's in DETOURS is asked about where it rode
+   before that. Or null. */
+async function offCars(context, start, end, beside, kept, shortest, least) {
+  const out = keptOut(start, end);
+  const fewest = Math.round(kept[0].shoulder / SHOULDER_STEP);
+  const fits = (one) => one.meters <= shortest * NICE_LONGER &&
+    rough(one, context.prefer) <= least + ROUGH_SPARE && !kept.some((other) => alike(one, other));
+  let roadway = beside.flatMap((way) => way.roadway || []);
+  for (let round = 0; round < OFF_CARS_ROUNDS && roadway.length; round++) {
+    const areas = [out.areas].concat(roadway.map((line) => band(line, ROADWAY_HALF))).filter(Boolean).join('|');
+    const found = ((await brouterWays(context, [start, end], NICE_WAYS, { areas: areas, bars: out.bars })) || [])
+      .map(({ totals, ...one }) => one).filter(fits);
+    const way = found.find((one) => Math.round(one.shoulder / SHOULDER_STEP) <= fewest);
+    if (way) return Object.assign(way, { line: thin(way.line, MAX_POINTS), steps: untie(way.steps, way.line) });
+    roadway = roadway.concat(found.flatMap((one) => one.roadway || []));
+  }
+  return null;
 }
 
 /* BRouter's one way through [lat, lng] points in order, kept out of what

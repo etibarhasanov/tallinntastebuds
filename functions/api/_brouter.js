@@ -39,7 +39,7 @@
  *
  * WHAT A WAY IS
  *
- * { meters, seconds, line, steps, loud, shoulder, avoided, totals }. `line` is every point
+ * { meters, seconds, line, steps, loud, shoulder, roadway, avoided, totals }. `line` is every point
  * BRouter answered, as [lat, lng]. `steps` is where it turns, in the words
  * ./route.js answers — THE TURNS in its header — out of BRouter's own turn
  * hints: a sharp turn and a turn are a turn, a slight one and a fork are
@@ -51,7 +51,10 @@
  * with no room for a bike, ROAD, which is what ./route.js orders the ways
  * by and never answers. `shoulder` is the metres in a main road's own
  * roadway, a painted lane or not — MAIN_ROAD — which ./route.js puts a
- * rider who keeps off main roads on the fewest of first, and never answers.
+ * rider who keeps off main roads on the fewest of first, and never answers;
+ * `roadway` is where those metres are, each run of them a [lat, lng] line,
+ * which ./route.js asks BRouter to keep out of for a way in place of one
+ * it left out — SHOULDERS there.
  * `totals` is, for each point of the line, the metres, seconds, cost under
  * the rules, metres beside traffic and metres on a shoulder up to it,
  * which ./route.js prices one way's stretch against another's by and never
@@ -292,6 +295,7 @@ export function brouterWay(body) {
      way with no totals, and it is then priced by nobody. */
   let loud = 0;
   let shoulder = 0;
+  const roadway = [];
   const avoided = {};
   let cost = 0;
   let gone = 0;
@@ -303,7 +307,13 @@ export function brouterWay(body) {
     const tags = String(row[9] || '');
     const noise = /estimated_noise_class=(\d)/.exec(tags);
     if ((noise && Number(noise[1]) >= LOUD_FROM) || (ROAD.test(tags) && !BIKE_ON_ROAD.test(tags))) loud += far;
-    if (MAIN_ROAD.test(tags) && !TRACK.test(tags)) shoulder += far;
+    const end = [Number(row[1]) / 1e6, Number(row[0]) / 1e6];
+    if (MAIN_ROAD.test(tags) && !TRACK.test(tags)) {
+      shoulder += far;
+      const last = roadway[roadway.length - 1];
+      if (last && last[last.length - 1] === before) last.push(end);
+      else roadway.push([before, end]);
+    }
     for (const word in AVOID) {
       if (AVOID[word].tags && AVOID[word].tags.test(tags)) avoided[word] = (avoided[word] || 0) + far;
     }
@@ -313,14 +323,14 @@ export function brouterWay(body) {
       tunnel = gone + far;
     }
     gone += far;
-    before = [Number(row[1]) / 1e6, Number(row[0]) / 1e6];
+    before = end;
     if (totals) totals = totalled(totals, line, along, Number(row[0]), Number(row[1]), [Number(row[11]), cost, loud, shoulder]);
   }
 
   steps.sort((a, b) => a.meters - b.meters);
   steps.push({ at: at(line[line.length - 1]), meters: Math.round(meters), turn: 'arrive', name: '' });
   return {
-    meters: Math.round(meters), seconds: Math.round(seconds), line: line, steps: steps, loud: Math.round(loud), shoulder: Math.round(shoulder), avoided: avoided,
+    meters: Math.round(meters), seconds: Math.round(seconds), line: line, steps: steps, loud: Math.round(loud), shoulder: Math.round(shoulder), roadway: roadway, avoided: avoided,
     totals: totals && totals.length === line.length ? totals : null
   };
 }
