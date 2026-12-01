@@ -925,8 +925,8 @@
    * values of. The owner asked on 2026-12-01 to see where a way's price
    * comes from, so as to fix parts of it by hand.
    *
-   * It is BRouter's first way and nothing else: ./route.js lays the streets
-   * kept off, the walls, the doors and the ridden ways over BRouter's ways
+   * It is BRouter's first way and nothing else: ./route.js lays the
+   * walls, the doors and the ridden ways over BRouter's ways
    * before a rider gets one, and none of that is here. So in Tallinn, near
    * one of those, the way priced can differ from the way given, and the
    * panel says so. Everywhere else in Estonia it is the way given.

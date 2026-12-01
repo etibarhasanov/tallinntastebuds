@@ -149,8 +149,7 @@
  * they always were, and the answer says so: `prefer` carries the words it
  * read, and `kept` is true only where BRouter found the ways. With main
  * roads not kept off, the ways come quickest first rather than quietest.
- * The streets in KEEP_OFF and the WALLS are kept off under every rule, the
- * one because they are the owner's, the other because they are not there.
+ * The WALLS are kept off under every rule, because they are not there.
  *
  * And every one of those rules is held to the trips it must not move.
  * data/bike-trips.json pins trips across town, two points each and the
@@ -1205,14 +1204,13 @@ async function settle(found, heading = null) {
  */
 const KEEP_OFF = [
   {
-    /* The widest band, so the longest crossing: at AREA_WEIGHT BRouter
-       would not cross it straight from Juhkentali to Juhan Kunderi, where
-       the owner did on 2026-11-25, and went 220 m round on its pavement.
-       Its own `weight` is lighter — ASKED FOR in NICE WAYS. */
+    /* It begins at the Laikmaa crossing, where the street does. Until
+       2026-12-01 its line began 180 m further west, at the south-west
+       corner of Viru Keskus, over the signed bike path along the centre's
+       south wall, which the owner rides. */
     name: 'Tartu maantee',
     width: 60,
-    weight: 30,
-    line: [[59.43575, 24.7552], [59.4349, 24.758], [59.43339, 24.76096], [59.43279, 24.76266],
+    line: [[59.4349, 24.758], [59.43339, 24.76096], [59.43279, 24.76266],
       [59.43255, 24.76354], [59.43166, 24.76757], [59.43115, 24.76933], [59.42996, 24.77235],
       [59.42935, 24.77385], [59.42845, 24.77592], [59.42765, 24.77767], [59.427, 24.77903],
       [59.42569, 24.7816], [59.42475, 24.78383], [59.42405, 24.78543], [59.42292, 24.78737],
@@ -1391,7 +1389,7 @@ async function keepOff(ways, from, to, shortest, heading = null, past = null) {
  * not: somebody else can draw the street open again.
  *
  * BRouter is told. The bars near a trip go with the request as lines no
- * way crosses, beside the areas of the streets kept off, so its three ways
+ * way crosses, so its ways
  * are found round them and a door's legs are too — NICE WAYS below.
  *
  * The router cannot be told, and a point made up beside a wall would bend
@@ -1582,32 +1580,24 @@ function afloat(route) {
  * rations, and the owner asked for two ways and a train rather than three:
  * on the pinned trips of that day the third was dropped from twelve of
  * eighteen, and on two of them it had been the quietest and so the first.
- * With them, the
- * the streets in KEEP_OFF sent as areas to stay out of. An area is a band
- * along a stretch of the street, AREA_EXTRA metres wider than half the
- * street's `width` either side of its line, and has a weight rather than
- * being closed: riding a street's length is dear and crossing it is not.
- * On 2026-11-23, at AREA_WEIGHT, a ride that took 1.7 km of Tartu maantee
- * took 72 m of it, and crossing Liivalaia in its middle cost what some
- * 250 m of quiet street do. But a crossing is not free, and where a band is
- * wide a crossing can cost more than riding the band's edge: on 2026-11-25
- * the owner crossed Tartu maantee straight from Juhkentali to Juhan
- * Kunderi, and at fifty BRouter would not, and went 220 m round, half of it
- * on Tartu maantee's own pavement, which is what the band is there to
- * stop. Tartu maantee's band is the widest, and its `weight` is thirty,
- * where it crosses as the owner did. Thirty for every street was tried
- * the same day and was wrong: from Herne to Toompea the first way then rode
- * 280 m of Pärnu maantee by Vabaduse väljak where it had ridden 74, and
- * that shoulder is the owner's own example of the fast way that is not the
- * nice one. A band made narrower was no answer either: at forty metres the
- * crossing went through the gap where two stretches of it meet at a bend,
- * for nothing, and the pavement fell outside. BRouter ignores an area that
- * one end of the way stands in, so a street is cut at its corners into
- * stretches of AREA_PIECE metres or more and a place on Liivalaia puts out
- * only the stretch it is on; and only the stretches within AREA_NEAR of the
- * trip are sent, since the address has to carry them. The bars of the WALLS
- * within the same reach go beside them, as lines with no weight, which
- * BRouter does not cross at all.
+ * With them go the bars of the WALLS within AREA_NEAR of the trip, as
+ * lines with no weight, which BRouter does not cross at all.
+ *
+ * No street is sent to it to stay out of. Until 2026-12-01 the streets in
+ * KEEP_OFF went as areas, a weighted band along each, and a band takes
+ * everything under it: the car lanes, and the track or the path beside
+ * them. Tartu maantee's lay over the signed bike path along the south wall
+ * of Viru Keskus, and from T1 to Balti jaama turg the way went through the
+ * building, and with that shut, round by Narva maantee. The owner drew it
+ * along the path and said why: there is no need to block a street where it
+ * has separate lines for bikes, and a rule is to be general, since people
+ * are the same everywhere. The general rule was already here, and reads
+ * the map rather than a drawing of four streets: a main road's own roadway
+ * is dear in data/bike.brf and is not offered to a rider who keeps off it
+ * — SHOULDERS below — and a track apart from the cars is a track. With the
+ * bands gone fourteen of the twenty-one pinned trips moved, onto the
+ * tracks along Tartu maantee and Gonsiori among them, which the owner saw
+ * drawn and said to land. KEEP_OFF is the older router's alone now.
  *
  * OFFERED, of what comes back:
  *
@@ -1658,11 +1648,10 @@ function afloat(route) {
  *   and a way through a door is one of the three. A rider who does not
  *   keep off main roads has them quickest first — A RIDER'S OWN RULES.
  *
- *   KEEPING OFF's other rule, that where any way keeps off only those are
- *   offered, is the router's and not held here. The areas keep BRouter's
- *   first way off those streets — 94 m at the most on the ten trips — and
- *   a way that rides one is as far beside traffic as a way gets, so it
- *   comes last and is still there to choose: beside traffic next.
+ *   KEEPING OFF's rule, that where any way keeps off only those are
+ *   offered, is the router's and not held here. A way beside one of those
+ *   streets is as far beside traffic as a way gets, so it comes last and
+ *   is still there to choose: beside traffic next.
  *
  *   The way riders made the most of — RIDDEN above — says `ridden: true`
  *   where it comes in that order and is not moved to the front; a way
@@ -1691,9 +1680,6 @@ const ROADWAY_HALF = 4;
 const ROADWAY_PIECE = 25;
 const ROADWAY_WEIGHT = 400;
 const OFF_CARS_ROUNDS = 3;
-const AREA_PIECE = 300;
-const AREA_EXTRA = 5;
-const AREA_WEIGHT = 50;
 const AREA_NEAR = 1500;
 
 /* A line as the corners of a band `half` metres either side of it, the way
@@ -1713,29 +1699,9 @@ function band(line, half) {
   return left.concat(right.reverse()).map((q) => q[0].toFixed(5) + ',' + q[1].toFixed(5)).join(',');
 }
 
-/* What BRouter is told to stay out of for a trip between two [lat, lng]
-   points, as ./_brouter.js sends it — ASKED FOR above: the streets to keep
-   off as areas, and the walls as bars. The stretches are cut once an
-   isolate. */
-let stretches = null;
-
+/* The walls BRouter is told not to cross for a trip between two [lat, lng]
+   points, as ./_brouter.js sends them — ASKED FOR above. */
 function keptOut(a, b) {
-  if (!stretches) {
-    stretches = [];
-    for (const street of KEEP_OFF) {
-      let piece = [street.line[0]];
-      let run = 0;
-      for (let i = 1; i < street.line.length; i++) {
-        piece.push(street.line[i]);
-        run += metres(street.line[i - 1], street.line[i]);
-        if (run >= AREA_PIECE || i === street.line.length - 1) {
-          stretches.push({ line: piece, area: band(piece, street.width / 2 + AREA_EXTRA) + ',' + (street.weight || AREA_WEIGHT) });
-          piece = [street.line[i]];
-          run = 0;
-        }
-      }
-    }
-  }
   const [ax, ay] = flat(a);
   const [bx, by] = flat(b);
   const near = (p) => {
@@ -1743,10 +1709,7 @@ function keptOut(a, b) {
     return x > Math.min(ax, bx) - AREA_NEAR && x < Math.max(ax, bx) + AREA_NEAR &&
       y > Math.min(ay, by) - AREA_NEAR && y < Math.max(ay, by) + AREA_NEAR;
   };
-  return {
-    areas: stretches.filter((stretch) => stretch.line.some(near)).map((stretch) => stretch.area).join('|'),
-    bars: WALLS.filter((wall) => wall.bar.some(near)).map((wall) => wall.bar.map((p) => p[1] + ',' + p[0]).join(',')).join('|')
-  };
+  return { bars: WALLS.filter((wall) => wall.bar.some(near)).map((wall) => wall.bar.map((p) => p[1] + ',' + p[0]).join(',')).join('|') };
 }
 
 /* BRouter's one way between two points, as it answers it, or a way of no
@@ -1997,8 +1960,7 @@ async function offCars(context, start, end, beside, kept, need, shortest, least)
     rough(one, context.prefer) <= least + ROUGH_SPARE && !kept.concat(chosen).some((other) => alike(one, other));
   let roadway = beside.flatMap((way) => way.roadway || []);
   for (let round = 0; round < OFF_CARS_ROUNDS && roadway.length && chosen.length < need; round++) {
-    const areas = [out.areas].concat(pieces(roadway).map((line) => band(line, ROADWAY_HALF) + ',' + ROADWAY_WEIGHT))
-      .filter(Boolean).join('|');
+    const areas = pieces(roadway).map((line) => band(line, ROADWAY_HALF) + ',' + ROADWAY_WEIGHT).join('|');
     const found = ((await brouterWays(context, [start, end], NICE_WAYS, { areas: areas, bars: out.bars })) || [])
       .map(({ totals, ...one }) => one);
     for (const one of found) if (chosen.length < need && fits(one)) chosen.push(one);
