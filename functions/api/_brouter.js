@@ -180,10 +180,18 @@ const BIKE_ON_ROAD = /cycleway(:left|:right|:both)?=(lane|track|shared_lane|shar
    road. In Tallinn a track apart from the cars runs both ways, and a lane
    on the road runs one way with them, so one-way is what tells them apart
    — a one-way track is counted with the lanes, the price of reading a
-   map that does not say. */
+   map that does not say.
+
+   Where the map does say, it is believed: a one-way cycleway signed for
+   people on foot as well, WALKED, is a track beside the pavement, since
+   nobody walks in a lane on the road. Gonsiori's is one, behind a row of
+   trees, and counted as a lane it kept the way down from Lasnamäe along
+   it from being offered at all; the owner rode it and sent a picture of
+   each kind — 2026-12-01. data/bike.brf prices it the same way. */
 const MAIN_ROAD = /(^| )highway=(trunk|primary|secondary)(_link)?( |$)/;
 const TRACK = /cycleway(:left|:right|:both)?=track/;
 const LANE = /(^| )highway=cycleway( .*)? oneway=(yes|-1)( |$)/;
+const WALKED = /(^| )foot=(designated|yes)( |$)/;
 
 /* Stretches of tunnel nearer than this are one tunnel, said once: the same
    hundred metres as TUNNEL_GAP in ./route.js, and for its reason. */
@@ -320,7 +328,7 @@ export function brouterWay(body) {
     const noise = /estimated_noise_class=(\d)/.exec(tags);
     if ((noise && Number(noise[1]) >= LOUD_FROM) || (ROAD.test(tags) && !BIKE_ON_ROAD.test(tags))) loud += far;
     const end = [Number(row[1]) / 1e6, Number(row[0]) / 1e6];
-    if ((MAIN_ROAD.test(tags) && !TRACK.test(tags)) || LANE.test(tags)) {
+    if ((MAIN_ROAD.test(tags) && !TRACK.test(tags)) || (LANE.test(tags) && !WALKED.test(tags))) {
       shoulder += far;
       const last = roadway[roadway.length - 1];
       if (last && last[last.length - 1] === before) last.push(end);
