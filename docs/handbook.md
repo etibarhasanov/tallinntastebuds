@@ -4172,7 +4172,16 @@ in, each marked `Tastebuds:` where it is:
   as no roadway; the owner had ridden it and said it is the road's
   shoulder. A track apart from the cars in Tallinn runs both ways, so
   one-way is what tells a lane from a track; a one-way track is priced as
-  a lane, the cost of a map that does not say.
+  a lane, the cost of a map that does not say. Where the map does say, it
+  is believed: a one-way cycleway signed for people on foot as well,
+  `foot=designated`, is a track beside the pavement, since nobody walks in
+  a lane on the road, and keeps a cycleway's price and counts as no
+  roadway. Gonsiori's is one, behind a row of trees, and counted as a lane
+  it kept the way from T1 down the bridge at Majaka and along Gonsiori to
+  Balti jaama turg from being offered at all, the day after the owner rode
+  it. They sent a picture of each kind: the lane beside the tram tracks,
+  with no protection from the cars, is what avoiding a main road's
+  shoulder means, and the path behind the trees is what they like.
 - A way with green beside it costs a little less.
 - And none of it so much that the nice way is a big round trip. A quiet way
   up to about twice as long is taken, and one longer than that is not.
