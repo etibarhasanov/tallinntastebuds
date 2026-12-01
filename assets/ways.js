@@ -48,6 +48,11 @@
  * one south of Estonia puiestee, got a way that went down to the second,
  * back up to the first and down again to B.
  *
+ * And, since 2026-12-01, the way priced, stretch by stretch, with six of
+ * the rules' numbers to try other values of, and a stretch marked to be
+ * kept off, made dearer or made cheaper: `tune` on the trip, beside
+ * `wrong` as a drawn way is — PRICED below.
+ *
  * None of it is written when it is said. It is kept on the phone, in
  * localStorage, shown on the rows as not saved yet, and written all at once
  * by Save — the one filled button on the page — because a save is a commit
@@ -82,7 +87,9 @@
  * rules and not the site's, which are what is being argued with; it
  * refuses an address that asks faster than about four a minute after the
  * first thirty, and a line it would not snap is kept as the points alone.
- * A save is four requests to GitHub and a deploy.
+ * A way priced is the rules read once a visit, and two requests to
+ * brouter.de for each set of numbers, from the same browser against the
+ * same allowance. A save is four requests to GitHub and a deploy.
  *
  * IN ENGLISH ALONE, like /admin.html and Doors: it is one person's page,
  * and its words are here rather than in data/ui.json.
@@ -111,11 +118,14 @@
   /* The way the owner drew, in a colour no numbered way has. */
   var SHOULD = '#7c3aed';
 
-  /* Where a drawn way is snapped to streets: BRouter, asked from the
-     browser, which it allows from any origin. */
-  var SNAP = 'https://brouter.de/brouter?profile=trekking&alternativeidx=0&format=geojson&lonlats=';
-  /* What a trip drawn on and never put into words is said to be. */
+  /* BRouter, asked from the browser, which it allows from any origin: to
+     snap a drawn way to streets, and to price a way under the rules. */
+  var BROUTER = 'https://brouter.de/brouter';
+  var SNAP = BROUTER + '?profile=trekking&alternativeidx=0&format=geojson&lonlats=';
+  /* What a trip drawn on and never put into words is said to be, and one
+     priced and never put into words. */
   var AS_DRAWN = 'It should go the way I drew.';
+  var AS_PRICED = 'It should go as the numbers and marks I set say.';
 
   /* Nearer than this to a way's line along its whole length, a door is one
      the way goes through. */
@@ -123,7 +133,7 @@
 
   /* The fields of a trip in the order the file keeps them: KEYS in
      tools/routecheck.mjs, which writes the same file. */
-  var KEYS = ['id', 'name', 'from', 'to', 'heading', 'why', 'confirmed', 'wrong', 'said', 'should', 'fixed', 'saw', 'fresh', 'ways'];
+  var KEYS = ['id', 'name', 'from', 'to', 'heading', 'why', 'confirmed', 'wrong', 'said', 'should', 'tune', 'fixed', 'saw', 'fresh', 'ways'];
 
   var CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
@@ -135,8 +145,8 @@
   var note = null;
 
   /* What the panel under the map is showing: `kind` is idle, start, asking,
-     tried, pinning, trip, saying or drawing, and the rest is that view's
-     own. */
+     tried, pinning, trip, saying, drawing or pricing, and the rest is that
+     view's own. */
   var view = { kind: 'idle' };
 
   var under = document.getElementById('ways-under');
@@ -328,7 +338,8 @@
 
   /* A change laid over the trips: `confirm`, `wrong`, `drop`, `fresh` on a
      trip that is there, and `pin`, which brings its own. A `wrong` carries
-     the way drawn with it, or none, and a trip confirmed keeps neither.
+     the way drawn and the numbers and marks priced with it, or none, and a
+     trip confirmed keeps none of them.
      The same function writes the file on a save and draws the rows before
      it. */
   function lay(list, id, change) {
@@ -346,6 +357,7 @@
       trip.wrong = change.wrong;
       trip.said = change.on;
       if (change.should) trip.should = change.should; else delete trip.should;
+      if (change.tune) trip.tune = change.tune; else delete trip.tune;
       delete trip.confirmed;
       delete trip.fixed;
     } else {
@@ -353,6 +365,7 @@
       delete trip.wrong;
       delete trip.said;
       delete trip.should;
+      delete trip.tune;
       delete trip.fixed;
       if (change.op === 'fresh') {
         trip.fresh = true;
@@ -366,7 +379,10 @@
     var trip = (trips || []).filter(function (t) { return t.id === id; })[0];
     if (change.op === 'drop') return !trip;
     if (!trip) return false;
-    if (change.op === 'wrong') return trip.wrong === change.wrong && JSON.stringify(trip.should) === JSON.stringify(change.should);
+    if (change.op === 'wrong') {
+      return trip.wrong === change.wrong && JSON.stringify(trip.should) === JSON.stringify(change.should) &&
+        JSON.stringify(trip.tune) === JSON.stringify(change.tune);
+    }
     if (change.op === 'pin') return true;
     return trip.confirmed === change.on;
   }
@@ -597,7 +613,8 @@
     } else if (view.kind === 'saying') {
       paintSaying();
     } else if (view.kind === 'drawing') {
-      paintDrawing();
+      paintDrawing();    } else if (view.kind === 'pricing') {
+      paintPricing();
     }
     paintList();
     paintSave();
@@ -624,6 +641,8 @@
       rows(view.ways),
       choices([row('Pin this trip', 'Keep it on the list below, to say it is right, or say or draw what is wrong', function () {
         show(Object.assign({}, view, { kind: 'pinning' }));
+      }), row('Price it, stretch by stretch', 'What BRouter charges for each stretch, and the rules’ numbers to try', function () {
+        pricing(view.from, view.to, '', view);
       })].concat(again))
     ]);
   }
@@ -733,6 +752,9 @@
       show({ kind: 'drawing', id: trip.id, via: via, taps: [], fit: true });
       if (via.length) resnap();
     });
+    var priceIt = row('Price it, stretch by stretch', trip.tune ? 'Kept: ' + tuned(trip.tune) : 'What BRouter charges for each stretch, and the rules’ numbers to try', function () {
+      pricing(trip.from, trip.to, trip.id, { kind: 'trip', id: trip.id });
+    });
     var list = [];
     if (trip.dropped) {
       list.push(row('Put the pin back', 'Go on holding this trip', function () { change(trip.id, null); paint(); }));
@@ -743,17 +765,19 @@
       }));
       list.push(row('Something is wrong', 'Say what. It stays on the list of work until the ways are fixed', wrongly));
       list.push(drawing);
+      list.push(priceIt);
     } else {
       if (!trip.confirmed && ways.length) {
         list.push(row('The ways are right', (trip.wrong ? 'Drops what you said was wrong. ' : '') + 'A change to the bike rules that moves them is stopped until you have looked', function () {
           change(trip.id, trip.mark === 'unsaved' && kept.changes[trip.id].op === 'pin'
-            ? { op: 'pin', trip: Object.assign({}, kept.changes[trip.id].trip, { confirmed: today(), wrong: undefined, said: undefined, should: undefined }) }
+            ? { op: 'pin', trip: Object.assign({}, kept.changes[trip.id].trip, { confirmed: today(), wrong: undefined, said: undefined, should: undefined, tune: undefined }) }
             : { op: 'confirm', on: today() });
           paint();
         }));
       }
       list.push(row(trip.wrong ? 'Say it differently' : 'Something is wrong', trip.wrong ? 'Change your words. They stay on the list of work until the ways are fixed' : 'Say what. It stays on the list of work until the ways are fixed', wrongly));
       list.push(drawing);
+      list.push(priceIt);
       if (trip.ways && !live.ways) {
         list.push(row('Ask the route now', 'Check whether the live site still answers these ways', function () {
           show({ kind: 'trip', id: trip.id, live: { asking: true } });
@@ -791,7 +815,7 @@
       var pending = kept.changes[trip.id];
       change(trip.id, pending && pending.op === 'pin'
         ? { op: 'pin', trip: Object.assign({}, pending.trip, { wrong: wrong, said: today(), confirmed: undefined }) }
-        : { op: 'wrong', wrong: wrong, on: today(), should: trip.should });
+        : { op: 'wrong', wrong: wrong, on: today(), should: trip.should, tune: trip.tune });
       show({ kind: 'trip', id: trip.id });
     });
     panel([
@@ -877,7 +901,7 @@
       var pending = kept.changes[trip.id];
       change(trip.id, pending && pending.op === 'pin'
         ? { op: 'pin', trip: Object.assign({}, pending.trip, { wrong: trip.wrong || AS_DRAWN, said: trip.said || today(), should: line, confirmed: undefined }) }
-        : { op: 'wrong', wrong: trip.wrong || AS_DRAWN, on: trip.said || today(), should: line });
+        : { op: 'wrong', wrong: trip.wrong || AS_DRAWN, on: trip.said || today(), should: line, tune: trip.tune });
       show({ kind: 'trip', id: trip.id });
     });
     var kids = [
@@ -893,6 +917,418 @@
     kids.push(go);
     kids.push(el('p', { className: 'ways-why', textContent: 'Kept with the trip beside your words, on this phone until you press Save. It goes into the public repository with the trip, and moves no way by itself.' }));
     panel(kids);
+  }
+
+  /* ------------------------------------------------------------- PRICED
+   * A way stretch by stretch, with what BRouter charged for each under the
+   * rules — data/bike.brf — and six of the rules' numbers to try other
+   * values of. The owner asked on 2026-12-01 to see where a way's price
+   * comes from, so as to fix parts of it by hand.
+   *
+   * It is BRouter's first way and nothing else: ./route.js lays the streets
+   * kept off, the walls, the doors and the ridden ways over BRouter's ways
+   * before a rider gets one, and none of that is here. So in Tallinn, near
+   * one of those, the way priced can differ from the way given, and the
+   * panel says so. Everywhere else in Estonia it is the way given.
+   *
+   * The rules are read from the deployed file and posted to brouter.de as
+   * they are, with the numbers moved, the way ./_brouter.js posts them:
+   * one POST for a set of numbers not posted before this visit, then one
+   * GET for the way. Asked when a slider is let go, never while it moves,
+   * since brouter.de refuses an address that asks faster than about four a
+   * minute after its first thirty. Nothing of the site's is read.
+   *
+   * What the owner keeps is `tune` on the trip: `numbers`, those of the six
+   * set otherwise than the file, and `marks`, stretches said to be kept off,
+   * made dearer or made cheaper, each [lat, lng] of its middle, its metres,
+   * what it is and the word. It goes with `wrong`, as a drawn way does, and
+   * moves no way by itself: tools/routecheck.mjs prints it beside the
+   * owner's words, and the change to the rules is made toward it.
+   */
+
+  /* The six numbers, each found in the rules' text by `find`, whose last
+     group is the number. A knob that `scales` multiplies every number it
+     finds, starting at 1; one that does not sets the one number it finds,
+     starting at the file's. A knob whose text is not where it was found
+     is left out of the panel rather than set on a line it was not meant
+     for. */
+  var KNOBS = [
+    { id: 'loud', name: 'Loud road', why: 'Times what a kilometre beside traffic adds, at every level of noise',
+      find: /(switch estimated_noise_class=\d\s+)([\d.]+)/g, count: 6, scales: true, min: 0, max: 3, step: 0.1 },
+    { id: 'green', name: 'No green', why: 'Times what a kilometre with little or no green beside it adds',
+      find: /(switch estimated_forest_class=\d?\s+)([\d.]+)/g, count: 7, scales: true, min: 0, max: 3, step: 0.1 },
+    { id: 'footway', name: 'Footway not marked for bikes', why: 'Added to the price of a footway that says nothing about bikes',
+      find: /(add \( if and highway=footway not isbike then )([\d.]+)/g, count: 1, min: 0, max: 2, step: 0.05 },
+    { id: 'street', name: 'Quiet street', why: 'A paved residential or living street, where 1 is a good cycleway',
+      find: /(isresidentialorliving\s*\) then \( if isunpaved then [\d.]+ else )([\d.]+)/g, count: 1, min: 0.8, max: 3, step: 0.05 },
+    { id: 'mainroad', name: 'Main road with no lane', why: 'Times the price of riding in the cars’ lanes of a trunk, primary, secondary or tertiary road',
+      find: /((?:lanehelps then [\d.]+ else|isbike then [\d.]+ else if consider_noise then)\s+)([\d.]+)/g, count: 4, scales: true, min: 0.3, max: 3, step: 0.1 },
+    { id: 'lane', name: 'Painted lane', why: 'A one-way cycleway painted on a road, for a rider who keeps off main roads',
+      find: /(oneway=yes\|-1 not foot=designated\|yes then )([\d.]+)/g, count: 1, min: 1, max: 6, step: 0.25 }
+  ];
+
+  /* What a kilometre costs: up to CHEAP a quiet way, past DEAR one a rider
+     is kept off where there is any other. A good cycleway is 1,000, and
+     its green and its noise come on top. */
+  var CHEAP = 1500;
+  var DEAR = 2200;
+  var TIERS = ['#15803d', '#ca8a04', '#c2410c'];
+
+  var MARKS = { off: 'Keep riders off this', dearer: 'Make it dearer', cheaper: 'Make it cheaper' };
+
+  /* The rules as deployed, read once a visit, and the ids brouter.de filed
+     each text posted under. */
+  var rules = null;
+  var filed = {};
+
+  function readRules() {
+    if (rules) return Promise.resolve(rules);
+    return fetch('/data/bike.brf', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('the rules could not be read');
+      return res.text();
+    }).then(function (text) {
+      rules = { text: text, start: {} };
+      KNOBS.forEach(function (knob) {
+        var found = text.match(knob.find) || [];
+        if (found.length !== knob.count) return;
+        rules.start[knob.id] = knob.scales ? 1 : Number(new RegExp(knob.find.source).exec(found[0])[2]);
+      });
+      return rules;
+    });
+  }
+
+  function trim(n) { return String(Number(n.toFixed(3))); }
+
+  /* The rules' text with the numbers set. */
+  function written(numbers) {
+    var text = rules.text;
+    KNOBS.forEach(function (knob) {
+      if (!(knob.id in rules.start) || numbers[knob.id] === rules.start[knob.id]) return;
+      text = text.replace(knob.find, function (all, before, n) {
+        return before + trim(knob.scales ? Number(n) * numbers[knob.id] : numbers[knob.id]);
+      });
+    });
+    return text;
+  }
+
+  /* The numbers set otherwise than the file, or null where none are. */
+  function otherwise(numbers) {
+    var out = null;
+    Object.keys(rules.start).forEach(function (id) {
+      if (numbers[id] !== rules.start[id]) (out = out || {})[id] = numbers[id];
+    });
+    return out;
+  }
+
+  /* What a stretch is, out of its tags, in the words a rider would use. */
+  function what(tags) {
+    var has = function (re) { return re.test(tags); };
+    var road = (/(?:^| )highway=([a-z_]+)/.exec(tags) || [])[1] || 'way';
+    var lane = has(/(?:^| )cycleway(?::\w+)?=(lane|track|opposite_lane)/);
+    if (road === 'cycleway') return has(/oneway=(yes|-1)/) && !has(/foot=(designated|yes)/) ? 'Painted lane' : 'Cycleway';
+    if (road === 'footway') return has(/bicycle=(yes|designated)/) ? 'Footway, bikes allowed' : 'Footway';
+    if (/^(trunk|primary|secondary|tertiary)(_link)?$/.test(road)) {
+      return road.replace(/_link$/, '').replace(/^./, function (c) { return c.toUpperCase(); }) + ' road' + (lane ? ', bike lane' : '');
+    }
+    var named = { path: 'Path', pedestrian: 'Pedestrian street', living_street: 'Living street', residential: 'Quiet street',
+      service: 'Service road', track: 'Track', steps: 'Steps', unclassified: 'Minor road', bridleway: 'Bridleway' };
+    return named[road] || road.replace(/_/g, ' ');
+  }
+
+  /* What else is worth saying of it: the surface, the noise and the green
+     BRouter's map gives it, and a bike route along it. */
+  function about(tags) {
+    var out = [];
+    var surface = /(?:^| )surface=([a-z_]+)/.exec(tags);
+    var noise = /estimated_noise_class=(\d)/.exec(tags);
+    var green = /estimated_forest_class=(\d)/.exec(tags);
+    if (surface) out.push(surface[1].replace(/_/g, ' '));
+    if (noise) out.push('noise ' + noise[1]);
+    if (green) out.push('green ' + green[1]);
+    if (/route_bicycle_/.test(tags)) out.push('bike route');
+    return out;
+  }
+
+  /* BRouter's answer as stretches: its rows, each ending on a point of
+     the line, joined where one is the same kind as the one before. A
+     5.9 km way is some seventy rows at a rate each — the noise and the
+     green change every few metres — and seventy rows are not read, so a
+     stretch says the rate it averages and the least and most it took, and
+     the tags of its longest row. Its price is its kilometres at their
+     rates and the turns, junctions and hills in it, as ./_brouter.js adds
+     them up. */
+  function stretches(feature) {
+    var line = feature.geometry.coordinates.map(function (c) { return [Number(c[1].toFixed(5)), Number(c[0].toFixed(5))]; });
+    var rows = Array.isArray(feature.properties.messages) ? feature.properties.messages.slice(1) : [];
+    var out = [];
+    var from = 0;
+    rows.forEach(function (row) {
+      var end = [Number(row[1]) / 1e6, Number(row[0]) / 1e6];
+      var to = from;
+      var least = Infinity;
+      for (var i = from; i < line.length; i++) {
+        var off = Math.abs(line[i][0] - end[0]) + Math.abs(line[i][1] - end[1]);
+        if (off < least) { least = off; to = i; }
+        if (off < 2e-5) break;
+      }
+      var far = Number(row[3]) || 0;
+      var rate = Number(row[4]) || 0;
+      var tags = String(row[9] || '');
+      var cost = rate * far / 1000 + (Number(row[5]) + Number(row[6]) + Number(row[7]) + Number(row[8]) || 0);
+      var last = out[out.length - 1];
+      var kind = what(tags);
+      if (last && last.what === kind) {
+        if (far > last.longest) { last.longest = far; last.tags = tags; }
+        last.meters += far;
+        last.cost += cost;
+        last.paid += rate * far;
+        last.least = Math.min(last.least, rate);
+        last.most = Math.max(last.most, rate);
+        last.line = last.line.concat(line.slice(from + 1, to + 1));
+      } else {
+        out.push({ what: kind, tags: tags, longest: far, meters: far, cost: cost, paid: rate * far, least: rate, most: rate, line: line.slice(from, to + 1) });
+      }
+      from = to;
+    });
+    out.forEach(function (s) { s.rate = s.meters ? s.paid / s.meters : s.least; });
+    return { line: line, meters: Number(feature.properties['track-length']), seconds: Number(feature.properties['total-time']), stretches: out };
+  }
+
+  /* The way under these numbers: its stretches, or `busy` where brouter.de
+     did not answer and `none` where its map has no way. */
+  function priced(from, to, numbers) {
+    var text = written(numbers);
+    var id = filed[text] ? Promise.resolve(filed[text]) : fetch(BROUTER + '/profile', {
+      method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: text
+    }).then(function (res) { return res.ok ? res.json() : {}; }).then(function (body) {
+      if (body.error || typeof body.profileid !== 'string') throw new Error('refused');
+      filed[text] = body.profileid;
+      return body.profileid;
+    });
+    return id.then(function (profile) {
+      return fetch(BROUTER + '?lonlats=' + from[1] + ',' + from[0] + '|' + to[1] + ',' + to[0] +
+        '&profile=' + profile + '&alternativeidx=0&format=geojson&timode=2');
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (text) {
+          return { problem: /not mapped|no track|not found|position not/i.test(text) ? 'none' : 'busy' };
+        });
+      }
+      return res.json().then(function (body) { return stretches(body.features[0]); });
+    }).catch(function () {
+      return { problem: 'busy' };
+    });
+  }
+
+  function tier(rate) { return TIERS[rate <= CHEAP ? 0 : rate <= DEAR ? 1 : 2]; }
+
+  function thousands(n) { return Math.round(n).toLocaleString('en-GB'); }
+
+  /* What a trip's `tune` says, in a line: for the rows and the commit. */
+  function tuned(tune) {
+    var said = [];
+    var numbers = tune.numbers || {};
+    var n = Object.keys(numbers).length;
+    if (n) said.push(n + (n === 1 ? ' number' : ' numbers') + ' set otherwise (' + Object.keys(numbers).map(function (id) { return id + ' ' + numbers[id]; }).join(', ') + ')');
+    var m = (tune.marks || []).length;
+    if (m) said.push(m + (m === 1 ? ' stretch' : ' stretches') + ' marked');
+    return said.join(' and ');
+  }
+
+  /* Into the priced view, from a trip tried or pinned. */
+  function pricing(from, to, id, came) {
+    var trip = id ? current().filter(function (t) { return t.id === id; })[0] : null;
+    show({ kind: 'pricing', from: from, to: to, id: id || '', came: came, asking: true });
+    var asked = view;
+    readRules().then(function () {
+      if (view !== asked) return;
+      var start = Object.assign({}, rules.start, trip && trip.tune && trip.tune.numbers ? trip.tune.numbers : {});
+      asked.numbers = start;
+      asked.marks = trip && trip.tune && trip.tune.marks ? trip.tune.marks.slice() : [];
+      reprice();
+    }, function () {
+      if (view !== asked) return;
+      asked.asking = false;
+      asked.problem = 'rules';
+      paint();
+    });
+  }
+
+  function reprice() {
+    var asked = view;
+    var numbers = Object.assign({}, asked.numbers);
+    asked.asking = true;
+    asked.problem = '';
+    asked.picked = -1;
+    paint();
+    priced(asked.from, asked.to, numbers).then(function (got) {
+      if (view !== asked || JSON.stringify(asked.numbers) !== JSON.stringify(numbers)) return;
+      asked.asking = false;
+      asked.problem = got.problem || '';
+      asked.found = got.problem ? null : got;
+      paint();
+    });
+  }
+
+  /* What the owner keeps of the view on the trip, as a `wrong` with words
+     of their own or AS_PRICED — or, with nothing set otherwise, nothing. */
+  function keepTune(trip, tune) {
+    var pending = kept.changes[trip.id];
+    change(trip.id, pending && pending.op === 'pin'
+      ? { op: 'pin', trip: Object.assign({}, pending.trip, { wrong: trip.wrong || AS_PRICED, said: trip.said || today(), tune: tune || undefined, confirmed: undefined }) }
+      : { op: 'wrong', wrong: trip.wrong || AS_PRICED, on: trip.said || today(), should: trip.should, tune: tune || undefined });
+  }
+
+  /* A `tune` out of the numbers set otherwise and the marks, or null. */
+  function tuneOf(numbers, marks) {
+    var tune = {};
+    if (numbers) tune.numbers = numbers;
+    if (marks.length) tune.marks = marks;
+    return numbers || marks.length ? tune : null;
+  }
+
+  function markAt(marks, s) {
+    var mid = s.line[Math.floor(s.line.length / 2)];
+    for (var i = 0; i < marks.length; i++) {
+      if (marks[i].at[0] === mid[0] && marks[i].at[1] === mid[1]) return i;
+    }
+    return -1;
+  }
+
+  function paintPricing() {
+    var v = view;
+    var trip = v.id ? current().filter(function (t) { return t.id === v.id; })[0] : null;
+    var given = trip ? (trip.ways ? trip.ways.map(fromPin) : (seen[trip.id] || [])) : (v.came.ways || []);
+    if (given.length) L.polyline(given[0].line, { color: PINNED, weight: 3, opacity: 0.5, dashArray: '5 7', interactive: false }).addTo(drawn);
+    var found = v.found && !v.asking ? v.found : null;
+    if (found) {
+      found.stretches.forEach(function (s, i) {
+        var picked = i === v.picked;
+        var line = L.polyline(s.line, { color: tier(s.rate), weight: picked ? 11 : 6, opacity: v.picked < 0 || picked ? 0.95 : 0.4, lineCap: 'round', lineJoin: 'round' }).addTo(drawn);
+        line.on('click', function () { v.picked = picked ? -1 : i; paint(); });
+      });
+    }
+    pin(v.from, 'A', false);
+    pin(v.to, 'B', true);
+    if (!v.fitted && (found || v.problem)) {
+      v.fitted = true;
+      map.fitBounds((found ? found.line : []).concat(given.length ? given[0].line : [], [v.from, v.to]), { padding: [26, 26], maxZoom: 17 });
+    }
+    under.appendChild(key([[TIERS[0], 'cheap'], [TIERS[1], 'in between'], [TIERS[2], 'dear'], [PINNED, 'the way a rider is given']]));
+
+    var kids = [
+      back(trip ? 'Back to the trip' : 'Back to the ways', function () { show(v.came); }),
+      el('p', { className: 'eyebrow', textContent: trip ? trip.name : 'A trip tried' }),
+      el('h2', { className: 'ways-name', textContent: 'Stretches, priced' }),
+      el('p', { className: 'ways-why', textContent: 'BRouter’s first way under the bike rules, and what each stretch of it costs a kilometre: 1,000 is a good cycleway. The streets kept off, the walls and the doors are not in it, so near one of those it can differ from the way a rider is given.' })
+    ];
+    if (v.problem === 'rules') {
+      kids.push(el('p', { className: 'ac-err', textContent: 'The bike rules could not be read. Try again in a minute.' }));
+      panel(kids);
+      return;
+    }
+    kids.push(v.asking ? state('', 'Asking BRouter…')
+      : v.problem === 'none' ? state('no', 'BRouter’s map has no way between those two points')
+        : v.problem ? state('no', 'BRouter did not answer. It takes about four questions a minute: wait a little and move a number again.')
+          : state('yes', size(found) + ' · price ' + thousands(found.stretches.reduce(function (sum, s) { return sum + s.cost; }, 0)) +
+            (otherwise(v.numbers) ? ' under your numbers' : ' under the rules as they are')));
+
+    if (found && v.picked >= 0) kids.push(stretchPanel(trip, found.stretches[v.picked]));
+    if (found) kids.push(stretchList(found.stretches, v.marks));
+    kids.push(numbersPanel(trip));
+    kids.push(el('p', { className: 'ways-why', textContent: trip
+      ? 'Nothing here changes what riders get. What you keep goes with the trip, on this phone until you press Save, for whoever changes the rules next.'
+      : 'Nothing here changes what riders get. Pin the trip to keep numbers or marks on it.' }));
+    panel(kids);
+  }
+
+  function stretchList(list, marks) {
+    return el('ol', { className: 'ways-stretches' }, list.map(function (s, i) {
+      var mark = markAt(marks, s);
+      var button = el('button', { type: 'button', className: 'ways-stretch' + (i === view.picked ? ' is-on' : '') }, [
+        el('span', { className: 'ways-tier' }),
+        el('span', { className: 'ways-what' }, [
+          el('strong', { textContent: s.what }),
+          el('small', { textContent: about(s.tags).concat([Math.round(s.meters) + ' m'], mark >= 0 ? [MARKS[marks[mark].ask].toLowerCase()] : []).join(' · ') })
+        ]),
+        el('span', { className: 'ways-price' }, [thousands(s.cost), el('small', { textContent: thousands(s.rate) + '/km' })])
+      ]);
+      button.firstChild.style.background = tier(s.rate);
+      button.addEventListener('click', function () {
+        view.picked = i === view.picked ? -1 : i;
+        paint();
+        document.getElementById('ways-map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return el('li', {}, [button]);
+    }));
+  }
+
+  function stretchPanel(trip, s) {
+    var v = view;
+    var at = markAt(v.marks, s);
+    var kids = [
+      el('p', { className: 'ways-head', textContent: 'Stretch ' + (v.picked + 1) + ' of ' + v.found.stretches.length }),
+      el('p', { className: 'ways-size', textContent: s.what + ' · ' + Math.round(s.meters) + ' m · ' + thousands(s.rate) + ' a km' +
+        (s.least === s.most ? '' : ', ' + thousands(s.least) + ' to ' + thousands(s.most)) }),
+      el('p', { className: 'ways-tags', textContent: (s.least === s.most ? '' : 'Its longest part: ') + s.tags.replace(/(^| )reversedirection=yes/, '') })
+    ];
+    if (!trip) {
+      kids.push(el('p', { className: 'ways-why', textContent: 'Pin the trip to mark a stretch.' }));
+      return el('div', { className: 'ways-picked' }, kids);
+    }
+    var set = function (ask) {
+      var mid = s.line[Math.floor(s.line.length / 2)];
+      if (at >= 0) v.marks.splice(at, 1);
+      if (ask) v.marks.push({ at: mid, meters: Math.round(s.meters), what: s.what, ask: ask });
+      /* A mark keeps the numbers kept before, not those being tried. */
+      keepTune(trip, tuneOf(trip.tune && trip.tune.numbers, v.marks));
+      paint();
+    };
+    var list = Object.keys(MARKS).filter(function (ask) { return at < 0 || v.marks[at].ask !== ask; }).map(function (ask) {
+      return row(MARKS[ask], 'Kept with the trip, for whoever changes the rules next', function () { set(ask); });
+    });
+    if (at >= 0) list.unshift(row('Take the mark off', 'Marked: ' + MARKS[v.marks[at].ask].toLowerCase(), function () { set(null); }));
+    kids.push(choices(list));
+    return el('div', { className: 'ways-picked' }, kids);
+  }
+
+  function numbersPanel(trip) {
+    var v = view;
+    var kids = [el('p', { className: 'ways-head', textContent: 'The numbers' })];
+    if (!v.numbers) return el('div', {}, kids);
+    KNOBS.forEach(function (knob) {
+      if (!(knob.id in rules.start)) return;
+      var value = v.numbers[knob.id];
+      var shown = el('span', { className: 'ways-value' });
+      var label = function (n) {
+        shown.textContent = (knob.scales ? '×' : '') + trim(n) + (n === rules.start[knob.id] ? '' : '  (was ' + (knob.scales ? '×' : '') + trim(rules.start[knob.id]) + ')');
+      };
+      label(value);
+      var input = el('input', { type: 'range', min: knob.min, max: knob.max, step: knob.step, disabled: v.asking, 'aria-label': knob.name });
+      input.value = value;
+      input.addEventListener('input', function () { label(Number(input.value)); });
+      input.addEventListener('change', function () {
+        v.numbers[knob.id] = Number(input.value);
+        reprice();
+      });
+      kids.push(el('label', { className: 'ways-knob' }, [
+        el('span', { className: 'ways-knob-name' }, [el('strong', { textContent: knob.name }), shown]),
+        input,
+        el('small', { textContent: knob.why })
+      ]));
+    });
+    var changed = otherwise(v.numbers);
+    var reset = el('button', { className: 'chip', type: 'button', textContent: 'The rules as they are', disabled: v.asking || !changed });
+    reset.addEventListener('click', function () { v.numbers = Object.assign({}, rules.start); reprice(); });
+    var tools = [reset];
+    if (trip) {
+      var held = JSON.stringify((trip.tune && trip.tune.numbers) || null) === JSON.stringify(changed);
+      var keep = el('button', { className: 'chip', type: 'button', textContent: held ? 'Numbers kept' : 'Keep these numbers', disabled: v.asking || held });
+      keep.addEventListener('click', function () { keepTune(trip, tuneOf(changed, v.marks)); paint(); });
+      tools.push(keep);
+    }
+    kids.push(el('div', { className: 'ways-tools' }, tools));
+    return el('div', {}, kids);
   }
 
   /* ---------------------------------------------------------------- the list */
@@ -980,7 +1416,10 @@
       var c = changes[id];
       var name = names[id] || id;
       if (c.op === 'drop') return name + ' is taken out.';
-      if (c.op === 'wrong') return name + ' is wrong: "' + c.wrong + '"' + (c.should ? ', with the way it should go drawn.' : '');
+      if (c.op === 'wrong') {
+        return name + ' is wrong: "' + c.wrong + '"' + (c.should ? ', with the way it should go drawn' : '') +
+          (c.tune ? ', with ' + tuned(c.tune) : '') + (c.should || c.tune ? '.' : '');
+      }
       if (c.op === 'fresh') return name + ' is pinned again as the live site answers it, and confirmed.';
       if (c.op === 'confirm') return name + ' is confirmed.';
       return name + ' is pinned' + (c.trip.confirmed ? ', and confirmed.' : c.trip.wrong ? ', and wrong: "' + c.trip.wrong + '"' : '.');

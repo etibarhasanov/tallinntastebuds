@@ -5274,6 +5274,43 @@ no way: `tools/routecheck.mjs` prints the points beside the words every
 time it runs, and the fix is made toward them. Dragging the line itself
 was left out for a finger's sake.
 
+**And price it, stretch by stretch**, since the same day. The owner
+asked to see where a way's price comes from, to fix parts of it by hand.
+**Price it, stretch by stretch**, on a trip tried or pinned, asks
+brouter.de from the owner's browser for its first way under
+`data/bike.brf`, read from the deployed file and posted as it is, and lists
+the way as stretches: what each is — a cycleway, a quiet street, a footway
+nothing marks for bikes — its surface, the noise and green BRouter's map
+gives it, its metres, what a kilometre of it costs and what it adds to the
+way's price, a good cycleway being 1,000 a kilometre. Neighbours of the
+same kind are one stretch, at the rate they average: a 5.9 km way is some
+seventy of BRouter's rows and thirty-odd stretches. The line on the map is
+coloured by price — up to 1,500 a kilometre cheap, past 2,200 dear — and a
+stretch tapped there or in the list is drawn thick, with its tags. Under
+the list are six of the rules' numbers on sliders: the loud road and the
+missing green, each as times what the file says at every level, the
+footway nothing marks for bikes, the quiet street, the main road ridden in
+the cars' lanes, as times all four of its kinds, and the painted lane. A
+slider let go asks again; the rules as they are is one press.
+
+It is BRouter's first way and nothing more: the streets kept off, the
+walls, the doors and the ridden ways that `functions/api/route.js` lays
+over BRouter's ways are not in it, so in Tallinn, near one of those, the
+way priced can differ from the way a rider is given, which is drawn dashed
+under it, and the panel says so. In Tartu, Pärnu, Narva and the rest of
+Estonia it is the way given. On a pinned trip the owner can keep the
+numbers, and mark a stretch to be kept off, made dearer or made cheaper:
+that is `tune` on the trip — `numbers`, those set otherwise than the file,
+and `marks`, each the middle of its stretch, its metres, what it is and
+the word — kept beside `wrong`, with *It should go as the numbers and marks
+I set say.* where the owner gave no words, and gone when the ways are
+confirmed. Like a way drawn it moves no way: `tools/routecheck.mjs` prints
+it beside the words, and the change to `data/bike.brf` is made toward it
+and driven over every pinned trip before it lands. A set of numbers is one
+POST of the rules to brouter.de and one GET for the way, from the owner's
+browser, against the same four a minute after the first thirty a drawn way
+spends from, and reads nothing of the site's.
+
 **Nothing is written when it is said.** A verdict is kept on the phone, in
 `localStorage`, and its row says *not saved yet*; the bar at the foot of
 the screen says how many there are and carries **Save**, the one filled
@@ -5312,7 +5349,10 @@ of the site's. A save is four requests to GitHub and one deploy.
 by hand would change what every rider is given and move other pinned
 trips, and wants a picture of its own first. Search for a place by name or
 start from where the owner is standing. Change a street kept off or a
-rule, which are the route's and a session's. Show a train. And it is in
+rule, which are the route's and a session's: a number tried here is
+BRouter's alone until a session puts it in `data/bike.brf`. Price the
+ways after the first, or show what a stretch's price is made of — BRouter
+answers a kilometre's rate and not its parts. Show a train. And it is in
 English alone, like `/admin.html` and Doors.
 
 ## Languages

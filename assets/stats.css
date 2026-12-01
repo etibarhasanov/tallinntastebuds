@@ -565,6 +565,34 @@ a.stats-name:hover { color: var(--accent); }
 .ways-size { font-family: var(--display); font-size: 15px; font-weight: 600; }
 .ways-streets { margin-top: 2px; font-family: var(--mono); font-size: 11px; line-height: 1.45; color: var(--muted); }
 
+/* A way priced: a stretch a row, a bar down its edge in its price's
+   colour — set by the script, as a line's is — then what it is and what
+   else is known of it, and what it costs on the right. The stretch picked
+   is the one drawn thick on the map. */
+.ways-stretches { list-style: none; margin: 8px 0 0; padding: 0; }
+.ways-stretch {
+  display: flex; gap: 10px; align-items: center; width: 100%; padding: 9px 2px;
+  border: 0; border-top: 1px solid var(--hairline); background: none; color: var(--ink);
+  font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+}
+.ways-stretch.is-on { background: var(--wash); }
+.ways-tier { flex: none; width: 6px; align-self: stretch; border-radius: 3px; }
+.ways-what { flex: 1; min-width: 0; }
+.ways-what strong { display: block; font-weight: 600; }
+.ways-what small, .ways-price small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.ways-price { flex: none; font: 600 13px var(--mono); text-align: right; }
+.ways-picked { margin: 10px 0 0; padding: 4px 12px 2px; border-radius: var(--radius-soft); background: var(--wash); }
+.ways-picked .ways-size { margin: 2px 0 0; }
+.ways-tags { margin: 4px 0 6px; font-family: var(--mono); font-size: 11px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+/* A number of the rules: its name and value over the slider, and what it
+   prices under it. */
+.ways-knob { display: flex; flex-direction: column; gap: 4px; padding: 10px 2px; border-top: 1px solid var(--hairline); }
+.ways-knob-name { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.ways-knob-name strong { font-weight: 600; }
+.ways-value { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: pre; }
+.ways-knob input { width: 100%; margin: 4px 0; accent-color: var(--accent); }
+.ways-knob small { font-size: 12px; line-height: 1.4; color: var(--muted); }
+
 /* The same number on the line itself, and the two ends of the trip: A a
    ring, B filled, so the start is told from the end without the letters. */
 .ways-badge {
