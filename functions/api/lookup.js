@@ -16,7 +16,7 @@
  *
  * WHY IT EXISTS
  *
- * The find bar across the top of the map searches my places and the 1,112 of
+ * The find bar across the top of the map searches my places and the 1,113 of
  * the export, and that is a city of places to eat and drink. Somebody typing a
  * museum, a shop or a café that opened after the sweep reached the end of it:
  * "Nothing matches", and nowhere to go. So from five letters the bar
