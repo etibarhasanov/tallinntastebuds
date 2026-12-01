@@ -8455,6 +8455,8 @@ of the arithmetic and its header is the argument; the short of it:
   log(month + 1) against log(reviews) over every place in the table, fitted
   on each request. A place with six thousand reviews gathers more than one
   with two hundred, and a pace means nothing until it is held against that.
+  Each fit is also left in `meta` as `growth_line`, which is what the cards
+  on the map judge a place's pace by — **How fast, on the card**.
 - **Against usual** is (month + 1) ÷ (usual + 1), and the verdict is two
   lines through it: half as fast again is **Ahead**, two thirds is
   **Behind**, between them **On pace**.
@@ -8530,19 +8532,27 @@ joins. Under a heading that reads **According to Google**, below the address,
 the phone and the directions:
 
 ```
-4.8 from 198 reviews
-#105 of 1,111 in Tallinn, by Google's rating and review count
+┌──────────────┬──────────────────┬───────────────────┐
+│ 4.8          │ #105             │ +12               │
+│ from 198     │ of 1,111 in      │ reviews a month · │
+│ reviews      │ Tallinn          │ On pace           │
+└──────────────┴──────────────────┴───────────────────┘
 Opens at 14:00
 MON  Closed          TUE  16:00–21:00   …
 [ See on Google ]
 ```
 
-- **The score and the count**, together, in the reading language's digits —
-  `scoreMark()`, the same span the card for a Google place draws.
-- **The position**, as the full sentence `/admin/google` keeps behind a hover
-  (`venuesRankTitle`), never as a bare **#105**. On the directory the number
-  sits in a page that has already said whose numbers these are; on my panel it
-  is under my write-up, and the sentence is what stops it reading as mine.
+- **Google's numbers, three across** — `googleNumbers()`, the same strip the
+  card for a Google place opens on. The score with the count under it, in the
+  reading language's digits; the position, with how many the week ranked
+  under it and the whole sentence `/admin/google` keeps behind a hover
+  (`venuesRankTitle`) as its title; and the reviews it gathers in a month with
+  the Growth tab's word for that pace — **How fast, on the card** below. Until
+  2026-12-01 the position was that whole sentence on a line of its own,
+  because a bare **#105** under my write-up would read as my number. The
+  strip sits under the heading **According to Google** and inside the block
+  that heading names, which is what says whose it is now; a strip on its own
+  anywhere else would not be allowed the bare number.
 - **Open or shut this minute**, on Tallinn's clock, in the directory's own
   words — *Open until 22:00*, *Opens at 14:00*, *Closed today* — out of
   `openingNow()`, which is a copy of `opening()` in `assets/venues.js` because
@@ -8574,8 +8584,8 @@ MON  Closed          TUE  16:00–21:00   …
   export carries the key from the start, since the place is filed under it,
   and the directory's cards in `assets/venues.js` send the same shape.
 
-Every string here was already in `data/ui.json` for `/admin/google` or the card, so
-it costs no new keys and speaks all eleven languages on the day it lands.
+The strings are `/admin/google`'s and the card's, and two of the strip's own —
+`googleRankOf` and `googleMonth` — in all eleven languages.
 
 **It is asked for, not shipped with the map.** `data/restaurants.json` is
 static and Google's rows live in D1, so the panel asks `/api/venues?map=<id>`
@@ -8596,8 +8606,23 @@ would have said *of 300*. And it is no longer `COUNT(*)` over `google_venues`,
 which it was until 2026-11-18: SQLite keeps no count, so every panel that
 opened walked all 1,177 rows for a number that moves once a week, and it
 counted rows the ranking had skipped, so the last place read *#1,110 of
-1,166*. A row whose rank has not arrived draws no position line and
+1,166*. A row whose rank has not arrived draws no position cell and
 everything else, and so does a database with no finished week.
+
+**How fast, on the card.** The third cell is the Growth tab's question —
+**How a place's count has grown** — asked of one place: how many reviews it
+gathers in thirty days over the last interval Google answered across, and
+whether that is ahead, on pace or behind for a place its size. `paceOf()` in
+`functions/api/admin/growth.js` works it out of the place's newest three lines
+of `google_scores`, read by its key, and holds it against the line the tab
+fitted the last time the owner opened it — kept in `meta` under
+`growth_line`, since the fit reads both tables whole, which a card anybody
+opens may not. Before the tab's first opening it is the tab's own fallback
+line. A place Google has answered about once, a count that fell and a jump
+draw no third cell. It rides only on a card's answer — `?map=`, and `?ids=`
+naming one venue — at up to six rows read a card cold: the row, the week's
+total, three lines and the line, behind the five minutes the answer is
+cached for.
 
 ### The six lists Google wrote
 
@@ -10288,8 +10313,8 @@ differently on purpose:
   and the types use, and a **Google 4.8** mark where a row of mine says how
   much there is to look at — so a list that mixes the two rolls reads as one
   list; a place added by hand, off nobody's export, shows its address and
-  nothing else. Opening either gives a card that says plainly that it is not
-  on my map and whose list it came off — no write-up, no reel and no
+  nothing else. Opening either gives a card that says whose list it came
+  off — no write-up, no reel and no
   photographs, because being on the map is the verdict and a list is not a way
   around it. What the card does carry, when the place came off the export, is
   everything Google holds about it, under Google's name: the score, the band,
@@ -10801,10 +10826,19 @@ to read and the hours to turn up in. It was the honest shape for a place with
 no write-up and the wrong one for a place somebody is deciding whether to walk
 to.
 
-So the card carries the whole of Google's half now, in one block under the
-sentence the list's owner wrote, led by the attribution:
+So the card carries the whole of Google's half now, under the sentence the
+list's owner wrote:
 
-- the source line above — the score, the band and the kinds
+- **Google's numbers, three across** — the score with its count, the place's
+  position in the week's ranking, and the reviews it gathers in a month with
+  what that is for its size — `googleNumbers()`, the strip **Google, on a
+  place of mine** describes. The rank and the pace are not on the roll the
+  find bar and the lists hold, so `dressFound()` asks `/api/venues?ids=` for
+  them, with the phone and the week, the first time the card opens, and the
+  cells draw when they land. A place Google has no score for says *Google has
+  no rating for it yet* where the strip would be.
+- the source line, led by the attribution — the band and the kinds, the
+  score being in the strip above it
 - the address and the phone number, in the same two columns a place of mine
   sets its facts in
 - **the week**, seven rows, Monday first, with today in ink and the other six

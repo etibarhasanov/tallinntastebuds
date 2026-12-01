@@ -503,27 +503,22 @@
     return null;
   }
 
-  /* Why a place with no write-up is on this map at all. A stand-in arrives
-     five ways now; the fourth, a saved one, and the fifth, one the Discount
-     chip seated, are answered with the third. Two of them are modes and are
-     never on screen together — an answer puts a list away before it draws —
-     so for those the mode says which and the place carries no flag for it.
+  /* Why a place with no write-up is on this map at all, where there is
+     something to say: it is on somebody's list. A stand-in arrives four
+     other ways — the find bar, a saved one, one the Discount chip seated and
+     the chat's answer — and for those the card opens on Google's numbers
+     under Google's name and says nothing first: until 2026-12-01 each began
+     "Not on my map", which the owner took off as a sentence about the site
+     where the visitor had asked about the place.
 
-     The third is the find bar's, and a venue picked from its dropdown is not
-     a mode: a list or an answer may perfectly well still be underneath it.
-     So that one is asked about by name rather than inferred, which is why
-     this takes a place where it used to take nothing — and it answers for
-     the bar's results after Enter too, which are its venues by the same
-     door. Called without one it answers as it always did. */
+     A venue picked from the find bar is not a mode — a list may perfectly
+     well still be underneath it — so that one is asked about by name rather
+     than inferred, which is why this takes a place. */
   function standInNote(place) {
-    /* A saved one was found somewhere in Tallinn too — that is how it came
-       to be saved — so it says what the find bar's say, and so does one the
-       Discount chip put there, which is a place in Tallinn and on no list. */
-    if (place && (holds(state.foundPlaces, place.id) || holds(state.savedPlaces, place.id) ||
-        holds(state.dealPlaces, place.id))) {
-      return t('findNotMine');
+    if (state.answer || (place && (holds(state.foundPlaces, place.id) ||
+        holds(state.savedPlaces, place.id) || holds(state.dealPlaces, place.id)))) {
+      return '';
     }
-    if (state.answer) return t('askNotMine');
     return state.list && state.list.by
       ? t('listNotMineBy', { name: state.list.by })
       : t('listNotMine');
@@ -7948,12 +7943,9 @@
 
     TTBTrack.view(place.name);
     countPress('place', place.id);
-    /* The phone, the site and the week of a venue the find bar, the saved
-       filter or the Discount chip put there, fetched the first time it is
-       opened — see dressFound(). */
-    if (holds(state.foundPlaces, id) || holds(state.savedPlaces, id) || holds(state.dealPlaces, id)) {
-      dressFound(place);
-    }
+    /* What the card of one of Google's places draws that the place did not
+       arrive with, fetched the first time it is opened — see dressFound(). */
+    if (place.google) dressFound(place);
   }
 
   function showList(focus, opts) {
@@ -8452,7 +8444,8 @@
       deal ? el('div', { className: 'head-meta' }, [dealMark(deal)]) : null
     ]));
 
-    dom.detail.appendChild(el('p', { className: 'muted-note', textContent: standInNote(place) }));
+    var note = standInNote(place);
+    if (note) dom.detail.appendChild(el('p', { className: 'muted-note', textContent: note }));
 
     /* The sentence its owner wrote, straight under the note and above
        everything Google has to say: it is the reason this place is on a list
@@ -8462,7 +8455,12 @@
       dom.detail.appendChild(el('p', { className: 'blurb', textContent: said }));
     }
 
-    var source = sourceLine(place);
+    /* Google's numbers, three across, and under them whose they are. A place
+       Google has no score for says so, since the strip's absence would read
+       as the card having failed to load. */
+    dom.detail.appendChild(googleNumbers(place) ||
+      el('p', { className: 'muted-note', textContent: t('googleNoRating') }));
+    var source = sourceLine(place, true);
     if (source) dom.detail.appendChild(source);
 
     /* Under what Google says and above the address: the offer is part of
@@ -8539,19 +8537,58 @@
    * eaten at. assets/lists.js draws the same line, in the same words, on the
    * rows of a list's own page.
    */
-  function sourceLine(place) {
+  function sourceLine(place, scoreAbove) {
     if (!place.google) return null;
     var kinds = googleKinds(place).join(' \u00b7 ');
-    if (!kinds && !place.price && !place.rating) return null;
+    var rating = scoreAbove ? null : place.rating;
+    if (!kinds && !place.price && !rating && !scoreAbove) return null;
     /* A span rather than a paragraph because one of the two places it goes is
        a row in the panel, and a row is a button: a button holds phrasing
        content and nothing else. assets/lists.js draws it as a span for the
        same reason. */
     return el('span', { className: 'place-source mono' }, [
       el('span', { textContent: t('googleSays') }),
-      place.rating ? scoreMark(place) : null,
+      rating ? scoreMark(place) : null,
       place.price ? priceGauge(place.price) : null,
       kinds ? el('span', { textContent: kinds }) : null
+    ]);
+  }
+
+  /* Google's numbers about one place as a strip of up to three: the score
+     with the count behind it, where the two put it among everything the week
+     ranked, and how many reviews it gathers in a month with what that is for
+     a place its size. On the card of a place off the export, and in Google's
+     section under a write-up of mine. `row` is whatever holds them — a
+     stand-in dressFound() has dressed, or /api/venues' answer — and a number
+     it lacks is a cell not drawn: the rank and the pace arrive with the
+     dressing, and the pace only once Google has answered about the place
+     twice. Null without a score, since the other two mean nothing alone.
+
+     The rank cell keeps the whole sentence as its title, since "#42" says
+     neither who ranked nor by what. */
+  function googleNumbers(row) {
+    if (typeof row.rating !== 'number') return null;
+    var cells = [numberCell(formatDecimal(row.rating, 1), row.reviews
+      ? t(row.reviews === 1 ? 'googleReviewsOne' : 'googleReviews', { n: formatDecimal(row.reviews, 0) })
+      : '')];
+    if (typeof row.rank === 'number' && typeof row.of === 'number') {
+      var total = formatDecimal(row.of, 0);
+      var rank = numberCell('#' + formatDecimal(row.rank, 0), t('googleRankOf', { total: total }));
+      rank.className += ' is-rank';
+      rank.title = t('venuesRankTitle', { n: formatDecimal(row.rank, 0), total: total });
+      cells.push(rank);
+    }
+    if (typeof row.month === 'number' && PACE_WORDS[row.pace]) {
+      cells.push(numberCell('+' + formatDecimal(row.month, 0),
+        t('googleMonth') + ' \u00b7 ' + t(PACE_WORDS[row.pace])));
+    }
+    return el('div', { className: 'google-nums' }, cells);
+  }
+
+  function numberCell(number, caption) {
+    return el('div', { className: 'google-num' }, [
+      el('b', { textContent: number }),
+      caption ? el('span', { textContent: caption }) : null
     ]);
   }
 
@@ -8684,6 +8721,10 @@
   var googleFor = {};
   var ASKING = {};
 
+  /* The verdict /api/venues sends as `pace`, in the words the owner's Growth
+     tab says it in. */
+  var PACE_WORDS = { ahead: 'growthIsAhead', pace: 'growthIsPace', behind: 'growthIsBehind' };
+
   function googleBlock(place, holder) {
     var row = googleFor[place.id];
     if (row === ASKING || row === null) return;
@@ -8717,23 +8758,11 @@
     if (dir) dir.href = directionsUrl(place, row.id);
     paintDirections();
 
-    /* The score and the count, never apart — scoreMark() says why. */
-    if (typeof row.rating === 'number') {
-      kids.push(el('p', { className: 'google-line' }, [scoreMark(row)]));
-    }
-
-    /* Where the weighing puts it, in the sentence /admin/google keeps behind a
-       hover: here it is the line itself, because a bare "#42" under a write-up
-       of mine would read as my number. */
-    if (typeof row.rank === 'number' && typeof row.of === 'number') {
-      kids.push(el('p', {
-        className: 'google-line google-rank',
-        textContent: t('venuesRankTitle', {
-          n: formatDecimal(row.rank, 0),
-          total: formatDecimal(row.of, 0)
-        })
-      }));
-    }
+    /* The score, where the weighing puts it and how fast the count is
+       growing — googleNumbers() — under the heading that says whose they
+       are. */
+    var numbers = googleNumbers(row);
+    if (numbers) kids.push(numbers);
 
     /* Google's word on the door, which is not mine: a place I have closed is
        flagged at the top of the panel, and a place Google calls temporarily
@@ -10608,18 +10637,19 @@
   }
 
   /* The half the roll does not carry: the number to ring, the site to read
-     and the week. One venue, one request, and the card is already on screen
+     and the week, and where Google's numbers put the place and how fast it
+     is gathering reviews. One venue, one request, and the card is already on screen
      before it goes out — so a database that cannot answer costs the card its
      contact block and nothing else. A reply that arrives after the visitor
      has moved on is dropped rather than drawn: the place is looked up again
      on the way back in, which is what stops a slow answer redressing a
      place that is no longer the one on the map.
 
-     Asked by selectPlace() the first time a venue the bar put there is
+     Asked by selectPlace() the first time one of Google's places is
      opened, however it was opened — a row, a pin, or the arrows on the card
-     stepping through results — and the same for one seatSaved() or
-     seatDeals() put there, which came off the same roll and is missing the
-     same half. Once:
+     stepping through results — and however it came to be on the map: a
+     place off a list or out of the chat arrives with its contact half and
+     is asked about for the rank and the pace. Once:
      `dressed` is set on the way out, so stepping back to a place does not
      ask for it twice. */
   function dressFound(place) {
@@ -10632,6 +10662,12 @@
       place.phone = row.phone || '';
       place.website = row.website || '';
       place.hours = row.hours || [];
+      /* And the three the strip draws that the roll does not carry —
+         googleNumbers(). */
+      place.rank = row.rank;
+      place.of = row.of;
+      place.month = row.month;
+      place.pace = row.pace;
       if (state.selected === place.id) renderPanel({ keepList: true });
     }).catch(function () { /* the card stands without it */ });
   }
@@ -11380,13 +11416,14 @@
        list is stand-ins, so without it the lit pin has a row nothing points
        at on the half of the site where that happens most. */
     var kept = isKept(place);
+    var note = standInNote(place);
 
     var row = el('button', {
       type: 'button',
       className: 'list-row' + (described ? '' : ' is-from-list') + (kept ? ' is-kept' : ''),
       'data-id': place.id,
       'aria-current': kept ? 'true' : null,
-      'aria-label': t('openPlace', { name: place.name }) + ', ' + standInNote(place) +
+      'aria-label': t('openPlace', { name: place.name }) + (note ? ', ' + note : '') +
         (deal ? ', ' + (offer || t('filterDiscount')) : '') +
         (place.rating ? ', ' + t('googleSays') + ' ' + scoreMark(place).textContent : '') +
         (far ? ', ' + far : '')
