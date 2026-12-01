@@ -39,7 +39,7 @@
  *
  * WHAT A WAY IS
  *
- * { meters, seconds, line, steps, loud, avoided, totals }. `line` is every point
+ * { meters, seconds, line, steps, loud, shoulder, avoided, totals }. `line` is every point
  * BRouter answered, as [lat, lng]. `steps` is where it turns, in the words
  * ./route.js answers — THE TURNS in its header — out of BRouter's own turn
  * hints: a sharp turn and a turn are a turn, a slight one and a fork are
@@ -49,10 +49,13 @@
  * `loud` is the metres of the way beside traffic, the stretches BRouter's
  * map marks at LOUD_FROM or louder and those in the cars' lanes of a road
  * with no room for a bike, ROAD, which is what ./route.js orders the ways
- * by and never answers. `totals` is, for each point of the line, the
- * metres, seconds, cost under the rules and metres beside traffic up to
- * it, which ./route.js prices one way's stretch against another's by and
- * never answers either; null where BRouter's rows did not fit the line.
+ * by and never answers. `shoulder` is the metres in a main road's own
+ * roadway, a painted lane or not — MAIN_ROAD — which ./route.js puts a
+ * rider who keeps off main roads on the fewest of first, and never answers.
+ * `totals` is, for each point of the line, the metres, seconds, cost under
+ * the rules, metres beside traffic and metres on a shoulder up to it,
+ * which ./route.js prices one way's stretch against another's by and never
+ * answers either; null where BRouter's rows did not fit the line.
  * `avoided` is the metres of the way on each of AVOID's words that has
  * `tags` — A RIDER'S OWN RULES above — and is never answered either.
  *
@@ -156,6 +159,16 @@ const LOUD_FROM = 4;
    alone, the lanes were the quiet way. */
 const ROAD = /(^| )highway=(trunk|primary|secondary|tertiary)(_link)?( |$)/;
 const BIKE_ON_ROAD = /cycleway(:left|:right|:both)?=(lane|track|shared_lane|share_busway|opposite\w*)|bicycle=designated|bicycle_road=yes/;
+
+/* And a main road's own roadway is the shoulder a rider who keeps off main
+   roads keeps off, a painted lane or not: `shoulder`, which ./route.js
+   orders their ways by before anything else. On 2026-12-01 the first way
+   to Võllamägi rode 180 m of Liivalaia's lane and the second the pavement
+   beside it, both noise class five, and quiet first could not tell them
+   apart — the owner's words, "avoid is avoid". A track mapped on the road
+   is apart from the cars, and is not the shoulder. */
+const MAIN_ROAD = /(^| )highway=(trunk|primary|secondary)(_link)?( |$)/;
+const TRACK = /cycleway(:left|:right|:both)?=track/;
 
 /* Stretches of tunnel nearer than this are one tunnel, said once: the same
    hundred metres as TUNNEL_GAP in ./route.js, and for its reason. */
@@ -278,17 +291,19 @@ export function brouterWay(body) {
      DETOURS there. A stretch that ends on no point of the line leaves the
      way with no totals, and it is then priced by nobody. */
   let loud = 0;
+  let shoulder = 0;
   const avoided = {};
   let cost = 0;
   let gone = 0;
   let tunnel = -Infinity;
   let before = line[0];
-  let totals = [[0, 0, 0, 0]];
+  let totals = [[0, 0, 0, 0, 0]];
   for (const row of Array.isArray(about.messages) ? about.messages.slice(1) : []) {
     const far = Number(row[3]) || 0;
     const tags = String(row[9] || '');
     const noise = /estimated_noise_class=(\d)/.exec(tags);
     if ((noise && Number(noise[1]) >= LOUD_FROM) || (ROAD.test(tags) && !BIKE_ON_ROAD.test(tags))) loud += far;
+    if (MAIN_ROAD.test(tags) && !TRACK.test(tags)) shoulder += far;
     for (const word in AVOID) {
       if (AVOID[word].tags && AVOID[word].tags.test(tags)) avoided[word] = (avoided[word] || 0) + far;
     }
@@ -299,21 +314,22 @@ export function brouterWay(body) {
     }
     gone += far;
     before = [Number(row[1]) / 1e6, Number(row[0]) / 1e6];
-    if (totals) totals = totalled(totals, line, along, Number(row[0]), Number(row[1]), [Number(row[11]), cost, loud]);
+    if (totals) totals = totalled(totals, line, along, Number(row[0]), Number(row[1]), [Number(row[11]), cost, loud, shoulder]);
   }
 
   steps.sort((a, b) => a.meters - b.meters);
   steps.push({ at: at(line[line.length - 1]), meters: Math.round(meters), turn: 'arrive', name: '' });
   return {
-    meters: Math.round(meters), seconds: Math.round(seconds), line: line, steps: steps, loud: Math.round(loud), avoided: avoided,
+    meters: Math.round(meters), seconds: Math.round(seconds), line: line, steps: steps, loud: Math.round(loud), shoulder: Math.round(shoulder), avoided: avoided,
     totals: totals && totals.length === line.length ? totals : null
   };
 }
 
 /* `totals` carried on to the point of `line` at BRouter's lon and lat in
    millionths of a degree, which is where a stretch ended, with `sums` —
-   seconds, cost and metres beside traffic — there; or null where the
-   stretch ends on no point after the last. */
+   seconds, cost, metres beside traffic and metres on a main road's
+   shoulder — there; or null where the stretch ends on no point after the
+   last. */
 function totalled(totals, line, along, lon, lat, sums) {
   const from = totals.length - 1;
   let end = from + 1;
