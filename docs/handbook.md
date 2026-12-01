@@ -4857,6 +4857,16 @@ maantee and Juhan Smuuli tee, 7.8 km and 34 minutes against 6.6 km and 28
 down Laagna tee, and back the same way 8.1 km and 32 minutes against 6.6
 and 27; no way offered on the ten rides more of it than a crossing.
 
+But for 150 metres where Ilvesesild goes over it. The bridge down from
+Majaka to Gonsiori is a path of its own high above the carriageway, and
+with the band under it BRouter paid for crossing Laagna tee as it would
+for a crossing among the cars: on 2026-12-01 the owner asked the way from
+T1 to Balti jaama turg, having ridden it down that bridge the day before,
+and the way offered turned off at the viewpoint and went down the hill
+another way. So Laagna tee is two lines in `KEEP_OFF`, either side of the
+bridge, and the way is 4.8 km and 20 minutes over it where it was 5.0 and
+23 round.
+
 **BRouter can be told.** Since 2026-11-23 a bike way is BRouter's first,
 and it is sent the four streets as areas to stay out of, with no point
 made up (**Nice ways by bike**). The rest of this section is how the
