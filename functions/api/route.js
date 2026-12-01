@@ -825,7 +825,8 @@ function stitch(head, door, tail) {
     seconds: head.seconds + Math.round(door.meters / DOOR_SPEED) + tail.seconds,
     line: thin(line, MAX_POINTS),
     steps: untie(steps, line),
-    loud: (head.loud || 0) + (tail.loud || 0)
+    loud: (head.loud || 0) + (tail.loud || 0),
+    shoulder: (head.shoulder || 0) + (tail.shoulder || 0)
   };
 }
 
@@ -1618,10 +1619,14 @@ function afloat(route) {
  *   more.
  *
  *   Quiet first, always, and beside traffic next: the owner's order, given
- *   on seeing ten trips drawn. The ways are put by how much of each is
- *   beside traffic or in a road's lanes — `loud` in ./_brouter.js — to the
- *   QUIET_STEP — less than that apart they are as
- *   quiet as each other — and then the shorter first. Three at the most,
+ *   on seeing ten trips drawn. The ways are put first by how much of each
+ *   rides a main road's own roadway, a painted lane or not — `shoulder` in
+ *   ./_brouter.js — to the SHOULDER_STEP, since on 2026-12-01 a way in
+ *   Liivalaia's lane came before the pavement beside it, the two as loud as
+ *   each other, and the owner said "avoid is avoid"; then by how much of
+ *   each is beside traffic or in a road's lanes — `loud` there — to the
+ *   QUIET_STEP — less than that apart they are as quiet as each other —
+ *   and then the shorter first. Three at the most,
  *   and a way through a door is one of the three. A rider who does not
  *   keep off main roads has them quickest first — A RIDER'S OWN RULES.
  *
@@ -1653,6 +1658,7 @@ const NICE_WAYS = 2;
 const ROUGH_SPARE = 20;
 const NICE_LONGER = 1.25;
 const QUIET_STEP = 100;
+const SHOULDER_STEP = 25;
 const AREA_PIECE = 300;
 const AREA_EXTRA = 5;
 const AREA_WEIGHT = 50;
@@ -1714,7 +1720,7 @@ function keptOut(a, b) {
 /* BRouter's one way between two points, as it answers it, or a way of no
    length where they are the same place, or null where it has none. */
 async function niceLeg(context, a, b) {
-  if (metres(a, b) < AT_DOOR) return { meters: 0, seconds: 0, line: [], steps: [], loud: 0 };
+  if (metres(a, b) < AT_DOOR) return { meters: 0, seconds: 0, line: [], steps: [], loud: 0, shoulder: 0 };
   const found = await brouterWays(context, [a, b], 1, keptOut(a, b));
   return found && found[0] ? found[0] : null;
 }
@@ -1815,6 +1821,7 @@ function borrow(way, other, { i, j, oi, oj }) {
     meters: Math.max(0, Math.round(way.meters + moved[0])),
     seconds: Math.max(0, Math.round(way.seconds + moved[1])),
     loud: Math.max(0, Math.round(way.loud + moved[3])),
+    shoulder: Math.max(0, Math.round(way.shoulder + moved[4])),
     line: way.line.slice(0, i).concat(other.line.slice(oi, oj), way.line.slice(j)),
     steps: steps,
     totals: way.totals.slice(0, i)
@@ -1863,8 +1870,10 @@ async function niceWays(context, from, to, look = true) {
   /* Quiet first, the owner's order; quickest first for a rider who does
      not keep off main roads — A RIDER'S OWN RULES above. */
   const quiet = !context.prefer || context.prefer.avoid.includes('mainroads');
+  const step = (metres, by) => Math.round((metres || 0) / by);
   ways.sort((a, b) => quiet
-    ? Math.round(a.loud / QUIET_STEP) - Math.round(b.loud / QUIET_STEP) || a.meters - b.meters
+    ? step(a.shoulder, SHOULDER_STEP) - step(b.shoulder, SHOULDER_STEP) ||
+      step(a.loud, QUIET_STEP) - step(b.loud, QUIET_STEP) || a.meters - b.meters
     : a.seconds - b.seconds || a.meters - b.meters);
   const offered = ways.slice(0, 1 + OTHERS);
   if (through && !offered.includes(through)) offered[OTHERS] = through;

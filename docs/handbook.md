@@ -4149,7 +4149,11 @@ in, each marked `Tastebuds:` where it is:
 - A road is counted at sixteen. The speeds make the minutes and nothing
   else; which way is taken is decided by the prices below.
 - A main road costs more with a painted lane as well as without, since the
-  lane is on the road. And whatever BRouter's map marks as loud — a main
+  lane is on the road — and since 2026-12-01 a painted lane on a trunk,
+  primary or secondary road takes nothing off at all: the dotted lines
+  along Pärnu maantee and Liivalaia are the shoulder *Avoid main-road
+  shoulders* keeps off, and in the owner's words, avoid is avoid. A track
+  mapped on the road, apart from the cars, keeps its old price. And whatever BRouter's map marks as loud — a main
   road, its pavement, the path along it — costs more again, by how loud: at
   its loudest a kilometre of main road counts as a little over two quiet
   ones.
@@ -4161,9 +4165,13 @@ in, each marked `Tastebuds:` where it is:
 one after it, at once — two since 2026-11-28, where it was three (**A
 rider's own rules** says why). Shown ten trips drawn both ways, the owner chose the
 order: the quiet one first, always, and the one beside traffic next. So the
-ways are put by how many metres of each run beside traffic — BRouter's
-noise class four and up — to the hundred metres, and the shorter first
-where two are as quiet as each other. From Mustamäe to Vabaduse väljak that
+ways are put first by how many metres of each ride a main road's own
+roadway, a painted lane or not, to the twenty-five metres; then by how
+many run beside traffic — BRouter's noise class four and up — to the
+hundred metres; and the shorter first where two are as quiet as each
+other. The roadway came first on 2026-12-01: from Balti jaam to Võllamägi
+the first way rode 180 m of Liivalaia's lane and the second the pavement
+beside it, the two equally loud by the map, and the shorter won. From Mustamäe to Vabaduse väljak that
 puts a way of 7.0 km with 0.1 km beside traffic ahead of one of 6.5 km with
 1.7. A way more than a quarter longer than the shortest is not offered at
 all, and neither is one that is another over again.
