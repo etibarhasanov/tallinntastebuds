@@ -5206,8 +5206,14 @@ saying that nothing on the page changes what riders get.
 
 **And draw how it should go**, since the same day. The owner could point
 at the right streets faster than name them, so a trip's **Draw how it
-should go** takes taps on the map in order from A to B, each a numbered
-point that drags, with Undo last point and Clear. Every time the points
+should go** takes taps on the map, each a numbered point that drags,
+with Undo last point and Clear. A and B are known, so a point tapped or
+dragged goes where it falls on the way — between the two stops, A, the
+points or B, it adds the fewest metres to as the crow flies — and not
+after the last one tapped; until 2026-12-01 it went on the end, and a
+point added by Harjumägi after one south of Estonia puiestee sent the way
+down to the second, back up to the first and down again to B. Undo takes
+back the point tapped last, wherever it went. Every time the points
 change, `snap()` asks brouter.de from the browser for the way through
 them, under BRouter's own trekking rules, so the line follows streets —
 and where its map has no way through, the page says so, which is often
