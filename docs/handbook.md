@@ -16136,9 +16136,9 @@ chess was taken out on 2026-11-26.
 
 ## Rattatee's page
 
-`/rattatee` — what Rattatee, the iPhone app that records a ride and finds a
-way by bike, is, in every language the site speaks, with the App Store under
-its name. It is here to be found: on 2026-12-01 the owner found that Google
+`/rattatee` — what Rattatee, bike navigation for iPhone that also records
+the ride, is, in every language the site speaks, with the App Store under its
+name and the app's screenshots under that. It is here to be found: on 2026-12-01 the owner found that Google
 answered nothing for the app, and the site had nothing it could have
 answered with.
 
@@ -16148,7 +16148,20 @@ word on 2026-11-23, and **No list and no map of rides** above — and the
 owner made this page the one exception on 2026-12-01, on those terms: what
 the app does, why it exists, what it keeps, five questions with their
 answers, and where to get it. Nothing on it is read from the database, and
-no ride is drawn.
+no ride is drawn. It leads with the way rather than the recording — *Bike
+navigation for Tallinn* — because that is what the app is for, the owner's
+word on 2026-12-01.
+
+**The screenshots** are the App Store's own three — a way by bike and train,
+a ride finished and ready to save, My rides — in a row to swipe through under
+the App Store link, `.blog-shots` in `assets/blog.css`: the second row on the
+site that scrolls sideways, for the reason a list in a post does, and the
+owner's choice that day between that and one picture in each card. They are
+in English at every address, since the app shows English to a phone that
+speaks none of its four and there are no others; each has a line in
+`data/rattatee.json` saying what it shows, in all eleven, as its `alt`, and
+`tools/validate.mjs` fails a screenshot named there and missing from
+`assets/rattatee/`. New screenshots are new files there and a line each.
 
 **Built as the privacy page is.** The words are in `data/rattatee.json`, a
 piece of every one in all eleven languages — held there by
@@ -16168,8 +16181,9 @@ alone.
 **For a search engine** each address carries its own title and description,
 the eleven alternates and the English as `x-default`, a share card drawn from
 the app's icon — `assets/rattatee/` — and JSON-LD: the app as a
-`MobileApplication`, free, for iOS 17 and later, with the App Store as where
-to get it and the repository as the same thing; and the questions as an
+`MobileApplication` filed under travel, which is where Google puts
+navigation, free, for iOS 17 and later, with its screenshots, the App Store
+as where to get it and the repository as the same thing; and the questions as an
 `FAQPage`. No rating is claimed, since there is none to claim. The
 `apple-itunes-app` tag has Safari on an iPhone offer the app in a banner.
 **The app, as text** under **Getting found** is why.
@@ -16351,8 +16365,9 @@ list's own page goes — `placeHref()` in `assets/lists.js`, restated as
 list**. On a screen with a pointer two `.alt` arrows over the row step a card
 at a time; a thumb needs neither and does not get them.
 
-It is the one row on the site that scrolls sideways in the middle of the
-words, and the one exception to the eighth design rule: it is not a list of
+It is one of two rows on the site that scroll sideways in the middle of the
+words — the other is the screenshots on [Rattatee's page](#rattatees-page) —
+and the one exception to the eighth design rule: it is not a list of
 choices but a list to browse, and the alternative — the list's places as
 rows — is a second copy of the list's own page inside the post. Nothing in
 it moves unless a finger or an arrow moves it. Because the row scrolls
@@ -23115,8 +23130,9 @@ the eleven languages by `functions/rattatee.js`, with a head of that
 language's own, the eleven as alternates, a `MobileApplication` and an
 `FAQPage` in JSON-LD, the App Store's banner tag and a share card of its own;
 eleven entries in the sitemap; and a link from the privacy page and the pin.
-Its titles lead with the name and then what people type — *bike app
-Tallinn*, *rattaäpp Tallinn*, *велоприложение Таллинн* — since the name alone
+Its titles lead with the name and then what people type — *bike navigation
+Tallinn*, *rattanavigatsioon Tallinnas*, *велонавигатор по Таллинну* — since
+the name alone
 is the Estonian for a bike path and a search for the word will always find
 paths first. [Rattatee's page](#rattatees-page) is the rest.
 

@@ -2,8 +2,9 @@
  * Tallinn Tastebuds — /rattatee, the page about the bike app.
  *
  * rattatee.html with what Rattatee is written into it, in one language, out
- * of data/rattatee.json. Rattatee (etibarhasanov/rattatee) is the iPhone app
- * that records a ride with the phone in a pocket and finds a way by bike, and
+ * of data/rattatee.json. Rattatee (etibarhasanov/rattatee) is bike navigation
+ * for iPhone — a way by bike, every turn said aloud — that records the ride
+ * with the phone in a pocket too, and
  * until 2026-12-01 nothing on this site said so to anybody who could not
  * already see a pin: its one mention was the label of the last-seen pin,
  * drawn by assets/app.js, which no crawler reads, and a search for the app by
@@ -28,9 +29,14 @@
  *
  * WHAT IS WRITTEN
  *
- * Into <main>: the name, the line under it, the App Store, then a card a
- * section and the questions with their answers — the classes of the blog and
- * the lists page, as the policy is, and nothing of its own. Into the head:
+ * Into <main>: the name, the line under it, the App Store, the app's
+ * screenshots in a row to swipe through, then a card a section and the
+ * questions with their answers — the classes of the blog and the lists page,
+ * as the policy is, with .blog-shots in assets/blog.css for the row. The
+ * screenshots are the App Store's own, in English, for every language: the
+ * app shows English to anybody whose phone speaks none of its four, and
+ * there are no others yet. Their width and height are on the element, so
+ * nothing below moves when they arrive. Into the head:
  * the title and description for a search result, a canonical, the alternates,
  * the share card in assets/rattatee/, the tag that offers the app in a banner
  * to somebody reading on an iPhone, and JSON-LD — the app as a
@@ -66,9 +72,11 @@ const STORE = 'https://apps.apple.com/ee/app/rattatee/id6838259864';
 const STORE_ID = '6838259864';
 const SOURCE = 'https://github.com/etibarhasanov/rattatee';
 
-/* The share card and the icon, drawn from the app's own icon. */
+/* The share card and the icon, drawn from the app's own icon, and the
+   folder the screenshots named in the file are in, each 450 by 975. */
 const CARD = '/assets/rattatee/og.jpg';
 const ICON = '/assets/rattatee/icon.png';
+const SHOTS = '/assets/rattatee/';
 
 function say(pack, lang) {
   return (pack && (pack[lang] || pack[DEFAULT_LANG])) || '';
@@ -80,6 +88,10 @@ const at = (lang) => (lang === DEFAULT_LANG ? PATH : PATH + '?lang=' + lang);
 function words(doc, lang) {
   const store = '<p><a href="' + esc(STORE) + '" data-track="rattatee_store"><strong>' +
     esc(say(doc.store, lang)) + '</strong></a></p>';
+  const shots = '<div class="blog-shots">' +
+    doc.shots.map((shot) =>
+      '<img src="' + esc(SHOTS + shot.file) + '" alt="' + esc(say(shot.alt, lang)) + '" width="450" height="975" decoding="async">').join('') +
+    '</div>';
   const sections = doc.sections.map((s) =>
     '<section class="card lists-card" id="' + esc(s.id) + '">' +
       '<h2 class="lists-title">' + esc(say(s.title, lang)) + '</h2>' +
@@ -101,6 +113,7 @@ function words(doc, lang) {
       '<h1 class="blog-title">' + NAME + '</h1>' +
       '<p class="blog-lead">' + esc(say(doc.lead, lang)) + '</p>' +
       store +
+      shots +
       '<p class="blog-note">' + esc(say(doc.note, lang)) + '</p>' +
     '</header>' +
     sections.join('') +
@@ -123,8 +136,9 @@ function asData(request, doc, lang) {
         downloadUrl: STORE,
         installUrl: STORE,
         image: canonical(request, ICON),
+        screenshot: doc.shots.map((shot) => canonical(request, SHOTS + shot.file)),
         operatingSystem: 'iOS 17.0 or later',
-        applicationCategory: 'SportsApplication',
+        applicationCategory: 'TravelApplication',
         inLanguage: lang,
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
@@ -157,7 +171,7 @@ export async function onRequest(context) {
   } catch (e) {
     return context.next();
   }
-  if (!doc || !Array.isArray(doc.sections) || !Array.isArray(doc.questions) || !doc.title) return context.next();
+  if (!doc || !Array.isArray(doc.sections) || !Array.isArray(doc.questions) || !Array.isArray(doc.shots) || !doc.title) return context.next();
 
   const langs = Object.keys(doc.title).sort();
   const asked = new URL(request.url).searchParams.get('lang');
