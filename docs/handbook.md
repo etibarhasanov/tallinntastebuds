@@ -4165,13 +4165,22 @@ in, each marked `Tastebuds:` where it is:
 one after it, at once — two since 2026-11-28, where it was three (**A
 rider's own rules** says why). Shown ten trips drawn both ways, the owner chose the
 order: the quiet one first, always, and the one beside traffic next. So the
-ways are put first by how many metres of each ride a main road's own
-roadway, a painted lane or not, to the twenty-five metres; then by how
-many run beside traffic — BRouter's noise class four and up — to the
-hundred metres; and the shorter first where two are as quiet as each
-other. The roadway came first on 2026-12-01: from Balti jaam to Võllamägi
-the first way rode 180 m of Liivalaia's lane and the second the pavement
-beside it, the two equally loud by the map, and the shorter won. From Mustamäe to Vabaduse väljak that
+ways are put by how many metres of each run beside traffic — BRouter's
+noise class four and up — to the hundred metres, and the shorter first
+where two are as quiet as each other.
+
+**Not beside the cars at all.** For a rider who keeps off main roads — the
+default — a way that rides more of a main road's own roadway, a painted
+lane or not, than the way riding least of it is not offered, counted to
+the twenty-five metres. On 2026-12-01, from Balti jaam to Võllamägi, the
+first way rode 180 m of Liivalaia's lane and the second the pavement
+beside it, the two equally loud by the map, and the shorter won. The
+owner's words: avoid is avoid; the pavement next to the road is fine,
+riding next to the cars is not, and a way that does is not to be offered.
+So a trip can have one way where it had two. Where every way rides some
+roadway, the ones riding least of it are offered, since a way there has
+to be. A way through a door and the way where people ride are held to the
+same. A rider with the switch off is offered every way, quickest first. From Mustamäe to Vabaduse väljak that
 puts a way of 7.0 km with 0.1 km beside traffic ahead of one of 6.5 km with
 1.7. A way more than a quarter longer than the shortest is not offered at
 all, and neither is one that is another over again.
