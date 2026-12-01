@@ -4157,6 +4157,13 @@ in, each marked `Tastebuds:` where it is:
   road, its pavement, the path along it — costs more again, by how loud: at
   its loudest a kilometre of main road counts as a little over two quiet
   ones.
+- A footway the map says nothing about bikes on is ridden, but costs half
+  again what one marked for bikes does, so a quiet street up to a third
+  longer is taken first. Priced as any paved path it was cheaper than a
+  quiet street, and on 2026-12-01 the first way from Balti jaama turg to
+  Võllamägi rode 1.6 km of them, past Kiek in de Kök and down Harjumägi.
+  The owner's words: 2.1 km or 2.4 is no big difference, unless one is
+  really a nice way.
 - A way with green beside it costs a little less.
 - And none of it so much that the nice way is a big round trip. A quiet way
   up to about twice as long is taken, and one longer than that is not.
@@ -4183,7 +4190,8 @@ riding next to the cars is not, and a way that does is not to be offered.
 
 Two ways and the train is still what the owner chose, and said so the
 same day when that trip came back with one. So where leaving a way out
-leaves one, BRouter is asked again for two, told to stay out of each
+leaves one — or where every way rides some roadway — BRouter is asked
+again for two, told to stay out of each
 stretch of roadway the ways left out rode — a band four metres either
 side of it, sent with no weight, which BRouter does not enter and which
 is too narrow to take the pavement with it — and a way that rides none
@@ -4192,7 +4200,11 @@ way in, and BRouter rode the same 98 m of Toompuiestee's lane again.
 Where the ways it finds ride roadway of their own, that is kept out too
 and it is asked once more: on that trip 26 m of the slip lane at the
 same corner, and then a way of 2.2 km with none. Two requests a round
-and two rounds at the most, on a trip that lost a way and only then. Of
+and two rounds at the most, on a trip that lost a way or rides a
+roadway, and none on any other. The second case came with the footways
+above: from Balti jaama turg both of BRouter's ways then rode the same
+98 m of Toompuiestee's lane, so neither was left out, and asked again it
+found two with none, 2.4 and 2.8 km. Of
 the six pinned trips that had lost one, five have two again; Vabaduse
 väljak to Pärnu maantee 67 has none to give back. Where every way rides
 some roadway, the ones riding least of it are offered, since a way there
