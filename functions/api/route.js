@@ -1678,6 +1678,8 @@ const NICE_LONGER = 1.25;
 const QUIET_STEP = 100;
 const SHOULDER_STEP = 25;
 const ROADWAY_HALF = 4;
+const ROADWAY_PIECE = 25;
+const ROADWAY_WEIGHT = 400;
 const OFF_CARS_ROUNDS = 2;
 const AREA_PIECE = 300;
 const AREA_EXTRA = 5;
@@ -1938,16 +1940,46 @@ async function niceWays(context, from, to, look = true) {
    Võllamägi there was one: the way left out rode 98 m of Toompuiestee's
    lane.
 
-   A stretch of roadway is a band ROADWAY_HALF metres either side of its
-   line, sent with no weight, which BRouter does not enter at all and which
-   is too narrow to take the pavement beside it along: weighted, an area is
-   a price paid once on the way in, and BRouter rode the same 98 m. Where
-   the ways found ride roadway of their own — on that trip 26 m of the slip
-   lane beside it — that is kept out of as well and asked once more, up to
+   A stretch of roadway is cut into pieces of ROADWAY_PIECE metres, each a
+   band ROADWAY_HALF metres either side of its line — too narrow to take
+   the pavement beside it along — weighted ROADWAY_WEIGHT. BRouter pays an
+   area's weight once on the way in, so riding along a stretch pays it at
+   every piece and crossing it pays it once. Both other ways were tried and
+   were wrong. One weighted band a stretch was paid once whichever, and
+   BRouter rode the same 98 m of Toompuiestee's lane. A band with no
+   weight, which BRouter does not enter at all, closed the crossings of
+   the street too: from Balti jaam the second way to Võllamägi went 240 m
+   down Pärnu maantee and back up it, the corner where it should have
+   crossed being inside a band; the owner asked why it did not take the
+   pedestrian passage. At sixty a piece BRouter still rode the lane, and
+   at a hundred and fifty. Where the ways found ride roadway of their own
+   — on that trip 26 m of the slip lane beside it — that is kept out of as
+   well and asked once more, up to
    OFF_CARS_ROUNDS. Two requests a round, four at the most, only on a trip
    that lost a way or rides a roadway, and none on any other. `roadway` is
    where BRouter's own answer rode, so a way that took a stretch of
    another's in DETOURS is asked about where it rode before that. */
+/* Lines of roadway cut into pieces of ROADWAY_PIECE metres or so, each a
+   band of its own, so that riding along a stretch enters one band after
+   another and crossing it enters one. */
+function pieces(lines) {
+  const cut = [];
+  for (const line of lines) {
+    let piece = [line[0]];
+    let run = 0;
+    for (let i = 1; i < line.length; i++) {
+      piece.push(line[i]);
+      run += metres(line[i - 1], line[i]);
+      if (run >= ROADWAY_PIECE || i === line.length - 1) {
+        cut.push(piece);
+        piece = [line[i]];
+        run = 0;
+      }
+    }
+  }
+  return cut;
+}
+
 async function offCars(context, start, end, beside, kept, need, shortest, least) {
   const out = keptOut(start, end);
   const chosen = [];
@@ -1955,7 +1987,8 @@ async function offCars(context, start, end, beside, kept, need, shortest, least)
     rough(one, context.prefer) <= least + ROUGH_SPARE && !kept.concat(chosen).some((other) => alike(one, other));
   let roadway = beside.flatMap((way) => way.roadway || []);
   for (let round = 0; round < OFF_CARS_ROUNDS && roadway.length && chosen.length < need; round++) {
-    const areas = [out.areas].concat(roadway.map((line) => band(line, ROADWAY_HALF))).filter(Boolean).join('|');
+    const areas = [out.areas].concat(pieces(roadway).map((line) => band(line, ROADWAY_HALF) + ',' + ROADWAY_WEIGHT))
+      .filter(Boolean).join('|');
     const found = ((await brouterWays(context, [start, end], NICE_WAYS, { areas: areas, bars: out.bars })) || [])
       .map(({ totals, ...one }) => one);
     for (const one of found) if (chosen.length < need && fits(one)) chosen.push(one);
