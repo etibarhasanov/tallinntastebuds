@@ -529,7 +529,8 @@ export const PAGES = [
      says /404 itself, through data-page on its track.js tag, because the
      address it is read at is whatever somebody mistyped. */
   { id: 'missing', label: 'visitorsPageMissing', paths: ['/404', '/404.html'] },
-  { id: 'privacy', label: 'privacyLink', paths: ['/privacy', '/privacy.html'] }
+  { id: 'privacy', label: 'privacyLink', paths: ['/privacy', '/privacy.html'] },
+  { id: 'rattatee', label: 'rattateeName', paths: ['/rattatee', '/rattatee.html'] }
 ];
 
 /* New and returning — see NEW AGAINST RETURNING. */

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efe9dc">
+<meta name="robots" content="index, follow">
+<!-- The block between the two PAGE-HEAD markers below is replaced whenever
+     this file is served at /rattatee: functions/rattatee.js writes the title,
+     the description, the canonical, the alternates, the share card, the App
+     Store banner and the JSON-LD of the language the page is in. Opened
+     directly at /rattatee.html the markers are left alone and these stand.
+     The markers are spelled out only where they actually mark something, for
+     the reason the same comment in lists.html gives: HTML comments do not
+     nest. -->
+<!--PAGE-HEAD-->
+<title>Rattatee, a free bike app for Tallinn | Tallinn Tastebuds</title>
+<meta name="description" content="Rattatee records your bike ride with the phone in your pocket and finds a way by bike across Tallinn, with the turns said aloud. Free for iPhone, no account needed.">
+<link rel="canonical" href="https://tallinntastebuds.ee/rattatee">
+<!--/PAGE-HEAD-->
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/logo/icon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/logo/icon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/logo/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/logo/icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap">
+
+<!-- The privacy page's three, for the privacy page's reason: the tokens, the
+     card and the eyebrow from the map's stylesheet; the frame, the stack and
+     the card's title from the lists page's; and the blog's, for a page of
+     prose. Nothing of its own — the icon's rounded corners are in the
+     picture. -->
+<link rel="stylesheet" href="/assets/styles.lean.css?v=9383d13c">
+<link rel="stylesheet" href="/assets/lists.lean.css?v=16f649c6">
+<link rel="stylesheet" href="/assets/blog.css?v=b20fbff2">
+</head>
+<body class="lists-body">
+
+<a class="skip-link" href="#main" data-i18n="skipToText">Skip to the text</a>
+
+<header class="lists-brand">
+  <a class="lists-home" href="/" data-track="home" data-i18n-aria-label="backToMap" aria-label="Back to the map">
+    <img class="lists-mark" src="/assets/logo/mark-round.webp" alt="" width="40" height="40">
+    <span class="lists-wordmark" data-i18n="wordmark">Tallinn Tastebuds</span>
+  </a>
+</header>
+
+<!-- The whole page is written into this element by functions/rattatee.js, in
+     the language the address asks for, out of data/rattatee.json — so it
+     reads with scripts off, and nothing draws over it afterwards. Opened as
+     the bare file it stays empty, and the line under it still leads to the
+     app. -->
+<main class="lists-main" id="main" tabindex="-1"></main>
+
+<noscript>
+  <div class="noscript card">
+    <p>Rattatee is on the <a href="https://apps.apple.com/ee/app/rattatee/id6838259864">App Store</a>.</p>
+  </div>
+</noscript>
+
+<script src="/assets/track.js?v=e73bb112" defer></script>
+<script src="/assets/back.js?v=9d9a7dd8" defer></script>
+<script src="/assets/prose.js?v=580262fa" defer></script>
+</body>
+</html>

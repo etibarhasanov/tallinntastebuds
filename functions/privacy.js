@@ -32,7 +32,7 @@
  * file or the policy cannot be read — a broken deploy rather than a state.
  */
 
-import { canonical, esc, head, shell, rehead, fill, EMPTY, page } from './_shell.js';
+import { canonical, esc, prose, head, shell, rehead, fill, EMPTY, page } from './_shell.js';
 import { dataFile } from './api/_lib.js';
 
 const PATH = '/privacy';
@@ -45,27 +45,8 @@ const DEFAULT_LANG = 'en';
    blog's LOCALES says the same. */
 const LOCALES = { en: 'en-GB' };
 
-/* [words](/path) or [words](https://…). A path must start with one slash —
-   "//host" is somebody else's site dressed as this one. */
-const LINK = /\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)\s]*)\)/g;
-
 function say(pack, lang) {
   return (pack && (pack[lang] || pack[DEFAULT_LANG])) || '';
-}
-
-/* A paragraph, escaped, with its links made links — pieced together rather
-   than run through String.replace, for the reason sow() in ./_shell.js
-   gives. */
-function prose(text) {
-  const out = [];
-  let at = 0;
-  for (const m of String(text).matchAll(LINK)) {
-    out.push(esc(text.slice(at, m.index)));
-    out.push('<a href="' + esc(m[2]) + '">' + esc(m[1]) + '</a>');
-    at = m.index + m[0].length;
-  }
-  out.push(esc(text.slice(at)));
-  return out.join('');
 }
 
 function dated(day, lang) {

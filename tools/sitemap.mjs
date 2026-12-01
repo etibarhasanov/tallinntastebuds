@@ -7,9 +7,9 @@
  * data/blog.json, Google's six lists out of tools/googlelists.mjs and the
  * faces out of assets/faces/, and writes sitemap.xml: the map at each of its
  * eleven addresses, every open place at its own, the directory, the blog and
- * every post on it, the Azerbaijani corner in its four languages, the
- * flashcards and every deck of them, the six lists, and a profile for every
- * face.
+ * every post on it, the privacy policy, Rattatee's page in each of the
+ * eleven languages, the Azerbaijani corner in its four, the flashcards and
+ * every deck of them, the six lists, and a profile for every face.
  *
  *   node tools/sitemap.mjs           rewrite sitemap.xml
  *   node tools/sitemap.mjs --check   report that it is out of date, exit 1
@@ -203,6 +203,14 @@ export function render(langs, placeIds, shelfIds, faces, postIds) {
   /* The privacy policy, in English — the version that counts; the nine
      translations are the same page at ?lang= and say so at the top. */
   entries.push(entry(SITE + '/privacy'));
+  /* Rattatee's page, in every language the site speaks and each naming all
+     eleven, the way the map's addresses do: unlike the policy no version of
+     it is the one that counts, and it is written to be found by a rider
+     searching in any of them — functions/rattatee.js. */
+  const appAt = (code) => SITE + '/rattatee' + (code === DEFAULT_LANG ? '' : '?lang=' + code);
+  const app = [{ lang: 'x-default', href: appAt(DEFAULT_LANG) }]
+    .concat(codes.map((code) => ({ lang: code, href: appAt(code) })));
+  for (const code of codes) entries.push(entry(appAt(code), app));
   const cornerAt = (code) => SITE + '/azeri' + (code === CORNER_HOME ? '' : '?lang=' + code);
   const corner = [{ lang: 'x-default', href: cornerAt(CORNER_HOME) }]
     .concat(CORNER_LANGS.map((code) => ({ lang: code, href: cornerAt(code) })));
@@ -288,7 +296,7 @@ function main() {
   const posts = postIds();
   const next = render(langs, ids, shelf, faces, posts);
   const now = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
-  const count = langs.length + 4 + GOOGLE_LISTS.length + ids.length + shelf.length + faces.length + posts.length;
+  const count = langs.length * 2 + 4 + CORNER_LANGS.length + GOOGLE_LISTS.length + ids.length + shelf.length + faces.length + posts.length;
 
   if (check) {
     if (now === next) {
@@ -302,7 +310,7 @@ function main() {
   writeFileSync(OUT, next);
   console.log(
     `${OUT} — ${count} addresses: the map in ${langs.length} languages, ${ids.length} places, ` +
-    `/lists, /blog and ${posts.length} posts, /privacy, the Azerbaijani corner in ${CORNER_LANGS.length} languages, ` +
+    `/lists, /blog and ${posts.length} posts, /privacy, /rattatee in ${langs.length} languages, the Azerbaijani corner in ${CORNER_LANGS.length} languages, ` +
     `/flashcard and ${shelf.length} decks, lessons, songs and conversations, ` +
     `${GOOGLE_LISTS.length} Google lists, and ${faces.length} ${faces.length === 1 ? 'profile' : 'profiles'} with a face.`
   );

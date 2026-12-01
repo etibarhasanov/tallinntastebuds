@@ -43,6 +43,7 @@ tallinntastebuds.ee                 one Cloudflare Pages project, one Worker
 ├── /feedback                       feedback.html
 ├── /deal /verify /staff            the three pass pages, no-store
 ├── /privacy                        privacy.html, its text written in by functions/privacy.js per language
+├── /rattatee                       rattatee.html, the bike app's page, written in by functions/rattatee.js the same way
 ├── /404                            static, what Pages serves for an address nothing answers
 ├── /admin.html /admin/*            the owner's, never framed, 404 to anybody else
 │

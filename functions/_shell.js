@@ -1,8 +1,8 @@
 /**
  * Tallinn Tastebuds — serving a page of this site with a head of its own.
  *
- * Underscore-prefixed, so this is a module and never a route. Eight Functions
- * hand back one of six static pages with different tags written into it:
+ * Underscore-prefixed, so this is a module and never a route. Nine Functions
+ * hand back one of seven static pages with different tags written into it:
  *
  *   functions/index.js        index.html, in the language its address names
  *                             and standing on the place it names, so a search
@@ -22,6 +22,8 @@
  *                             post that answers it
  *   functions/privacy.js      privacy.html: the policy, written into the page
  *                             in the language its address names
+ *   functions/rattatee.js     rattatee.html: the bike app, written into the
+ *                             page the same way, so a search for it finds it
  *   functions/azeri.js        azeri.html: the Azerbaijani corner, its home
  *                             and its questions written into the page in the
  *                             language its address names
@@ -68,6 +70,28 @@ export function esc(text) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+/* A paragraph of prose, escaped, with [words](/path) or [words](https://…)
+   made links — the blog's one piece of markup, with the outside world allowed
+   as well, for the two pages written out of a file of prose: the privacy
+   policy, which points at Instagram and the regulator, and Rattatee's page,
+   which points at the map and the policy. A path must start with one slash —
+   "//host" is somebody else's site dressed as this one. Pieced together
+   rather than run through String.replace, for the reason sow() below gives.
+   tools/validate.mjs holds every link in both files to the same two shapes. */
+const LINK = /\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)\s]*)\)/g;
+
+export function prose(text) {
+  const out = [];
+  let at = 0;
+  for (const m of String(text).matchAll(LINK)) {
+    out.push(esc(text.slice(at, m.index)));
+    out.push('<a href="' + esc(m[2]) + '">' + esc(m[1]) + '</a>');
+    at = m.index + m[0].length;
+  }
+  out.push(esc(text.slice(at)));
+  return out.join('');
 }
 
 /* JSON on its way into a <script> element. JSON.stringify is not enough on its
@@ -150,9 +174,9 @@ export function fill(html, empty, inner) {
  * sees the column empty for that second and then the page. A browser too old
  * to know the media feature shows the flash as before and nothing worse.
  *
- * Two fills are left alone on purpose. The privacy page's text is the page,
- * written in the classes it is drawn with and never redrawn, so hiding it
- * would leave it blank; and the map's list is drawn by a stylesheet of its
+ * Three fills are left alone on purpose. The privacy page's text is the
+ * page, written in the classes it is drawn with and never redrawn, so hiding
+ * it would leave it blank, and Rattatee's page is made the same way; and the map's list is drawn by a stylesheet of its
  * own, in a panel of its own, and was not what flashed. */
 export function unscripted(inner) {
   return '<div class="unscripted">' + inner + '</div>';
@@ -170,6 +194,7 @@ export const EMPTY = {
   'flashcard.html': '<main class="lists-main" id="main" tabindex="-1"></main>',
   'blog.html': '<main class="lists-main" id="main" tabindex="-1"></main>',
   'privacy.html': '<main class="lists-main" id="main" tabindex="-1"></main>',
+  'rattatee.html': '<main class="lists-main" id="main" tabindex="-1"></main>',
   /* The corner keeps its tabs in <main> and writes only under them, so what
      ships empty is the shelf under the tabs. */
   'azeri.html': '<div id="shelf"></div>'
@@ -203,8 +228,9 @@ export function canonical(request, path) {
  * `image` is the one with a default, and the default is what nearly every
  * caller wants: the mouth, over the site's name and the line about the map,
  * which is the right card for anything that is a view of the map. A page that
- * is about something else says so by naming its own — the flashcards are the
- * one that does, and functions/flashcard.js says why. Either way it is a path
+ * is about something else says so by naming its own — the flashcards do, and
+ * functions/flashcard.js says why, and so does Rattatee's page, which is about
+ * an app rather than the map. Either way it is a path
  * under the site and either way the picture is drawn at 1200x630, which is
  * what lets the two tags under it be written once. A person's face is the
  * third kind, and is not drawn at any size of this file's choosing — see

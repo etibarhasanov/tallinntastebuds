@@ -8583,7 +8583,7 @@
   var SEEN_FRESH = 10 * 60000;
   var SEEN_EVERY = 30000;
   var SEEN_IDLE = 5 * 60000;
-  var RATTATEE = 'https://apps.apple.com/ee/app/rattatee/id6838259864';
+  var RATTATEE = '/rattatee';
 
   var seenSpot = null;      /* { lat, lng, at } with `at` in milliseconds */
   var seenMarker = null;
@@ -8715,7 +8715,7 @@
       : '';
     var said = t('seenTitle').split('{app}');
     var app = TTBTrack.click(el('a', {
-      className: 'seen-app', href: RATTATEE, target: '_blank', rel: 'noopener', textContent: 'Rattatee'
+      className: 'seen-app', href: RATTATEE, textContent: 'Rattatee'
     }), 'seen_app');
     return el('div', { className: 'seen-card' }, [
       el('p', { className: 'seen-eyebrow' }, [
