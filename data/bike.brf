@@ -385,7 +385,18 @@ assign costfactor
   # But note that if no tracktype is given (mainly for road/path/footway)
   # it can be o.k. if there's any other hint for quality
   #
+  #
+  # Tastebuds: a footway that says nothing about bikes is ridden, but costs
+  # half again what one marked for bikes does, so a quiet street up to a
+  # third longer is taken before it. Priced as any paved path, at 1.0, it
+  # was cheaper than a quiet street, and from Balti jaama turg to
+  # Võllamägi the first way rode 1.6 km of footways nothing marked for
+  # bikes, past Kiek in de Kök and down Harjumägi. The owner's words, on
+  # 2026-12-01: 2.1 km or 2.4 is no big difference, unless one is really a
+  # nice way — which a path with green beside it, or marked for bikes,
+  # still is.
   else if ( highway=track|road|path|footway ) then
+  add ( if and highway=footway not isbike then 0.5 else 0 )
   (
     if      ( tracktype=grade1 ) then ( if probablyGood then 1.0 else 1.3 )
     else if ( tracktype=grade2 ) then ( if probablyGood then 1.1 else 2.0 )
