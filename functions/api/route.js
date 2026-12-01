@@ -1903,10 +1903,10 @@ async function niceWays(context, from, to, look = true) {
   const fewest = shoulder(ways[0]);
   const beside = quiet ? ways.filter((way) => shoulder(way) > fewest) : [];
   if (quiet) ways = ways.filter((way) => shoulder(way) <= fewest);
-  if (quiet && (fewest > 0 || ways.length < 1 + OTHERS)) {
+  if (quiet && (fewest > 0 || ways.length < NICE_WAYS)) {
     const clear = fewest > 0 ? [] : ways;
     const found = await offCars(context, start, end, beside.concat(fewest > 0 ? ways : []), clear,
-      1 + OTHERS - clear.length, shortest, least);
+      NICE_WAYS - clear.length, shortest, least);
     if (found.length) ways = clear.concat(found).sort(order);
   }
   const level = shoulder(ways[0]);
