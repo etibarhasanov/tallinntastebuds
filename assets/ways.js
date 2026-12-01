@@ -34,13 +34,19 @@
  * And, since 2026-11-30, how a way should go, drawn: the owner had said
  * what was wrong with a way in a sentence, been shown pictures of what a
  * session made of it, and could point at the right streets faster than
- * name them. Draw how it should go takes taps on the map, in order from A
- * to B, and BRouter is asked for the way through them so the line follows
- * streets — and so a place its map has no way through says so on the
+ * name them. Draw how it should go takes taps on the map, and BRouter
+ * is asked for the way through them so the line follows streets — and so a place its map has no way through says so on the
  * spot, which is often the whole answer to "why did it not go there". It
  * is `should` on the trip, the points tapped and the line found, kept
  * beside `wrong` and gone with it when the ways are confirmed. It moves
  * no way by itself: it is what the fix is made toward.
+ *
+ * A point goes where it falls on the way, not after the last one tapped:
+ * A and B are known, so a point tapped or dragged is put between the two
+ * stops it adds least to, as the crow flies — slot(). Until 2026-12-01 a
+ * tap went on the end, and the owner, adding a point by Harjumägi after
+ * one south of Estonia puiestee, got a way that went down to the second,
+ * back up to the first and down again to B.
  *
  * None of it is written when it is said. It is kept on the phone, in
  * localStorage, shown on the rows as not saved yet, and written all at once
@@ -237,6 +243,21 @@
       least = Math.min(least, Math.sqrt((ax + t * dx) * (ax + t * dx) + (ay + t * dy) * (ay + t * dy)));
     }
     return least;
+  }
+
+  /* Where a point goes among the owner's: between the two stops — A, the
+     points so far, B — it adds the fewest metres to as the crow flies, so
+     a point tapped anywhere goes where it belongs on the way. */
+  function slot(via, from, to, at) {
+    var stops = [from].concat(via, [to]);
+    var flat = function (a, b) { return apart(a, [b, b]); };
+    var best = 0;
+    var least = Infinity;
+    for (var i = 1; i < stops.length; i++) {
+      var more = flat(stops[i - 1], at) + flat(at, stops[i]) - flat(stops[i - 1], stops[i]);
+      if (more < least) { least = more; best = i - 1; }
+    }
+    return best;
   }
 
   /* ---------------------------------------------------------------- a way
@@ -709,7 +730,7 @@
     var wrongly = function () { show({ kind: 'saying', id: trip.id, words: trip.wrong || '' }); };
     var drawing = row(trip.should ? 'Draw it again' : 'Draw how it should go', 'Tap the streets it should take. Kept with the trip, for whoever fixes it', function () {
       var via = trip.should ? trip.should.via.slice() : [];
-      show({ kind: 'drawing', id: trip.id, via: via, fit: true });
+      show({ kind: 'drawing', id: trip.id, via: via, taps: [], fit: true });
       if (via.length) resnap();
     });
     var list = [];
@@ -785,6 +806,12 @@
     ]);
   }
 
+  /* A point put on the way the owner is drawing, where it falls. */
+  function place(trip, at) {
+    view.via.splice(slot(view.via, trip.from, trip.to, at), 0, at);
+    resnap();
+  }
+
   /* The way through the points as they now stand, asked of BRouter and
      drawn when it answers — unless the owner has moved on since. */
   function resnap() {
@@ -813,7 +840,12 @@
       L.polyline(way.line, { color: COLOURS[i % COLOURS.length], weight: 4, opacity: 0.35, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(drawn);
     });
     var should = { via: view.via, line: view.found ? encode(view.found.line) : undefined };
-    drawShould(should, trip.from, trip.to, function (i, at) { view.via[i] = at; resnap(); });
+    drawShould(should, trip.from, trip.to, function (i, at) {
+      var tap = view.taps.indexOf(view.via[i]);
+      if (tap >= 0) view.taps[tap] = at;
+      view.via.splice(i, 1);
+      place(trip, at);
+    });
     pin(trip.from, 'A', false);
     pin(trip.to, 'B', true);
     /* Once, on the way in: a map that moved under every tap could not be
@@ -831,9 +863,14 @@
           : view.problem ? state('no', 'The router did not answer, so the line is straight between your points')
             : state('yes', n + (n === 1 ? ' point' : ' points') + ' · ' + (view.found.meters / 1000).toFixed(1) + ' km along streets');
     var undo = el('button', { className: 'chip', type: 'button', textContent: 'Undo last point', disabled: !n });
-    undo.addEventListener('click', function () { view.via.pop(); resnap(); });
+    /* The point tapped last, wherever it went in the order; the points a
+       drawing was opened with were tapped in their order. */
+    undo.addEventListener('click', function () {
+      view.via.splice(view.taps.length ? view.via.indexOf(view.taps.pop()) : view.via.length - 1, 1);
+      resnap();
+    });
     var wipe = el('button', { className: 'chip', type: 'button', textContent: 'Clear', disabled: !n });
-    wipe.addEventListener('click', function () { view.via = []; resnap(); });
+    wipe.addEventListener('click', function () { view.via = []; view.taps = []; resnap(); });
     var go = el('button', { className: 'go', type: 'button', textContent: n || !trip.should ? 'Keep this line' : 'Keep it with no line', disabled: view.asking || (!n && !trip.should) });
     go.addEventListener('click', function () {
       var line = n ? JSON.parse(JSON.stringify(should)) : undefined;
@@ -847,10 +884,10 @@
       back('Back to the trip', function () { show({ kind: 'trip', id: trip.id }); }),
       el('p', { className: 'eyebrow', textContent: trip.name }),
       el('h2', { className: 'ways-name', textContent: 'Draw how it should go' }),
-      el('p', { className: 'ways-why', textContent: 'Tap the map along the streets the way should take, in order from A to B. Drag a point to move it. A few points are enough: the line follows the streets between them.' }),
+      el('p', { className: 'ways-why', textContent: 'Tap the map on the streets the way should take, in any order: each point goes where it falls between A and B. Drag a point to move it. A few points are enough: the line follows the streets between them.' }),
       stands
     ];
-    if (view.problem === 'none') kids.push(el('p', { className: 'ways-why', textContent: 'That is often the answer to why a way does not go there: the map the router reads is missing a path. Move the last point, or keep the points as they are and they are kept as a straight line.' }));
+    if (view.problem === 'none') kids.push(el('p', { className: 'ways-why', textContent: 'That is often the answer to why a way does not go there: the map the router reads is missing a path. Move the point you put down last, or keep the points as they are and they are kept as a straight line.' }));
     if (view.problem === 'busy') kids.push(el('p', { className: 'ways-why', textContent: 'It takes about four questions a minute. Your points are kept either way; wait a little and move one to try again.' }));
     kids.push(el('div', { className: 'ways-tools' }, [undo, wipe]));
     kids.push(go);
@@ -1021,7 +1058,11 @@
     map.on('click', function (e) {
       if (view.kind === 'idle') show({ kind: 'start', from: round(e.latlng) });
       else if (view.kind === 'start') tried(view.from, round(e.latlng));
-      else if (view.kind === 'drawing') { view.via.push(round(e.latlng)); resnap(); }
+      else if (view.kind === 'drawing') {
+        var at = round(e.latlng);
+        view.taps.push(at);
+        place(current().filter(function (t) { return t.id === view.id; })[0], at);
+      }
     });
     document.getElementById('ways-go').addEventListener('click', save);
 
