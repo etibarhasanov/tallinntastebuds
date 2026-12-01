@@ -337,6 +337,17 @@ assign costfactor
   else if ( highway=proposed|abandoned|construction ) then   10000
 
   #
+  # Tastebuds: a corridor is a passage inside a building, and nobody rides
+  # through a shopping centre. The map draws Viru Keskus's ground floor from
+  # Ants Laikmaa to Tammsaare park as one, 148 m, and Kristiine keskus's
+  # halls as more; with nothing said of them they fell to the price of any
+  # other way at the foot of this list, 2.0, and once main roads were dear
+  # for a rider who keeps off them the way from T1 to Balti jaama turg went
+  # through Viru Keskus — the owner's picture of 2026-12-01.
+  #
+  else if ( highway=corridor                        ) then   10000
+
+  #
   # all other exclusions below (access, steps, ferries,..)
   # should not be deleted by the decoder, to be available
   # in voice-hint-processing

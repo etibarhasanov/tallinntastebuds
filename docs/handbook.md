@@ -4266,29 +4266,29 @@ measured to find them. Two ways that are one after a detour is gone are
 offered once, so a trip whose second way was only the first with a detour
 in it offers one fewer: Viru gate to Balti jaam, one where it was two.
 
-**The streets kept off are kept off still.** Tartu maantee, Liivalaia,
-Pärnu maantee by Vabaduse väljak and Laagna tee go to BRouter as areas to
-stay out of: a band along each stretch of the street, weighted rather than
-closed, so that riding its length is dear and crossing it is not. At a
-weight of fifty a ride that took 1.7 km of Tartu maantee took 72 m with the
-areas sent, and crossing Liivalaia in its middle cost what some 250 m of
-quiet street do. But a wide band makes a long crossing, and a long one
-could cost more than riding the band's edge: on the same ride of
-2026-11-25 the owner crossed Tartu maantee straight from Juhkentali to
-Juhan Kunderi, and at fifty BRouter would not, and went 220 m round, half
-of it on Tartu maantee's own pavement. Tartu maantee has the widest band,
-sixty metres, and its weight is thirty now, where it crosses as the owner
-did. Thirty for all four was tried first and was wrong: from Herne to
-Toompea the first way then rode 280 m of Pärnu maantee by Vabaduse väljak
-where it had ridden 74, the very shoulder the owner named as fast and not
-nice. BRouter ignores an area one end of the way stands in, so a
-street is sent in stretches of three hundred metres or more and a place on
-Liivalaia puts
-out only the stretch it is on. The router's other rule, that where any way
-keeps off only those are offered, is not put to BRouter's ways. The order
-the owner gave them is quiet first and beside traffic next, and a way
-along Tartu maantee is as far beside traffic as a way gets: it comes last,
-and is still there to choose.
+**No street is sent to BRouter to stay out of.** Until 2026-12-01 Tartu
+maantee, Liivalaia, Pärnu maantee by Vabaduse väljak and Laagna tee went to
+it as areas, a weighted band along each stretch of the street. A band takes
+everything under it, the car lanes and the track or the path beside them
+alike. Tartu maantee's lay over the signed bike path along the south wall
+of Viru Keskus, and from T1 to Balti jaama turg the first way went through
+the building instead — the map draws its ground floor as `highway=corridor`,
+which `data/bike.brf` had no price for and shuts now — and, with that
+shut, round by Narva maantee. The owner drew the way along the path and
+across Tammsaare park, and said why: there is no need to block a street
+where it has separate lines for bikes, and a rule should be general, since
+people are the same everywhere. The general rule was already there and
+reads the map, not a drawing of four streets: a main road's own roadway is
+dear in the profile and is not offered to a rider who keeps off main roads,
+and a track apart from the cars is a track. So the bands came out, and
+fourteen of the twenty-one pinned trips moved, several onto the tracks
+along Tartu maantee and Gonsiori; the owner saw them drawn and said to
+land it. That takes back what was asked on 2026-11-18, that Tartu
+maantee's cycleway beside six lanes not be offered: it is offered again.
+`KEEP_OFF` is the older router's alone, which cannot tell a track from a
+lane. The order the owner gave BRouter's ways is quiet first and beside
+traffic next, so a way along one of those streets comes last and is still
+there to choose.
 
 **And it is told of the walls.** A passage the map has and the ground has
 not goes with the same request as a line no way crosses, so the three ways
@@ -4686,9 +4686,8 @@ name, not something a tool finds. And it is not drawn into OpenStreetMap,
 for the reason a door is not — somebody else can draw the street open
 again.
 
-**BRouter is told.** It takes lines no way may cross with a request, as it
-takes the areas of the streets kept off, and the bars within the same
-reach of a trip go beside them. Its three ways are then found round the
+**BRouter is told.** It takes lines no way may cross with a request, and
+the bars within reach of a trip go with it. Its ways are then found round the
 walls — on that ride the way the owner rode, by Püssirohu and Võistluse,
 and two into the park by Veski — and so are the two legs of a way through
 a door.
@@ -4867,9 +4866,10 @@ another way. So Laagna tee is two lines in `KEEP_OFF`, either side of the
 bridge, and the way is 4.8 km and 20 minutes over it where it was 5.0 and
 23 round.
 
-**BRouter can be told.** Since 2026-11-23 a bike way is BRouter's first,
-and it is sent the four streets as areas to stay out of, with no point
-made up (**Nice ways by bike**). The rest of this section is how the
+**BRouter needs no telling.** Since 2026-11-23 a bike way is BRouter's
+first, and since 2026-12-01 it is sent none of the four streets: its own
+rules keep a rider off a main road's lanes and leave the track beside them
+open (**Nice ways by bike**). The rest of this section is how the
 router is kept off them, where BRouter had no answer, with a heading, and
 at the two ends of a ride between cities.
 
