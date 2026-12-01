@@ -4164,6 +4164,15 @@ in, each marked `Tastebuds:` where it is:
   Võllamägi rode 1.6 km of them, past Kiek in de Kök and down Harjumägi.
   The owner's words: 2.1 km or 2.4 is no big difference, unless one is
   really a nice way.
+- A lane painted on the road but drawn on the map as a line of its own —
+  a one-way cycleway, `highway=cycleway oneway=yes` — is priced as the
+  primary road it is painted on, and counted as its roadway below. Along
+  Pärnu maantee north of Vabaduse väljak the lanes are drawn that way, and
+  on 2026-12-01 the way riders made the most of rode 171 m of one counted
+  as no roadway; the owner had ridden it and said it is the road's
+  shoulder. A track apart from the cars in Tallinn runs both ways, so
+  one-way is what tells a lane from a track; a one-way track is priced as
+  a lane, the cost of a map that does not say.
 - A way with green beside it costs a little less.
 - And none of it so much that the nice way is a big round trip. A quiet way
   up to about twice as long is taken, and one longer than that is not.
@@ -4205,10 +4214,12 @@ the corner where it should have crossed being inside a band, and the
 owner asked why it did not take the pedestrian passage. Sixty a piece,
 and a hundred and fifty, still rode the lane.
 Where the ways it finds ride roadway of their own, that is kept out too
-and it is asked once more: on that trip 26 m of the slip lane at the
-same corner, and then a way of 2.2 km with none. Two requests a round
-and two rounds at the most, on a trip that lost a way or rides a
-roadway, and none on any other. The second case came with the footways
+and it is asked again: on that trip 26 m of the slip lane at the same
+corner, and then a way of 2.2 km with none. Two requests a round and
+three rounds at the most, on a trip that lost a way or rides a roadway,
+and none on any other — three since the lanes drawn as lines of their
+own were counted, below, when from Balti jaam to Võllamägi two rounds
+found one way with none and the third found the second. The second case came with the footways
 above: from Balti jaama turg both of BRouter's ways then rode the same
 98 m of Toompuiestee's lane, so neither was left out, and asked again it
 found two with none, 2.4 and 2.8 km. Of
