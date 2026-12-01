@@ -1618,15 +1618,24 @@ function afloat(route) {
  *   a ride across town, none is. A door that could is a round of requests
  *   more.
  *
+ *   SHOULDERS. A rider who keeps off main roads — the default — is not
+ *   offered a way that rides more of a main road's own roadway, a painted
+ *   lane or not, than the way that rides least of it: `shoulder` in
+ *   ./_brouter.js, to the SHOULDER_STEP. On 2026-12-01 the first way to
+ *   Võllamägi rode 180 m of Liivalaia's lane and the second the pavement
+ *   beside it, the two as loud as each other by the map, and the owner
+ *   said "avoid is avoid", and then that a way riding beside the cars is
+ *   not to be offered to that rider at all: the pavement is fine, the
+ *   roadway is not. So a trip can have one way where it had two, and
+ *   where every way rides some of a roadway the ones riding least of it
+ *   are offered — a way there has to be. The way through a door and the
+ *   way through where people ride are held to the same.
+ *
  *   Quiet first, always, and beside traffic next: the owner's order, given
- *   on seeing ten trips drawn. The ways are put first by how much of each
- *   rides a main road's own roadway, a painted lane or not — `shoulder` in
- *   ./_brouter.js — to the SHOULDER_STEP, since on 2026-12-01 a way in
- *   Liivalaia's lane came before the pavement beside it, the two as loud as
- *   each other, and the owner said "avoid is avoid"; then by how much of
- *   each is beside traffic or in a road's lanes — `loud` there — to the
- *   QUIET_STEP — less than that apart they are as quiet as each other —
- *   and then the shorter first. Three at the most,
+ *   on seeing ten trips drawn. The ways left are put by how much of each is
+ *   beside traffic or in a road's lanes — `loud` there — to the QUIET_STEP
+ *   — less than that apart they are as quiet as each other — and then the
+ *   shorter first. Three at the most,
  *   and a way through a door is one of the three. A rider who does not
  *   keep off main roads has them quickest first — A RIDER'S OWN RULES.
  *
@@ -1868,21 +1877,26 @@ async function niceWays(context, from, to, look = true) {
   if (through) ways = [through].concat(ways).filter(once);
 
   /* Quiet first, the owner's order; quickest first for a rider who does
-     not keep off main roads — A RIDER'S OWN RULES above. */
+     not keep off main roads — A RIDER'S OWN RULES above. And for the rider
+     who does, a way with more of a main road's roadway than the least of
+     them is not offered at all — SHOULDERS above. */
   const quiet = !context.prefer || context.prefer.avoid.includes('mainroads');
   const step = (metres, by) => Math.round((metres || 0) / by);
+  const shoulder = (way) => step(way.shoulder, SHOULDER_STEP);
   ways.sort((a, b) => quiet
-    ? step(a.shoulder, SHOULDER_STEP) - step(b.shoulder, SHOULDER_STEP) ||
-      step(a.loud, QUIET_STEP) - step(b.loud, QUIET_STEP) || a.meters - b.meters
+    ? shoulder(a) - shoulder(b) || step(a.loud, QUIET_STEP) - step(b.loud, QUIET_STEP) || a.meters - b.meters
     : a.seconds - b.seconds || a.meters - b.meters);
+  const fewest = shoulder(ways[0]);
+  if (quiet) ways = ways.filter((way) => shoulder(way) <= fewest);
   const offered = ways.slice(0, 1 + OTHERS);
-  if (through && !offered.includes(through)) offered[OTHERS] = through;
+  if (through && ways.includes(through) && !offered.includes(through)) offered[OTHERS] = through;
 
   /* And one more, through where people ride, weighed with them: where it
      is the ridden way it takes the last place, or the one before a way
      through a door, and the order of the rest stands — RIDDEN below. */
   const candidate = look ? await riddenWay(context, start, end, offered, (points) => niceThrough(context, points)) : null;
-  const more = candidate && rough(candidate, context.prefer) <= least + ROUGH_SPARE ? candidate : null;
+  const more = candidate && rough(candidate, context.prefer) <= least + ROUGH_SPARE &&
+    !(quiet && shoulder(candidate) > fewest) ? candidate : null;
   const weighed = more ? offered.concat(more) : offered;
   const best = await riddenBest(context, weighed, Math.min(...offered.map((way) => way.meters)));
   if (best === offered.length) {
