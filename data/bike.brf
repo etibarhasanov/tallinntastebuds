@@ -376,7 +376,12 @@ assign costfactor
   # dearer than a park path.
   if      ( highway=pedestrian                ) then 1.4
   else if ( highway=bridleway                 ) then 5
-  else if ( highway=cycleway                  ) then 1
+  # Tastebuds: a one-way cycleway is a lane painted on the road and drawn
+  # as a line of its own, as along Pärnu maantee north of Vabaduse väljak,
+  # and for a rider who keeps off main roads it is priced as the primary
+  # road it is painted on — ./_brouter.js reads it the same way, LANE.
+  # 2026-12-01.
+  else if ( highway=cycleway                  ) then ( if and consider_noise oneway=yes|-1 then 3 else 1 )
   else if ( isresidentialorliving             ) then ( if isunpaved then 1.5 else 1.1 )
   else if ( highway=service                   ) then ( if isunpaved then 1.6 else 1.3 )
 

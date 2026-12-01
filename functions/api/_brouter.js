@@ -50,8 +50,9 @@
  * map marks at LOUD_FROM or louder and those in the cars' lanes of a road
  * with no room for a bike, ROAD, which is what ./route.js orders the ways
  * by and never answers. `shoulder` is the metres in a main road's own
- * roadway, a painted lane or not — MAIN_ROAD — which ./route.js puts a
- * rider who keeps off main roads on the fewest of first, and never answers;
+ * roadway, a painted lane or not — MAIN_ROAD, and LANE where the lane is
+ * drawn apart — which ./route.js puts a rider who keeps off main roads on
+ * the fewest of first, and never answers;
  * `roadway` is where those metres are, each run of them a [lat, lng] line,
  * which ./route.js asks BRouter to keep out of for a way in place of one
  * it left out — SHOULDERS there.
@@ -169,9 +170,20 @@ const BIKE_ON_ROAD = /cycleway(:left|:right|:both)?=(lane|track|shared_lane|shar
    to Võllamägi rode 180 m of Liivalaia's lane and the second the pavement
    beside it, both noise class five, and quiet first could not tell them
    apart — the owner's words, "avoid is avoid". A track mapped on the road
-   is apart from the cars, and is not the shoulder. */
+   is apart from the cars, and is not the shoulder.
+
+   And a painted lane drawn as a line of its own is the shoulder too:
+   LANE, a one-way cycleway. Along Pärnu maantee north of Vabaduse väljak
+   the lanes are mapped as cycleways of their own, `highway=cycleway
+   oneway=yes` and nothing else, and the way riders made the most of rode
+   171 m of one counted as none; the owner had ridden it, and it is on the
+   road. In Tallinn a track apart from the cars runs both ways, and a lane
+   on the road runs one way with them, so one-way is what tells them apart
+   — a one-way track is counted with the lanes, the price of reading a
+   map that does not say. */
 const MAIN_ROAD = /(^| )highway=(trunk|primary|secondary)(_link)?( |$)/;
 const TRACK = /cycleway(:left|:right|:both)?=track/;
+const LANE = /(^| )highway=cycleway( .*)? oneway=(yes|-1)( |$)/;
 
 /* Stretches of tunnel nearer than this are one tunnel, said once: the same
    hundred metres as TUNNEL_GAP in ./route.js, and for its reason. */
@@ -308,7 +320,7 @@ export function brouterWay(body) {
     const noise = /estimated_noise_class=(\d)/.exec(tags);
     if ((noise && Number(noise[1]) >= LOUD_FROM) || (ROAD.test(tags) && !BIKE_ON_ROAD.test(tags))) loud += far;
     const end = [Number(row[1]) / 1e6, Number(row[0]) / 1e6];
-    if (MAIN_ROAD.test(tags) && !TRACK.test(tags)) {
+    if ((MAIN_ROAD.test(tags) && !TRACK.test(tags)) || LANE.test(tags)) {
       shoulder += far;
       const last = roadway[roadway.length - 1];
       if (last && last[last.length - 1] === before) last.push(end);

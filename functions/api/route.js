@@ -1680,7 +1680,7 @@ const SHOULDER_STEP = 25;
 const ROADWAY_HALF = 4;
 const ROADWAY_PIECE = 25;
 const ROADWAY_WEIGHT = 400;
-const OFF_CARS_ROUNDS = 2;
+const OFF_CARS_ROUNDS = 3;
 const AREA_PIECE = 300;
 const AREA_EXTRA = 5;
 const AREA_WEIGHT = 50;
@@ -1930,6 +1930,27 @@ async function niceWays(context, from, to, look = true) {
   return offered;
 }
 
+/* Lines of roadway cut into pieces of ROADWAY_PIECE metres or so, each a
+   band of its own, so that riding along a stretch enters one band after
+   another and crossing it enters one. */
+function pieces(lines) {
+  const cut = [];
+  for (const line of lines) {
+    let piece = [line[0]];
+    let run = 0;
+    for (let i = 1; i < line.length; i++) {
+      piece.push(line[i]);
+      run += metres(line[i - 1], line[i]);
+      if (run >= ROADWAY_PIECE || i === line.length - 1) {
+        cut.push(piece);
+        piece = [line[i]];
+        run = 0;
+      }
+    }
+  }
+  return cut;
+}
+
 /* Up to `need` ways that ride no roadway — SHOULDERS above — for a trip
    where leaving out the ways beside the cars left fewer than two, or where
    every way rides some: BRouter asked again for its two ways, told to keep
@@ -1954,32 +1975,11 @@ async function niceWays(context, from, to, look = true) {
    pedestrian passage. At sixty a piece BRouter still rode the lane, and
    at a hundred and fifty. Where the ways found ride roadway of their own
    — on that trip 26 m of the slip lane beside it — that is kept out of as
-   well and asked once more, up to
-   OFF_CARS_ROUNDS. Two requests a round, four at the most, only on a trip
+   well and asked again, up to
+   OFF_CARS_ROUNDS. Two requests a round, six at the most, only on a trip
    that lost a way or rides a roadway, and none on any other. `roadway` is
    where BRouter's own answer rode, so a way that took a stretch of
    another's in DETOURS is asked about where it rode before that. */
-/* Lines of roadway cut into pieces of ROADWAY_PIECE metres or so, each a
-   band of its own, so that riding along a stretch enters one band after
-   another and crossing it enters one. */
-function pieces(lines) {
-  const cut = [];
-  for (const line of lines) {
-    let piece = [line[0]];
-    let run = 0;
-    for (let i = 1; i < line.length; i++) {
-      piece.push(line[i]);
-      run += metres(line[i - 1], line[i]);
-      if (run >= ROADWAY_PIECE || i === line.length - 1) {
-        cut.push(piece);
-        piece = [line[i]];
-        run = 0;
-      }
-    }
-  }
-  return cut;
-}
-
 async function offCars(context, start, end, beside, kept, need, shortest, least) {
   const out = keptOut(start, end);
   const chosen = [];
