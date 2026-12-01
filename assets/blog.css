@@ -2,8 +2,8 @@
    Tallinn Tastebuds — the blog.
 
    Loaded after assets/styles.css and assets/lists.css by blog.html, and by
-   privacy.html, which is a page of prose too and reads the way a post does,
-   so everything three pages already share is in place before this file is
+   privacy.html and rattatee.html, which are pages of prose too and read the
+   way a post does, so everything three pages already share is in place before this file is
    read: the tokens, .card, .eyebrow, the four controls, the toast and the
    row — .menu-row, the shape the account sheet draws a way-on in — from the
    first, and the page frame the account page is built from, .lists-body,
@@ -122,6 +122,35 @@
   height: auto;
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
+}
+
+/* Rattatee's screenshots, under the way to the App Store on its page: three
+   phones side by side to swipe through, the way the App Store shows them.
+   The second row on this site that scrolls sideways, for the reason the list
+   in a post below is the first — a row to browse rather than a list of
+   choices — and built the same way: snapped a picture at a time, no bar, the
+   edge of the next one saying there is more. Each is a third or so of the
+   phone's width, framed as the clip above is — a picture, so the hairline and
+   the picture's corner, the third design rule — and the width and height on
+   the element hold the space. */
+.blog-shots {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0 0 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.blog-shots::-webkit-scrollbar { display: none; }
+.blog-shots img {
+  flex: 0 0 150px;
+  width: 150px;
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  scroll-snap-align: start;
 }
 
 /* The measure. 62 characters is about where a line stops being comfortable to
@@ -412,4 +441,15 @@
   .blog-title { font-size: 25px; }
   .blog-lead { font-size: 16.5px; }
   .blog-body p { font-size: 16px; line-height: 1.62; }
+  /* The screenshots run to the screen's edge, so the cut one on the right
+     reads as more to swipe rather than as a picture that did not fit: out
+     through the page's --gap and the head's own 2px, and back in as padding,
+     so the first still starts under the words. */
+  .blog-shots {
+    margin-left: calc(-2px - var(--gap));
+    margin-right: calc(-2px - var(--gap));
+    padding-left: calc(2px + var(--gap));
+    padding-right: calc(2px + var(--gap));
+    scroll-padding-left: calc(2px + var(--gap));
+  }
 }

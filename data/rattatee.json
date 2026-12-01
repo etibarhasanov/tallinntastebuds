@@ -1,29 +1,29 @@
 {
   "title": {
-    "en": "Rattatee, a free bike app for Tallinn",
-    "et": "Rattatee, tasuta rattaäpp Tallinna jaoks",
-    "ru": "Rattatee — бесплатное велоприложение для Таллинна",
-    "uk": "Rattatee — безкоштовний велозастосунок для Таллінна",
-    "fi": "Rattatee, ilmainen pyöräsovellus Tallinnaan",
-    "pt": "Rattatee, uma aplicação gratuita de bicicleta para Tallinn",
-    "es": "Rattatee, una app gratuita de bici para Tallinn",
-    "tr": "Rattatee, Tallinn için ücretsiz bisiklet uygulaması",
-    "az": "Rattatee — Tallinn üçün pulsuz velosiped tətbiqi",
-    "fr": "Rattatee, une app vélo gratuite pour Tallinn",
-    "de": "Rattatee, eine kostenlose Fahrrad-App für Tallinn"
+    "en": "Rattatee, bike navigation for Tallinn",
+    "et": "Rattatee, rattanavigatsioon Tallinnas",
+    "ru": "Rattatee — велонавигатор по Таллинну",
+    "uk": "Rattatee — велонавігатор Таллінном",
+    "fi": "Rattatee, pyöränavigointi Tallinnaan",
+    "pt": "Rattatee, navegação de bicicleta em Tallinn",
+    "es": "Rattatee, navegación en bici por Tallinn",
+    "tr": "Rattatee, Tallinn için bisiklet navigasyonu",
+    "az": "Rattatee — Tallinn üçün velosiped naviqasiyası",
+    "fr": "Rattatee, la navigation à vélo pour Tallinn",
+    "de": "Rattatee, Fahrradnavigation für Tallinn"
   },
   "description": {
-    "en": "Rattatee records your bike ride with the phone in your pocket and finds a way by bike across Tallinn, with the turns said aloud. Free for iPhone, no account needed.",
-    "et": "Rattatee salvestab su rattasõidu, kui telefon on taskus, ja leiab rattatee läbi Tallinna, öeldes pöörded häälega ette. Tasuta iPhone'ile, kontot pole vaja.",
-    "ru": "Rattatee записывает поездку на велосипеде, пока телефон в кармане, и прокладывает велосипедный маршрут по Таллинну с голосовыми подсказками. Бесплатно для iPhone, без аккаунта.",
-    "uk": "Rattatee записує поїздку на велосипеді, поки телефон у кишені, і прокладає велосипедний маршрут Таллінном із голосовими підказками. Безкоштовно для iPhone, без акаунта.",
-    "fi": "Rattatee tallentaa pyöräilysi puhelin taskussa ja löytää reitin pyörällä Tallinnan halki, käännökset ääneen kerrottuina. Ilmainen iPhonelle, tiliä ei tarvita.",
-    "pt": "O Rattatee regista o seu passeio de bicicleta com o telemóvel no bolso e encontra um caminho de bicicleta por Tallinn, com as viragens ditas em voz alta. Grátis para iPhone, sem conta.",
-    "es": "Rattatee graba tu recorrido en bici con el móvil en el bolsillo y encuentra una ruta en bici por Tallinn, con los giros dichos en voz alta. Gratis para iPhone, sin cuenta.",
-    "tr": "Rattatee, telefon cebindeyken bisiklet sürüşünü kaydeder ve Tallinn'de bisikletle bir yol bulur, dönüşleri sesli söyler. iPhone için ücretsiz, hesap gerekmez.",
-    "az": "Rattatee telefon cibində olanda velosiped gedişini qeydə alır və Tallinn boyu velosiped yolu tapır, dönmələri səslə deyir. iPhone üçün pulsuz, hesab lazım deyil.",
-    "fr": "Rattatee enregistre ta sortie à vélo, le téléphone dans la poche, et trouve un itinéraire à vélo dans Tallinn, avec les virages annoncés à voix haute. Gratuite sur iPhone, sans compte.",
-    "de": "Rattatee zeichnet deine Radfahrt mit dem Handy in der Tasche auf und findet einen Weg mit dem Rad durch Tallinn, die Abbiegungen laut angesagt. Kostenlos fürs iPhone, ohne Konto."
+    "en": "Rattatee is bike navigation for Tallinn: a way by bike to anywhere, every turn said aloud, a train too where it is quicker, and your ride recorded. Free for iPhone.",
+    "et": "Rattatee on rattanavigatsioon Tallinnas: rattatee igale poole, iga pööre öeldakse häälega ette, kui on kiirem, siis ka rongiga, ning su sõit salvestatakse. Tasuta iPhone'ile.",
+    "ru": "Rattatee — велонавигатор по Таллинну: велосипедный маршрут куда угодно, каждый поворот голосом, поезд, где так быстрее, и запись поездки. Бесплатно для iPhone.",
+    "uk": "Rattatee — велонавігатор Таллінном: велосипедний маршрут будь-куди, кожен поворот голосом, потяг, де так швидше, і запис поїздки. Безкоштовно для iPhone.",
+    "fi": "Rattatee on pyöränavigointi Tallinnaan: reitti pyörällä minne tahansa, jokainen käännös ääneen, juna mukaan, kun se on nopeampaa, ja ajosi tallennettuna. Ilmainen iPhonelle.",
+    "pt": "O Rattatee é navegação de bicicleta em Tallinn: um caminho de bicicleta para qualquer sítio, cada viragem dita em voz alta, o comboio quando é mais rápido e o seu passeio gravado. Grátis para iPhone.",
+    "es": "Rattatee es navegación en bici por Tallinn: una ruta en bici a cualquier sitio, cada giro dicho en voz alta, el tren cuando es más rápido y tu recorrido grabado. Gratis para iPhone.",
+    "tr": "Rattatee, Tallinn için bisiklet navigasyonudur: her yere bisikletle bir yol, her dönüş sesli, daha hızlıysa tren ve sürüşünün kaydı. iPhone için ücretsiz.",
+    "az": "Rattatee Tallinn üçün velosiped naviqasiyasıdır: istənilən yerə velosiped yolu, hər dönmə səslə, daha tezdirsə qatar və gedişinin qeydi. iPhone üçün pulsuz.",
+    "fr": "Rattatee, c’est la navigation à vélo pour Tallinn : un itinéraire à vélo partout, chaque virage annoncé à voix haute, le train quand c’est plus rapide, et ta sortie enregistrée. Gratuite sur iPhone.",
+    "de": "Rattatee ist Fahrradnavigation für Tallinn: ein Weg mit dem Rad überallhin, jede Abbiegung laut angesagt, der Zug, wo es schneller ist, und deine Fahrt aufgezeichnet. Kostenlos fürs iPhone."
   },
   "eyebrow": {
     "en": "An iPhone app from Tallinn Tastebuds",
@@ -39,17 +39,17 @@
     "de": "Eine iPhone-App von Tallinn Tastebuds"
   },
   "lead": {
-    "en": "Records your bike ride with the phone in your pocket, and finds a way by bike across Tallinn with the turns said aloud. Free, with no account needed.",
-    "et": "Salvestab su rattasõidu, kui telefon on taskus, ja leiab rattatee läbi Tallinna, öeldes pöörded häälega ette. Tasuta ja ilma kontota.",
-    "ru": "Записывает вашу поездку на велосипеде, пока телефон в кармане, и прокладывает велосипедный маршрут по Таллинну, подсказывая повороты голосом. Бесплатно и без аккаунта.",
-    "uk": "Записує вашу поїздку на велосипеді, поки телефон у кишені, і прокладає велосипедний маршрут Таллінном, підказуючи повороти голосом. Безкоштовно й без акаунта.",
-    "fi": "Tallentaa pyöräilysi puhelin taskussa ja löytää reitin pyörällä Tallinnan halki, käännökset ääneen kerrottuina. Ilmainen, eikä tiliä tarvita.",
-    "pt": "Regista o seu passeio de bicicleta com o telemóvel no bolso e encontra um caminho de bicicleta por Tallinn, com as viragens ditas em voz alta. Grátis, e sem precisar de conta.",
-    "es": "Graba tu recorrido en bici con el móvil en el bolsillo y encuentra una ruta en bici por Tallinn, con los giros dichos en voz alta. Gratis y sin necesidad de cuenta.",
-    "tr": "Telefon cebindeyken bisiklet sürüşünü kaydeder ve Tallinn'de bisikletle bir yol bulur, dönüşleri sesli söyler. Ücretsizdir ve hesap gerektirmez.",
-    "az": "Telefon cibində olanda velosiped gedişini qeydə alır və Tallinn boyu velosiped yolu tapır, dönmələri səslə deyir. Pulsuzdur, hesab da lazım deyil.",
-    "fr": "Enregistre ta sortie à vélo, le téléphone dans la poche, et trouve un itinéraire à vélo dans Tallinn, avec les virages annoncés à voix haute. Gratuite, et sans compte.",
-    "de": "Zeichnet deine Radfahrt mit dem Handy in der Tasche auf und findet einen Weg mit dem Rad durch Tallinn, die Abbiegungen laut angesagt. Kostenlos und ohne Konto."
+    "en": "Bike navigation for Tallinn: a way by bike to anywhere, every turn said aloud, a train too where it is quicker, and your ride recorded with the phone in your pocket. Free, with no account needed.",
+    "et": "Rattanavigatsioon Tallinnas: rattatee igale poole, iga pööre öeldakse häälega ette, kui on kiirem, siis ka rongiga, ning su sõit salvestatakse, kui telefon on taskus. Tasuta ja ilma kontota.",
+    "ru": "Велонавигатор по Таллинну: велосипедный маршрут куда угодно, каждый поворот голосом, поезд, где так быстрее, и запись поездки, пока телефон в кармане. Бесплатно и без аккаунта.",
+    "uk": "Велонавігатор Таллінном: велосипедний маршрут будь-куди, кожен поворот голосом, потяг, де так швидше, і запис поїздки, поки телефон у кишені. Безкоштовно й без акаунта.",
+    "fi": "Pyöränavigointi Tallinnaan: reitti pyörällä minne tahansa, jokainen käännös ääneen kerrottuna, juna mukaan, kun se on nopeampaa, ja ajosi tallennettuna puhelin taskussa. Ilmainen, eikä tiliä tarvita.",
+    "pt": "Navegação de bicicleta em Tallinn: um caminho de bicicleta para qualquer sítio, cada viragem dita em voz alta, o comboio quando é mais rápido e o seu passeio gravado com o telemóvel no bolso. Grátis, e sem precisar de conta.",
+    "es": "Navegación en bici por Tallinn: una ruta en bici a cualquier sitio, cada giro dicho en voz alta, el tren cuando es más rápido y tu recorrido grabado con el móvil en el bolsillo. Gratis y sin necesidad de cuenta.",
+    "tr": "Tallinn için bisiklet navigasyonu: her yere bisikletle bir yol, sesli söylenen her dönüş, daha hızlıysa tren ve telefon cebindeyken kaydedilen sürüşün. Ücretsizdir ve hesap gerektirmez.",
+    "az": "Tallinn üçün velosiped naviqasiyası: istənilən yerə velosiped yolu, səslə deyilən hər dönmə, daha tezdirsə qatar və telefon cibində olanda qeydə alınan gedişin. Pulsuzdur, hesab da lazım deyil.",
+    "fr": "La navigation à vélo pour Tallinn : un itinéraire à vélo partout, chaque virage annoncé à voix haute, le train quand c’est plus rapide, et ta sortie enregistrée, le téléphone dans la poche. Gratuite, et sans compte.",
+    "de": "Fahrradnavigation für Tallinn: ein Weg mit dem Rad überallhin, jede Abbiegung laut angesagt, der Zug, wo es schneller ist, und deine Fahrt aufgezeichnet, das Handy in der Tasche. Kostenlos und ohne Konto."
   },
   "store": {
     "en": "Download on the App Store",
@@ -77,6 +77,56 @@
     "fr": "Pour iPhone, iOS 17 ou ultérieur. En anglais, estonien, russe et azéri.",
     "de": "Fürs iPhone, ab iOS 17. Auf Englisch, Estnisch, Russisch und Aserbaidschanisch."
   },
+  "shots": [
+    {
+      "file": "shot-way.webp",
+      "alt": {
+        "en": "Rattatee: a way by bike and train to Ülemiste, with the train's times",
+        "et": "Rattatee: tee rattaga ja rongiga Ülemistele koos rongi aegadega",
+        "ru": "Rattatee: маршрут на велосипеде и поезде до Юлемисте с расписанием поезда",
+        "uk": "Rattatee: маршрут велосипедом і потягом до Юлемісте з розкладом потяга",
+        "fi": "Rattatee: reitti pyörällä ja junalla Ülemisteen junan aikoineen",
+        "pt": "Rattatee: um caminho de bicicleta e comboio até Ülemiste, com os horários do comboio",
+        "es": "Rattatee: una ruta en bici y tren a Ülemiste, con los horarios del tren",
+        "tr": "Rattatee: tren saatleriyle Ülemiste'ye bisiklet ve trenle bir yol",
+        "az": "Rattatee: qatarın vaxtları ilə Ülemisteyə velosiped və qatarla yol",
+        "fr": "Rattatee : un itinéraire à vélo et en train jusqu’à Ülemiste, avec les horaires du train",
+        "de": "Rattatee: ein Weg mit Rad und Zug nach Ülemiste, mit den Zeiten des Zugs"
+      }
+    },
+    {
+      "file": "shot-save.webp",
+      "alt": {
+        "en": "Rattatee: a ride finished, with its distance, time and speeds, ready to save",
+        "et": "Rattatee: lõpetatud sõit vahemaa, aja ja kiirustega, valmis salvestamiseks",
+        "ru": "Rattatee: законченная поездка с расстоянием, временем и скоростью, готовая к сохранению",
+        "uk": "Rattatee: завершена поїздка з відстанню, часом і швидкістю, готова до збереження",
+        "fi": "Rattatee: päättynyt ajo matkoineen, aikoineen ja nopeuksineen, valmiina tallennettavaksi",
+        "pt": "Rattatee: um passeio terminado, com distância, tempo e velocidades, pronto a guardar",
+        "es": "Rattatee: un recorrido terminado, con distancia, tiempo y velocidades, listo para guardar",
+        "tr": "Rattatee: mesafesi, süresi ve hızlarıyla kaydedilmeye hazır, biten bir sürüş",
+        "az": "Rattatee: məsafəsi, vaxtı və sürətləri ilə saxlanmağa hazır bitmiş gediş",
+        "fr": "Rattatee : une sortie terminée, avec sa distance, son temps et ses vitesses, prête à être enregistrée",
+        "de": "Rattatee: eine beendete Fahrt mit Strecke, Zeit und Tempo, bereit zum Speichern"
+      }
+    },
+    {
+      "file": "shot-rides.webp",
+      "alt": {
+        "en": "Rattatee: My rides, the kilometres ridden this week",
+        "et": "Rattatee: Minu sõidud, selle nädala kilomeetrid",
+        "ru": "Rattatee: «Мои поездки», километры за эту неделю",
+        "uk": "Rattatee: My rides, кілометри за цей тиждень",
+        "fi": "Rattatee: My rides, tämän viikon kilometrit",
+        "pt": "Rattatee: My rides, os quilómetros desta semana",
+        "es": "Rattatee: My rides, los kilómetros de esta semana",
+        "tr": "Rattatee: My rides, bu haftanın kilometreleri",
+        "az": "Rattatee: Gedişlərim, bu həftənin kilometrləri",
+        "fr": "Rattatee : My rides, les kilomètres de la semaine",
+        "de": "Rattatee: My rides, die Kilometer dieser Woche"
+      }
+    }
+  ],
   "sections": [
     {
       "id": "what",
@@ -95,68 +145,68 @@
       },
       "body": {
         "en": [
-          "Press Start, lock the phone and ride. It records with the screen off, and shows the distance, the average speed and when you set off, large enough to read on a handlebar.",
           "Where to? finds the places on the [Tallinn Tastebuds map](/), and streets and districts too, and gives a way there by bike. The turns are said aloud, and if you leave the way it finds a new one. Where riding to an Elron train, taking the bike on it and riding on is quicker, it offers that too.",
+          "Press Start, lock the phone and ride. It records with the screen off, and shows the distance, the average speed and when you set off, large enough to read on a handlebar.",
           "Under Account you can keep off main-road shoulders, cobblestones or stairs.",
           "My rides shows each ride on a map, kilometre by kilometre, and adds up the day, the week and the month, with no signal too. What you walked or went by car is left out."
         ],
         "et": [
-          "Vajuta Alusta, lukusta telefon ja sõida. Äpp salvestab ka siis, kui ekraan on väljas, ning näitab vahemaad, keskmist kiirust ja seda, millal sa teele asusid, nii suurelt, et seda saab lugeda juhtraualt.",
           "Kuhu? leiab kohad [Tallinn Tastebudsi kaardilt](/), samuti tänavad ja linnaosad, ning annab sinna rattatee. Pöörded öeldakse häälega ette ja kui sa teelt kõrvale kaldud, leiab äpp uue tee. Kui on kiirem sõita Elroni rongini, võtta ratas rongi peale ja sõita edasi, pakub ta ka seda.",
+          "Vajuta Alusta, lukusta telefon ja sõida. Äpp salvestab ka siis, kui ekraan on väljas, ning näitab vahemaad, keskmist kiirust ja seda, millal sa teele asusid, nii suurelt, et seda saab lugeda juhtraualt.",
           "Kontol saad valida, et tee hoiaks eemale suurte teede äärest, munakivist või treppidest.",
           "Minu sõidud näitab iga sõitu kaardil, kilomeeter kilomeetri haaval, ning liidab kokku päeva, nädala ja kuu — ka ilma levita. Kõndimine ja autosõit jäetakse välja."
         ],
         "ru": [
-          "Нажмите «Старт», заблокируйте телефон и езжайте. Запись идёт и с выключенным экраном, а расстояние, средняя скорость и время начала показаны так крупно, что их видно с руля.",
           "«Куда?» находит места с [карты Tallinn Tastebuds](/), а также улицы и районы, и прокладывает туда велосипедный маршрут. Повороты подсказываются голосом, а если вы сойдёте с пути, приложение найдёт новый. Если быстрее доехать до поезда Elron, взять велосипед с собой и ехать дальше, оно предложит и это.",
+          "Нажмите «Старт», заблокируйте телефон и езжайте. Запись идёт и с выключенным экраном, а расстояние, средняя скорость и время начала показаны так крупно, что их видно с руля.",
           "В разделе «Аккаунт» можно избегать обочин больших дорог, брусчатки или лестниц.",
           "«Мои поездки» показывают каждую поездку на карте, по километрам, и подводят итоги за день, неделю и месяц — даже без связи. То, что вы прошли пешком или проехали на машине, не учитывается."
         ],
         "uk": [
-          "Натисніть Start, заблокуйте телефон і їдьте. Запис іде й з вимкненим екраном, а відстань, середня швидкість і час початку показані такими великими цифрами, що їх видно з керма.",
           "Where to? знаходить місця з [мапи Tallinn Tastebuds](/), а також вулиці й райони, і прокладає туди велосипедний маршрут. Повороти підказуються голосом, а якщо ви з’їдете з маршруту, застосунок знайде новий. Якщо швидше доїхати до потяга Elron, узяти велосипед із собою і їхати далі, він запропонує й це.",
+          "Натисніть Start, заблокуйте телефон і їдьте. Запис іде й з вимкненим екраном, а відстань, середня швидкість і час початку показані такими великими цифрами, що їх видно з керма.",
           "У розділі Account можна уникати узбіч великих доріг, бруківки чи сходів.",
           "My rides показує кожну поїздку на мапі, по кілометрах, і підсумовує день, тиждень і місяць — навіть без зв’язку. Те, що ви пройшли пішки чи проїхали автомобілем, не враховується."
         ],
         "fi": [
-          "Paina Start, lukitse puhelin ja aja. Sovellus tallentaa näytön ollessa pimeänä ja näyttää matkan, keskinopeuden ja lähtöajan niin isolla, että ne voi lukea ohjaustangolta.",
           "Where to? löytää paikat [Tallinn Tastebuds -kartalta](/) sekä kadut ja kaupunginosat ja antaa sinne reitin pyörällä. Käännökset kerrotaan ääneen, ja jos poikkeat reitiltä, sovellus etsii uuden. Jos on nopeampaa ajaa Elronin junalle, ottaa pyörä mukaan ja jatkaa ajaen, se tarjoaa senkin.",
+          "Paina Start, lukitse puhelin ja aja. Sovellus tallentaa näytön ollessa pimeänä ja näyttää matkan, keskinopeuden ja lähtöajan niin isolla, että ne voi lukea ohjaustangolta.",
           "Account-kohdassa voit välttää isojen teiden pientareita, mukulakiviä tai portaita.",
           "My rides näyttää jokaisen ajon kartalla kilometri kilometriltä ja laskee yhteen päivän, viikon ja kuukauden – ilman verkkoakin. Kävellyt ja autolla kuljetut osuudet jätetään pois."
         ],
         "pt": [
-          "Carregue em Start, bloqueie o telemóvel e pedale. Grava com o ecrã apagado e mostra a distância, a velocidade média e a hora a que partiu em números que se leem do guiador.",
           "Where to? encontra os sítios do [mapa do Tallinn Tastebuds](/), e também ruas e bairros, e dá um caminho de bicicleta até lá. As viragens são ditas em voz alta e, se sair do caminho, encontra outro. Quando é mais rápido pedalar até um comboio da Elron, levar a bicicleta nele e seguir a pedalar, também o propõe.",
+          "Carregue em Start, bloqueie o telemóvel e pedale. Grava com o ecrã apagado e mostra a distância, a velocidade média e a hora a que partiu em números que se leem do guiador.",
           "Em Account pode evitar as bermas das estradas principais, a calçada ou as escadas.",
           "My rides mostra cada passeio num mapa, quilómetro a quilómetro, e soma o dia, a semana e o mês — mesmo sem rede. O que fez a pé ou de carro fica de fora."
         ],
         "es": [
-          "Pulsa Start, bloquea el móvil y pedalea. Graba con la pantalla apagada y muestra la distancia, la velocidad media y la hora a la que saliste en cifras que se leen desde el manillar.",
           "Where to? encuentra los sitios del [mapa de Tallinn Tastebuds](/), y también calles y barrios, y te da una ruta en bici hasta allí. Los giros se dicen en voz alta y, si te sales de la ruta, busca otra. Cuando es más rápido ir en bici hasta un tren de Elron, subir la bici y seguir pedaleando, también te lo propone.",
+          "Pulsa Start, bloquea el móvil y pedalea. Graba con la pantalla apagada y muestra la distancia, la velocidad media y la hora a la que saliste en cifras que se leen desde el manillar.",
           "En Account puedes evitar los arcenes de las carreteras principales, los adoquines o las escaleras.",
           "My rides muestra cada recorrido en un mapa, kilómetro a kilómetro, y suma el día, la semana y el mes, incluso sin cobertura. Lo que hiciste a pie o en coche se deja fuera."
         ],
         "tr": [
-          "Start'a bas, telefonu kilitle ve sür. Ekran kapalıyken de kaydeder; mesafeyi, ortalama hızı ve ne zaman yola çıktığını gidondan okunacak kadar büyük gösterir.",
           "Where to? [Tallinn Tastebuds haritasındaki](/) yerleri, ayrıca sokakları ve semtleri bulur ve oraya bisikletle bir yol verir. Dönüşler sesli söylenir; yoldan çıkarsan yenisini bulur. Bir Elron trenine kadar sürmek, bisikleti trene alıp sonra sürmeye devam etmek daha hızlıysa bunu da önerir.",
+          "Start'a bas, telefonu kilitle ve sür. Ekran kapalıyken de kaydeder; mesafeyi, ortalama hızı ve ne zaman yola çıktığını gidondan okunacak kadar büyük gösterir.",
           "Account bölümünde ana yol kenarlarından, Arnavut kaldırımından ya da merdivenlerden kaçınmayı seçebilirsin.",
           "My rides her sürüşü haritada kilometre kilometre gösterir ve günü, haftayı ve ayı toplar — sinyal olmadan da. Yürüdüğün ya da arabayla gittiğin kısımlar dışarıda bırakılır."
         ],
         "az": [
-          "Başla düyməsini bas, telefonu kilidlə və sür. Ekran sönülü olanda da qeyd edir; məsafəni, orta sürəti və nə vaxt yola çıxdığını sükandan oxunacaq qədər iri göstərir.",
           "Hara? [Tallinn Tastebuds xəritəsindəki](/) yerləri, həm də küçə və rayonları tapır və ora velosiped yolu verir. Dönmələr səslə deyilir, yoldan çıxsan, yeni yol tapır. Elron qatarına qədər sürüb velosipedi qatara mindirmək və sonra yola davam etmək daha tezdirsə, bunu da təklif edir.",
+          "Başla düyməsini bas, telefonu kilidlə və sür. Ekran sönülü olanda da qeyd edir; məsafəni, orta sürəti və nə vaxt yola çıxdığını sükandan oxunacaq qədər iri göstərir.",
           "Hesab bölməsində böyük yolların kənarından, daş döşəmədən və ya pilləkənlərdən qaçmağı seçə bilərsən.",
           "Gedişlərim hər gedişi xəritədə, kilometr-kilometr göstərir və günü, həftəni və ayı toplayır — şəbəkə olmadan da. Piyada və ya maşınla getdiyin hissələr çıxarılır."
         ],
         "fr": [
-          "Appuie sur Start, verrouille le téléphone et roule. Elle enregistre écran éteint et affiche la distance, la vitesse moyenne et l’heure de départ en chiffres lisibles depuis le guidon.",
           "Where to? trouve les lieux de la [carte Tallinn Tastebuds](/), ainsi que les rues et les quartiers, et donne un itinéraire à vélo pour y aller. Les virages sont annoncés à voix haute et, si tu quittes l’itinéraire, elle en trouve un nouveau. Quand il est plus rapide de rouler jusqu’à un train Elron, d’y monter avec le vélo et de repartir à vélo, elle le propose aussi.",
+          "Appuie sur Start, verrouille le téléphone et roule. Elle enregistre écran éteint et affiche la distance, la vitesse moyenne et l’heure de départ en chiffres lisibles depuis le guidon.",
           "Dans Account, tu peux éviter les bas-côtés des grands axes, les pavés ou les escaliers.",
           "My rides montre chaque sortie sur une carte, kilomètre par kilomètre, et fait le total du jour, de la semaine et du mois, même sans réseau. Ce que tu as fait à pied ou en voiture est laissé de côté."
         ],
         "de": [
-          "Drück auf Start, sperr das Handy und fahr los. Sie zeichnet bei ausgeschaltetem Bildschirm auf und zeigt Strecke, Durchschnittstempo und Startzeit so groß, dass man sie vom Lenker aus lesen kann.",
           "Where to? findet die Orte auf der [Karte von Tallinn Tastebuds](/), dazu Straßen und Stadtteile, und gibt dir einen Weg mit dem Rad dorthin. Die Abbiegungen werden laut angesagt, und wenn du vom Weg abkommst, findet sie einen neuen. Wo es schneller ist, zu einem Elron-Zug zu radeln, das Rad mitzunehmen und danach weiterzufahren, schlägt sie auch das vor.",
+          "Drück auf Start, sperr das Handy und fahr los. Sie zeichnet bei ausgeschaltetem Bildschirm auf und zeigt Strecke, Durchschnittstempo und Startzeit so groß, dass man sie vom Lenker aus lesen kann.",
           "Unter Account kannst du Seitenstreifen großer Straßen, Kopfsteinpflaster oder Treppen meiden.",
           "My rides zeigt jede Fahrt auf einer Karte, Kilometer für Kilometer, und zählt Tag, Woche und Monat zusammen, auch ohne Netz. Was du zu Fuß oder im Auto zurückgelegt hast, bleibt außen vor."
         ]

@@ -2150,10 +2150,22 @@ proseFile('privacy.json', '/privacy',
 
 /* The app's page also answers questions, each its question and its answer
    in every language, which functions/rattatee.js writes into the page and
-   again as an FAQPage. Their card is #questions, so no section takes it. */
+   again as an FAQPage. Their card is #questions, so no section takes it. And
+   it shows the app's screenshots, each a file in assets/rattatee/ that has to
+   be there and a line saying what it shows, in every language, for a reader
+   who cannot see it and for a search for pictures. */
 proseFile('rattatee.json', '/rattatee',
   [['title'], ['description'], ['eyebrow'], ['lead'], ['store'], ['note'], ['questionsTitle']], ['questions'],
   (doc, where, whole, linked) => {
+    const files = new Set();
+    for (const shot of Array.isArray(doc.shots) ? doc.shots : []) {
+      const at = 'screenshot "' + (shot && shot.file) + '"';
+      if (!shot || !/^[a-z0-9-]+\.webp$/.test(shot.file || '') || files.has(shot.file)) fail(where, `${at} is missing, not a .webp named in lowercase, or named twice`);
+      else if (!existsSync(join(ROOT, 'assets', 'rattatee', shot.file))) fail(where, `${at} is not in assets/rattatee/ — the page would show a broken picture`);
+      files.add(shot && shot.file);
+      whole(shot && shot.alt, at + ' alt');
+    }
+    if (!files.size) fail(where, 'has no screenshots');
     const ids = new Set();
     for (const q of Array.isArray(doc.questions) ? doc.questions : []) {
       const at = 'question "' + (q && q.id) + '"';
