@@ -60,6 +60,7 @@
     selected: null,      // restaurant id, or null
     marked: null,        // restaurant id, or null
     fromRow: null,       // restaurant id, or null
+    cameFrom: null,
     view: 'list',        // 'list' | 'detail'
     lastFocus: null,
     lb: { photos: [], index: 0, base: '', name: '', opener: null, scale: 1, x: 0, y: 0 },
@@ -4708,6 +4709,7 @@
 
     var fresh = !state.selected;
     if (id !== state.fromRow) state.fromRow = null;
+    state.cameFrom = opts.cameFrom || null;
     state.selected = id;
     state.marked = id;
     state.view = 'detail';
@@ -5006,6 +5008,11 @@
     if (about) dom.detail.appendChild(about);
     var mine = place.google ? nearMine(place) : [];
     if (mine.length) dom.detail.appendChild(section('nearOnMap', nearPills(place, mine, 'card')));
+    if (place.google) {
+      var alike = el('div', { className: 'nearby-holder' });
+      dom.detail.appendChild(alike);
+      alikeBlock(place, mine, alike);
+    }
 
     if (deal) dom.detail.appendChild(dealBlock(place, deal));
 
@@ -5090,12 +5097,24 @@
     ]);
   }
 
+  var KINDS_UNSAID = ['coffee', 'bakery', 'tea', 'pub', 'bar', 'vegan', 'fine-dining'];
+  var ASIAN_KITCHENS = ['japanese', 'korean', 'chinese', 'thai', 'vietnamese', 'indonesian',
+    'malaysian', 'filipino', 'taiwanese', 'indian', 'asian'];
+
   function googleKinds(place) {
     var types = place.types || [];
-    var wine = (place.kitchens || []).indexOf('wine') !== -1 ? cuisineLabel('wine') : '';
-    if (wine) types = types.filter(function (id) { return id !== 'pub'; });
+    var kitchen = '';
+    var word = '';
+    var kitchens = place.kitchens || [];
+    for (var i = 0; i < kitchens.length && !word; i++) {
+      if (KINDS_UNSAID.indexOf(kitchens[i]) !== -1) continue;
+      word = cuisineLabel(kitchens[i]);
+      if (word) kitchen = kitchens[i];
+    }
+    if (kitchen === 'wine') types = types.filter(function (id) { return id !== 'pub'; });
+    if (ASIAN_KITCHENS.indexOf(kitchen) !== -1) types = types.filter(function (id) { return id !== 'asian'; });
     var out = types.map(typeLabel).filter(Boolean);
-    if (wine) out.unshift(wine);
+    if (word) out.unshift(word);
     return out;
   }
 
@@ -5275,6 +5294,10 @@
   var NEAR_MINE_M = 1000;
   var NEAR_GOOGLE_M = 500;
   var ALIKE_GOOGLE_MOST = 2;
+  var ALIKE_MINE_M = 3000;
+  var ALIKE_GOOGLE_M = 1000;
+  var ALIKE_GOOGLE_FAR = 1500;
+  var ALIKE_FEWEST = 3;
   var GOOGLE_FLOOR = 4.3;
   var ROOMS = ['restaurant', 'bakery', 'coffee', 'tea', 'pub'];
   var KITCHEN_KINDS = ['asian', 'caucasian', 'vegan'];
@@ -5292,11 +5315,23 @@
     });
   }
 
+  function alikeBlock(place, mine, holder) {
+    findLoad().then(function () {
+      if (!holder.parentNode || state.selected !== place.id) return;
+      var taken = {};
+      mine.forEach(function (row) { taken[row.place.id] = true; });
+      var rows = alikeOf(place, findRoll || [], taken, null);
+      if (!rows.length) return;
+      holder.appendChild(section('nearAlike', nearPills(place, rows, 'alike')));
+      if (rows.some(function (row) { return row.google; })) {
+        holder.appendChild(el('p', { className: 'muted-note nearby-key', textContent: t('nearKey') }));
+      }
+    });
+  }
+
   function nearbyOf(place, roll) {
-    var mine = nearestOf(place, state.places.filter(function (p) { return !p.closed; }), false);
-    var theirs = nearestOf(place, roll.filter(function (row) {
-      return !row.closed && !row.kind && typeof row.rating === 'number' && row.rating >= GOOGLE_FLOOR;
-    }), true);
+    var mine = nearestOf(place, openMine(), false);
+    var theirs = nearestOf(place, worthTheWalk(roll), true);
 
     var here = mine.filter(function (row) { return row.m <= NEAR_MINE_M; }).slice(0, NEAR_MINE_MOST);
     here = here.concat(theirs.filter(function (row) { return row.m <= NEAR_GOOGLE_M; })
@@ -5304,23 +5339,61 @@
 
     var taken = {};
     here.forEach(function (row) { taken[row.place.id] = true; });
+    return { here: here, alike: alikeOf(place, roll, taken, ALIKE_GOOGLE_MOST) };
+  }
+
+  function alikeOf(place, roll, taken, googleMost) {
     var rooms = kindsOf(place, ROOMS);
-    var kitchens = kindsOf(place, KITCHEN_KINDS);
-    function alike(strict) {
+    if (!rooms.length) return [];
+    var mine = nearestOf(place, openMine(), false).filter(function (row) {
+      return row.m <= ALIKE_MINE_M && !taken[row.place.id];
+    });
+    var theirs = nearestOf(place, worthTheWalk(roll), true).filter(function (row) {
+      return row.m <= ALIKE_GOOGLE_FAR && !taken[row.place.id];
+    });
+    var kinds = kindsOf(place, KITCHEN_KINDS);
+    var kitchens = kitchensFor(place).filter(function (id) { return id !== 'bar'; }).slice(0, 2);
+    var cooks = kinds.length || kitchens.length;
+
+    function pick(strict, reach) {
       var fits = function (row) {
-        var kinds = row.place.types || [];
-        return !taken[row.place.id] && shares(kinds, rooms) && (!strict || !kitchens.length || shares(kinds, kitchens));
+        var other = row.place;
+        if (!shares(other.types || [], rooms)) return false;
+        if (!strict || !cooks) return true;
+        return shares(other.types || [], kinds) || shares(kitchensFor(other), kitchens);
       };
-      return mine.filter(fits).slice(0, NEAR_MINE_MOST)
-        .concat(theirs.filter(fits).slice(0, ALIKE_GOOGLE_MOST));
+      var out = mine.filter(fits).slice(0, NEAR_MINE_MOST);
+      var most = googleMost === null ? NEAR_MOST - out.length : googleMost;
+      return out.concat(theirs.filter(function (row) {
+        return row.m <= reach && fits(row);
+      }).slice(0, most));
     }
-    var same = rooms.length ? alike(true) : [];
-    if (rooms.length && same.length < 3) same = alike(false);
-    return { here: here, alike: same.sort(byMetres) };
+
+    var same = cooks ? pick(true, ALIKE_GOOGLE_M) : [];
+    if (cooks && same.length < ALIKE_FEWEST) same = pick(true, ALIKE_GOOGLE_FAR);
+    if (same.length < ALIKE_FEWEST) {
+      var room = pick(false, ALIKE_GOOGLE_M);
+      if (room.length > same.length) same = room;
+    }
+    return same.sort(byMetres);
+  }
+
+  function kitchensFor(place) {
+    return place.kitchens || findKitchens[place.id] || [];
+  }
+
+  function openMine() {
+    return state.places.filter(function (p) { return !p.closed; });
+  }
+
+  function worthTheWalk(roll) {
+    return roll.filter(function (row) {
+      return !row.closed && !row.kind && typeof row.rating === 'number' && row.rating >= GOOGLE_FLOOR;
+    });
   }
 
   function nearMine(place) {
-    return nearestOf(place, state.places.filter(function (p) { return !p.closed; }), false)
+    return nearestOf(place, openMine(), false)
       .filter(function (row) { return row.m <= NEAR_MINE_M; })
       .slice(0, NEAR_MOST - 1);
   }
@@ -5359,12 +5432,17 @@
       link.addEventListener('click', function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
+        var came = { id: place.id, name: place.name };
+        if (place.standIn) seenPlaces[place.id] = place;
+        var next = to;
         if (row.google) {
-          selectPlace(seatFound(to).id, { fly: true });
+          next = seatFound(to);
+          seenPlaces[next.id] = next;
         } else {
           forgetFound({ redraw: false });
-          selectPlace(to.id, { fly: true });
         }
+        selectPlace(next.id, { fly: true, history: false, cameFrom: came });
+        syncUrl(true, { cameFrom: came });
       });
       return TTBTrack.click(link, 'place_near', { place: place.name, section: from, google: row.google ? 'yes' : 'no' });
     }));
@@ -5385,9 +5463,38 @@
     return parts.length ? el('p', { className: 'blurb google-sentence', textContent: parts.join(' ') }) : null;
   }
 
+  var BACK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>';
+
+  function backPill(place) {
+    var came = state.cameFrom;
+    if (!came || came.id === place.id) return null;
+    var link = el('a', {
+      className: 'place-back',
+      href: '/?spot=' + encodeURIComponent(came.id),
+      'aria-label': t('nearBack', { name: came.name })
+    }, [
+      el('span', { className: 'place-back-arrow', 'aria-hidden': 'true', html: BACK_ARROW }),
+      el('span', { className: 'place-back-name', textContent: came.name })
+    ]);
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      var entry = window.history.state;
+      if (entry && entry.cameFrom && entry.cameFrom.id === came.id) {
+        window.history.back();
+        return;
+      }
+      if (!byId(came.id) && seenPlaces[came.id]) seatAgain(seenPlaces[came.id]);
+      if (byId(came.id)) selectPlace(came.id, { fly: true });
+    });
+    return TTBTrack.click(link, 'place_back', { place: came.name });
+  }
+
   function renderDetail(place) {
     clear(dom.detail);
     if (!place) return;
+    var back = backPill(place);
+    if (back) dom.detail.appendChild(back);
     if (place.standIn) return renderListOnly(place);
 
     dom.detail.className = place.closed ? 'is-closed' : '';
@@ -5794,6 +5901,7 @@
 
   var findCuisines = [];
   var findLent = {};
+  var findKitchens = {};
 
   var findTags = {};
 
@@ -5818,6 +5926,7 @@
       findHay = {};
       findKind = {};
       findLent = {};
+      findKitchens = {};
       findRated = {};
       findTags = {};
       findServes = {};
@@ -5828,6 +5937,7 @@
         if (byMapId(row.id) || (row.mapId && byMapId(row.mapId))) {
           var lent = (row.kitchens || []).map(kitchenWords).concat(row.tags || []).join(' ');
           if (lent) findLent[row.mapId || row.id] = fold(lent);
+          if (row.kitchens && row.kitchens.length) findKitchens[row.mapId || row.id] = row.kitchens;
           (row.tags || []).forEach(function (tag) { findTags[tag] = true; });
           if (row.serves && byMapId(row.id)) findServes[row.id] = fold(row.serves.join(' '));
           findRated[row.mapId || row.id] = {
@@ -6325,12 +6435,17 @@
   }
 
   function seatFound(row) {
+    return seatAgain(foundStandIn(row));
+  }
+
+  function seatAgain(place) {
     forgetFound({ redraw: false });
-    var place = foundStandIn(row);
     state.foundPlaces = [place];
     addPins(state.foundPlaces);
     return place;
   }
+
+  var seenPlaces = {};
 
   function foundStandIn(row) {
     var place = cityStandIn({
@@ -8058,7 +8173,7 @@
     ]).forEach(function (node) { dom.walkBand.appendChild(node); });
   }
 
-  function syncUrl(push) {
+  function syncUrl(push, entry) {
     var params = new URLSearchParams(window.location.search);
     if (state.selected) params.set('spot', state.selected);
     else params.delete('spot');
@@ -8086,7 +8201,7 @@
     var query = params.toString();
     var next = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
     try {
-      if (push) window.history.pushState(null, '', next);
+      if (push) window.history.pushState(entry || null, '', next);
       else window.history.replaceState(window.history.state, '', next);
     } catch (e) { /* ignore */ }
   }
@@ -8121,8 +8236,10 @@
         }
 
         var spot = params.get('spot');
+        if (spot && !byId(spot) && seenPlaces[spot]) seatAgain(seenPlaces[spot]);
         if (spot && byId(spot)) {
-          if (state.selected !== spot) selectPlace(spot, { fly: true, history: false });
+          var came = (window.history.state && window.history.state.cameFrom) || null;
+          if (state.selected !== spot) selectPlace(spot, { fly: true, history: false, cameFrom: came });
           return;
         }
         if (moved && state.list) { showList(false); return; }

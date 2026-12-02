@@ -1455,6 +1455,7 @@
   "nearAlike": "Схожі місця",
   "nearOnMap": "Поруч, на мапі",
   "nearKey": "Пунктиром — місця з Google, а не з мапи, і зірки теж від Google.",
+  "nearBack": "Назад до {name}",
   "googleSentence": "{kinds}, адреса: {street}.",
   "googlePrice1": "Із недорогих.",
   "googlePrice2": "Ціни помірні.",

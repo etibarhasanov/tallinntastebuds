@@ -1455,6 +1455,7 @@
   "nearAlike": "More like it",
   "nearOnMap": "Near here, on the map",
   "nearKey": "Dashed ones are on Google rather than on the map, and the stars are Google’s.",
+  "nearBack": "Back to {name}",
   "googleSentence": "{kinds}, on {street}.",
   "googlePrice1": "Among the cheaper places.",
   "googlePrice2": "Moderately priced.",

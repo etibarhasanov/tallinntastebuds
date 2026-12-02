@@ -1455,6 +1455,7 @@
   "nearAlike": "Dans le même genre",
   "nearOnMap": "À proximité, sur la carte",
   "nearKey": "Les pointillés viennent de Google et non de la carte, et les étoiles sont celles de Google.",
+  "nearBack": "Retour à {name}",
   "googleSentence": "{kinds}, adresse : {street}.",
   "googlePrice1": "Parmi les moins chers.",
   "googlePrice2": "Prix modérés.",

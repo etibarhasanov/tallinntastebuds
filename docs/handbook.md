@@ -3007,12 +3007,22 @@ pages under this site's name, and none of them is somewhere it vouches for.
 The foot of every place's panel, under Google's half — which keeps its place
 — says where to go next, in two rows of pills: **Near here**, the nearest
 open places whatever they are, and **More like it**, the nearest of the same
-kind of room — restaurant, bakery, coffee, tea, pub — and, where the place's
-kinds name one, the same kitchen: Asian, Caucasian or Vegan. A place with
-fewer than three of those is offered the room alone, which is how Kringel,
-a vegan bakery, gets the city's bakeries. A place already near is not offered
-again as alike. The owner asked for it on 2026-12-02, and for the two rows to
-mix the map's places with Google's.
+kind of room — restaurant, bakery, coffee, tea, pub — and the same kitchen.
+The kitchen is Asian, Caucasian or Vegan where the place's kinds name one,
+or the directory's finer word — fast food, pizza, burgers, kebab, the
+`kitchensOf()` of **The directory** — which a Google place carries and a
+place of mine is lent off its linked Google row by `/api/v1/find`; the
+first two a card would print, never `bar`. A place with fewer than three of
+those is offered the room alone, which is how Kringel, a vegan bakery, gets
+the city's bakeries. A place already near is not offered again as alike.
+The owner asked for it on 2026-12-02, and for the two rows to mix the map's
+places with Google's.
+
+More like it has a reach, set the same day after HalaLish in Telliskivi was
+offered a kebab shop in Lasnamäe: mine within 3 km, Google's within 1 km —
+and out to 1.5 km before the kitchen is given up for the room, since the
+same food a few streets further is nearer what was asked than a different
+one next door. `ALIKE_MINE_M`, `ALIKE_GOOGLE_M` and `ALIKE_GOOGLE_FAR`.
 
 So each row holds up to three of mine — within a kilometre for Near here —
 and Google's fill the rest, up to five; More like it takes two of Google's at
@@ -3048,9 +3058,25 @@ its street, its price band in words, and whether it is open this minute —
 23:00.* — out of `openingNow()`, the line a place of mine has under Google's
 numbers, so it grows its last clause when the hours arrive. Nothing in it
 Google did not say, and no number the strip above already carries.
-`googleSentence()`. Under it, **Near here, on the map**: my places within a
+`googleSentence()`. Its kinds lead with the place's first kitchen, in the
+reading language — *Fast food · Restaurant*, *Pizza · Restaurant* — where
+the map's eight rooms alone said Restaurant for every one of them; not a
+kitchen the room already says (coffee, bakery, tea, beer, vegan, fine
+dining) nor `bar`, and an Asian kitchen stands in Asian's place.
+`googleKinds()`. Under it, **Near here, on the map**: my places within a
 kilometre, which is what a visitor looking at a place nobody here has been
-to is offered instead.
+to is offered instead; and under that **More like it**, as on a place of
+mine, Google's filling whatever room mine leave up to five. `alikeBlock()`.
+
+**And the way back.** A pill opens its place as a step of its own in the
+history — opening one place over another used to replace the entry, and a
+Google place the find bar had dropped was let go besides, so the place you
+pressed on was simply gone. Now the card it opened carries a pill above the
+name, ‹ and the place's name, which is Back: the browser's button and the
+swipe land on the same entry, and several steps in, each goes back one.
+Opening a place any other way carries none. Pressing it reports
+`place_back`. `backPill()`, and `seenPlaces` for the Google places it seats
+again.
 
 ## Directions, from A to B
 
@@ -22211,6 +22237,7 @@ The map, `assets/app.js`:
 | `reel_open` | `place` — the way out to Instagram or TikTok: the link under a frame that came up blank, or the **Watch on Instagram** button under the name on a phone |
 | `save_place`, `unsave_place` | `place`, `place_id`, `saves_total` |
 | `place_near` | `place`, `section` (`near`/`alike`/`card`), `google` (`yes`/`no`) — a pill under **Near here** or **More like it** at the foot of a place, or under **Near here, on the map** on Google's card |
+| `place_back` | `place` — the way back above the name, to the place a **Near here** or **More like it** pill was pressed on |
 | `place_share` | `place`, `method` (`sheet`/`copy`) — the link out of the panel's chrome; `sheet` is the phone's own share sheet, `copy` the clipboard or the prompt behind it |
 | `list_keep` | `list_id`, `list_state` (`on`/`off`, or `signed_out` when the press opened the sign-up sheet instead) |
 | `list_share` | `list_id`, `method` (`sheet`/`copy`) |

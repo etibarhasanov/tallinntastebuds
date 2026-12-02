@@ -1455,6 +1455,7 @@
   "nearAlike": "Benzer yerler",
   "nearOnMap": "Yakınlarda, haritada",
   "nearKey": "Kesik çizgili olanlar haritada değil Google’da; yıldızlar da Google’ın.",
+  "nearBack": "Geri dön: {name}",
   "googleSentence": "{kinds}, adres: {street}.",
   "googlePrice1": "Ucuz yerlerden.",
   "googlePrice2": "Fiyatları orta.",

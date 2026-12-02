@@ -229,6 +229,11 @@
        rather than on the band, because the list is where the press came
        from — see openFromRow(). */
     fromRow: null,       // restaurant id, or null
+    /* The place a Near here or More like it pill was pressed on, while the
+       one it opened is open: { id, name }, drawn as the way back above the
+       name — backPill(). Any other way of opening a place clears it, and
+       Back and Forward set it from the history entry they land on. */
+    cameFrom: null,
     view: 'list',        // 'list' | 'detail'
     lastFocus: null,
     /* The photograph up in the lightbox, and how far into it a pinch has
@@ -7893,6 +7898,7 @@
     var fresh = !state.selected;
     /* Any other place is an ordinary open, and closes the ordinary way. */
     if (id !== state.fromRow) state.fromRow = null;
+    state.cameFrom = opts.cameFrom || null;
     state.selected = id;
     /* One mark at a time: opening a place takes it from whatever held it. */
     state.marked = id;
@@ -8466,6 +8472,12 @@
     if (about) dom.detail.appendChild(about);
     var mine = place.google ? nearMine(place) : [];
     if (mine.length) dom.detail.appendChild(section('nearOnMap', nearPills(place, mine, 'card')));
+    /* And More like it under it, once the roll is in — alikeBlock(). */
+    if (place.google) {
+      var alike = el('div', { className: 'nearby-holder' });
+      dom.detail.appendChild(alike);
+      alikeBlock(place, mine, alike);
+    }
 
     /* Under what Google says and above the address: the offer is part of
        deciding whether to go, and on a phone the button is on screen when
@@ -8597,18 +8609,43 @@
   }
 
   /* What a Google place is, in the map's own words — with one word
-     borrowed from the directory. The map's types file anything with a
-     drinks licence under Beer/pub (VENUE_TYPES in functions/api/_lib.js),
-     which on Veino's card read as a beer hall. A row the directory files
-     under `wine` says Wine bar in that slot instead, in the reading
-     language, when data/cuisines.json is in; before it is, the card says
-     what it always said. */
+     borrowed from the directory, which says what you would come to eat.
+     The map's types are eight broad rooms (VENUE_TYPES in
+     functions/api/_lib.js), so a "Fast Food Restaurant", a "Pizza
+     Restaurant" and a "Sushi Restaurant" all read Restaurant, and anything
+     with a drinks licence reads Beer/pub. The directory's kitchens
+     (kitchensOf() in functions/api/venues.js) are the finer word, already in
+     the roll, already in eleven languages in data/cuisines.json — so the
+     first of them leads: Fast food · Restaurant, Pizza · Restaurant.
+
+     One word and not two: the line is a label, and a row tagged five ways
+     turns it into a list. Not a kitchen the room already says — coffee, a
+     bakery, tea, beer, vegan, fine dining — since Coffee · Coffee says
+     nothing twice; and not `bar`, which Google hangs on anything with a
+     licence. A wine bar's word takes Beer/pub's slot rather than standing
+     beside it, which is how Veino's card stopped reading as a beer hall;
+     and an Asian kitchen takes Asian's, since Japanese · Restaurant · Asian
+     is the same claim made coarser. Before data/cuisines.json is in,
+     cuisineLabel() has nothing to say and the card says what the types
+     alone say. */
+  var KINDS_UNSAID = ['coffee', 'bakery', 'tea', 'pub', 'bar', 'vegan', 'fine-dining'];
+  var ASIAN_KITCHENS = ['japanese', 'korean', 'chinese', 'thai', 'vietnamese', 'indonesian',
+    'malaysian', 'filipino', 'taiwanese', 'indian', 'asian'];
+
   function googleKinds(place) {
     var types = place.types || [];
-    var wine = (place.kitchens || []).indexOf('wine') !== -1 ? cuisineLabel('wine') : '';
-    if (wine) types = types.filter(function (id) { return id !== 'pub'; });
+    var kitchen = '';
+    var word = '';
+    var kitchens = place.kitchens || [];
+    for (var i = 0; i < kitchens.length && !word; i++) {
+      if (KINDS_UNSAID.indexOf(kitchens[i]) !== -1) continue;
+      word = cuisineLabel(kitchens[i]);
+      if (word) kitchen = kitchens[i];
+    }
+    if (kitchen === 'wine') types = types.filter(function (id) { return id !== 'pub'; });
+    if (ASIAN_KITCHENS.indexOf(kitchen) !== -1) types = types.filter(function (id) { return id !== 'asian'; });
     var out = types.map(typeLabel).filter(Boolean);
-    if (wine) out.unshift(wine);
+    if (word) out.unshift(word);
     return out;
   }
 
@@ -8872,11 +8909,12 @@
   /* ------------------------------------------------- near here, and like it
    * Where else to go from a place, at the foot of its panel: Near here, the
    * nearest open places whatever they are, and More like it, the nearest of
-   * the same kind of room and kitchen wherever they are. Both mix my places
-   * with Google's, the owner's ask on 2026-12-02, and say which is which:
-   * mine a solid pill in the accent, Google's a dashed one carrying Google's
-   * stars, and a line under them saying so. **Near here, and more like it**
-   * under **Sharing a place** in docs/handbook.md.
+   * the same kind of room and kitchen. Both mix my places with Google's, the
+   * owner's ask on 2026-12-02, and say which is which: mine a solid pill in
+   * the accent, Google's a dashed one carrying Google's stars, and a line
+   * under them saying so. A Google place's card has More like it too, under
+   * its Near here, on the map. **Near here, and more like it** under
+   * **Sharing a place** in docs/handbook.md.
    *
    * Out of two rolls the page already has: state.places, and the find bar's
    * roll of Google's rows, which findLoad() asks /api/v1/find for once a page
@@ -8890,17 +8928,33 @@
    * a place of mine is the reason to cross the street and Google's is the one
    * on the way. My half takes the first NEAR_MINE_MOST of either section and
    * Google's fills the rest, so a place in a quiet street is not offered five
-   * of somebody else's. */
+   * of somebody else's.
+   *
+   * Like it has a reach too, the owner's on 2026-12-02: mine within
+   * ALIKE_MINE_M, Google's within ALIKE_GOOGLE_M — and out to
+   * ALIKE_GOOGLE_FAR before it gives up on the kitchen, since the same food
+   * a few streets further is nearer what was asked than a different one next
+   * door. Unbounded, HalaLish in Telliskivi was offered a kebab shop in
+   * Lasnamäe 8.4 km away. */
   var NEAR_MOST = 5;
   var NEAR_MINE_MOST = 3;
   var NEAR_MINE_M = 1000;
   var NEAR_GOOGLE_M = 500;
   var ALIKE_GOOGLE_MOST = 2;
+  var ALIKE_MINE_M = 3000;
+  var ALIKE_GOOGLE_M = 1000;
+  var ALIKE_GOOGLE_FAR = 1500;
+  var ALIKE_FEWEST = 3;
   var GOOGLE_FLOOR = 4.3;
   /* What a place is, as the two halves of the question "like it": the room,
-     and the kitchen where its kinds name one. The rest of the taxonomy is a
-     verdict about a place I have eaten at — see VENUE_TYPES in
-     functions/api/_lib.js — and Google's rows never carry it. */
+     and the kitchen. The rest of the taxonomy is a verdict about a place I
+     have eaten at — see VENUE_TYPES in functions/api/_lib.js — and Google's
+     rows never carry it. The kitchen is the map's three where a place's
+     types name one, or the directory's finer words — kitchensOf() in
+     functions/api/venues.js — which a Google row carries and a place of mine
+     is lent off its linked row (findKitchens). Its first two, the ones a
+     card would print, and never `bar`, which Google hangs on anything with a
+     licence: HalaLish is fast food, and is like the city's fast food. */
   var ROOMS = ['restaurant', 'bakery', 'coffee', 'tea', 'pub'];
   var KITCHEN_KINDS = ['asian', 'caucasian', 'vegan'];
 
@@ -8917,12 +8971,29 @@
     });
   }
 
+  /* The same More like it on one of Google's cards, under the Near here, on
+     the map that card already drew out of `mine` — which it does not offer
+     twice. Google's fill whatever room mine leave, up to NEAR_MOST, since on
+     a card about a place nobody here has been to, Google's are most of what
+     there is to say. */
+  function alikeBlock(place, mine, holder) {
+    findLoad().then(function () {
+      if (!holder.parentNode || state.selected !== place.id) return;
+      var taken = {};
+      mine.forEach(function (row) { taken[row.place.id] = true; });
+      var rows = alikeOf(place, findRoll || [], taken, null);
+      if (!rows.length) return;
+      holder.appendChild(section('nearAlike', nearPills(place, rows, 'alike')));
+      if (rows.some(function (row) { return row.google; })) {
+        holder.appendChild(el('p', { className: 'muted-note nearby-key', textContent: t('nearKey') }));
+      }
+    });
+  }
+
   /* The two sections for one place of mine, each nearest first. */
   function nearbyOf(place, roll) {
-    var mine = nearestOf(place, state.places.filter(function (p) { return !p.closed; }), false);
-    var theirs = nearestOf(place, roll.filter(function (row) {
-      return !row.closed && !row.kind && typeof row.rating === 'number' && row.rating >= GOOGLE_FLOOR;
-    }), true);
+    var mine = nearestOf(place, openMine(), false);
+    var theirs = nearestOf(place, worthTheWalk(roll), true);
 
     var here = mine.filter(function (row) { return row.m <= NEAR_MINE_M; }).slice(0, NEAR_MINE_MOST);
     here = here.concat(theirs.filter(function (row) { return row.m <= NEAR_GOOGLE_M; })
@@ -8931,22 +9002,67 @@
     /* Not twice: a place already near here is not offered again as alike. */
     var taken = {};
     here.forEach(function (row) { taken[row.place.id] = true; });
+    return { here: here, alike: alikeOf(place, roll, taken, ALIKE_GOOGLE_MOST) };
+  }
+
+  /* More like it, nearest first: the room and the kitchen, then the kitchen
+     a little further, then — fewer than ALIKE_FEWEST of those — the room
+     alone, which is how Kringel, a vegan bakery, gets the city's bakeries
+     rather than one other place. `googleMost` is how many of Google's it may
+     hold, or null for whatever room mine leave under NEAR_MOST. */
+  function alikeOf(place, roll, taken, googleMost) {
     var rooms = kindsOf(place, ROOMS);
-    var kitchens = kindsOf(place, KITCHEN_KINDS);
-    /* The kitchen as well as the room, unless that leaves fewer than three:
-       nothing on Google is a vegan bakery, and Kringel is better offered the
-       city's bakeries than one other place. */
-    function alike(strict) {
+    if (!rooms.length) return [];
+    var mine = nearestOf(place, openMine(), false).filter(function (row) {
+      return row.m <= ALIKE_MINE_M && !taken[row.place.id];
+    });
+    var theirs = nearestOf(place, worthTheWalk(roll), true).filter(function (row) {
+      return row.m <= ALIKE_GOOGLE_FAR && !taken[row.place.id];
+    });
+    var kinds = kindsOf(place, KITCHEN_KINDS);
+    var kitchens = kitchensFor(place).filter(function (id) { return id !== 'bar'; }).slice(0, 2);
+    var cooks = kinds.length || kitchens.length;
+
+    function pick(strict, reach) {
       var fits = function (row) {
-        var kinds = row.place.types || [];
-        return !taken[row.place.id] && shares(kinds, rooms) && (!strict || !kitchens.length || shares(kinds, kitchens));
+        var other = row.place;
+        if (!shares(other.types || [], rooms)) return false;
+        if (!strict || !cooks) return true;
+        return shares(other.types || [], kinds) || shares(kitchensFor(other), kitchens);
       };
-      return mine.filter(fits).slice(0, NEAR_MINE_MOST)
-        .concat(theirs.filter(fits).slice(0, ALIKE_GOOGLE_MOST));
+      var out = mine.filter(fits).slice(0, NEAR_MINE_MOST);
+      var most = googleMost === null ? NEAR_MOST - out.length : googleMost;
+      return out.concat(theirs.filter(function (row) {
+        return row.m <= reach && fits(row);
+      }).slice(0, most));
     }
-    var same = rooms.length ? alike(true) : [];
-    if (rooms.length && same.length < 3) same = alike(false);
-    return { here: here, alike: same.sort(byMetres) };
+
+    var same = cooks ? pick(true, ALIKE_GOOGLE_M) : [];
+    if (cooks && same.length < ALIKE_FEWEST) same = pick(true, ALIKE_GOOGLE_FAR);
+    if (same.length < ALIKE_FEWEST) {
+      var room = pick(false, ALIKE_GOOGLE_M);
+      if (room.length > same.length) same = room;
+    }
+    return same.sort(byMetres);
+  }
+
+  /* A place's kitchens as ids: a Google row's own — a row of the roll or a
+     stand-in made of one — or what a place of mine is lent off its linked
+     row once the roll is in. data/map.json carries no kitchens. */
+  function kitchensFor(place) {
+    return place.kitchens || findKitchens[place.id] || [];
+  }
+
+  function openMine() {
+    return state.places.filter(function (p) { return !p.closed; });
+  }
+
+  /* Google's rows worth offering at all: open, somewhere to eat or drink,
+     and GOOGLE_FLOOR or better by Google's own score. */
+  function worthTheWalk(roll) {
+    return roll.filter(function (row) {
+      return !row.closed && !row.kind && typeof row.rating === 'number' && row.rating >= GOOGLE_FLOOR;
+    });
   }
 
   /* On one of Google's cards, my places within NEAR_MINE_M of it, four at
@@ -8954,7 +9070,7 @@
      something written about them, which is what a visitor looking at a
      place nobody here has been to is offered instead. */
   function nearMine(place) {
-    return nearestOf(place, state.places.filter(function (p) { return !p.closed; }), false)
+    return nearestOf(place, openMine(), false)
       .filter(function (row) { return row.m <= NEAR_MINE_M; })
       .slice(0, NEAR_MOST - 1);
   }
@@ -8997,12 +9113,22 @@
       link.addEventListener('click', function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
+        /* A step of its own in the history, always — opening one place over
+           another otherwise replaces the entry, which left nothing for Back
+           to land on — and the place it was pressed on kept, so the step back
+           can seat it again if it was one of Google's the find bar dropped:
+           seatFound() lets the last one go. See backPill(). */
+        var came = { id: place.id, name: place.name };
+        if (place.standIn) seenPlaces[place.id] = place;
+        var next = to;
         if (row.google) {
-          selectPlace(seatFound(to).id, { fly: true });
+          next = seatFound(to);
+          seenPlaces[next.id] = next;
         } else {
           forgetFound({ redraw: false });
-          selectPlace(to.id, { fly: true });
         }
+        selectPlace(next.id, { fly: true, history: false, cameFrom: came });
+        syncUrl(true, { cameFrom: came });
       });
       return TTBTrack.click(link, 'place_near', { place: place.name, section: from, google: row.google ? 'yes' : 'no' });
     }));
@@ -9033,9 +9159,45 @@
   }
 
 
+  /* The way back to the place a Near here or More like it pill was pressed
+     on, above the name: its name in a pill with an arrow, the owner's ask on
+     2026-12-02, after pressing one forgot where they had been. It is Back —
+     the step the pill pushed — so the browser's button, the swipe and this
+     all land on the same entry; a link opened by hand, which has no such
+     step, opens the place it names directly. Several steps in, it goes back
+     one at a time, since each entry names the place before it. */
+  var BACK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>';
+
+  function backPill(place) {
+    var came = state.cameFrom;
+    if (!came || came.id === place.id) return null;
+    var link = el('a', {
+      className: 'place-back',
+      href: '/?spot=' + encodeURIComponent(came.id),
+      'aria-label': t('nearBack', { name: came.name })
+    }, [
+      el('span', { className: 'place-back-arrow', 'aria-hidden': 'true', html: BACK_ARROW }),
+      el('span', { className: 'place-back-name', textContent: came.name })
+    ]);
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      var entry = window.history.state;
+      if (entry && entry.cameFrom && entry.cameFrom.id === came.id) {
+        window.history.back();
+        return;
+      }
+      if (!byId(came.id) && seenPlaces[came.id]) seatAgain(seenPlaces[came.id]);
+      if (byId(came.id)) selectPlace(came.id, { fly: true });
+    });
+    return TTBTrack.click(link, 'place_back', { place: came.name });
+  }
+
   function renderDetail(place) {
     clear(dom.detail);
     if (!place) return;
+    var back = backPill(place);
+    if (back) dom.detail.appendChild(back);
     /* A place that came in with a list and is not on my map. Everything below
        this line renders a write-up — the blurb, the reel, the photographs,
        the types, the price, the save mark — and there is none. It gets its
@@ -9918,6 +10080,10 @@
      place is matched on what is known so far. */
   var findCuisines = [];
   var findLent = {};
+  /* The kitchens a place of mine is lent off its linked Google row, by the
+     map's id, as kitchen ids — what More like it matches on, where findLent
+     above is the same thing folded into words for the find bar. */
+  var findKitchens = {};
 
   /* Every tag some row of the roll carries, as it arrived, for the words the
      bar offers under the field — findVocabulary(). */
@@ -9972,6 +10138,7 @@
       findHay = {};
       findKind = {};
       findLent = {};
+      findKitchens = {};
       findRated = {};
       findTags = {};
       findServes = {};
@@ -9982,6 +10149,7 @@
         if (byMapId(row.id) || (row.mapId && byMapId(row.mapId))) {
           var lent = (row.kitchens || []).map(kitchenWords).concat(row.tags || []).join(' ');
           if (lent) findLent[row.mapId || row.id] = fold(lent);
+          if (row.kitchens && row.kitchens.length) findKitchens[row.mapId || row.id] = row.kitchens;
           (row.tags || []).forEach(function (tag) { findTags[tag] = true; });
           if (row.serves && byMapId(row.id)) findServes[row.id] = fold(row.serves.join(' '));
           findRated[row.mapId || row.id] = {
@@ -10793,12 +10961,22 @@
      loop that draws, dresses, labels and clusters a pin takes it without
      knowing which door it came in by. */
   function seatFound(row) {
+    return seatAgain(foundStandIn(row));
+  }
+
+  /* A stand-in already made, back on the map as the one the bar dropped:
+     what Back does for a Google place a pill opened another over. */
+  function seatAgain(place) {
     forgetFound({ redraw: false });
-    var place = foundStandIn(row);
     state.foundPlaces = [place];
     addPins(state.foundPlaces);
     return place;
   }
+
+  /* Google's places a Near here or More like it pill has opened or left, by
+     id, so a step back or forward through the history finds one again after
+     seatFound() let it go. A page's worth, and nothing written down. */
+  var seenPlaces = {};
 
   /* A row off the roll in the stand-in shape. Only what the roll carries:
      the rest is dressFound()'s, one venue at a time, once it is opened. */
@@ -13494,7 +13672,7 @@
      rewrites the entry you are on. One entry per open place, not one per
      place: switching from one to another replaces, so Back always means
      "close this", never "walk back through everywhere I looked". */
-  function syncUrl(push) {
+  function syncUrl(push, entry) {
     var params = new URLSearchParams(window.location.search);
     if (state.selected) params.set('spot', state.selected);
     else params.delete('spot');
@@ -13569,7 +13747,7 @@
     var query = params.toString();
     var next = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
     try {
-      if (push) window.history.pushState(null, '', next);
+      if (push) window.history.pushState(entry || null, '', next);
       /* The entry's own state is kept: Discover marks the one it stands on. */
       else window.history.replaceState(window.history.state, '', next);
     } catch (e) { /* ignore */ }
@@ -13641,8 +13819,13 @@
         }
 
         var spot = params.get('spot');
+        /* A Google place a pill opened or left, which the find bar's one
+           seat no longer holds: seated again, and its way back is whatever
+           the entry it stands on says. */
+        if (spot && !byId(spot) && seenPlaces[spot]) seatAgain(seenPlaces[spot]);
         if (spot && byId(spot)) {
-          if (state.selected !== spot) selectPlace(spot, { fly: true, history: false });
+          var came = (window.history.state && window.history.state.cameFrom) || null;
+          if (state.selected !== spot) selectPlace(spot, { fly: true, history: false, cameFrom: came });
           return;
         }
         /* A list coming back opens the panel on it, the way arriving on a link

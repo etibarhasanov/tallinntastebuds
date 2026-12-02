@@ -1455,6 +1455,7 @@
   "nearAlike": "Ähnliche Orte",
   "nearOnMap": "In der Nähe, auf der Karte",
   "nearKey": "Gestrichelte stammen von Google, nicht von der Karte, und die Sterne sind Googles.",
+  "nearBack": "Zurück zu {name}",
   "googleSentence": "{kinds}, Adresse: {street}.",
   "googlePrice1": "Eher günstig.",
   "googlePrice2": "Mittlere Preise.",
