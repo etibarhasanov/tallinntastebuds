@@ -1327,7 +1327,7 @@
       kids.push(c.moreLists());
     } else if (!w.data.user) {
       kids.push(TTBTrack.click(c.el('a', {
-        className: 'go', href: c.signInHref(), textContent: c.t('walkSignIn')
+        className: 'go', href: c.signInHref(), rel: 'nofollow', textContent: c.t('walkSignIn')
       }), 'walk_signin', { list_id: w.list.id }));
     } else if (!started()) {
       var go = c.button(c.t('walkStart'), 'go', startWalk);

@@ -79,6 +79,7 @@
       TTBTrack.click(el('a', {
         className: 'link-btn is-primary',
         href: '/?account=in&then=' + encodeURIComponent(window.location.pathname + window.location.search),
+        rel: 'nofollow',
         textContent: t(rolled ? 'dealRollSignIn' : 'dealSignIn')
       }), 'pass_signin', { place: placeId }),
       backLink()

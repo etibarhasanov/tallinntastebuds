@@ -579,7 +579,8 @@
       state.google ? el('p', { className: 'ac-or' }, [el('span', { textContent: t('accountOr') })]) : null,
       state.google ? TTBTrack.click(leaves(el('a', {
         className: 'ac-google',
-        href: '/api/google?then=' + encodeURIComponent(PAGE)
+        href: '/api/google?then=' + encodeURIComponent(PAGE),
+        rel: 'nofollow'
       }, [
         el('span', { className: 'ac-google-mark', 'aria-hidden': 'true', html: GOOGLE_MARK }),
         el('span', { textContent: t('accountGoogle') })
