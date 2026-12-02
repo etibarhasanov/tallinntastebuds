@@ -1217,8 +1217,8 @@
       el('h1', { className: 'lists-title', textContent: t('editTitle') }),
       el('p', { className: 'lists-say', textContent: t('editSignedOut') }),
       el('p', { className: 'lists-row lists-foot' }, [
-        TTBTrack.click(el('a', { className: 'go', href: SHEET + 'up' + BACK, textContent: t('accountCreate') }), 'account_open', { view: 'up' }),
-        TTBTrack.click(el('a', { className: 'alt', href: SHEET + 'in' + BACK, textContent: t('accountSignIn') }), 'account_open', { view: 'in' })
+        TTBTrack.click(el('a', { className: 'go', href: SHEET + 'up' + BACK, rel: 'nofollow', textContent: t('accountCreate') }), 'account_open', { view: 'up' }),
+        TTBTrack.click(el('a', { className: 'alt', href: SHEET + 'in' + BACK, rel: 'nofollow', textContent: t('accountSignIn') }), 'account_open', { view: 'in' })
       ])
     ]);
   }

@@ -1205,7 +1205,7 @@
 
   function googleGo() {
     return TTBTrack.click(
-      el('a', { className: 'ac-google', href: googleHref() }, [
+      el('a', { className: 'ac-google', href: googleHref(), rel: 'nofollow' }, [
         el('span', { className: 'ac-google-mark', 'aria-hidden': 'true', html: GOOGLE_MARK }),
         el('span', { textContent: t('accountGoogle') })
       ]),

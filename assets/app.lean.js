@@ -3079,7 +3079,7 @@
 
   function googleGo() {
     return TTBTrack.click(
-      el('a', { className: 'ac-google', href: googleHref() }, [
+      el('a', { className: 'ac-google', href: googleHref(), rel: 'nofollow' }, [
         el('span', { className: 'ac-google-mark', 'aria-hidden': 'true', html: GOOGLE_MARK }),
         el('span', { textContent: t('accountGoogle') })
       ]),
@@ -3092,7 +3092,7 @@
     var out = TTBDevice.outside(googleHref());
     if (!out) return accountWarn(t('accountGoogleInApp', { app: app }), AC_INFO_ICO);
     return TTBTrack.click(
-      el('a', { className: 'ac-google', href: out }, [
+      el('a', { className: 'ac-google', href: out, rel: 'nofollow' }, [
         el('span', { className: 'ac-google-mark', 'aria-hidden': 'true', html: AC_OUT_ICO }),
         el('span', { textContent: t('accountGoogleBrowser') })
       ]),

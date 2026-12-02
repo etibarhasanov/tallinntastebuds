@@ -168,7 +168,29 @@ function landApp(outcome, ticket, cookies) {
   return new Response(null, { status: 302, headers });
 }
 
+/* Every ending is a redirect, and that includes the ones nobody planned for.
+   A crawler following an old sign-in link in November 2026 was answered a 500 —
+   Search Console's one server error, on
+   `?then=/list/azerbaijani-food-in-tallinn-9srkxf?keep%3D…`, which answers a
+   302 when asked again, so it was the database or the runtime having a bad
+   minute rather than the address. A sign-in that cannot complete is no worse
+   for landing home with `google=failed` than for a blank error page, and an
+   address that answers 5xx is one Google comes back to and reports. A trip
+   the app started on the way out ends at the app's address, as every other
+   ending of it does; on the way back the app is sealed in the cookie this
+   could not read, so that one lands home. */
 export async function onRequestGet(context) {
+  const url = new URL(context.request.url);
+  try {
+    return await trip(context);
+  } catch (e) {
+    const clear = [flowCookie('')];
+    if (appChallenge(url.searchParams.get('app'))) return landApp('failed', '', clear);
+    return land(url.origin, '/', 'failed', clear);
+  }
+}
+
+async function trip(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const origin = url.origin;

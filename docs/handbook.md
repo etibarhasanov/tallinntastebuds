@@ -22538,7 +22538,8 @@ language, and the JSON-LD block. That block used to be built by
 scripts could read it; now it is in the page as served: the site, and every
 open place as a `Restaurant`, `Bakery`, `CafeOrCoffeeShop` or `BarOrPub`
 with its address, its coordinates, its phone, its first photo, its price
-band and its write-up in that language. The eleven addresses are the ones the
+band, its kitchen where one of its kinds names one — Asian, Caucasian or
+Vegan, as `servesCuisine` — and its write-up in that language. The eleven addresses are the ones the
 site already had — `?lang=` is what the switcher writes into the address bar
 — so nothing new was invented for a crawler's sake; see **Each language is
 an address** under **Languages** for the visitor's half.
@@ -22569,6 +22570,20 @@ while a place is open, so a crawler that runs the script finds the title it
 was served. A closed place keeps its card and its link and is not a page: its
 canonical goes back to the map, and it is not in the sitemap. `?type=`,
 `?style=` and `?list=` stay deep links.
+
+**The doors to an account are not pages.** Sign in, Sign up and Continue
+with Google are links on nearly every page — `/?account=in|up&then=…` opens
+the map's sheet, `/api/google?then=…` starts Google's round trip — and a
+crawler walked every one of them: in Search Console's report of 27 November
+2026, some two hundred of the three hundred and thirty-three excluded
+addresses were these, each a redirect or a noindex. So every such link
+carries `rel="nofollow"` wherever it is built, and `robots.txt` disallows
+`/api/google`, `/api/v1/google` and any address carrying `account=`. Only
+the sign-in route under `/api/` and not the whole of it: the pages fetch
+`/api/` as they draw, and Google's renderer obeys `robots.txt` for what a
+page fetches. A new sign-in link is built with `rel: 'nofollow'` like the
+others. And `/api/google` answers every request with a redirect, a failure
+included — the one 5xx in that report was a sign-in link that threw once.
 
 **The words.** What each page is written to be found for, in the language of
 its address — the head term first, then the kinds of place people type

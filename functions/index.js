@@ -393,6 +393,13 @@ function schemaType(place) {
   return 'Restaurant';
 }
 
+/* The three kinds of place in data/taxonomy.json that name a kitchen rather
+   than a room or an occasion, as schema.org's servesCuisine reads them: in
+   English whatever the page's language, since it is a vocabulary and not a
+   sentence. A place tagged none of them serves no cuisine this file can name,
+   and says nothing rather than guess. */
+const CUISINES = { asian: 'Asian', caucasian: 'Caucasian', vegan: 'Vegan' };
+
 /* "Ankru 8, 11713 Tallinn" -> street, postcode and town as separate fields.
    Anything that does not match that shape is passed through whole. */
 function postalAddress(address) {
@@ -424,6 +431,8 @@ function placeNode(request, place, lang) {
   if (place.phone) node.telephone = place.phone;
   const photo = photoOf(place);
   if (photo) node.image = photo;
+  const cuisines = (place.types || []).filter((type) => CUISINES[type]).map((type) => CUISINES[type]);
+  if (cuisines.length) node.servesCuisine = cuisines;
   /* priceRange takes a run of euro signs, and half a sign is not something
      it can express, so a half step rounds up to the nearer whole band. */
   if (place.price) node.priceRange = '\u20ac'.repeat(Math.round(place.price));

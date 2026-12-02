@@ -745,6 +745,7 @@
     return TTBTrack.click(el('a', {
       className: 'go',
       href: state.me ? '/list/' + DRAFT : '/?account=up&then=' + encodeURIComponent('/list/' + DRAFT),
+      rel: state.me ? null : 'nofollow',
       textContent: t('listsMakeYours')
     }), 'list_new', { signed_in: state.me ? 'yes' : 'no' });
   }
@@ -1389,6 +1390,7 @@
         TTBTrack.click(el('a', {
           className: 'alt lists-keep',
           href: accountHref('up', list.id),
+          rel: 'nofollow',
           html: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICON_KEEP + '</svg>',
           'aria-label': t('listsKeepIn')
         }, [el('span', { textContent: t('listsKeep') })]), 'list_keep', { list_id: list.id, list_state: 'signed_out' }),

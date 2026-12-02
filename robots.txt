@@ -100,6 +100,25 @@ Disallow: /account.html
 # because the bylines on it lead to real profiles and there is no reason a
 # crawler should not walk to them.
 
+# The way in to an account, which is a door and not a page. Every Sign in,
+# Sign up and Continue with Google on the site is a link — the map's sheet
+# opens at /?account=in|up&then=<where you were>, and Google's round trip
+# starts at /api/google?then=<where you were> — and until December 2026 a
+# crawler walked every one of them from every page that drew one: about two
+# hundred addresses in Search Console's report, each a redirect or a noindex,
+# and one a 500. The links carry rel="nofollow" now as well; this is the half
+# that stops a crawler that already knows the addresses.
+#
+# Only the sign-in route, not the whole of /api/. The pages fetch /api/ as
+# they draw — /api/v1/find, /api/counter, /api/v1/discover — and Google's
+# renderer obeys this file for what a page fetches as much as for what it
+# links, so a Disallow on /api/ would have it render pages without their
+# answers. Nothing else under /api/ is linked from a page.
+Disallow: /api/google
+Disallow: /api/v1/google
+Disallow: /*?account=
+Disallow: /*&account=
+
 # The admin page is not for anybody, crawler or otherwise. Nothing links to
 # it and it carries its own noindex tag.
 Disallow: /admin.html
