@@ -26,7 +26,7 @@
  * of /admin/google, which is the one place the result is read: the first
  * time it is asked for in a new week, the week's ranking is made before the
  * answer goes out, and every later ask that week reads it. A week nobody
- * opens the page is a week with no ranking in it, and the one after compares
+ * opens the tab is a week with no ranking in it, and the one after compares
  * against the last that was made, however long ago; the answer says which.
  *
  * THE SAME ARITHMETIC, THREE TIMES OVER

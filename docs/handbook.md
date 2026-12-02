@@ -8353,13 +8353,19 @@ ranking before.
 **Once a week, on the owner's request.** Pages Functions have no scheduler, so
 nothing here runs on Monday morning by itself; what happens instead is what
 happens nearly everywhere else on this site — the work rides on a request that
-already happens. `/api/admin/top100`, which the page asks for as it opens, is that
-request: the first time it is asked in a new week, `rerankIfDue()` in
+already happens. `/api/admin/top100`, which the page asks for the first time the
+Top 100 tab is shown, is that request: the first time it is asked in a new week, `rerankIfDue()` in
 `functions/api/_rank.js` renumbers every rated row in one statement before the
 answer is read, and every later ask that week reads what it made. Weeks are UTC
-and start on Monday, like the budget's days. A week the page is not opened is a
-week with no ranking, and the next one compares against the last that was made;
-the tab says which day that was. Two tabs opened in the same second make one
+and start on Monday, like the budget's days. A week the tab is not opened is a
+week with no ranking — the positions printed on the directory's cards stay the
+last ranking's — and the next one compares against the last that was made;
+the tab says which day that was. Until 2026-12-02 the page asked as it opened,
+whichever tab it opened on, and every load or refresh of `/admin/google` read
+the hundred and their week before — about fourteen hundred rows — for a tab
+that was mostly never pressed; Cloudflare's query insights counted ten in a
+day. It is asked the way Growth is now, once a visit and only when it is
+looked at. Two tabs opened in the same second make one
 ranking: a row in `google_reranks` is the claim, inserted on the week, and only
 the request whose insert landed does the work. The ranking, the week's
 positions and the counts on the claim are then one batch, so a claim whose

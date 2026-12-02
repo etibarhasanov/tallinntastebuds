@@ -18,12 +18,12 @@
  * pin whatever the filter says, and "open now" is a question about a week of
  * opening hours rather than something SQL can answer.
  *
- * And a second tab, the week's Top 100: one request to /api/admin/top100 for
- * the hundred highest in the week's ranking with where each stood the week
- * before, drawn as a numbered list with an arrow per row. Asking for it is
- * what makes the week's ranking — functions/api/_rank.js — so the tab is
- * current whenever the page is open, and the directory's printed positions
- * are a week old at most.
+ * And a second tab, the week's Top 100: one request to /api/admin/top100, the
+ * first time the tab is shown, for the hundred highest in the week's ranking
+ * with where each stood the week before, drawn as a numbered list with an
+ * arrow per row. Asking for it is what makes the week's ranking —
+ * functions/api/_rank.js — so the tab is current whenever it is looked at,
+ * and the directory's printed positions are as old as the last week it was.
  *
  * And a third, Growth: one request to /api/admin/growth, the first time the
  * tab is pressed, for every place Google has answered about twice — where its
@@ -72,11 +72,15 @@
   var API = '/api/admin/venues';
   /* The week's top hundred and how each place moved — functions/api/admin/
      top100.js, which also makes the week's ranking the first time it is asked
-     in a new week. Asked for beside the roll, so a week's ranking is made
-     because the owner opened the page rather than because they pressed the
-     tab; the roll goes out in the same instant, so on that one load its cards
-     carry last week's printed positions and the next load's carry this
-     week's. The order of the cards is this file's own arithmetic either way. */
+     in a new week. Asked for the first time the tab is shown, as Growth is,
+     and not on every load of the page: until 2026-12-02 it went out beside
+     the roll, and every load or refresh of the directory read the hundred and
+     their week before — about fourteen hundred rows — for a tab that was
+     mostly never opened. The cost of the change is that a week's ranking is
+     made because the owner pressed Top 100, not because they opened the
+     page, so the positions printed on the directory's cards are as old as
+     the last week the tab was looked at. The order of the cards is this
+     file's own arithmetic either way. */
   var TOP_API = '/api/admin/top100';
   /* How each place's review count has moved — functions/api/admin/growth.js.
      Asked for when the tab is first pressed rather than beside the roll: it
@@ -141,7 +145,8 @@
     pages: 1,       // how many screenfuls of cards are built
     selected: '',   // the venue whose card and dot are lit
     tab: 'all',     // 'all', the directory; 'top', the week's hundred; 'growth'
-    top: null,      // what TOP_API answered, or null when it did not
+    top: undefined, // what TOP_API answered: undefined until the tab is shown,
+                    // null while it is asked, false when the asking failed
     /* The Growth tab: undefined until it is first pressed, null while the
        answer is on its way, false when it did not come, and the answer. */
     growth: undefined,
@@ -1042,11 +1047,16 @@
      rows carry no arrows and the line says when the arrows start; and a week
      against the one before. */
   function renderTop() {
+    /* Shown before the strings have landed — a link straight to the tab —
+       there is nothing to say it in yet; boot() draws it again once there is. */
+    if (state.ui.venuesTopNone === undefined) return;
     clear(dom.topList);
     var top = state.top;
     if (!top || !top.ready || !top.top) {
       dom.topLead.textContent = '';
-      dom.topLine.textContent = t('venuesTopNone');
+      dom.topLine.textContent = top === null ? t('growthReading')
+        : top === false ? t('loadError')
+        : t('venuesTopNone');
       return;
     }
     dom.topLead.textContent = t('venuesTopLead', { total: number(top.ranked) });
@@ -1354,6 +1364,17 @@
     }
   }
 
+  /* The hundred, asked the first time the tab is shown and kept for the rest
+     of the visit — the ranking moves once a week, and a refresh asks again. */
+  function loadTop() {
+    if (state.top !== undefined) return;
+    state.top = null;
+    getJSON(TOP_API).catch(function () { return false; }).then(function (answer) {
+      state.top = answer || false;
+      renderTop();
+    });
+  }
+
   /* The first press of the tab asks; every later one draws what came. */
   function loadGrowth() {
     if (state.growth !== undefined) return;
@@ -1379,6 +1400,7 @@
     dom.tabGrowth.setAttribute('aria-pressed', growth ? 'true' : 'false');
     dom.top.hidden = !top;
     dom.growth.hidden = !growth;
+    if (top) { loadTop(); renderTop(); }
     if (growth) { loadGrowth(); renderGrowth(); }
     measureBar();
     writeUrl();
@@ -1683,8 +1705,7 @@
       loadWords(),
       getJSON('/data/taxonomy.json'),
       getJSON('/data/cuisines.json'),
-      getJSON(API).catch(function () { return null; }),
-      getJSON(TOP_API).catch(function () { return null; })
+      getJSON(API).catch(function () { return null; })
     ]).then(function (loaded) {
       state.ui = loaded[0].ui;
       state.lang = loaded[0].lang;
@@ -1697,8 +1718,7 @@
       ((loaded[2] && loaded[2].cuisines) || []).forEach(function (row) { state.labels[row.id] = row; });
 
       drawMap();
-      state.top = loaded[4];
-      renderTop();
+      if (state.tab === 'top') renderTop();
       if (state.tab === 'growth') renderGrowth();
 
       if (!loaded[3] || !Array.isArray(loaded[3])) { failed(); return; }
