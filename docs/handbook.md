@@ -12,9 +12,9 @@ the map is the verdict.
 Google's numbers do appear, and every time they do they say whose they are:
 "According to Google 4.8 from 3,041 reviews". On Google's places — the ones off
 the Places export that are not on my map — that line is all there is. On the
-sixty-odd of mine that Google also lists, it is a section at the foot of the
-panel, under Google's name, with where those two numbers put the place among
-all eleven hundred. The one page where they can be sorted by is `/admin/google`,
+sixty-odd of mine that Google also lists, it is a strip under my write-up,
+under Google's name, with where those two numbers put the place among all
+eleven hundred, and the rest of what Google says at the foot of the panel. The one page where they can be sorted by is `/admin/google`,
 which is Google's directory of the city rather than mine, which nothing links
 to. See **On "no scores, stars or rankings"**, **Google, on a place of mine**
 and **The directory**.
@@ -8526,8 +8526,8 @@ and `maps_url` — so `venuesByIds()` in `functions/api/_lib.js` selects them an
 difference is ninety kilobytes of numbers no row on that page prints.
 
 And the panel for a place of mine, for the one row `map_id` joins to it —
-the score, the position, the week and the listing, drawn under Google's name
-at the foot of the panel. See **Google, on a place of mine**, below.
+the score and the position under my write-up, and the week and the listing at
+the foot of the panel, each under Google's name. See **Google, on a place of mine**, below.
 
 And `/admin/google`, which is the whole table rather than the part any of
 those needs: all 1,113 rows in one answer, so a filter can run over them. See
@@ -8535,21 +8535,32 @@ those needs: all 1,113 rows in one answer, so a filter can run over them. See
 
 ### Google, on a place of mine
 
-The panel for a place on my map closes with what Google says about the same
-door, when Google lists it — sixty-seven of the eighty, the ones `map_id`
-joins. Under a heading that reads **According to Google**, below the address,
-the phone and the directions:
+The panel for a place on my map says what Google says about the same door,
+when Google lists it — the ones `map_id` joins. In two places, each under a
+heading that reads **According to Google**: the numbers straight after my
+write-up, and the rest at the foot, below the address, the phone and the
+directions:
 
 ```
+Põhjala brews the beer right here in …        ← my write-up
+According to Google
 ┌──────────────┬──────────────────┬───────────────────┐
 │ 4.8          │ #105             │ +12               │
 │ from 198     │ of 1,111 in      │ reviews a month · │
 │ reviews      │ Tallinn          │ On pace           │
 └──────────────┴──────────────────┴───────────────────┘
+… the video, the photos, the tags, the address …
+According to Google
 Opens at 14:00
 MON  Closed          TUE  16:00–21:00   …
 [ See on Google ]
 ```
+
+The numbers were at the foot with the rest until 2026-12-02, when the owner
+moved them up: the verdict at a glance belongs beside the write-up, and the
+week of hours belongs with the address. They still come after what I wrote,
+never before it, and the hours stayed down rather than pushing the photos
+seven rows further from the name.
 
 - **Google's numbers, three across** — `googleNumbers()`, the same strip the
   card for a Google place opens on. The score with the count under it, in the

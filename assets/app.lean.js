@@ -5157,10 +5157,10 @@
 
   var PACE_WORDS = { ahead: 'growthIsAhead', pace: 'growthIsPace', behind: 'growthIsBehind' };
 
-  function googleBlock(place, holder) {
+  function googleBlock(place, top, holder) {
     var row = googleFor[place.id];
     if (row === ASKING || row === null) return;
-    if (row) { fillGoogle(holder, place, row); return; }
+    if (row) { fillGoogle(top, holder, place, row); return; }
 
     googleFor[place.id] = ASKING;
     getJSON('/api/venues?map=' + encodeURIComponent(place.id)).then(function (rows) {
@@ -5169,12 +5169,12 @@
       googleFor[place.id] = null;
     }).then(function () {
       if (googleFor[place.id] && holder.parentNode && state.selected === place.id) {
-        fillGoogle(holder, place, googleFor[place.id]);
+        fillGoogle(top, holder, place, googleFor[place.id]);
       }
     });
   }
 
-  function fillGoogle(holder, place, row) {
+  function fillGoogle(top, holder, place, row) {
     var kids = [];
 
     var dir = dom.detail.querySelector('a[data-directions]');
@@ -5182,7 +5182,8 @@
     paintDirections();
 
     var numbers = googleNumbers(row);
-    if (numbers) kids.push(numbers);
+    clear(top);
+    if (numbers) top.appendChild(section('googleSays', numbers));
 
     var now = row.closed ? { text: t('venuesShutFor'), open: false } : openingNow(row.hours);
     if (now) {
@@ -5310,6 +5311,9 @@
       }, blurbKids(place, blurb)));
     }
 
+    var googleTop = el('div', { className: 'google-holder' });
+    dom.detail.appendChild(googleTop);
+
     if (place.reel && !watchUp) {
       dom.detail.appendChild(section('video', reelBlock(place)));
     }
@@ -5373,7 +5377,7 @@
 
     var google = el('div', { className: 'google-holder' });
     dom.detail.appendChild(google);
-    googleBlock(place, google);
+    googleBlock(place, googleTop, google);
 
     if (window.TTBTrack && window.TTBTrack.owner) {
       dom.detail.appendChild(TTBTrack.click(el('a', {
