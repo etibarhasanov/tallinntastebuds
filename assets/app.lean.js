@@ -5359,6 +5359,7 @@
       var fits = function (row) {
         var other = row.place;
         if (!shares(other.types || [], rooms)) return false;
+        if (!pricedAlike(place, other)) return false;
         if (!strict || !cooks) return true;
         return shares(other.types || [], kinds) || shares(kitchensFor(other), kitchens);
       };
@@ -5376,6 +5377,14 @@
       if (room.length > same.length) same = room;
     }
     return same.sort(byMetres);
+  }
+
+  var ALIKE_PRICE_BANDS = 1;
+
+  function pricedAlike(a, b) {
+    if (typeof a.price !== 'number' || typeof b.price !== 'number') return true;
+    if (!a.price || !b.price) return true;
+    return Math.abs(a.price - b.price) <= ALIKE_PRICE_BANDS;
   }
 
   function kitchensFor(place) {
