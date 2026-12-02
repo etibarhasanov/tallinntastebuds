@@ -221,3 +221,9 @@ ENVIRONMENT = "production"
 ADMINS = "e572e9c3-40e8-4be4-bc23-15fa339dd655,6eaabc7b-3b77-412b-b61b-dd6588b07632"
 # tallinntastebuds
 RIDER = "6eaabc7b-3b77-412b-b61b-dd6588b07632"
+# The Cloudflare account /admin/crashes reads its analytics for — with the
+# secret CF_ANALYTICS_TOKEN beside it, set in the dashboard, since a secret is
+# the one setting this file does not hold. An account id is not a secret: it
+# is in every dashboard address, and nothing can be done with it without a
+# token. See functions/api/admin/crashes.js.
+CF_ACCOUNT_ID = "3245dcbb9736c31cc5fa2599ed247a6d"

@@ -149,7 +149,7 @@
     if (d && d.ready) return draw([lastDay(d), week(d)]);
     if (d && d.why === 'no-token') {
       return draw([card('Not connected yet', [
-        lead('This page reads Cloudflare’s analytics with a read-only token, and the Pages project has none. Under Workers & Pages → tallinntastebuds → Settings → Variables and secrets, add CF_ANALYTICS_TOKEN as a secret — a token with Account Analytics: Read — and CF_ACCOUNT_ID as text, then open this page again.')
+        lead('This page reads Cloudflare’s analytics with a read-only token, and the Pages project has none. Under Workers & Pages → tallinntastebuds → Settings → Variables and secrets, add CF_ANALYTICS_TOKEN as a secret — a token with Account Analytics: Read — and check that CF_ACCOUNT_ID is in wrangler.toml under [env.production.vars], then open this page again.')
       ])]);
     }
     draw([card('Cloudflare didn’t answer', [

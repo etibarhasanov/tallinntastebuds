@@ -22,9 +22,11 @@
  *
  * WHAT IT NEEDS, WHICH ONLY THE OWNER CAN GIVE IT
  *
- * Two settings on the Pages project, production: CF_ANALYTICS_TOKEN, a
- * secret, an API token with Account Analytics: Read and nothing else, and
- * CF_ACCOUNT_ID, plain text, the account it reads. Without both the answer
+ * Two settings, in production: CF_ANALYTICS_TOKEN, a secret on the Pages
+ * project set in the dashboard, an API token with Account Analytics: Read and
+ * nothing else; and CF_ACCOUNT_ID, the account it reads, in wrangler.toml's
+ * [env.production.vars] — the file is the project's source of truth, so the
+ * dashboard will not take a plain variable, only a secret. Without both the answer
  * is `ready: false, why: 'no-token'` and the page says how to add them. A
  * refusal or an error from Cloudflare is `why: 'cloudflare'` with its own
  * words in `said`, which only the owner reads, so the page can say what went

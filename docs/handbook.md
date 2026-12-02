@@ -5079,11 +5079,15 @@ dataset is the account's, every Pages project in it: the rows whose script
 name holds `tallinntastebuds` are the site's, and where none does every row
 is counted and the page says so, naming what it saw.
 
-**What it needs.** Two settings on the Pages project, for production:
-`CF_ANALYTICS_TOKEN`, a secret, a token with Account Analytics: Read and
-nothing else, and `CF_ACCOUNT_ID`, the account. The owner made the token on
-2026-12-02. Without them the page says how to add them; with a refusal it
-prints Cloudflare's own words.
+**What it needs.** Two settings, for production: `CF_ANALYTICS_TOKEN`, a
+secret on the Pages project set in the dashboard, a token with Account
+Analytics: Read and nothing else; and `CF_ACCOUNT_ID`, the account, in
+`wrangler.toml` under `[env.production.vars]`. The file is the project's
+source of truth, so the dashboard takes a secret but will not take a plain
+variable beside it. An account id is no secret — it is in every dashboard
+address and does nothing without a token — so it is in the public file. The
+owner made the token and added it on 2026-12-02. Without them the page says
+how to add them; with a refusal it prints Cloudflare's own words.
 
 **What it costs.** No row of the database. One request to Cloudflare an
 open, kept five minutes in the colo — not the counts' pages' day, since this
