@@ -188,7 +188,7 @@
  * press the page sends says only that something was typed.
  */
 
-import { json, mapPlaces, nearTallinn, foldWords, km, venueCard, venueHours, wrongDatabase,
+import { json, placesIn, nearTallinn, foldWords, km, venueCard, venueHours, wrongDatabase,
   googleTable, eats } from './_lib.js';
 /* What a Google row cooks, in the directory's ids, off the one table that
    decides it — and in the order the directory says them, so a card here reads
@@ -1177,7 +1177,9 @@ export async function onRequestPost(context) {
 
   let places = [];
   try {
-    places = await mapPlaces(context);
+    /* The write-ups in the asker's language and English, not all eleven —
+       placesIn() in ./_lib.js. */
+    places = await placesIn(context, lang);
   } catch (e) {
     return json({ ok: false, error: 'no-catalogue' }, 503);
   }

@@ -426,14 +426,22 @@ export async function wrongDatabase(env) {
 
 /* ---------------------------------------------------------------- places
  * The map's own places, kept for five minutes per isolate. They come from the
- * deployed data/restaurants.json rather than a copy in here, so adding a place
- * to the map is all it takes for saving to work on it.
+ * deployed data/map.json rather than a copy in here, so adding a place to the
+ * map is all it takes for saving to work on it.
+ *
+ * data/map.json is data/restaurants.json without the write-ups, which
+ * tools/languages.mjs writes beside one file per language. It was
+ * data/restaurants.json whole until 2026-12-02: 234 KB, 205 of them the
+ * write-ups in eleven languages, parsed by every fresh isolate behind the
+ * report every page sends, a save, Discover and the map's colo check, none of
+ * which prints a word of them. 36 KB now. The four routes that print a
+ * write-up ask placesIn() below for the one language they print.
  *
  * Two shapes of the same fetch, because two callers want different halves of
  * it and neither should cost a second request. /api/v1/saves and /api/v1/me/lists ask
- * only "is this a real id", which is the Set; /api/v1/ask needs the write-ups,
- * the types and the prices to put in front of a model, which is the array.
- * The array is what is read, and the Set is built from it once beside it.
+ * only "is this a real id", which is the Set; Discover and the owner's
+ * ranking want the places, which is the array. The array is what is read,
+ * and the Set is built from it once beside it.
  */
 let mapped = null;
 let known = null;
@@ -453,10 +461,42 @@ export async function deployed(context, path) {
 
 export async function mapPlaces(context) {
   if (mapped && Date.now() - knownAt < 300000) return mapped;
-  mapped = await (await deployed(context, '/data/restaurants.json')).json();
+  mapped = await (await deployed(context, '/data/map.json')).json();
   known = new Set(mapped.map((p) => p.id));
   knownAt = Date.now();
   return mapped;
+}
+
+/* The map's places with their write-ups, as data/restaurants.json carries
+ * them — `blurb` by language — but in two languages and not eleven: `lang`
+ * and English, out of data/lang/<code>.json, whose `blurbs` are each place's
+ * write-up in that language or the next in BLURB_FALLBACK in
+ * tools/languages.mjs. English beside it because a search in Estonian still
+ * finds a word of the English write-up (haystack() in ../_public.js), and
+ * because every reader says `blurb[lang] || blurb.en`. A language file that
+ * cannot be read is a place with fewer write-ups, never an error. Kept per
+ * isolate and language until the places or either file is read again. For
+ * the map's page, the public API, /mcp and /api/v1/ask.
+ */
+const blurbed = new Map();
+
+export async function placesIn(context, lang) {
+  const places = await mapPlaces(context);
+  const codes = [...new Set([lang, DEFAULT_LANG])].filter((code) => LANG_TAG.test(String(code || '')));
+  const files = await Promise.all(codes.map((code) => dataFile(context, '/data/lang/' + code + '.json').catch(() => null)));
+  const key = codes.join(',');
+  const kept = blurbed.get(key);
+  if (kept && kept.places === places && kept.files.every((file, i) => file === files[i])) return kept.out;
+  const out = places.map((place) => {
+    const blurb = {};
+    codes.forEach((code, i) => {
+      const said = files[i] && files[i].blurbs && files[i].blurbs[place.id];
+      if (typeof said === 'string' && said) blurb[code] = said;
+    });
+    return Object.keys(blurb).length ? { ...place, blurb } : place;
+  });
+  blurbed.set(key, { places, files, out });
+  return out;
 }
 
 export async function knownPlaces(context) {

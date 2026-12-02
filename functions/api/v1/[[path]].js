@@ -86,7 +86,7 @@
  * as ever.
  */
 
-import { mapPlaces, dataFile, languageIndex, nearTallinn, foldWords, km, wrongDatabase } from '../_lib.js';
+import { mapPlaces, placesIn, dataFile, languageIndex, nearTallinn, foldWords, km, wrongDatabase } from '../_lib.js';
 import { readList, LIST_ID, listsMark } from '../_lists.js';
 import {
   VERSION, DEFAULT_LANG, photoUrl, placeUrl, listUrl, mapsSearch, wordsOf,
@@ -267,18 +267,17 @@ function placeWhole(place, lang) {
 }
 
 async function deployment(context) {
-  const [all, taxonomy, index] = await Promise.all([
-    mapPlaces(context),
+  const [taxonomy, index] = await Promise.all([
     dataFile(context, '/data/taxonomy.json'),
     languageIndex(context)
   ]);
-  return { all, types: taxonomy.types, langs: Object.keys(index) };
+  return { types: taxonomy.types, langs: Object.keys(index) };
 }
 
 async function places(context, params) {
-  const { all, types, langs } = await deployment(context);
-  const open = all.filter((p) => !p.closed);
+  const { types, langs } = await deployment(context);
   const lang = langParam(params, langs);
+  const open = (await placesIn(context, lang)).filter((p) => !p.closed);
 
   const type = params.get('type');
   if (type && !types.some((t) => t.id === type)) {
@@ -331,9 +330,9 @@ async function places(context, params) {
 }
 
 async function place(context, params, id) {
-  const { all, langs } = await deployment(context);
+  const { langs } = await deployment(context);
   const lang = langParam(params, langs);
-  const found = all.find((p) => p.id === id);
+  const found = (await placesIn(context, lang)).find((p) => p.id === id);
   if (!found) return fail('not-found', 'There is no place with the id "' + id + '" on the map.');
   if (found.closed) return fail('closed', found.name + ' has closed and is no longer on the map.');
   return answer({ place: placeWhole(found, lang) });
