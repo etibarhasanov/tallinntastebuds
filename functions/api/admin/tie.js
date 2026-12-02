@@ -10,7 +10,7 @@
  *
  * Google's week, rating and phone reach a place of mine through one column,
  * google_venues.map_id: the panel on the map asks /api/venues?map=<id>, the
- * chat and /mcp read the hours by it, a refresh on open finds its row by it.
+ * chat reads the hours by it, a refresh on open finds its row by it.
  * Until this route, the only thing that ever set it was the UPDATE lines
  * tools/googlevenues.mjs writes out of the CSV export, loaded by hand. So a
  * place added from /admin.html — picked out of Google's directory, its name,
@@ -63,8 +63,8 @@ export async function onRequestPost(context) {
     .bind(map, place, map)
     .run();
   if (done.meta && done.meta.changes) {
-    /* The chat and /mcp lend a tied place Google's hours — googleTable() in
-       ../_lib.js is how they hear of it. */
+    /* The chat lends a tied place Google's hours — googleTable() in
+       ../_lib.js is how it hears of it. */
     await venuesChanged(env, [place]);
     return json({ ok: true });
   }

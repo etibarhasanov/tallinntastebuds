@@ -19,7 +19,7 @@ which is Google's directory of the city rather than mine, which nothing links
 to. See **On "no scores, stars or rankings"**, **Google, on a place of mine**
 and **The directory**.
 
-Static files, fifty-six small Functions, no build step and no npm install. Adding a
+Static files, fifty-four small Functions, no build step and no npm install. Adding a
 place means editing one JSON file and pushing.
 
 Two things are not static. The save count — a bookmark keeps a place and says
@@ -35,22 +35,6 @@ different reason. See **Saves** and **Lists**.
 Everything the map itself draws — the places, the write-ups, the discounts,
 the stories — is still a JSON file in this repository, and the map renders
 completely with the database switched off.
-
-**Ask your AI assistant.** The map and the public lists can be read by
-Claude, ChatGPT or any other assistant that takes an MCP connector. Add
-this address as a custom connector — no key, no sign-in, nothing to
-install:
-
-```
-https://tallinntastebuds.ee/mcp
-```
-
-Then ask it the way you would ask a friend: *somewhere for a date in
-Kalamaja*, *food close to my place*, *a top 10 bakery list*. It answers out
-of my places and the lists people have made here, says whose list a list
-is, and gives the link to each one. It reads and never writes. See **Read
-by an assistant** for how to connect it in Claude and ChatGPT, the four
-tools, and what is deliberately left out.
 
 ---
 
@@ -71,7 +55,6 @@ tools, and what is deliberately left out.
 - [Finding anywhere in Tallinn](#finding-anywhere-in-tallinn)
 - [The places column, and what opens beside it](#the-places-column-and-what-opens-beside-it)
 - [Ask for somewhere](#ask-for-somewhere)
-- [Read by an assistant](#read-by-an-assistant)
 - [Close a place instead of deleting it](#close-a-place-instead-of-deleting-it)
 - [Sharing a place](#sharing-a-place)
 - [Recorded rides](#recorded-rides)
@@ -199,7 +182,7 @@ Field by field:
 | `price` | A number from 1 to 4, in steps of 0.5. Rendered as € to €€€€, where a half step lights half a euro sign — `2.5` reads as €€ and a half. It is a cost band, not a rating. |
 | `types` | Ids that must already exist in `data/taxonomy.json`. Never free text — a typo would silently split a filter in two. |
 | `blurb` | Your write-up, one per language. The only per-place field that is translated. |
-| `links` | Optional. Phrases of the write-up that are links in the panel: `{ "href": "/u/tallinnbits", "text": "@tallinnbits" }`, or `text` as an object by language where the words differ. The write-up itself stays plain text, because the share card, `/mcp` and the iPhone app print it as it is; the address is one on this site, and the validator fails a phrase its write-up does not contain. `blurbKids()` in `assets/app.js`. |
+| `links` | Optional. Phrases of the write-up that are links in the panel: `{ "href": "/u/tallinnbits", "text": "@tallinnbits" }`, or `text` as an object by language where the words differ. The write-up itself stays plain text, because the share card, the public API and the iPhone app print it as it is; the address is one on this site, and the validator fails a phrase its write-up does not contain. `blurbKids()` in `assets/app.js`. |
 | `mustOrder` | Dish names exactly as the menu prints them. Not translated. Use `[]` if you have not decided. |
 | `reel` | The full Instagram permalink, or `""` if there is not a reel yet. |
 | `photos` | Filenames inside `photos/<id>/`. Just the filenames. Use `[]` if there are none. |
@@ -2418,376 +2401,6 @@ more, in the one retry the rules share. Per roll, so that the nearest place
 of mine stays an answer beside a Google row on the corner rather than being
 ruled out by it.
 
-## Read by an assistant
-
-`https://tallinntastebuds.ee/mcp` is the map as an AI assistant reads it.
-Claude, ChatGPT and the rest can be handed a tool over the Model Context
-Protocol — a server that says what it can do, and that a model calls in the
-middle of a conversation and reads the answer of — and this is that server
-for the map: two tools, **places**, which searches my places or reads one
-over the roll in `data/restaurants.json`, and **lists**, which searches the
-public lists or reads one out of the database the lists page reads. Somebody asks their assistant for
-somewhere to eat in Tallinn, or for a top ten of bakeries, the assistant
-asks the site, and the answer it writes carries my write-up, the dish to
-order, whose list it is and the link. `functions/mcp.js` is the whole of
-it, speaking the protocol through `functions/_mcp.js`: one Function, reads only, no model of its own, no AI binding, no write
-to anything. Nothing a visitor to the site sees changes. Beside the two
-it lists ChatGPT's pair, **search** and **fetch**, the shape ChatGPT
-insists on before it will use a connector anywhere but Developer mode —
-**And ChatGPT's two** below.
-
-### Connecting it
-
-There is no key, no sign-in and no app to install. The address is the
-connector:
-
-- **Claude** — Settings → Connectors → *Add custom connector*, with
-  `https://tallinntastebuds.ee/mcp` as the URL. On a paid plan; a connector
-  added on the web is there in the apps too.
-- **ChatGPT** — Settings → Apps & Connectors, with *Developer mode* on
-  (paid plans), then *Create* with the same URL. No authentication. With
-  `search` and `fetch` listed, the same connector is also one Deep
-  Research and company knowledge can be pointed at, where an admin's
-  workspace allows custom connectors.
-- **Claude Code** — `claude mcp add --transport http tallinntastebuds
-  https://tallinntastebuds.ee/mcp`.
-- **Cursor, VS Code, Windsurf, Gemini CLI, LM Studio and the rest** — any
-  client that takes a remote server by URL over Streamable HTTP: the same
-  address, no headers. In a JSON config that is `{"url":
-  "https://tallinntastebuds.ee/mcp"}` under `mcpServers` (VS Code's
-  `servers` wants `"type": "http"` beside it, Gemini CLI calls the key
-  `httpUrl`). A client that speaks only stdio reaches it through
-  `npx mcp-remote https://tallinntastebuds.ee/mcp`.
-- **In a browser** — the MCP Inspector, or any page, can call it directly:
-  every answer carries `Access-Control-Allow-Origin: *` and `OPTIONS`
-  answers the preflight. Nothing here reads a cookie, so a page can read
-  what any server can.
-
-It introduces itself as **Tallinn Tastebuds** with the site's icon
-(`icon-192.png` and `icon-48.png` out of `assets/logo/`), a line saying
-what it is and a link to the site — the 2025-11-25 `title`, `description`,
-`icons` and `websiteUrl` in `serverInfo`, which is what the assistants draw
-in their list of connectors. A client that predates them shows the id,
-`tallinntastebuds`, and ignores the rest.
-
-A client that looks for OAuth first — Claude and ChatGPT both do, at
-`/.well-known/oauth-protected-resource` — is answered the site's 404, and
-takes that as a server that needs no sign-in. Nothing is there on purpose.
-
-An assistant reads the tool list and the instructions when it connects, and
-a chat that is already open keeps what it read. So after this server
-changes, test it in a new chat; if the tools there are still the old ones,
-disconnect the connector and connect it again.
-
-**Claude asks before each tool's first call**, a "Claude wants to use…"
-card with *Allow once* and *Always allow*, and a server cannot switch that
-off: both tools are marked read-only, which is the only thing it can say,
-and the client asks anyway, once per tool. *Always allow* on each, or both
-set to it under Settings → Connectors → TallinnTastebuds, and it never
-asks again. That card is why there are two tools of the map's own and not
-four — **The two tools** below — and ChatGPT's pair adds two more cards
-for a Claude that calls them, which their descriptions steer it away from.
-
-Then ask it something — *somewhere for a date in Kalamaja*, *cheap Asian
-food near the bus station*, *a top 10 bakery list* — and look at whether
-the answer carries the link, says whose list a list is, and has not started
-ranking places on the map's behalf. The
-server's own instructions, sent the moment a client connects, say what the
-map is and what may not be said about it: that being on the map is the
-verdict, that there are no scores, stars or rankings, that nothing on it is
-to be called rated, ranked or best by Tallinn Tastebuds, that the write-ups
-are mine, that every place mentioned links to its own page here — `url`,
-put on the place's name, so the person comes to the site rather than only
-reading about it, with `maps_url` for directions and nothing more — that
-the opening hours are
-Google's as of the day they were checked and worth confirming — and to be
-checked elsewhere where a place has none — and that a reel's link is
-always in the answer, labelled *Watch the video*, beside the place's link,
-with nothing said about what is in it unless `reel_summary` says so,
-because the assistant cannot watch it. And that a list is its
-author's opinion under their name and never the map's verdict: the
-assistant says whose list it is and gives its link, and says that the lists
-under `google-statistics` are Google's ratings. An assistant reads those
-once beside every other server it has, so they are a paragraph rather than
-a page.
-
-**It fills in where the person is.** Neither app hands a connector the
-phone's position, and the protocol has no field for one, so *food place
-close to my place* arrives with no point at all — and the first assistant
-asked it asked back for a street before it would search. Correct, and a
-question where an answer was wanted. So the instructions and the search
-tool's description tell the assistant to fill `near_lat` and `near_lng`
-itself whenever where the person is matters: a street or area they named,
-anything earlier in the conversation, the rough location its own app gives
-it, and the middle of Tallinn when it has nothing finer. Then it searches,
-says which point it measured from, and asks for a street only to make the
-answer closer. The point is an estimate and the distances are measured from
-it: a street the assistant places from memory can be a few hundred metres
-out, which is why it has to say where it measured from.
-
-### The two tools
-
-There were four — `search_places`, `get_place`, `search_lists` and
-`get_list` — and somebody who had just added the connector met four
-permission cards before the map had answered one question whole. So each
-pair became one tool that searches unless it is handed an `id` and then
-reads that one whole, and both answer with an array — `places` or `lists`
-— of one row or of several, so the shape does not change with the
-question. Two rather than one, because the line between them is the line
-the site cares about most: `places` is the map's verdict and `lists` is
-somebody's opinion under their name, and an assistant keeps the two apart
-more easily when they are two things to call. The old four names are still
-answered on `tools/call`, for a client that read the list before the change
-and has not read it again, and are listed nowhere.
-
-**`places`**, searching, takes any of a few words (`query`), one kind of place
-(`type`), a ceiling on the map's own price scale (`max_price`), a point in
-Tallinn with an optional radius (`near_lat`, `near_lng`, `radius_m`), a
-language and a limit — five unless asked, ten at most — and all of them
-combine. The words are matched against the name, the street, the kinds of
-place in the asked-for language and in English, the dishes and the write-up
-in both, folded the way the map's find bar folds, so *pohjala* finds
-Põhjala. A word in the name counts for more than a word in the write-up,
-and that weight is the whole of the order when no point was given: by how
-well the words matched, then alphabetical. With a point, the order is
-distance, with `distance_m` on every row. Either way a `type` splits the
-answer in two and puts the places whose `primary_type` is that kind in
-front, each half in the order above. My own `types` say everything a place
-is, in no order that means anything — the admin page writes them out in
-the taxonomy's — so a bakery search used to come back with KoHo, a
-restaurant that bakes, and a chocolate shop between the bakeries. The
-primary type is the one of the place's own types that Google's single
-category names, through `PRIMARY` in `functions/mcp.js`: *Bakery* makes
-Pulla a bakery, *Restaurant* makes Cafe Tempo a restaurant, and Karu
-Talu's *Chocolate Shop* names none of its three, so it has none. A mood —
-casual, date, laptop — is never a primary type, and a place Google does
-not list has null rather than a guess. Never quality,
-freshness or popularity, because the map does not have an order of those
-and will not be given one here. A closed place is never returned. Nothing
-fitting is a normal answer, not an error: an empty list and a sentence
-saying nothing on the map fits, so the assistant says that rather than
-guessing.
-
-**`places` with an `id`** — one a search returned — ignores the filters and
-answers with that one place: everything in a search row plus
-every photograph,
-when I ate there and when it joined the map, and `maps_url`: Google's own
-listing for the place by its key where Google lists it — the address the
-map's panel opens — and a Google Maps search built out of my own name and
-address where it does not. An id
-that is not on the map, or a place that has closed, is a tool result with
-`isError` and one plain sentence, because that is an answer to the question
-and not a fault in the asking.
-
-Every row carries `id`, `name`, `address`, `lat`, `lng`, `types`, `price`,
-`blurb` in the language asked for — English where the place has none in it
-— `must_order`, `url` (`https://tallinntastebuds.ee/?spot=<id>`), `photo`
-(the first file in `photos/<id>/`, absolute, or null), and `reel` — the
-Instagram video of the place, or null. The instructions tell the assistant
-to always give the reel as *Watch the video* beside the place's link, so
-somebody asking where to eat can see the place before they go. A place on a list that is also
-on the map carries its `reel` there too, read off the roll rather than the
-list row.
-
-Every row also carries `has_reel`, kept beside `reel` for the clients
-that read it first; `reel_summary`, one plain sentence about what the video
-shows, out of `reelSummary` in the place's row and null wherever nobody
-has written one — never made up from the name or the write-up, since it is
-the only thing the assistant may say about a video it cannot watch;
-`last_visited`, the month I last ate there; `phone` and `website`, mine
-and Google's only where mine is empty — the panel's rule, so the two never
-contradict each other; and `primary_type`, above. With the name, the
-address and the point already there, a search row is enough to ring a
-place, open its site or walk to it without a second call.
-
-And what Google says about the same door, out of the `google_venues` row
-filed against the place through `map_id` — the join **Google, on a place
-of mine** makes for the panel: `opening_hours`, as `weekday_text` — seven lines, Monday first, Tallinn
-time, *Monday: 08:00-18:00*, *Sunday: Closed*, through `venueHours()` in
-`_lib.js` — with its `source` and `checked_at`, the day Google was last
-asked (`refreshed_at`, or the export's `synced_at` where nothing has
-refreshed the row); and `temporarily_closed` when Google says so. A link is
-trusted only when it is plainly the same door: the names share a word that
-is not *restaurant* or *bakery* or *Tallinn*, and the two points are
-within 150 metres. A row that fails answers as if Google did not list the
-place, every Google field null, and is logged for the owner to review; on
-the day this landed all sixty-three passed. Never the rating, the review
-count or the rank: the map has no scores, and this door does not lend it
-Google's. The sixty-odd rows are one statement, kept five minutes per
-isolate, and a database that cannot answer leaves those fields null rather
-than costing the places.
-
-`node tools/mcpcheck.mjs --check`, in CI beside the validator, calls the
-Function over the real data files with a stand-in database and holds it to
-all of that: the reel in a search, a read and `fetch`, `reel: null`
-without one, every photo a file on the site, bakeries first, an empty
-search an empty list, a Google row at the wrong door not trusted. Without
-`--check` it also lists the places with a reel and no photograph. Both
-tools are marked read-only, non-destructive, idempotent and closed-world,
-each carries a title and a description written for a model deciding
-whether to call it, with a question or two it should call it for, and each
-answers the same object twice: as `structuredContent` for a client that
-reads JSON and as the same JSON in a text block for one that reads only
-text. The kinds of place and the languages in the schemas are read out of
-`data/taxonomy.json` and `data/lang/index.json` at runtime rather than
-typed in, so a type or a language added to the site is one here too.
-
-**`lists`**, searching, finds public lists by a word or two (`query`) matched
-against the title, the line under it, the author's name and every place on
-it, folded the same way, so *pohjala* finds a list with Põhjala ninth on
-it; `by` keeps one author's. Five lists unless asked, ten at most, each
-with its title, intro, author, how many places it holds, its link and its
-first three places. Only lists of four places or more — `MIN_ITEMS` in
-`functions/api/_mostkept.js`, the floor the lists page holds them to — and
-only public ones. The order is how well the words matched, then the title:
-not how often a list is opened, which is the lists page's order and a
-ranking an assistant has no reason to be handed. Nothing fitting is an
-empty list and a sentence.
-
-**`lists` with an `id`** reads that one list through `readList()` in
-`functions/api/_lists.js`, the reader the list page seeds from, signed out:
-every place in its author's order with the author's sentence, the dish
-they say to order, the address and the point, its link, and `approved`. A
-place I have eaten at and approved carries the map's id, so the assistant
-can follow it with `places` and that id. Every row out of the Google export
-is on the map too — not approved, but `?spot=` with its key opens it out of
-the find bar's roll — so its link is its address on this site as well, never
-Google's. Only a place somebody typed in by hand, which no roll knows and
-the map cannot open, carries a Google Maps search for its name and address
-instead. The field was `on_map` until 1.3.0, and an assistant read
-`on_map: false` as "not on the map" and handed over Google links for places
-the map draws; `approved` says the thing the flag actually measures.
-
-A private list and an id that does not exist are the same sentence, as they are on the page, so the tool cannot be used
-to learn which codes are real.
-
-Places on a list I have not approved answer with their name, address
-and point. Those are public facts about a place, the ones the list page
-draws, and they go to an assistant the same way. Nothing the export says
-*about* a place is added to a row — no rating, no review count — except
-where a list's author wrote it into their own sentence, which is what
-Google's six lists are.
-
-A database that is missing, the wrong one, or failing costs the lists — a
-tool result saying they cannot be read right now — and Google's hours on
-the places, and nothing else: the places answer out of the deployment as
-they always did.
-
-### The shape of the server
-
-Streamable HTTP, stateless, JSON only. `POST /mcp` takes one JSON-RPC 2.0
-message and answers with one; a notification — `notifications/initialized`,
-anything with no id — is a 202 with no body; `OPTIONS` is a browser's
-preflight and a 204; `GET`, `DELETE` and the rest are a 405 with `Allow:
-POST, OPTIONS`, which is how a server declines the stream.
-`initialize` answers with the client's version when it is one the server
-speaks and with the newest otherwise, out of 2025-11-25, 2025-06-18 and
-2025-03-26; an unknown method is `-32601`, bad params `-32602`, a body that
-is not JSON `-32700`, and the batch of messages in one array that the
-oldest of those allowed is `-32600`, because the protocol took batches out
-and this server never took one. Every answer is `application/json` and
-`no-store`. No session is opened and no `Mcp-Session-Id` handed out: a
-Pages Function remembers nothing between requests, and there is nothing in
-this exchange worth remembering. All of this paragraph is
-`functions/_mcp.js`, which the flashcards' door speaks through as well
-(**Read by an assistant, the flashcards**), and its header carries the two
-decisions about the transport — stateless, JSON only — at length; the
-header of `functions/mcp.js` carries the one about whose places and whose
-lists.
-
-`functions/_middleware.js` passes `/mcp` through untouched. It is on the
-live hostname, under neither of the owner's prefixes, and its answers wear
-the security headers the way every Function's do. On the flashcards'
-subdomain `/mcp` is not this door but the flashcards' own.
-
-To look at it from a terminal, under `npx wrangler pages dev .` or against
-the live site:
-
-```
-curl -s -X POST https://tallinntastebuds.ee/mcp -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
-curl -s -X POST https://tallinntastebuds.ee/mcp -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"places","arguments":{"query":"ramen","limit":3}}}'
-```
-
-### And ChatGPT's two
-
-ChatGPT uses a connector in three places: a chat with Developer mode on,
-Deep Research, and company knowledge. Only the first calls whatever tools
-it is handed. The other two call exactly two, by name, in a shape OpenAI
-fixed, and refuse a connector without them — and on a plan without
-Developer mode that is everywhere. So the server lists them as well:
-
-- **`search`** takes one `query` and answers `{"results": [{"id",
-  "title", "url"}]}`: the `places` search with nothing but the words, in
-  English, ten at most, in the same order.
-- **`fetch`** takes one of those ids and answers `{"id", "title", "text",
-  "url", "metadata"}`. `text` is the place as a page — the address, the
-  kinds of place, my write-up, what to order, the price on the map's
-  scale, the sentence that being on the map is the verdict, the link and
-  Google's week of hours where there is one, the reel as *Watch the
-  video*, and the Google Maps link — because a research model reads text
-  and quotes it. `metadata` is the rest of the row, as `places` with an id
-  gives it. A closed place or an id not on the map is the same `isError`
-  sentence.
-
-Each is JSON in a text block, which is what ChatGPT reads, and carries no
-`outputSchema`. They are over the map and only the map: a list is
-somebody's opinion under their name, and a pair of tools with one query
-box and no field for an author is no place to keep that apart. The cost is
-two more names in every client's tool list, and in Claude two more
-permission cards should it call them; their descriptions point it at
-`places`, which takes the filters and answers with the write-ups in one
-call. That cost was the owner's call, taken for ChatGPT.
-
-### Deliberately not in this version
-
-Each of these is a decision rather than an oversight, so that the next
-version argues with a list rather than discovering one:
-
-- **No search over Google's roll.** `places` answers out of the
-  map and only the map; the map is the verdict, and Google's eleven
-  hundred would be answered under the site's name whenever mine fell
-  short. A Google place reaches an assistant only as a row on somebody's
-  list, with its name, address and point and no rating of its own.
-- **No private lists, and no making or changing one.** Reads of public
-  lists only, signed out.
-- **No discounts, profiles or blog posts.**
-- **No "open now".** The week is there, Google's, in Tallinn time; working
-  out whether that means open at this minute is the assistant's, and the
-  chat's own `openUntil()` in `api/ask.js` stays where it is rather than
-  growing a third copy here.
-- **No still from the reel yet.** Twenty-eight of the thirty-seven places
-  with a reel have no photograph, so `photo` is null on most of the rows
-  an assistant would most like to show. A still would be a file on the
-  site per place — Instagram's own image addresses expire — and none has
-  been saved yet; `node tools/mcpcheck.mjs` lists the twenty-eight.
-- **No street turned into a point by the server.** The assistant estimates
-  the point itself. Looking a typed street up with the Photon geocoder the
-  chat uses would be closer, and it would also be the first call this
-  server makes to anybody.
-- **No auth and no API keys.** The data is a public file already.
-- **No rate limit past Cloudflare's own.**
-- **Nothing counted in the stats.** An assistant's call is not a visit and
-  appears on none of the pages under `/admin/`, and a list it reads is not
-  an open, so an assistant cannot move the order the lists page opens on;
-  `data/flows.json` has no diagram for it either, because the diagrams are
-  of people at the site and nothing on the site can see a call made from
-  somewhere else.
-- **No REST `/api/v1`, no OpenAPI file**, and no listing anywhere: not
-  Claude's connectors directory, not ChatGPT's app directory, not the MCP
-  Registry. Each is the owner's to submit, under the owner's name, and the
-  registry also wants the domain proved with a key only the owner should
-  hold.
-- **No visible UI**, so nothing in `data/ui.json` and nothing in the
-  site's languages.
-
-What it costs: one Function, spending from the same free Pages Functions
-request allowance as the rest of the site, and for a list call a few small
-reads of D1 — one for a search, which reads every row of every public list
-and stops at `READ_CAP`, and the three `readList()` makes for one list. No
-table, no `.sql` file to load, no secret, no new binding.
-
 ## The public API
 
 `https://tallinntastebuds.ee/api/v1` is the map and the public lists for
@@ -2810,17 +2423,15 @@ is `{ "version": 1, "error": { "code", "message" } }`, and the code is one of
 five: `bad-request`, `not-found`, `closed`, `method-not-allowed`,
 `unavailable`.
 
-**What it shares with `/mcp`.** The two doors read the same rows the same
-way — the words a search lands on, the public lists, a list's rows and where
-each opens — and that reading is `functions/_public.js`, which came out of
-`functions/mcp.js` the day the second door arrived. Each shapes its own
-answer.
+**Where it reads.** The words a search lands on, the public lists, a
+list's rows and where each opens are read in `functions/_public.js`, and the
+route shapes the answer. It was shared with a second door, `/mcp`, an AI
+assistant's, until the owner took that out on 2026-12-02.
 
 **What it does not hand on.** Google's half: the eleven hundred venues of the
 export, their hours, their ratings. Those are Google's under Google's terms,
-which allow showing them on this site and not passing them to whoever asks;
-`/mcp` lends an assistant the hours of my own places, this lends nobody
-anything. Nor directions or address search: `/api/v1/route` and
+which allow showing them on this site and not passing them to whoever asks,
+so this lends nobody anything. Nor directions or address search: `/api/v1/route` and
 `/api/v1/geocode` are the site's own and carry none of the public reads'
 CORS headers, since they pass other people's free services through. A place
 here is the map's own row, with the phone and website the map holds.
@@ -10679,8 +10290,8 @@ the whole of `google_venues` again, 1,127 rows read for one answer. D1's free
 plan reads five million rows a day for the whole site, so about four and a
 half thousand asks of this one route, from anybody with a loop, would have
 spent the day and failed every read after it: the saves, the lists, signing
-in. The merged roll is now kept in the isolate, the way `ask.js` and
-`mcp.js` keep their copies of the same table, and the table is read about
+in. The merged roll is now kept in the isolate, the way `ask.js` keeps its
+copy of the same table, and the table is read about
 once per isolate per five minutes however the route is asked. Five hundred
 random `?q=` against the export read it twice rather than five hundred times.
 Only a roll with Google's half in it is kept, so a database that failed once
@@ -10690,8 +10301,8 @@ is asked again on the next request.
 dearest table of 2026-11-18 — at least 9,225 rows by the afternoon, and
 about 3.4 million a day with ten isolates awake, counting the chat's copy
 beside it, which was read again every minute. So an isolate now keeps one
-copy of `google_venues`, every column of every row, and the roll here, the
-chat's two slices and `/mcp`'s are taken out of it in memory —
+copy of `google_venues`, every column of every row, and the roll here and
+the chat's two slices are taken out of it in memory —
 `googleTable()` in `functions/api/_lib.js`. A row that changes is stamped
 with `changed_at`, and `venues_at` in `meta` says that some did, by
 `venuesChanged()` from everything that changes what a reader shows: a place
@@ -12570,9 +12181,8 @@ out into `data/decks/`, the way `tools/languages.mjs` writes `data/lang/`:
 without its body, which is all the shelf draws — 77 KB, a fifth of a
 millisecond to parse; one file per deck, lesson and song, named by its id,
 whole, the largest of them the two-word verbs at 57 KB; `spoken.json`,
-every string the voice may say, sorted; and since November `words.json`,
-every card with its words folded for a search, which only the door an
-assistant reads through opens — **Read by an assistant, the flashcards**. The two routes read the index and one file through
+every string the voice may say, sorted; and `level.json`, the questions
+Find your level draws from. The two routes read the index and one file through
 `functions/api/_decks.js`, the voice reads its list and nothing else, and the
 visitor count reads the index for the ids a report may name. The one reader
 of the source left at run time is the pair of decks gathered out of
@@ -15436,119 +15046,6 @@ and until it is run the button is there and every press answers *That did not
 work* — the route catches the missing table rather than throwing a 500, the
 same bargain `flashcard_progress` takes above.
 
-### Read by an assistant, the flashcards
-
-`https://flashcard.tallinntastebuds.ee/mcp` is the flashcards as an AI
-assistant reads them — the same kind of door the map has at `/mcp`
-(**Read by an assistant**), for somebody learning Estonian with Claude or
-ChatGPT beside them. They ask how to say bread, why the menu says *leiba*,
-or to be tested on ten words for a café, and the assistant asks the site
-and answers out of cards and lessons that are in this repository rather
-than out of what a model remembers of a small language, which is where
-Estonian forms go wrong. `functions/flashcard/mcp.js` is the whole of it:
-one Function, reads only, no database, no model of its own. Nothing a
-visitor to the site sees changes.
-
-It answers at two addresses and they are one door. `/flashcard/mcp` is
-where the Function lives, on every host, which is what makes it drivable
-on a localhost; `/mcp` on the flashcards' hostname is the short one to hand
-out, and the `FLASHCARDS` block in `functions/_middleware.js` answers it by
-calling the same Function — redirected like the rest of that hostname, it
-would have landed on the map's door. It is added to an assistant exactly as
-the map's is under **Connecting it**, with this address in place of that
-one: no key, no sign-in.
-
-**Three tools**, because each is a permission card the first time it is
-called and a learner asks three different kinds of question:
-
-- **`words`** looks a word or a short phrase up in either direction. The
-  `query` may be Estonian — the dictionary form or one of the card's other
-  forms, so *leiba* finds *leib* — or English, Russian or Azerbaijani, and
-  accents do not matter. Each card found comes back with the Estonian, the
-  meaning in the `language` asked for, the forms, the sentence where the
-  card has one, and the deck that teaches it with its link. A whole match
-  comes before a whole word inside a longer back, and that before part of
-  a word; eight unless `limit` says otherwise, twenty at most. A word on
-  no card is an empty `words` with a `note`, and the assistant is told to
-  say the cards do not have it before answering from what it knows.
-- **`decks`** with no `id` is the shelf: every deck's name, its line, its
-  stage from *First words* to *Going deeper* and how many cards, in the
-  order a learner meets them, narrowed by `query`. With an `id` it is that
-  deck with every card.
-- **`grammar`** with no `id` is the eleven lessons; with one it is the
-  lesson as `text` — Markdown: the paragraphs, the tables of forms with
-  their headings, the example sentences — and the id of the deck that
-  practises it, where a lesson has one.
-
-Beside them ChatGPT's pair, `search` and `fetch`, for the reason given
-under **And ChatGPT's two**: `search` answers lessons, decks and words in
-one list, and `fetch` is a lesson or a deck as a page of text, in English.
-
-**The languages.** `language` is `en`, `ru` or `az` — `DECK_LANGS`, the
-three every back and every lesson is written in — and what a card lacks in
-one answers in English, as on the page. The lessons are not translations
-of each other (**Grammar, which is read rather than turned over**): the
-Russian one argues from Russian's prepositions and cases, the Azerbaijani
-from its endings. That is the reason to ask for the learner's own.
-
-The owner also asked for grammar in simple Estonian, and nothing in
-`data/decks.json` is that: an `et` pack fails the validator, because
-Estonian is what a card asks and never what it answers, and a lesson in
-easy Estonian is content somebody has to write and a native speaker has to
-read. So the server does not pretend to have one. Its instructions tell
-the assistant that for Estonian, or any language that is not one of the
-three, it reads the lesson in English and explains it itself in short
-plain sentences, taking every Estonian form, table row and example from
-the lesson exactly as written. The forms are the part a model gets wrong
-and they come from the file; the sentences around them are the part it is
-good at. If that turns out not to be good enough, the fix is a fourth pack
-written into the lessons, not a cleverer server.
-
-**Where a word is looked up.** Not in the source: `data/decks.json` is two
-megabytes, and folding two and a half thousand cards' worth of strings the
-way a search folds what was typed took longer than a Workers request is
-given. `node tools/decks.mjs` writes `data/decks/words.json` — every card
-of every deck but a song's, one to a line, with `find`: its Estonian and
-its back in each language, already folded, by the same `foldWords()` the
-route folds the query with. The route folds one string and compares. The
-file is 700 KB and is parsed once per isolate, about five milliseconds in
-Node, then kept five minutes like every data file; it is the one cost here
-worth watching, and a `find` without the backs' raw copies beside it is
-the first thing to try if it grows.
-
-**Deliberately not here:**
-
-- **No songs and no conversations**, and not the four decks of a song's
-  words. Printing a living author's verses and a course's sheets on the
-  page was the owner's call, made for the page; handing them to every
-  assistant is a second call nobody has made. An id of one answers the
-  same sentence as an id of nothing.
-- **No gates.** On the page a stage opens when enough words are known and
-  an account is asked for after five answers. This door asks nobody who
-  they are, so every deck reads whole — which is what `functions/flashcard.js`
-  already writes into the page as text for anybody with a deck's address.
-  The gate paces a learner; it was never what kept the words in.
-- **No progress.** What somebody knows is rows under their account, and
-  there is no sign-in. The assistant is told to give the deck's link so
-  the learner can turn the cards over, hear them and keep score there.
-- **No voice**, no decks people wrote, no report of a wrong card.
-- **Nothing counted**, as next door: a call is not a visit.
-
-`node tools/mcpcheck.mjs --check` holds it to this in CI, over the real
-files: a word found from each of the four languages and from a form, every
-deck read whole card for card, every lesson a different text in each of the
-three languages, no song or conversation answered, and the short address
-on the flashcards' hostname reaching this door and not the map's.
-
-To look at it from a terminal:
-
-```
-curl -s -X POST https://flashcard.tallinntastebuds.ee/mcp -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"words","arguments":{"query":"хлеб","language":"ru"}}}'
-curl -s -X POST https://flashcard.tallinntastebuds.ee/mcp -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"grammar","arguments":{"id":"cases-inside","language":"az"}}}'
-```
-
 ### Taking it out
 
 Built to be removable, the way splitwise was — and splitwise was removed, on
@@ -15566,9 +15063,6 @@ functions/api/say.js           the voice, which reads data/decks/spoken.json and
                                nothing else
 functions/api/_decks.js        the ways of reading data/decks/, for the two
                                routes
-functions/flashcard/mcp.js     the door an assistant reads the decks and the
-                               grammar through; functions/_mcp.js stays, the
-                               map's door speaks through it too
 tools/decks.mjs                writes data/decks/ out of data/decks.json
 data/decks.json                the decks the site ships, the grammar lessons,
                                the songs and the conversations — the file
@@ -15584,7 +15078,6 @@ and each is fenced or prefixed so it can be found by looking:
 | File | What is the flashcards' |
 |---|---|
 | `functions/_middleware.js` | the `FLASHCARDS` block of constants and the `FLASHCARDS` block inside `onRequest()` — both marked, both additions |
-| `tools/mcpcheck.mjs` | the block under `the flashcards`, the two loads it calls through and the lines about it in the header |
 | `tools/validate.mjs` | the `FLASHCARDS` block after the `ui.json` check, `'flashcard.html'` in the PAGE-HEAD marker list, and the `data/decks/` staleness check with its import of `tools/decks.mjs` |
 | `functions/_shell.js` | the `flashcard.html` line in `EMPTY`, and the route's line in the header's list. **This is the only file the flashcards changed rather than added to**, and it is one key |
 | `tools/sitemap.mjs` | `DECKS`, `shelfIds()`, the two `entries.push` lines and the third argument the three callers pass |
@@ -15737,9 +15230,8 @@ began it, and the system hands that address back to the app that opened the
 sheet.
 
 **What it does not have.** No radio and no map behind it; no `Start` view
-of four tiles, since a tab bar is that already; and no door of its own for
-an assistant — `/mcp` reads the places and the lists, and one that reads the
-decks is a separate piece of work that has not been started.
+of four tiles, since a tab bar is that already; and no door for an
+assistant.
 
 ---
 
@@ -19874,17 +19366,17 @@ to read and write first.
 `npm install`. It runs on every push and pull request via
 `.github/workflows/validate.yml`.
 
-The same workflow runs seven checks beside it. Two hold one piece of code
-each to answers recorded somewhere other than the code; `tools/mcpcheck.mjs`
-and `tools/apicheck.mjs` hold the two doors an outside program reads through
-to what each promised, and their own sections say how. `node tools/qrperf.mjs
+The same workflow runs six checks beside it. One holds a piece of code to
+answers recorded somewhere other than the code: `tools/apicheck.mjs` holds
+the door an outside program reads through, the public API, to what it
+promised, and its own section says how. `node tools/qrperf.mjs
 --check` holds the QR encoder to the matrices it drew when they were last
 scanned with a real camera — see **Third-party pieces and their licences**.
 And `node
 .claude/hooks/d1-write-gate.mjs --check` holds the gate in front of the two
 databases to its own cases.
 
-The fifth holds every statement under `functions/` to what it costs.
+The fourth holds every statement under `functions/` to what it costs.
 `node tools/sqlcheck.mjs` builds an empty database from `db/schema.sql`, asks
 SQLite's planner how each statement would run, and fails the build on one that
 walks a whole table — a `SCAN`, a key searched with nothing to seek by, or a
@@ -19902,7 +19394,7 @@ any of this are **Every read has a price, set before it is written** in
 `CLAUDE.md`; the check is what catches the one that was missed. It needs
 Node 22, for `node:sqlite`.
 
-The sixth has no recorded answers, because the thing it holds the code to is
+The fifth has no recorded answers, because the thing it holds the code to is
 the deploy itself: `node tools/functions-check.mjs` imports every module under
 `functions/`. Pages bundles them into one Worker, so a route importing a name
 its module no longer exports, or a file with a syntax error in it, fails the
@@ -19912,7 +19404,7 @@ record. An ES module resolves its imports before any of it runs, so importing
 each file under Node fails on exactly what the bundle would, on the push
 instead of a minute after the merge.
 
-The seventh holds answers rather than code: `node tools/routecheck.mjs
+The sixth holds answers rather than code: `node tools/routecheck.mjs
 --check` runs `/api/v1/route` by bike for every trip pinned in
 `data/bike-trips.json`, over what the routers were recorded answering,
 and fails where a way is not the one pinned there — **The bike ways,
@@ -20105,16 +19597,6 @@ functions/privacy.js       /privacy — the whole policy written into the page,
                            one language per address, out of data/privacy.json
 functions/rattatee.js      /rattatee — the bike app's page written into it,
                            one language per address, out of data/rattatee.json
-functions/mcp.js           /mcp — the map and the public lists as an AI
-                           assistant reads them, through the Model Context
-                           Protocol: four read-only tools — places, lists,
-                           search and fetch
-functions/flashcard/mcp.js /flashcard/mcp, and /mcp on the flashcards'
-                           hostname — the decks and the grammar lessons as
-                           an assistant reads them: words, decks, grammar,
-                           search and fetch
-functions/_mcp.js          the protocol those two doors speak (not a route:
-                           leading _)
 functions/api/saves.js     the save count
 functions/api/account.js   sign up, sign in, change a password or a
                            username, delete an account
@@ -20402,10 +19884,6 @@ tools/sky.mjs              stitches the streets under Discover's map card into
                            assets/sky/, out of CARTO's tiles
 tools/chrome.mjs           finds a Chromium for the three tools that draw with one
 tools/flows.mjs            lays out data/flows.json and writes flows/<id>.bpmn
-tools/mcpcheck.mjs         asks /mcp and /flashcard/mcp what an assistant
-                           would, over the real data files, and holds the
-                           answers to what was promised; --check is what CI
-                           runs
 tools/apicheck.mjs         calls every address of /api/v1 over the real data
                            files and holds each answer to the shapes frozen
                            in data/api-v1.json; --check is what CI runs

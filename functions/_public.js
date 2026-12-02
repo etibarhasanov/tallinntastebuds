@@ -1,25 +1,25 @@
 /**
- * Tallinn Tastebuds — what the two public doors say the same way.
+ * Tallinn Tastebuds — how the public API reads the map and the public lists.
  *
- * Two routes hand the map and the public lists to code somebody else wrote:
- * ./mcp.js, to an AI assistant over the Model Context Protocol, and
- * ./api/v1/[[path]].js, the public API, to anybody's app or web page as
- * plain JSON. Each answers in its own shape and is held to its own promise —
- * tools/mcpcheck.mjs and tools/apicheck.mjs — but underneath they read the
- * same rows the same way, and two copies of that would be two answers to
- * "which places does the word `soup` find" drifting apart a week at a time.
- * So the reading is here and the shaping is in each route:
+ * ./api/v1/[[path]].js hands the map and the public lists to code somebody
+ * else wrote, as plain JSON, held to its promise by tools/apicheck.mjs. The
+ * reading is here and the shaping is in the route:
  *
- *   photoUrl()       a photograph's address on the site
- *   mapsSearch()     a Google Maps search for a name and an address
- *   matchPlaces()    the places a query's words land on, and how well
+ *   photoUrl(), placeUrl(), listUrl(), mapsSearch()
+ *                    the addresses an answer links to
+ *   wordsOf(), matchScore(), byName()
+ *                    the places a query's words land on, how well, and in
+ *                    what order
  *   publicLists()    every public list long enough to be offered, with its
  *                    places' names, in one read
  *   keptLists()      the same, kept in the isolate until a list changes
+ *   matchLists()     the lists a query's words land on
  *   listRows()       one list's rows, each said where it opens on the map
  *
- * It was in ./mcp.js while that was the only door, and came out the day the
- * second arrived.
+ * A second door read through it too until 2026-12-02 — /mcp, the map to an
+ * AI assistant over the Model Context Protocol — which is why it is a module
+ * of its own rather than the route's. The owner took that door out, and
+ * this stayed where it was rather than move five hundred lines for nothing.
  */
 
 import { foldWords } from './api/_lib.js';
@@ -122,7 +122,7 @@ export function byName(a, b) {
  */
 const READ_CAP = 2000;
 
-export const LIST_WEIGHTS = [['title', 4], ['intro', 3], ['by', 2], ['names', 2]];
+const LIST_WEIGHTS = [['title', 4], ['intro', 3], ['by', 2], ['names', 2]];
 
 export async function publicLists(env) {
   const { results } = await env.DB

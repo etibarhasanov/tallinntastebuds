@@ -369,7 +369,7 @@
 
   /* The write-up as the paragraph's children: text, and a link wherever the
      place's `links` name a phrase of it. A write-up is plain text everywhere
-     it travels — the card a shared link unfurls as, /mcp, the iPhone app,
+     it travels — the card a shared link unfurls as, the public API, the iPhone app,
      a search result — so the links are not written into it. They sit beside
      it in the place's row, each an address on this site and the words of the
      write-up that carry it, one string where every language says the same

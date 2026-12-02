@@ -1314,8 +1314,8 @@ if (places !== null) {
       }
 
       /* reelSummary — optional, one sentence a person wrote about what the
-         reel shows, which /mcp hands an assistant as reel_summary. It is the
-         only thing an assistant may say about the video, so it is about a
+         reel shows, which the public API hands out as reel_summary. It is the
+         only thing anybody's code is told about the video, so it is about a
          video that exists and is never longer than a sentence. */
       if ('reelSummary' in place) {
         if (!isNonEmptyString(place.reelSummary)) fail(where, '"reelSummary" must be a non-empty string, or left out');

@@ -3,11 +3,10 @@
 A full-screen map of places in Tallinn, plus discounts, stories, saves,
 lists, profiles, a directory of the city, a chat that answers with places, a
 blog about what all of it does and where to eat that members write in too, a page of which places get opened, a page of
-who comes to the site and what they do, a page of how they found it, a page of links on every profile, a door at `/mcp`
-through which an AI assistant reads the places and the public lists, a public API at `/api/v1` with the map to put
+who comes to the site and what they do, a page of how they found it, a page of links on every profile, a public API at `/api/v1` with the map to put
 on another site at `/embed`, and — on a subdomain of its own — a deck of Estonian
-flashcards, with a door of its own at its `/mcp` for the words and the grammar.
-Static files, fifty-six Cloudflare Functions, two D1 databases (preview and
+flashcards.
+Static files, fifty-four Cloudflare Functions, two D1 databases (preview and
 production, never one), and a Workers AI binding for the chat.
 
 **No build step and no `npm install`, ever.** There is no `package.json` and
@@ -39,7 +38,7 @@ does not have to:
   a discount, a deck), a fix that puts something back the way it was meant
   to look, and anything with no visible effect go straight to code.
 - **There is no test suite.** `node tools/validate.mjs`, `node
-  tools/functions-check.mjs`, `node tools/sqlcheck.mjs`, `node tools/qrperf.mjs --check`, `node tools/mcpcheck.mjs --check`, `node
+  tools/functions-check.mjs`, `node tools/sqlcheck.mjs`, `node tools/qrperf.mjs --check`, `node
   tools/apicheck.mjs --check`, `node tools/routecheck.mjs --check` and `node
   .claude/hooks/d1-write-gate.mjs --check` are the whole of CI. Anything with
   a visible effect is driven in a browser; the `/site` and `/api` skills say
@@ -967,7 +966,7 @@ and push again. **The scripts that run themselves** in `docs/handbook.md`.
 | anything in `assets/` | `node tools/stamp.mjs` | the `?v=` hashes in every page named in `PAGES` at the top of the tool |
 | `data/restaurants.json` | `node tools/places.mjs` | `data/places.json` |
 | `data/ui.json` or `data/restaurants.json` | `node tools/languages.mjs` | `data/lang/<code>.json` and `data/lang/index.json`, one language's strings and write-ups to a file, and `data/map.json`, the places without their write-ups — what the map reads instead of the two whole files |
-| `data/decks.json` | `node tools/decks.mjs` | `data/decks/index.json`, one file per deck, lesson and song, `data/decks/spoken.json` and `data/decks/words.json` — what the flashcards' Functions, the voice and the door an assistant looks a word up through read instead of the whole file |
+| `data/decks.json` | `node tools/decks.mjs` | `data/decks/index.json`, one file per deck, lesson and song, `data/decks/spoken.json` and `data/decks/level.json` — what the flashcards' Functions and the voice read instead of the whole file |
 | `exports/tallinn_restaurants.csv` | `node tools/city.mjs` | `data/city.json` |
 | `exports/tallinn_restaurants.csv`, or a place added to `data/restaurants.json` that the export already lists | `node tools/googlevenues.mjs` | `db/google-venues.sql` |
 | `exports/tallinn_restaurants.csv` | `node tools/googlelists.mjs` | `db/google-lists.sql` |
@@ -994,7 +993,7 @@ repo, a UI string present in one language and missing in another, a deal whose
 place does not exist, `wrangler.toml` pointing preview and production at the
 same database. CI runs exactly this on every push and every PR, with no
 install step in front of it. Warnings never fail the build; errors do. CI runs
-seven more checks alongside it: `node tools/functions-check.mjs`, which imports
+six more checks alongside it: `node tools/functions-check.mjs`, which imports
 every module under `functions/` so that a name imported from a module that no
 longer exports it, or a syntax error, fails the build here — Pages bundles
 them into one Worker, and on a deploy that takes every route down rather than
@@ -1003,10 +1002,7 @@ statement under `functions/` would read and fails on one that walks a whole
 table, or can answer more than a hundred rows, without being listed with what
 bounds it; `node tools/qrperf.mjs --check`, which holds `assets/qr.js` to the
 exact matrix it drew when it was last scanned with a real camera; `node
-tools/mcpcheck.mjs --check`, which calls `/mcp` and the flashcards'
-`/flashcard/mcp` over the real
-data files the way an assistant would and holds the answers to what it was
-promised; `node tools/apicheck.mjs --check`, which calls every address of the
+tools/apicheck.mjs --check`, which calls every address of the
 public API at `/api/v1` and fails when an answer has lost a field or changed a
 type that `data/api-v1.json` froze; `node tools/routecheck.mjs --check`, which
 runs `/api/v1/route` by bike over what the routers were recorded answering for
@@ -1060,7 +1056,7 @@ ones are the ones that ship broken.
    to send. There is no template.
 5. **CI** runs `node tools/validate.mjs`, `node tools/functions-check.mjs`,
    `node tools/sqlcheck.mjs`, `node tools/qrperf.mjs --check`,
-   `node tools/mcpcheck.mjs --check`, `node tools/apicheck.mjs --check`,
+   `node tools/apicheck.mjs --check`,
    `node tools/routecheck.mjs --check` and
    `node .claude/hooks/d1-write-gate.mjs --check` on the push and on the PR.
    Red CI is yours to fix before anything else happens. **There is no preview

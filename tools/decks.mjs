@@ -46,24 +46,6 @@
  *                            never needs the cards to answer whether a text
  *                            is on one.
  *
- *   data/decks/words.json    every card of every deck but a song's, in the
- *                            file's order, as one flat list: the deck it is
- *                            in, the card as the source has it without its
- *                            `build`, and `find` — its Estonian (the front
- *                            and its forms) and its back in each language,
- *                            folded the way a search folds what was typed.
- *                            What the flashcards' door for assistants,
- *                            functions/flashcard/mcp.js, looks a word up in:
- *                            "bread" or "хлеб" or "leiba" finds *leib*
- *                            without the route parsing two megabytes or
- *                            folding ten thousand strings to do it — the
- *                            folding is done here, once, and is the slow
- *                            half. A song's deck is left out because its
- *                            cards' sentences are the song's lines, and that
- *                            door does not hand out lyrics; a news story's
- *                            for the same reason, its sentences being a
- *                            newsroom's.
- *
  *   data/decks/level.json    the questions Find your level draws its test
  *                            from, each written out whole: the source names
  *                            a card or a lesson's example, and this is the
@@ -81,9 +63,8 @@
  * the index, a deck, a lesson or a song out of its file, and the two decks
  * gathered out of somebody's rows out of the files those rows name, or out of
  * the source once when they name more than a few: the header of that module
- * says why. functions/api/say.js reads spoken.json and nothing else, and
- * functions/flashcard/mcp.js reads words.json beside the index and a deck's
- * or a lesson's own file. functions/api/_visitors.js reads the index for the ids a
+ * says why. functions/api/say.js reads spoken.json and nothing else.
+ * functions/api/_visitors.js reads the index for the ids a
  * visitor's report may say it was about. Nothing in a browser reads any of
  * them: the page asks /api/v1/flashcard, which answers with what it read. One
  * app does, since 2026-11-19: Kohuke fetches a deck's, a lesson's, a song's
@@ -108,9 +89,9 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
-/* The fold a search applies to what was typed, so that what is written here
-   is folded by the same function and the two cannot drift. */
-import { foldWords, DECK_LANGS } from '../functions/api/_lib.js';
+/* The site's own fold, for telling which wrong answers in the level test
+   share a word with the right one — levelFile() below. */
+import { foldWords } from '../functions/api/_lib.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = join(ROOT, 'data', 'decks.json');
@@ -188,28 +169,6 @@ function spoken(file) {
     }
   }
   return [...set].sort();
-}
-
-/* Every card an assistant may look a word up among — words.json in the
-   header. `find` is four strings, the Estonian and then DECK_LANGS' three in
-   their order, each empty where the card has nothing in that language. */
-function words(file) {
-  const out = [];
-  for (const deck of file.decks || []) {
-    if (!deck || deck.level === 'song' || deck.level === 'news') continue;
-    for (const card of deck.cards || []) {
-      if (!card || !card.front || !card.back) continue;
-      const { build, ...row } = card;
-      out.push({
-        deck: deck.id,
-        ...row,
-        find: [[card.front].concat(card.forms || []).join(' | ')]
-          .concat(DECK_LANGS.map((lang) => card.back[lang] || ''))
-          .map((text) => foldWords(text).trim())
-      });
-    }
-  }
-  return out;
 }
 
 /* What a word is, for splitting a sentence into words: WORD in
@@ -433,9 +392,6 @@ export function build() {
   out[join(DIR, 'index.json')] = serialise(index);
   out[join(DIR, 'spoken.json')] = serialise(spoken(file));
   out[join(DIR, 'level.json')] = serialise(levelFile(file));
-  /* One card to a line: two and a half thousand of them indented a field to
-     a line would be most of the file's weight in spaces. */
-  out[join(DIR, 'words.json')] = '[\n' + words(file).map((row) => JSON.stringify(row)).join(',\n') + '\n]\n';
   return out;
 }
 
