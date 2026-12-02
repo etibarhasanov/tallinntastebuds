@@ -264,10 +264,10 @@
   },
   {
     "id": "borsch-ja-varenyk",
-    "name": "Borsch & Varenyk",
-    "address": "Endla 56, 10613 Tallinn",
-    "lat": 59.4278699,
-    "lng": 24.718032,
+    "name": "Borsch & Varenyk Toompea",
+    "address": "Falgi tee 3-1, 10613 Tallinn",
+    "lat": 59.434722,
+    "lng": 24.733626,
     "price": 2,
     "types": [
       "restaurant",
@@ -275,29 +275,29 @@
       "cheap-eats"
     ],
     "blurb": {
-      "az": "Taksoparkın yanında isti borş, vareniki və digər ev tipli Ukrayna yeməkləri üçün rahat yer. Səmimi işçilər və nənənin mətbəxini xatırladan isti bir mühit.",
-      "en": "A cozy place next to Taksopark for warm borscht, vareniki and other homemade Ukrainian dishes. Friendly staff and a welcoming vibe that makes it feel like grandma's kitchen.",
-      "et": "Hubane koht Taksopargi kõrval, kus saab sooja borši, vareenikuid ja muid koduseid ukraina roogi. Sõbralik teenindus ja soe õhkkond, mis paneb end tundma nagu vanaema köögis.",
-      "fi": "Kodikas paikka Taksoparkin vieressä lämpimälle borssikeitolle, vareniki-nyyteille ja muulle kotitekoiselle ukrainalaiselle ruoalle. Ystävällinen henkilökunta ja tunnelma, joka tuntuu mummon keittiöltä.",
-      "pt": "Um lugar acolhedor ao lado do Taksopark para borscht quente, vareniki e outros pratos ucranianos caseiros. Equipa simpática e um ambiente que faz aquilo parecer a cozinha da avó.",
-      "ru": "Уютное место рядом с Taksopark, где подают тёплый борщ, вареники и другие домашние украинские блюда. Приветливый персонал и атмосфера, будто ты на бабушкиной кухне.",
-      "es": "Un sitio acogedor al lado de Taksopark para borsch caliente, vareniki y otros platos ucranianos caseros. Personal amable y un ambiente que hace que aquello parezca la cocina de la abuela.",
-      "tr": "Taksopark'ın yanında; sıcacık borç, vareniki ve diğer ev yapımı Ukrayna yemekleri için samimi bir yer. Güler yüzlü ekip ve insanı anneannesinin mutfağında hissettiren bir hava.",
-      "uk": "Затишне місце біля Таксопарку, де подають гарячий борщ, вареники та інші домашні українські страви. Привітний персонал і тепла атмосфера, від якої здається, що ви на бабусиній кухні.",
-      "fr": "Un endroit douillet à côté de Taksopark pour un bortsch bien chaud, des varenyky et d'autres plats ukrainiens faits maison. Un personnel sympa et une ambiance accueillante qui donne l'impression d'être dans la cuisine de mamie.",
-      "de": "Ein gemütliches Lokal neben dem Taksopark für warmen Borschtsch, Wareniki und andere hausgemachte ukrainische Gerichte. Freundliches Personal und eine herzliche Atmosphäre, die sich wie Omas Küche anfühlt."
+      "az": "Toompeanın ətəyində isti borş, vareniki və digər ev tipli Ukrayna yeməkləri üçün rahat yer. Səmimi işçilər və nənənin mətbəxini xatırladan isti bir mühit.",
+      "en": "A cozy place at the foot of Toompea for warm borscht, vareniki and other homemade Ukrainian dishes. Friendly staff and a welcoming vibe that makes it feel like grandma's kitchen.",
+      "et": "Hubane koht Toompea jalamil, kus saab sooja borši, vareenikuid ja muid koduseid ukraina roogi. Sõbralik teenindus ja soe õhkkond, mis paneb end tundma nagu vanaema köögis.",
+      "fi": "Kodikas paikka Toompean juurella lämpimälle borssikeitolle, vareniki-nyyteille ja muulle kotitekoiselle ukrainalaiselle ruoalle. Ystävällinen henkilökunta ja tunnelma, joka tuntuu mummon keittiöltä.",
+      "pt": "Um lugar acolhedor ao pé de Toompea para borscht quente, vareniki e outros pratos ucranianos caseiros. Equipa simpática e um ambiente que faz aquilo parecer a cozinha da avó.",
+      "ru": "Уютное место у подножия Тоомпеа, где подают тёплый борщ, вареники и другие домашние украинские блюда. Приветливый персонал и атмосфера, будто ты на бабушкиной кухне.",
+      "es": "Un sitio acogedor al pie de Toompea para borsch caliente, vareniki y otros platos ucranianos caseros. Personal amable y un ambiente que hace que aquello parezca la cocina de la abuela.",
+      "tr": "Toompea'nın eteğinde; sıcacık borç, vareniki ve diğer ev yapımı Ukrayna yemekleri için samimi bir yer. Güler yüzlü ekip ve insanı anneannesinin mutfağında hissettiren bir hava.",
+      "uk": "Затишне місце біля підніжжя Тоомпеа, де подають гарячий борщ, вареники та інші домашні українські страви. Привітний персонал і тепла атмосфера, від якої здається, що ви на бабусиній кухні.",
+      "fr": "Un endroit douillet au pied de Toompea pour un bortsch bien chaud, des varenyky et d'autres plats ukrainiens faits maison. Un personnel sympa et une ambiance accueillante qui donne l'impression d'être dans la cuisine de mamie.",
+      "de": "Ein gemütliches Lokal am Fuß des Dombergs für warmen Borschtsch, Wareniki und andere hausgemachte ukrainische Gerichte. Freundliches Personal und eine herzliche Atmosphäre, die sich wie Omas Küche anfühlt."
     },
     "mustOrder": [
       "Borscht",
       "Varenyky"
     ],
-    "reel": "https://www.instagram.com/reel/DHbAWclq5H_/",
+    "reel": "",
     "photos": [],
-    "website": "",
+    "website": "https://www.borschvarenyk.ee/",
     "phone": "+372 5757 1015",
     "added": "2026-08-23",
     "visited": "2025-03",
-    "closed": "temporary"
+    "closed": false
   },
   {
     "id": "bruto-bakehouse",

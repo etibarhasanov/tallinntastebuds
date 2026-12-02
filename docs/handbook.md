@@ -2668,9 +2668,9 @@ nothing ever *suggests* them.
 
 Five places in `data/restaurants.json` are marked closed for good today —
 Bueno Gourmet Kadriorg, Cafe Cape Town, Faeton, Lendav Maaler and Maison
-François. All five have a reel, so all five get `closedReelNote`. Two are
-shut for the moment — Borsch & Varenyk and Elman Bites — on Google's word, and
-they come back the same way.
+François. All five have a reel, so all five get `closedReelNote`. One is
+shut for the moment — Elman Bites — on Google's word, and it comes back the
+same way, as Borsch & Varenyk did when it moved to Toompea.
 
 Do not write the closure into the `blurb` as well. The panel says it in every
 language already, and Laboratooriumi 23 used to end with "Sadly closed now,
