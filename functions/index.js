@@ -222,11 +222,14 @@
  * and threw them away: 15 ms on the colo's copy and 20 cold, in
  * `node tools/cpuperf.mjs`, the most of any route and the commonest request.
  * Now the colo is asked with what the key needs and no more — the language
- * index, the places, the stamp — and on a miss the page reads the one
- * language it is rendered in, data/lang/<code>.json, which
- * tools/languages.mjs writes out of data/ui.json. data/ui.json stays in
- * RENDERED_FROM, read for its ETag alone, because every language file is
- * written out of it and so it moves whenever any of them does.
+ * index, the places without their write-ups, the stamp — and on a miss the
+ * page reads the one language it is rendered in, data/lang/<code>.json, its
+ * words and its write-ups, which tools/languages.mjs writes out of
+ * data/ui.json and data/restaurants.json. Those two stay in RENDERED_FROM,
+ * read for their ETags alone, because every file the page is made from is
+ * written out of them and so they move whenever any of those does. A colo
+ * hit went from 15 ms to 6, and a miss parses two languages' write-ups
+ * rather than eleven.
  *
  * WHEN IT CANNOT
  *
@@ -237,7 +240,7 @@
  * page the asset server could not give is not a page to keep.
  */
 
-import { mapPlaces, dataFile, languageIndex, wordsIn, venueEntry, wrongDatabase } from './api/_lib.js';
+import { mapPlaces, placesIn, dataFile, languageIndex, wordsIn, venueEntry, wrongDatabase } from './api/_lib.js';
 import {
   SITE, esc, seed, rehead, canonical, fill, EMPTY,
   REVALIDATE, deployStamp, coloKey, fromColo, keepInColo
@@ -262,10 +265,12 @@ const MAP_TTL = 86400;
 /* The four files a rendered page is made of, by the addresses the asset
    server knows them at — what deployStamp() reads. The page itself is asked
    for as "/" and not as "/index.html", for the reason the header gives under
-   THE PAGE COMES FROM context.next(). data/ui.json stands for the language
-   files onRequest() reads, which are all written out of it — WHAT IT COSTS
-   in the header; the other two are the files dataFile() and mapPlaces()
-   read. A file joining the render joins this list. */
+   THE PAGE COMES FROM context.next(). The two sources stand for what
+   tools/languages.mjs writes out of them and onRequest() reads — data/ui.json
+   for the words of every language file, data/restaurants.json for their
+   write-ups and for data/map.json — read here for their ETags alone, WHAT IT
+   COSTS in the header; data/taxonomy.json is read as it is. A file joining
+   the render joins this list. */
 const RENDERED_FROM = ['/', '/data/ui.json', '/data/taxonomy.json', '/data/restaurants.json'];
 
 /* How much of a write-up goes under the name on a card. The blurbs run to 370
@@ -559,10 +564,10 @@ export async function onRequest(context) {
      and the answer is the page as the asset server gives it — WHEN IT
      CANNOT. */
   let languages;
-  let places;
+  let listed;
   let stamp;
   try {
-    [languages, places, stamp] = await Promise.all([
+    [languages, listed, stamp] = await Promise.all([
       languageIndex(context),
       mapPlaces(context),
       deployStamp(context, RENDERED_FROM)
@@ -574,31 +579,39 @@ export async function onRequest(context) {
   const params = new URL(request.url).searchParams;
   const asked = params.get('lang');
   const lang = asked && Object.prototype.hasOwnProperty.call(languages, asked) ? asked : DEFAULT_LANG;
-  /* The place this address stands on, if it is one the map knows — and
-     whether that makes it a page, which a closed place is not. */
+  /* The place this address stands on, if it is one the map knows. */
   const wanted = params.get('spot');
-  const spot = wanted ? places.find((place) => place.id === wanted) || null : null;
+  const known = wanted ? listed.find((place) => place.id === wanted) || null : null;
   /* A Google venue's card is read out of the database, so it is asked for
      only once the colo has no copy of this address — see googleSpot(). */
-  const google = !spot && wanted && /[A-Z]/.test(wanted) ? wanted : null;
-  const page = spot && !spot.closed ? spot : null;
+  const google = !known && wanted && /[A-Z]/.test(wanted) ? wanted : null;
 
   /* The copy this colo already holds, if it does — see the header. */
-  const key = mapKey(request, lang, spot || (google && { id: google }), stamp);
+  const key = mapKey(request, lang, known || (google && { id: google }), stamp);
   const hit = await fromColo(request, key, REVALIDATE);
   if (hit) return hit;
 
-  /* A miss: the words in this one language and the names of the kinds. A
+  /* A miss: the words in this one language, the names of the kinds, and the
+     places with their write-ups in it — placesIn() in ./api/_lib.js. A
      language file that cannot be read is wordsIn()'s empty block, and that
      is WHEN IT CANNOT too, the same as a taxonomy that will not parse. */
   let ui;
   let taxonomy;
+  let places;
   try {
-    [ui, taxonomy] = await Promise.all([wordsIn(context, lang), dataFile(context, '/data/taxonomy.json')]);
+    [ui, taxonomy, places] = await Promise.all([
+      wordsIn(context, lang),
+      dataFile(context, '/data/taxonomy.json'),
+      placesIn(context, lang)
+    ]);
   } catch (e) {
     return context.next();
   }
   if (!ui.documentTitle) return context.next();
+  /* The same place, with its write-up — and whether it is a page, which a
+     closed place is not. */
+  const spot = known && places.find((place) => place.id === known.id);
+  const page = spot && !spot.closed ? spot : null;
   const venue = google ? await googleSpot(context, google) : null;
   const shown = spot || venue;
 

@@ -163,7 +163,7 @@
  * hostname means.
  */
 
-import { mapPlaces, dataFile, languageIndex, nearTallinn, foldWords, km, wrongDatabase, venueHours,
+import { mapPlaces, placesIn, dataFile, languageIndex, nearTallinn, foldWords, km, wrongDatabase, venueHours,
   googleTable } from './api/_lib.js';
 import { door, bad, optionalString, optionalNumber, named, wordsOf, toolResult, toolError, MAX_QUERY, ANNOTATIONS } from './_mcp.js';
 import { readList, LIST_ID, listsMark } from './api/_lists.js';
@@ -963,9 +963,14 @@ async function deployment(context) {
 
 async function call(context, name, args) {
   const { all, types, langs } = await deployment(context);
-  const places = all.filter((p) => !p.closed);
   if (name === 'lists' || name === 'search_lists' || name === 'get_list') return listCall(context, name, args, all);
   if (!/^(places|search_places|get_place|search|fetch)$/.test(name)) return undefined;
+  /* The write-ups in the language asked for and English, and not the other
+     nine — placesIn() in ./api/_lib.js. ChatGPT's two are English. A
+     language the site does not speak is refused here, as searchArgs() and
+     getPlace() would refuse it a line later. */
+  const lang = name === 'search' || name === 'fetch' ? DEFAULT_LANG : language(args, langs);
+  const places = (await placesIn(context, lang)).filter((p) => !p.closed);
   /* The lists read the database on their own; only the place tools want
      Google's half — GOOGLE'S HALF above. */
   const google = await googleRows(context.env, all);

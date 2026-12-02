@@ -8,6 +8,13 @@
  *                                               spends its time, function by function
  *     node tools/cpuperf.mjs --json             the table as JSON, for comparing
  *     node tools/cpuperf.mjs --runs 5           five isolates a state, not three
+ *     node tools/cpuperf.mjs --answers          a fingerprint of every route's
+ *                                               answer, cold and from the colo:
+ *                                               a change that should only be
+ *                                               faster prints the same lines
+ *     node tools/cpuperf.mjs --root <dir>       any of the above, of another
+ *                                               checkout — git worktree add
+ *                                               <dir> <commit> — for before
  *
  * WHY THIS EXISTS
  *
@@ -69,8 +76,13 @@ import { dirname, join, resolve, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+/* The checkout measured: this one, or the one --root names — an older
+   commit checked out beside it, so a change is measured against what was
+   there before by the same tool. */
+const AT = process.argv.indexOf('--root');
+const ROOT = AT === -1 ? resolve(dirname(fileURLToPath(import.meta.url)), '..') : resolve(process.argv[AT + 1]);
 const SELF = fileURLToPath(import.meta.url);
 const SITE = 'https://tallinntastebuds.ee';
 const FLASH = 'https://flashcard.tallinntastebuds.ee';
@@ -114,6 +126,8 @@ const SCENARIOS = [
   { name: 'geocode', url: SITE + '/api/v1/geocode?q=vabaduse' },
   { name: 'route-bike', url: SITE + '/api/v1/route?from=59.437,24.745&to=59.43,24.76&mode=bike' },
   { name: 'v1-places', url: SITE + '/api/v1/places?limit=50' },
+  { name: 'v1-place-ru', url: SITE + '/api/v1/places/' + encodeURIComponent(OPEN.id) + '?lang=ru' },
+  { name: 'v1-search-et', url: SITE + '/api/v1/places?q=kohv&lang=et' },
   { name: 'v1-lists', url: SITE + '/api/v1/lists', db: true },
   { name: 'lists-page', url: SITE + '/lists', db: true },
   { name: 'profile-page', url: SITE + '/u/etibar', db: true },
@@ -127,6 +141,9 @@ const SCENARIOS = [
   { name: 'flashcard-api', url: SITE + '/api/v1/flashcard?lang=en' },
   { name: 'flashcard-api-deck', url: SITE + '/api/v1/flashcard?lang=en&deck=' + encodeURIComponent(A_DECK.id || '') },
   { name: 'mcp', url: SITE + '/mcp', init: json({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'places', arguments: { query: 'coffee' } } }) },
+  { name: 'mcp-et', url: SITE + '/mcp', init: json({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'places', arguments: { query: 'burger', language: 'et' } } }) },
+  { name: 'mcp-fetch', url: SITE + '/mcp', init: json({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'fetch', arguments: { id: OPEN.id } } }) },
+  { name: 'ask', url: SITE + '/api/v1/ask', init: json({ q: 'somewhere for coffee', lang: 'fi' }) },
   { name: 'flashcard-mcp', url: SITE + '/flashcard/mcp', init: json({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'words', arguments: { query: 'tere' } } }) },
   { name: 'gone-410', url: SITE + '/api/places' },
   { name: 'not-the-site', url: SITE + '/docs/handbook.md' }
@@ -152,6 +169,12 @@ async function parent() {
     for (const s of chosen) {
       const colo = join(scratch, s.name + '.json');
       if (profile) { console.log(run(s.name, colo, 'profile').report); return; }
+      if (flag('--answers')) {
+        const a = run(s.name, colo, 'cold');
+        const b = run(s.name, colo, 'colo');
+        console.log(s.name.padEnd(20) + String(a.status).padEnd(5) + a.answer + '  ' + b.answer);
+        continue;
+      }
       /* Each state is a fresh process, so each is asked RUNS times and the
          median kept: one cold isolate on a busy machine is a third either
          side of the next. */
@@ -171,6 +194,7 @@ async function parent() {
     rmSync(scratch, { recursive: true, force: true });
   }
 
+  if (flag('--answers')) return;
   if (flag('--json')) { console.log(JSON.stringify({ startup, budget: BUDGET, rows }, null, 2)); return; }
 
   const pad = (s, n) => String(s).padEnd(n);
@@ -188,7 +212,7 @@ async function parent() {
 
 function run(name, colo, phase) {
   const out = spawnSync(process.execPath,
-    ['--no-warnings', SELF, '--child', name, '--colo', colo, '--phase', phase],
+    ['--no-warnings', SELF, '--child', name, '--colo', colo, '--phase', phase, '--root', ROOT],
     { encoding: 'utf8', maxBuffer: 64 << 20 });
   if (out.status !== 0) throw new Error(name + ' (' + phase + ') failed:\n' + out.stderr);
   return JSON.parse(out.stdout.trim().split('\n').pop());
@@ -252,7 +276,7 @@ async function child(name, coloFile, phase) {
   } else {
     writeFileSync(coloFile, JSON.stringify(dumpCaches()));
   }
-  console.log(JSON.stringify({ cpu: first.cpu, status: first.status, error: first.error, startup, warm }));
+  console.log(JSON.stringify({ cpu: first.cpu, status: first.status, error: first.error, answer: first.answer, startup, warm }));
 }
 
 async function measure(ask) {
@@ -260,15 +284,18 @@ async function measure(ask) {
   const t = cpu();
   let status = 0;
   let error = null;
+  let body = new ArrayBuffer(0);
   try {
     const { res, later } = await ask();
-    await res.arrayBuffer();
+    body = await res.arrayBuffer();
     await Promise.allSettled(later);
     status = res.status;
   } catch (e) {
     error = String(e && e.message || e).split('\n')[0];
   }
-  return { cpu: cpu() - t - outside, status, error };
+  const spent = cpu() - t - outside;
+  const answer = createHash('sha1').update(String(status)).update(Buffer.from(body)).digest('hex').slice(0, 12);
+  return { cpu: spent, status, error, answer };
 }
 
 /* Node's Request, Response, URL, streams and WebCrypto are JavaScript of its
