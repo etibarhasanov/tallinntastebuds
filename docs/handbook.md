@@ -5049,6 +5049,52 @@ ways after the first, or show what a stretch's price is made of — BRouter
 answers a kilometre's rate and not its parts. Show a train. And it is in
 English alone, like `/admin.html` and Doors.
 
+## Crashes, for the owner
+
+`/admin/crashes`, behind the owner's lock with the other pages under
+`/admin/`, says whether the site's code is failing and how much CPU it
+takes. The owner asked for it on 2026-12-02, the day the account went from
+the $5 plan to the free one, where a request has ten milliseconds of CPU
+rather than thirty seconds and may be stopped past them with error 1102.
+`node tools/cpuperf.mjs` had just put `/api/v1/ask` and the first search on
+a fresh isolate over that line, and the chat had run on the free plan
+before without anybody seeing it fail, so the question was left to the
+numbers rather than settled in advance.
+
+**Why they are Cloudflare's.** A request stopped for its CPU is stopped
+before it can write anything, so nothing the site counts can ever see one.
+Cloudflare counts every invocation by how it ended, and
+`functions/api/admin/crashes.js` reads that count from its GraphQL Analytics
+API: `pagesFunctionsInvocationsAdaptiveGroups`, by day and by `status`. A
+crash is `exceededResources` (1102, and 1027), `scriptThrewException` (1101)
+or `internalError`; `clientDisconnected`, a visitor gone before the answer,
+is not one.
+
+**What it shows.** The last 24 hours as four figures — crashes out of the
+requests, how many were stopped for CPU, CPU at the median and at the 99th
+percentile — and the last seven UTC days as a table, a day with any crash
+in red and a line under the table saying what each such day's were. CPU is
+Cloudflare's own measure, the same one the project's Metrics tab draws. The
+dataset is the account's, every Pages project in it: the rows whose script
+name holds `tallinntastebuds` are the site's, and where none does every row
+is counted and the page says so, naming what it saw.
+
+**What it needs.** Two settings on the Pages project, for production:
+`CF_ANALYTICS_TOKEN`, a secret, a token with Account Analytics: Read and
+nothing else, and `CF_ACCOUNT_ID`, the account. The owner made the token on
+2026-12-02. Without them the page says how to add them; with a refusal it
+prints Cloudflare's own words.
+
+**What it costs.** No row of the database. One request to Cloudflare an
+open, kept five minutes in the colo — not the counts' pages' day, since this
+page is read to see whether something is wrong now.
+
+**What it does not do.** Say which route failed: the dataset counts the
+project whole, and Pages keeps no log per request unless one is switched on.
+`node tools/cpuperf.mjs` is where a route's cost is measured; this page is
+where it turns out to matter. It is in English alone, as `/admin/doors` and
+`/admin/ways` are.
+
 ## Languages
 
 Azerbaijani, English, Estonian, Finnish, French, German, Portuguese,
