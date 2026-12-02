@@ -57,7 +57,7 @@
     { "id": "vana-villem", "name": "Vana Villem", "serves": ["snacks"] },
     { "id": "varkizana", "name": "Varkizana Kreeka tavern", "serves": ["greek"] },
     { "id": "veino", "name": "Veino", "serves": ["wine"] },
-    { "id": "vesta", "name": "Vesta", "serves": ["michelin", "bib gourmand"] },
+    { "id": "vesta", "name": "Vesta", "serves": ["michelin", "bib gourmand", "donut", "doughnut", "dessert"] },
     { "id": "varav-coffee-toast", "name": "Värav Coffee and toast", "serves": ["toast", "coffee"] },
     { "id": "xinhai-1911", "name": "Xinhai 1911 Restoran & Baar", "serves": ["chinese", "noodles", "soup"] },
     { "id": "ChIJWULez_qTkkYRBdct4TQvjjE", "name": "One Sixty Smokehouse", "serves": ["burger"] },
