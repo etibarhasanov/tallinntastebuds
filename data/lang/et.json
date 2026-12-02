@@ -1454,7 +1454,6 @@
   "nearHere": "Siin lähedal",
   "nearAlike": "Sarnased kohad",
   "nearOnMap": "Lähedal, kaardil",
-  "nearKey": "Katkendjoonega kohad on Google’ist, mitte kaardilt, ja tärnid on Google’i omad.",
   "nearBack": "Tagasi: {name}",
   "googleSentence": "{kinds}, aadressil {street}.",
   "googlePrice1": "Odavamate kohtade seas.",

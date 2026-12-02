@@ -5309,9 +5309,6 @@
       clear(holder);
       if (near.here.length) holder.appendChild(section('nearHere', nearPills(place, near.here, 'near')));
       if (near.alike.length) holder.appendChild(section('nearAlike', nearPills(place, near.alike, 'alike')));
-      if (near.here.concat(near.alike).some(function (row) { return row.google; })) {
-        holder.appendChild(el('p', { className: 'muted-note nearby-key', textContent: t('nearKey') }));
-      }
     });
   }
 
@@ -5323,9 +5320,6 @@
       var rows = alikeOf(place, findRoll || [], taken, null);
       if (!rows.length) return;
       holder.appendChild(section('nearAlike', nearPills(place, rows, 'alike')));
-      if (rows.some(function (row) { return row.google; })) {
-        holder.appendChild(el('p', { className: 'muted-note nearby-key', textContent: t('nearKey') }));
-      }
     });
   }
 
@@ -5549,6 +5543,10 @@
     var googleTop = el('div', { className: 'google-holder' });
     dom.detail.appendChild(googleTop);
 
+    var nearby = el('div', { className: 'nearby-holder' });
+    dom.detail.appendChild(nearby);
+    nearbyBlock(place, nearby);
+
     if (place.reel && !watchUp) {
       dom.detail.appendChild(section('video', reelBlock(place)));
     }
@@ -5613,10 +5611,6 @@
     var google = el('div', { className: 'google-holder' });
     dom.detail.appendChild(google);
     googleBlock(place, googleTop, google);
-
-    var nearby = el('div', { className: 'nearby-holder' });
-    dom.detail.appendChild(nearby);
-    nearbyBlock(place, nearby);
 
     if (window.TTBTrack && window.TTBTrack.owner) {
       dom.detail.appendChild(TTBTrack.click(el('a', {

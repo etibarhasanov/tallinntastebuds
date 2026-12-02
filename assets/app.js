@@ -8907,13 +8907,15 @@
   }
 
   /* ------------------------------------------------- near here, and like it
-   * Where else to go from a place, at the foot of its panel: Near here, the
-   * nearest open places whatever they are, and More like it, the nearest of
-   * the same kind of room and kitchen. Both mix my places with Google's, the
-   * owner's ask on 2026-12-02, and say which is which: mine a solid pill in
-   * the accent, Google's a dashed one carrying Google's stars, and a line
-   * under them saying so. A Google place's card has More like it too, under
-   * its Near here, on the map. **Near here, and more like it** under
+   * Where else to go from a place, straight under Google's numbers: Near
+   * here, the nearest open places whatever they are, and More like it, the
+   * nearest of the same kind of room and kitchen. Both mix my places with
+   * Google's, the owner's ask on 2026-12-02, and say which is which: mine a
+   * solid pill in the accent, Google's a dashed one carrying Google's stars.
+   * The line under them that said so in words came out the same day, with
+   * the block's move up from the foot of the panel, where it went unseen —
+   * the stars say whose a pill is. A Google place's card has More like it
+   * too, under its Near here, on the map. **Near here, and more like it** under
    * **Sharing a place** in docs/handbook.md.
    *
    * Out of two rolls the page already has: state.places, and the find bar's
@@ -8965,9 +8967,6 @@
       clear(holder);
       if (near.here.length) holder.appendChild(section('nearHere', nearPills(place, near.here, 'near')));
       if (near.alike.length) holder.appendChild(section('nearAlike', nearPills(place, near.alike, 'alike')));
-      if (near.here.concat(near.alike).some(function (row) { return row.google; })) {
-        holder.appendChild(el('p', { className: 'muted-note nearby-key', textContent: t('nearKey') }));
-      }
     });
   }
 
@@ -8984,9 +8983,6 @@
       var rows = alikeOf(place, findRoll || [], taken, null);
       if (!rows.length) return;
       holder.appendChild(section('nearAlike', nearPills(place, rows, 'alike')));
-      if (rows.some(function (row) { return row.google; })) {
-        holder.appendChild(el('p', { className: 'muted-note nearby-key', textContent: t('nearKey') }));
-      }
     });
   }
 
@@ -9294,6 +9290,13 @@
     var googleTop = el('div', { className: 'google-holder' });
     dom.detail.appendChild(googleTop);
 
+    /* Where else to go from here, under Google's numbers rather than at the
+       foot of the panel, where nobody scrolled to it — the owner's ask on
+       2026-12-02. nearbyBlock(); empty until the roll is in. */
+    var nearby = el('div', { className: 'nearby-holder' });
+    dom.detail.appendChild(nearby);
+    nearbyBlock(place, nearby);
+
     /* The reel first and the photos after it, and a place with neither says
        so in that same slot under its own heading rather than leaving you to
        reach the bottom and work it out.
@@ -9400,12 +9403,6 @@
     var google = el('div', { className: 'google-holder' });
     dom.detail.appendChild(google);
     googleBlock(place, googleTop, google);
-
-    /* Where else to go from here, under Google's half, which keeps its
-       place — nearbyBlock(). Empty until the roll is in. */
-    var nearby = el('div', { className: 'nearby-holder' });
-    dom.detail.appendChild(nearby);
-    nearbyBlock(place, nearby);
 
     /* The way to change this place, for the two accounts ADMINS names and
        nobody else: their browsers carry ttb_owner (THE OWNER'S BROWSER in
