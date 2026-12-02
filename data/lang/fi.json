@@ -1455,6 +1455,7 @@
   "nearAlike": "Samanlaisia paikkoja",
   "nearOnMap": "Lähellä, kartalla",
   "nearKey": "Katkoviivalla merkityt ovat Googlesta eivätkä kartalta, ja tähdet ovat Googlen.",
+  "nearBack": "Takaisin: {name}",
   "googleSentence": "{kinds}, osoitteessa {street}.",
   "googlePrice1": "Edullisimpia paikkoja.",
   "googlePrice2": "Kohtuuhintainen.",

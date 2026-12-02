@@ -1455,6 +1455,7 @@
   "nearAlike": "Buna bənzər",
   "nearOnMap": "Yaxınlıqda, xəritədə",
   "nearKey": "Qırıq xətlilər xəritədə deyil, Google-dadır; ulduzlar da Google-undur.",
+  "nearBack": "Geri: {name}",
   "googleSentence": "{kinds}, ünvan: {street}.",
   "googlePrice1": "Ucuz yerlərdəndir.",
   "googlePrice2": "Qiymətləri ortadır.",

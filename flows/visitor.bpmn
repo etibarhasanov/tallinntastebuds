@@ -126,11 +126,13 @@ ref: functions/api/places.js GET</bpmn:documentation>
       <bpmn:outgoing>visitor-e7</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:userTask id="open-place" name="Opens a place">
-      <bpmn:documentation>A pin, a row in the column, a result of the search, a deep link /?spot=&lt;id&gt;, or a pill under Near here or More like it at the foot of another place — mine or Google's, nearest first.
+      <bpmn:documentation>A pin, a row in the column, a result of the search, a deep link /?spot=&lt;id&gt;, or a pill under Near here or More like it at the foot of another place — mine or Google's, nearest first — and back to that place by the pill above the name.
 when: view:map
 when: place_near
+when: place_back
 ref: assets/app.js selectPlace()
-ref: assets/app.js nearbyBlock()</bpmn:documentation>
+ref: assets/app.js nearbyBlock()
+ref: assets/app.js backPill()</bpmn:documentation>
       <bpmn:incoming>visitor-e4</bpmn:incoming>
       <bpmn:incoming>visitor-e7</bpmn:incoming>
       <bpmn:outgoing>visitor-e8</bpmn:outgoing>

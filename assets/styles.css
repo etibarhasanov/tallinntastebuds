@@ -2873,6 +2873,37 @@ body.panel-detail .panel {
 
 .place-head { margin-bottom: 18px; padding-right: 30px; }
 
+/* The way back to the place a Near here or More like it pill was pressed on,
+   above the name — backPill() in assets/app.js. A pill like the ones that
+   brought you here, in the hairline rather than the accent, since it is a way
+   out of this card rather than a place to go; a long name gives way to an
+   ellipsis rather than a second line. */
+.place-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 30px);
+  margin: 0 0 2px;
+  padding: 5px 12px 5px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 100px;
+  color: var(--ink);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+.place-back:hover, .place-back:focus-visible { background: var(--wash); }
+.place-back-arrow { display: flex; flex: none; }
+.place-back-arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.place-back-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 .place-name {
   font-family: var(--display);
   font-size: 30px;

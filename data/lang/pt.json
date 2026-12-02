@@ -1455,6 +1455,7 @@
   "nearAlike": "Parecidos",
   "nearOnMap": "Aqui perto, no mapa",
   "nearKey": "Os tracejados são do Google e não do mapa, e as estrelas são do Google.",
+  "nearBack": "Voltar a {name}",
   "googleSentence": "{kinds}, em {street}.",
   "googlePrice1": "Dos mais baratos.",
   "googlePrice2": "Preços moderados.",
