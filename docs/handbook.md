@@ -3002,6 +3002,56 @@ JSON-LD and the text stay the map's, the way a closed place's do, because a
 thousand addresses whose every word is Google's would be a thousand thin
 pages under this site's name, and none of them is somewhere it vouches for.
 
+### Near here, and more like it
+
+The foot of every place's panel, under Google's half — which keeps its place
+— says where to go next, in two rows of pills: **Near here**, the nearest
+open places whatever they are, and **More like it**, the nearest of the same
+kind of room — restaurant, bakery, coffee, tea, pub — and, where the place's
+kinds name one, the same kitchen: Asian, Caucasian or Vegan. A place with
+fewer than three of those is offered the room alone, which is how Kringel,
+a vegan bakery, gets the city's bakeries. A place already near is not offered
+again as alike. The owner asked for it on 2026-12-02, and for the two rows to
+mix the map's places with Google's.
+
+So each row holds up to three of mine — within a kilometre for Near here —
+and Google's fill the rest, up to five; More like it takes two of Google's at
+most. A Google place is offered only open, somewhere to eat or drink, rated
+4.3 or better by Google, and for Near here within 500 metres, since a place
+of mine is the reason to cross the street and Google's is the one on the way.
+Mine are ringed in the accent; Google's are dashed and carry Google's stars,
+and a line under the rows says so in words. Each pill is a link to the
+place's own `/?spot=` address and opens it the way a pick in the find bar
+does. Pressing one reports `place_near`.
+
+Nothing new is asked for to draw them. My places are the map's own, and
+Google's are the find bar's roll — `/api/v1/find`, asked once a page by
+`findLoad()`, kept at the edge and built out of memory there — so a panel
+reads no row of the database; the block waits for the roll, about eighty
+kilobytes compressed, rather than drawing my half and shuffling Google's in
+among it a moment later. `nearbyBlock()` in `assets/app.js`.
+
+**Caucasian, out of the name.** Google never says Georgian, Armenian or
+Azerbaijani: Tbilisi, Suliko and Pirosmani are all an "Eastern European
+Restaurant" to it. So `CAUCASIAN` in `functions/api/_lib.js` reads a Google
+row's name as well as its words — Gruusia, Tbilisi, Batumi, Suliko,
+Pirosmani, Kaukaasia, Armeenia, Aparan, Azerbaijan, Bakinski — and files it
+under `caucasian`, the kind my own Caucasian places carry, which the find bar
+then matches too. Šašlõkk and mangal are left out: they are on a
+pizza-and-sushi bistro and the Turkish grills as often. A place that is
+Caucasian and whose name does not say so is a line in `SAID_TOO`.
+
+**And a sentence on Google's card.** A Google place's card says what its
+listing says in one line, under the line that says whose it is: its kinds and
+its street, its price band in words, and whether it is open this minute —
+*Restaurant · Asian, on Sulevimägi 1. On the pricier side. Open until
+23:00.* — out of `openingNow()`, the line a place of mine has under Google's
+numbers, so it grows its last clause when the hours arrive. Nothing in it
+Google did not say, and no number the strip above already carries.
+`googleSentence()`. Under it, **Near here, on the map**: my places within a
+kilometre, which is what a visitor looking at a place nobody here has been
+to is offered instead.
+
 ## Directions, from A to B
 
 The arrow on a place draws the way from where you are to that place, and for
@@ -22160,6 +22210,7 @@ The map, `assets/app.js`:
 | `reel_load` | `place`, `provider` |
 | `reel_open` | `place` — the way out to Instagram or TikTok: the link under a frame that came up blank, or the **Watch on Instagram** button under the name on a phone |
 | `save_place`, `unsave_place` | `place`, `place_id`, `saves_total` |
+| `place_near` | `place`, `section` (`near`/`alike`/`card`), `google` (`yes`/`no`) — a pill under **Near here** or **More like it** at the foot of a place, or under **Near here, on the map** on Google's card |
 | `place_share` | `place`, `method` (`sheet`/`copy`) — the link out of the panel's chrome; `sheet` is the phone's own share sheet, `copy` the clipboard or the prompt behind it |
 | `list_keep` | `list_id`, `list_state` (`on`/`off`, or `signed_out` when the press opened the sign-up sheet instead) |
 | `list_share` | `list_id`, `method` (`sheet`/`copy`) |

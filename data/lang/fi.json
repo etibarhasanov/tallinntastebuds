@@ -1450,7 +1450,16 @@
   "routeTomorrow": "Huomenna",
   "routeNoBusAt": "Siihen aikaan ei kulje bussia eikä raitiovaunua. Kokeile toista aikaa tai kävele.",
   "routeNoBusBy": "Mikään bussi tai raitiovaunu ei ehdi perille siihen mennessä. Kokeile toista aikaa tai kävele.",
-  "wayBack": "Takaisin"
+  "wayBack": "Takaisin",
+  "nearHere": "Lähellä",
+  "nearAlike": "Samanlaisia paikkoja",
+  "nearOnMap": "Lähellä, kartalla",
+  "nearKey": "Katkoviivalla merkityt ovat Googlesta eivätkä kartalta, ja tähdet ovat Googlen.",
+  "googleSentence": "{kinds}, osoitteessa {street}.",
+  "googlePrice1": "Edullisimpia paikkoja.",
+  "googlePrice2": "Kohtuuhintainen.",
+  "googlePrice3": "Hintavammasta päästä.",
+  "googlePrice4": "Kalleimpia paikkoja."
  },
  "blurbs": {
   "180-degrees": "Baltian ainoa kahden Michelin-tähden ravintola. Todella hieno kokeileva paikka Noblessnerin rannassa, jossa maistelumenu on rakennettu yllättämään ruokalajista toiseen.",

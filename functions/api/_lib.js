@@ -866,9 +866,11 @@ export async function wordsFor(context, asked, only) {
  * Only the descriptive half of the taxonomy is reachable from here. `casual`,
  * `date`, `laptop`, `hidden-gem` and `cheap-eats` are verdicts about a place
  * I have eaten at, and no amount of Google's category text is evidence for
- * one. `caucasian` is descriptive and still not in the table: nothing in the
- * export's 1,110 rows says Georgian or Armenian, so a rule for it would be a
- * line that has never once run.
+ * one. `caucasian` is descriptive too, and the one kind Google never says:
+ * nothing in the export's category, cuisine or tags reads Georgian, Armenian
+ * or Azerbaijani — Tbilisi, Suliko and Pirosmani are all "Eastern European
+ * Restaurant" to Google. Their names say it instead, so CAUCASIAN below is
+ * matched against the name as well, which no other kind is.
  *
  * Category, cuisine and the leftover tags are matched as one string, which is
  * what makes "Bar & Grill" both a pub and a restaurant. Counted over the
@@ -924,6 +926,17 @@ const VENUE_TYPES = [
   ['fine-dining', /fine dining/]
 ];
 
+/* Georgian, Armenian and Azerbaijani kitchens, by the words their names carry
+   — the owner's ask, on 2026-12-02, for "More like it" under a Caucasian place
+   of mine to find the city's others. Every word matched a row of the export
+   that day: the Georgian (Gruusia, Tbilisi, Batumi, Suliko, Pirosmani), the
+   Armenian (Armeenia, Aparan), the Azerbaijani (Azerbaijan, Bakinski) and the
+   ones that say Caucasus outright (Kaukaasia). Šašlõkk and mangal are left
+   out on purpose: they are on a pizza-and-sushi bistro and the Turkish grills
+   as often as on a Caucasian kitchen. A place whose name says none of these
+   and is one is a line in SAID_TOO, with "caucasian" for its word. */
+const CAUCASIAN = /gruusia|tbilisi|batumi|suliko|pirosmani|kaukaasia|caucasian|armeenia|aparan|azerbaijan|bakinski/;
+
 /* One venue as the catalogue draws a place — with two things the catalogue
  * has no column for, and one flag that says where they came from.
  *
@@ -978,7 +991,8 @@ export function venueEntry(row) {
        write-up lives — the map's own id, not Google's key. */
     map: !!row.map_id,
     mapId: row.map_id || null,
-    types: VENUE_TYPES.filter((pair) => pair[1].test(said)).map((pair) => pair[0]),
+    types: VENUE_TYPES.filter((pair) => pair[1].test(said)).map((pair) => pair[0])
+      .concat(CAUCASIAN.test(said + ' ' + String(row.name || '').toLowerCase()) ? ['caucasian'] : []),
     price: dollars >= 1 && dollars <= 4 ? dollars : null,
     /* Google's own, both of them, and null where the export has neither. The
        count travels with the score because a 5.0 is worth what the number of

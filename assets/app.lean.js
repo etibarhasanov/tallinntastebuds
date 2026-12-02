@@ -5002,6 +5002,10 @@
       el('p', { className: 'muted-note', textContent: t('googleNoRating') }));
     var source = sourceLine(place, true);
     if (source) dom.detail.appendChild(source);
+    var about = googleSentence(place);
+    if (about) dom.detail.appendChild(about);
+    var mine = place.google ? nearMine(place) : [];
+    if (mine.length) dom.detail.appendChild(section('nearOnMap', nearPills(place, mine, 'card')));
 
     if (deal) dom.detail.appendChild(dealBlock(place, deal));
 
@@ -5266,6 +5270,121 @@
     return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
 
+  var NEAR_MOST = 5;
+  var NEAR_MINE_MOST = 3;
+  var NEAR_MINE_M = 1000;
+  var NEAR_GOOGLE_M = 500;
+  var ALIKE_GOOGLE_MOST = 2;
+  var GOOGLE_FLOOR = 4.3;
+  var ROOMS = ['restaurant', 'bakery', 'coffee', 'tea', 'pub'];
+  var KITCHEN_KINDS = ['asian', 'caucasian', 'vegan'];
+
+  function nearbyBlock(place, holder) {
+    findLoad().then(function () {
+      if (!holder.parentNode || state.selected !== place.id) return;
+      var near = nearbyOf(place, findRoll || []);
+      clear(holder);
+      if (near.here.length) holder.appendChild(section('nearHere', nearPills(place, near.here, 'near')));
+      if (near.alike.length) holder.appendChild(section('nearAlike', nearPills(place, near.alike, 'alike')));
+      if (near.here.concat(near.alike).some(function (row) { return row.google; })) {
+        holder.appendChild(el('p', { className: 'muted-note nearby-key', textContent: t('nearKey') }));
+      }
+    });
+  }
+
+  function nearbyOf(place, roll) {
+    var mine = nearestOf(place, state.places.filter(function (p) { return !p.closed; }), false);
+    var theirs = nearestOf(place, roll.filter(function (row) {
+      return !row.closed && !row.kind && typeof row.rating === 'number' && row.rating >= GOOGLE_FLOOR;
+    }), true);
+
+    var here = mine.filter(function (row) { return row.m <= NEAR_MINE_M; }).slice(0, NEAR_MINE_MOST);
+    here = here.concat(theirs.filter(function (row) { return row.m <= NEAR_GOOGLE_M; })
+      .slice(0, NEAR_MOST - here.length)).sort(byMetres);
+
+    var taken = {};
+    here.forEach(function (row) { taken[row.place.id] = true; });
+    var rooms = kindsOf(place, ROOMS);
+    var kitchens = kindsOf(place, KITCHEN_KINDS);
+    function alike(strict) {
+      var fits = function (row) {
+        var kinds = row.place.types || [];
+        return !taken[row.place.id] && shares(kinds, rooms) && (!strict || !kitchens.length || shares(kinds, kitchens));
+      };
+      return mine.filter(fits).slice(0, NEAR_MINE_MOST)
+        .concat(theirs.filter(fits).slice(0, ALIKE_GOOGLE_MOST));
+    }
+    var same = rooms.length ? alike(true) : [];
+    if (rooms.length && same.length < 3) same = alike(false);
+    return { here: here, alike: same.sort(byMetres) };
+  }
+
+  function nearMine(place) {
+    return nearestOf(place, state.places.filter(function (p) { return !p.closed; }), false)
+      .filter(function (row) { return row.m <= NEAR_MINE_M; })
+      .slice(0, NEAR_MOST - 1);
+  }
+
+  function nearestOf(place, places, google) {
+    return places.filter(function (p) {
+      return p.id !== place.id && typeof p.lat === 'number' && typeof p.lng === 'number';
+    }).map(function (p) {
+      return { place: p, google: google, m: L.latLng(place.lat, place.lng).distanceTo(L.latLng(p.lat, p.lng)) };
+    }).sort(byMetres);
+  }
+
+  function byMetres(a, b) { return a.m - b.m; }
+
+  function kindsOf(place, ids) {
+    return (place.types || []).filter(function (id) { return ids.indexOf(id) !== -1; });
+  }
+
+  function shares(kinds, ids) {
+    return ids.some(function (id) { return kinds.indexOf(id) !== -1; });
+  }
+
+  function nearPills(place, rows, from) {
+    return el('div', { className: 'tag-row' }, rows.map(function (row) {
+      var to = row.place;
+      var link = el('a', {
+        className: 'tag near-pill' + (row.google ? ' is-google' : ''),
+        href: '/?spot=' + encodeURIComponent(to.id)
+      }, [
+        el('span', { textContent: to.name }),
+        el('span', {
+          className: 'near-far',
+          textContent: '\u00b7 ' + (row.google ? '\u2605 ' + formatDecimal(to.rating, 1) + ' \u00b7 ' : '') + farWords(row.m / 1000)
+        })
+      ]);
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        if (row.google) {
+          selectPlace(seatFound(to).id, { fly: true });
+        } else {
+          forgetFound({ redraw: false });
+          selectPlace(to.id, { fly: true });
+        }
+      });
+      return TTBTrack.click(link, 'place_near', { place: place.name, section: from, google: row.google ? 'yes' : 'no' });
+    }));
+  }
+
+  var PRICE_WORDS = ['', 'googlePrice1', 'googlePrice2', 'googlePrice3', 'googlePrice4'];
+
+  function googleSentence(place) {
+    if (!place.google) return null;
+    var parts = [];
+    var kinds = googleKinds(place).join(' \u00b7 ');
+    var street = String(place.address || '').split(',')[0].trim();
+    if (kinds && street) parts.push(t('googleSentence', { kinds: kinds, street: street }));
+    var band = PRICE_WORDS[Math.round(place.price || 0)];
+    if (band) parts.push(t(band));
+    var now = place.closed ? null : openingNow(place.hours);
+    if (now) parts.push(now.text + '.');
+    return parts.length ? el('p', { className: 'blurb google-sentence', textContent: parts.join(' ') }) : null;
+  }
+
   function renderDetail(place) {
     clear(dom.detail);
     if (!place) return;
@@ -5378,6 +5497,10 @@
     var google = el('div', { className: 'google-holder' });
     dom.detail.appendChild(google);
     googleBlock(place, googleTop, google);
+
+    var nearby = el('div', { className: 'nearby-holder' });
+    dom.detail.appendChild(nearby);
+    nearbyBlock(place, nearby);
 
     if (window.TTBTrack && window.TTBTrack.owner) {
       dom.detail.appendChild(TTBTrack.click(el('a', {

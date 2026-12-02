@@ -1450,7 +1450,16 @@
   "routeTomorrow": "Morgen",
   "routeNoBusAt": "Um diese Zeit fährt kein Bus und keine Tram. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
   "routeNoBusBy": "Kein Bus und keine Tram ist bis dahin dort. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
-  "wayBack": "Zurück"
+  "wayBack": "Zurück",
+  "nearHere": "In der Nähe",
+  "nearAlike": "Ähnliche Orte",
+  "nearOnMap": "In der Nähe, auf der Karte",
+  "nearKey": "Gestrichelte stammen von Google, nicht von der Karte, und die Sterne sind Googles.",
+  "googleSentence": "{kinds}, Adresse: {street}.",
+  "googlePrice1": "Eher günstig.",
+  "googlePrice2": "Mittlere Preise.",
+  "googlePrice3": "Eher teuer.",
+  "googlePrice4": "Unter den teuersten."
  },
  "blurbs": {
   "180-degrees": "Das einzige Zwei-Sterne-Restaurant im Baltikum. Ein richtig schönes, experimentelles Lokal am Wasser in Noblessner, wo das Degustationsmenü dich Gang für Gang überraschen soll.",

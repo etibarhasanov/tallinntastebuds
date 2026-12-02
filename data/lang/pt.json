@@ -1450,7 +1450,16 @@
   "routeTomorrow": "Amanhã",
   "routeNoBusAt": "Não há autocarro nem elétrico por volta dessa hora. Experimente outra hora, ou vá a pé.",
   "routeNoBusBy": "Nenhum autocarro ou elétrico chega lá a essa hora. Experimente outra hora, ou vá a pé.",
-  "wayBack": "Voltar"
+  "wayBack": "Voltar",
+  "nearHere": "Aqui perto",
+  "nearAlike": "Parecidos",
+  "nearOnMap": "Aqui perto, no mapa",
+  "nearKey": "Os tracejados são do Google e não do mapa, e as estrelas são do Google.",
+  "googleSentence": "{kinds}, em {street}.",
+  "googlePrice1": "Dos mais baratos.",
+  "googlePrice2": "Preços moderados.",
+  "googlePrice3": "Puxado para o caro.",
+  "googlePrice4": "Dos mais caros."
  },
  "blurbs": {
   "180-degrees": "O único restaurante com duas estrelas Michelin dos países bálticos. Um lugar experimental e muito bonito na frente de água de Noblessner, onde o menu de degustação foi montado para surpreender prato após prato.",
