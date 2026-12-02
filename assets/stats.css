@@ -15,16 +15,18 @@
 
 /* ----------------------------------------------------------- the five pages */
 
-/* The owner's menu: the mark and the seven pages that are the owner's, as
-   one block that is the same on all seven — /admin.html and the six under
+/* The owner's menu: the mark and the nine pages that are the owner's, as
+   one block that is the same on all nine — /admin.html and the eight under
    /admin/. The page you are on is filled through aria-current the way the
    map fills the view you are in.
 
-   They are seven pages rather than one because each answers a different
+   They are nine pages rather than one because each answers a different
    question out of a different table over a different stretch of time — what
    gets opened is all-time, who came and how they found it are a chosen
    range, the directory is Google's list, the diagrams are a drawing, the doors
-   are a file drawn on a map, and the door is where the site is changed — and one page of all of it would be a
+   are a file drawn on a map, the bike ways are trips tried by hand, the
+   crashes are Cloudflare's count rather than the site's, and the door is
+   where the site is changed — and one page of all of it would be a
    scroll nobody finishes on a phone. What they lacked was being a set.
 
    The row used to stand on each page's own column: 640px in the middle on
@@ -642,3 +644,10 @@ a.stats-name:hover { color: var(--accent); }
 }
 .ways-save[hidden] { display: none; }
 .ways-save p { flex: 1 1 auto; margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+/* /admin/crashes — assets/crashes.js. A day's crashes and a figure over
+   nought in the colour the site says no in; the week's table a name and three
+   numbers, the last a pair, right-aligned so the days' figures line up. */
+.crash-bad { color: var(--no); font-weight: 600; }
+.crash-table { grid-template-columns: minmax(0, 1fr) auto auto auto; margin-top: 4px; }
+.crash-table .ins-row > :nth-child(n+2) { padding-left: 12px; text-align: right; }

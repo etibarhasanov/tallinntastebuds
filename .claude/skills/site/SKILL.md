@@ -327,7 +327,7 @@ browser cannot import from `tools/`; change one, change the other.
   `deal.html`, `verify.html`, `staff.html`,
   `flashcard.html`, `edit.html`, `write.html`, `insights.html`, `404.html`, `privacy.html`,
   `rattatee.html`, `developers.html`, `embed.html`, and the owner's seven under
-  `admin/` — `admin/google.html`, `admin/stats.html`, `admin/visitors.html`, `admin/found.html`, `admin/flows.html`, `admin/doors.html`, `admin/ways.html`, and `admin.html`, the door to them — must carry `?v=` equal to the first
+  `admin/` — `admin/google.html`, `admin/stats.html`, `admin/visitors.html`, `admin/found.html`, `admin/flows.html`, `admin/doors.html`, `admin/ways.html`, `admin/crashes.html`, and `admin.html`, the door to them — must carry `?v=` equal to the first
   eight hex of the file's SHA-256. A new page that loads anything out of
   `assets/` is added to that list, or it never gets stamped. `admin.html` was
   the exception once, because it is served `no-store`, and drew new markup
