@@ -282,10 +282,15 @@ async function cityRoll(context, soon) {
 
   /* Alphabetical, folded, so the sheet reads down the way a phone book does
      and a place is where somebody expects to find it whichever roll it came
-     from. */
+     from. Each name is folded once rather than twice a comparison: a sort
+     of some twelve hundred rows compares them some fourteen thousand times,
+     and the folding — normalize() and two expressions — was nine
+     milliseconds of a fresh isolate's first answer, the most of anything in
+     it but the kitchens (`node tools/cpuperf.mjs --profile find`). */
+  const folded = new Map(out.map((row) => [row, fold(row.name)]));
   out.sort((a, b) => {
-    const x = fold(a.name);
-    const y = fold(b.name);
+    const x = folded.get(a);
+    const y = folded.get(b);
     return x < y ? -1 : x > y ? 1 : 0;
   });
 

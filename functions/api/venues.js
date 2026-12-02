@@ -261,6 +261,11 @@ export const KITCHENS = [
 export const NAMED = [
   ['wine', /\bwine\b|vein|\bvino/]
 ];
+/* The same, by kitchen, for kitchensOf(): it asks of every kitchen a row
+   lacks, some fifty a row and a thousand rows on every fresh isolate behind
+   /api/v1/find, and a scan of the list with a closure each time was a third
+   of that function's cost — `node tools/cpuperf.mjs --profile find`. */
+const NAMED_BY_KITCHEN = new Map(NAMED);
 
 /* The three columns a kitchen is decided from, lowercased and kept apart.
  *
@@ -313,7 +318,7 @@ export function kitchensOf(row) {
   const rest = [];
   for (const [id, pattern] of KITCHENS) {
     if (pattern.test(whole)) (pattern.test(primary) ? first : rest).push(id);
-    else if (NAMED.some(([named, words]) => named === id && words.test(name))) first.push(id);
+    else if (NAMED_BY_KITCHEN.has(id) && NAMED_BY_KITCHEN.get(id).test(name)) first.push(id);
   }
   const out = first.concat(rest);
   /* A wine bar is a bar, and the Bar chip keeps it; it is just not the word
