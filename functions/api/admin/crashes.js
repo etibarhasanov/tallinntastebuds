@@ -105,7 +105,13 @@ const QUERY = `query Crashes($account: string!, $since: Date!, $from: Time!, $to
 export async function onRequestGet(context) {
   const { request, env } = context;
 
-  if (!env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID) {
+  /* Trimmed, because a token pasted into the dashboard can carry the space
+     or the line break it was copied with, and Cloudflare answers that with
+     the same "Authentication error" as a wrong token — the first open after
+     landing, on 2026-12-02, was that error. */
+  const token = String(env.CF_ANALYTICS_TOKEN || '').trim();
+  const accountId = String(env.CF_ACCOUNT_ID || '').trim();
+  if (!token || !accountId) {
     return json({ ready: false, why: 'no-token' }, 200);
   }
 
@@ -121,13 +127,13 @@ export async function onRequestGet(context) {
     const res = await fetch(GRAPHQL, {
       method: 'POST',
       headers: {
-        authorization: 'Bearer ' + env.CF_ANALYTICS_TOKEN,
+        authorization: 'Bearer ' + token,
         'content-type': 'application/json'
       },
       body: JSON.stringify({
         query: QUERY,
         variables: {
-          account: env.CF_ACCOUNT_ID,
+          account: accountId,
           since: since,
           from: new Date(now.getTime() - 86400000).toISOString(),
           to: now.toISOString()
