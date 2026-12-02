@@ -63,6 +63,22 @@
  * place somebody has just looked up on Google Maps through another isolate
  * is found by the next person to type its name.
  *
+ * And a third, in the colo, for the CPU rather than the rows. Building the
+ * roll — a kitchen out of forty-odd expressions for each of eleven hundred
+ * rows, the tags, the merge, the sort — took a fresh isolate 35 to 55 ms of
+ * the Free plan's ten in `node tools/cpuperf.mjs`, and at this site's traffic
+ * nearly every request lands on a fresh isolate. The roll changes when a
+ * deploy or a write does, a few times a week, and is the same for
+ * everybody. So it is kept in the colo too, as the bytes a bare GET answers,
+ * filed under rollKey(): the deployment's two files, Google's two marks out
+ * of venueMarks() in ./_lib.js and ROLL_SHAPE, for a day at the most. A bare
+ * GET then hands those bytes on without reading them, under 3 ms; a `?q=`
+ * parses them and the search index kept beside them, packIndex() in
+ * ./_find.js, rather than folding eleven hundred rows again — 55 ms to 26 on
+ * a fresh isolate here, most of what is left the search itself. A write that
+ * moves a mark files the next roll under a new key in every colo at once, and
+ * a search that finds nothing reads the marks within the minute, as before.
+ *
  * WHAT A ROW CARRIES BEYOND A NAME, AND FOR WHOM
  *
  * The map's find bar searches this same roll — see the find section of
@@ -136,8 +152,9 @@
  */
 
 import { json, catalogue, dataFile, nearTallinn, tagsOf, venueEntry, venuesByIds, wrongDatabase,
-  googleTable } from './_lib.js';
-import { find, findIndex } from './_find.js';
+  googleTable, venueMarks } from './_lib.js';
+import { coloKey, deployStamp, fromColo, keepInColo } from '../_shell.js';
+import { find, findIndex, packIndex, unpackIndex } from './_find.js';
 import { kitchensOf } from './venues.js';
 
 /* How a name is compared when deciding whether two rows are one place. The
@@ -184,24 +201,62 @@ function googleRows(table) {
   return [...table.rows.values()].filter((row) => !row.hidden && row.missing_since == null);
 }
 
+/* Where the colo keeps the roll: this route's bare address, filed under the
+   deployment's two files the roll is made of, Google's two marks and
+   ROLL_SHAPE — so a deploy that changed either file, or a write that changed
+   a row, files the next roll somewhere new. Null without the marks, where
+   nothing is kept in the colo. ROLL_SHAPE moves when the code that builds a
+   row does: a deploy that changes kitchensOf() or tagsFor() and neither file
+   would otherwise be answered out of yesterday's roll until ROLL_TTL let it
+   go. */
+const ROLL_FROM = ['/data/places.json', '/data/serves.json'];
+const ROLL_SHAPE = '1';
+const ROLL_TTL = 86400;
+const ROLL_RULE = 'public, max-age=300';
+
+async function rollKey(context, soon) {
+  if (typeof caches === 'undefined') return null;
+  const marks = await venueMarks(context.env, soon);
+  if (!marks) return null;
+  const stamp = await deployStamp(context, ROLL_FROM).catch(() => null);
+  if (!stamp) return null;
+  return coloKey(new URL('/api/v1/find', context.request.url).toString(),
+    [stamp, marks.all, marks.some, ROLL_SHAPE].join('.'));
+}
+
 /* The whole roll, merged and sorted: what a bare GET answers, and what ?q=
-   searches. Null when the map's half cannot be read. Built again only when
-   the table's copy moved — see WHY IT IS CACHED at the top — and only a roll
-   that has Google's half in it is kept, so a database that failed to answer
-   is asked again on the next request rather than leaving the find bar without
-   the city. The map's half is a file of the deployment, and a deploy is a new
-   isolate, so it cannot go stale under the keeping. `soon` is a search that
-   found nothing: see googleTable(). */
+   searches. Null when the map's half cannot be read. Kept in the isolate and
+   in the colo under rollKey(), and built only where neither has it — see WHY
+   IT IS CACHED at the top — and only a roll that has Google's half in it is
+   kept, so a database that failed to answer is asked again on the next
+   request rather than leaving the find bar without the city. `soon` is a
+   search that found nothing: see venueMarks(). */
 let kept = null;
-let keptVersion = -1;
+let keptKey = '';
 
 async function cityRoll(context, soon) {
   const { env } = context;
+  const key = await rollKey(context, soon);
+  if (key && kept && keptKey === key.url) return kept;
+  if (key) {
+    const hit = await caches.default.match(key).catch(() => null);
+    const roll = hit ? await hit.json().catch(() => null) : null;
+    if (Array.isArray(roll)) {
+      kept = roll;
+      keptKey = key.url;
+      return roll;
+    }
+  }
+
   let table = null;
   if (env.DB && !(await wrongDatabase(env))) {
     table = await googleTable(env, soon).catch(() => null);
   }
-  if (kept && table && table.version === keptVersion) return kept;
+  /* No key — the marks unreadable, or no Cache API — and the roll is kept
+     in the isolate alone, by the version of the table's copy, as it was
+     before the colo kept it. */
+  const tableKey = table ? 'table:' + table.version : '';
+  if (!key && kept && tableKey && keptKey === tableKey) return kept;
 
   /* The map's places first: they carry ids that are already written into
      lists, and they are the only rows that link to a write-up. Unreadable is
@@ -296,7 +351,12 @@ async function cityRoll(context, soon) {
 
   if (table) {
     kept = out;
-    keptVersion = table.version;
+    keptKey = key ? key.url : tableKey;
+  }
+  if (table && key) {
+    context.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + ROLL_TTL }
+    })).catch(() => {}));
   }
   return out;
 }
@@ -317,8 +377,29 @@ const SEARCH_MOST = 60;
 let index = null;
 let indexOf = null;
 
+/* The three files the index is folded out of, which its colo key carries
+   beside the roll's. */
+const INDEX_FROM = ['/data/taxonomy.json', '/data/cuisines.json', '/data/map.json'];
+
 async function searchIndex(context, roll) {
   if (indexOf === roll) return index;
+
+  /* The colo's copy, kept beside the roll under the roll's key and these
+     files' — packIndex() in ./_find.js. Only where the roll is itself the
+     colo's under the same key, which is what makes the two the same rows. */
+  const rolled = await rollKey(context);
+  const stamp = rolled && keptKey === rolled.url && (await deployStamp(context, INDEX_FROM).catch(() => null));
+  const key = stamp ? new Request(rolled.url + '&index=' + stamp) : null;
+  if (key) {
+    const hit = await caches.default.match(key).catch(() => null);
+    const kept = hit ? unpackIndex(roll, await hit.json().catch(() => null)) : null;
+    if (kept) {
+      index = kept;
+      indexOf = roll;
+      return index;
+    }
+  }
+
   const file = (path) => dataFile(context, path).catch(() => null);
   const [taxonomy, cuisines, map] = await Promise.all([
     file('/data/taxonomy.json'), file('/data/cuisines.json'), file('/data/map.json')
@@ -330,6 +411,11 @@ async function searchIndex(context, roll) {
     new Map((Array.isArray(map) ? map : []).map((place) => [place.id, place]))
   );
   indexOf = roll;
+  if (key) {
+    context.waitUntil(caches.default.put(key, new Response(JSON.stringify(packIndex(index)), {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + ROLL_TTL }
+    })).catch(() => {}));
+  }
   return index;
 }
 
@@ -384,6 +470,15 @@ export async function onRequestGet(context) {
     const ids = [...new Set(String(query.get('ids')).split(',').filter((id) => id && id.length <= 128))].slice(0, 50);
     const out = await byIds(context, ids);
     return out ? json(out, 200, 300) : json({ error: 'places' }, 503);
+  }
+
+  /* The whole roll is the colo's bytes as they were kept, handed on without
+     being read: no parse, no build — the one answer of this route a fresh
+     isolate gives inside a couple of milliseconds. */
+  if (!query.has('q')) {
+    const key = await rollKey(context);
+    const hit = key && (await fromColo(context.request, key, ROLL_RULE).catch(() => null));
+    if (hit) return hit;
   }
 
   const roll = await cityRoll(context);

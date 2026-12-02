@@ -1139,17 +1139,47 @@ export async function googleTable(env, soon) {
   return reading;
 }
 
+/* The two marks, `venues_at` and `venues_all_at`: two rows of meta by its
+   key. Throws where meta cannot be read. */
+async function readMarks(env) {
+  const { results } = await env.DB
+    .prepare('SELECT key, value FROM meta WHERE key IN (?, ?)')
+    .bind(SOME_CHANGED, ALL_CHANGED)
+    .all();
+  const value = (key) => ((results || []).find((row) => row.key === key) || {}).value || '';
+  return { some: value(SOME_CHANGED), all: value(ALL_CHANGED) };
+}
+
+/* The marks alone, for a reader that keeps what it builds out of the table
+ * in the colo and files it under them — the roll /api/v1/find answers,
+ * cityRoll() in ./places.js — and so can answer out of the colo without the
+ * table at all. Kept per isolate and read again on googleTable()'s clock:
+ * CHECK_EVERY, or MISS_EVERY for a search that found nothing. Four rows a
+ * read against production on 2026-12-02, two keys found and the IN list's
+ * two, so at worst four rows per isolate a minute. Null without a database,
+ * on the wrong one, or where meta has never been read; a read that fails
+ * keeps the marks there were. venuesChanged() below forgets them, so a
+ * write in this isolate is seen by its next read.
+ */
+let lastMarks = null;
+
+export async function venueMarks(env, soon) {
+  if (!env.DB || (await wrongDatabase(env))) return null;
+  const now = Date.now();
+  if (lastMarks && now - lastMarks.at < (soon ? MISS_EVERY : CHECK_EVERY)) return lastMarks;
+  try {
+    lastMarks = { ...(await readMarks(env)), at: now };
+  } catch (e) {
+    if (lastMarks) lastMarks.at = now;
+  }
+  return lastMarks;
+}
+
 async function lookAgain(env) {
   const now = Date.now();
   let marks = null;
   try {
-    /* Two rows of meta by its key. */
-    const { results } = await env.DB
-      .prepare('SELECT key, value FROM meta WHERE key IN (?, ?)')
-      .bind(SOME_CHANGED, ALL_CHANGED)
-      .all();
-    const value = (key) => ((results || []).find((row) => row.key === key) || {}).value || '';
-    marks = { some: value(SOME_CHANGED), all: value(ALL_CHANGED) };
+    marks = await readMarks(env);
   } catch (e) {
     /* No meta, or no database: keep what there is, and look again later. */
     if (google) {
@@ -1291,6 +1321,7 @@ async function intoColo(copy, now) {
 export async function venuesChanged(env, ids) {
   const now = Date.now();
   if (google) google.looked = 0;
+  lastMarks = null;
   const all = ids === 'all';
   const keys = all ? [] : (ids || []).filter((id) => typeof id === 'string' && id).slice(0, 50);
   if (keys.length) {
