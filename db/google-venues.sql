@@ -2856,13 +2856,13 @@ UPDATE google_venues SET map_id = 'xinhai-1911' WHERE place_id = 'ChIJHbiyVaCTkk
 
 UPDATE google_venues SET map_id = 'uba-ja-humal' WHERE place_id = 'ChIJBzgSGWWTkkYRhmOoPNM5p9k' AND map_id IS NULL;
 
-UPDATE google_venues SET map_id = 'borsch-ja-varenyk' WHERE place_id = 'ChIJr4CpSEyVkkYRinWtzRDxlnk' AND map_id IS NULL;
-
 UPDATE google_venues SET map_id = 'annon' WHERE place_id = 'ChIJj8Eu27nskkYR68Z0gSeo0Hg' AND map_id IS NULL;
 
 UPDATE google_venues SET map_id = 'izakaya-taro' WHERE place_id = 'ChIJtS1BS6CTkkYRS56PVRNky6o' AND map_id IS NULL;
 
 UPDATE google_venues SET map_id = 'vesta' WHERE place_id = 'ChIJZUwQYwCTkkYRm3zZrrR8Wvs' AND map_id IS NULL;
+
+UPDATE google_venues SET map_id = 'borsch-ja-varenyk' WHERE place_id = 'ChIJobCTtmCVkkYREpQRCAB_wn4' AND map_id IS NULL;
 
 UPDATE google_venues SET map_id = 'chakra' WHERE place_id = 'ChIJ36bd22OTkkYRprjnM4kbNfM' AND map_id IS NULL;
 
