@@ -8700,15 +8700,20 @@
 
   /* ------------------------------------------------- Google, on a place of mine
    * Sixty-odd of the places on this map are also rows in Google's export,
-   * matched onto them through `map_id`, and the panel for one of those closes
-   * with what Google makes of it: the score and the count behind it, where the
-   * two of them put the place among everything in the export, whether it is
-   * open right now, the week, the number where mine has none, and the listing.
+   * matched onto them through `map_id`, and the panel for one of those says
+   * what Google makes of it in two holders. Straight under my write-up, the
+   * score and the count behind it, where the two of them put the place among
+   * everything in the export, and how fast the count grows. At the foot,
+   * whether it is open right now, the week, the number where mine has none,
+   * and the listing.
    *
    * That breaks the oldest sentence in docs/handbook.md on purpose, and the section
    * **Google, on a place of mine** there says where the line moved to. What it
-   * keeps: the whole block sits under a heading that says whose it is, below
-   * everything I wrote, and nothing sorts, filters or sizes a pin by it.
+   * keeps: both halves sit under a heading that says whose they are, the
+   * numbers come after what I wrote about the place rather than before it, and
+   * nothing sorts, filters or sizes a pin by them. The numbers moved up from
+   * the foot on 2026-12-02, at the owner's word: the verdict at a glance
+   * belongs beside the write-up, and the hours belong with the address.
    *
    * Asked for once per place per page load, when the panel first opens, and
    * drawn into a holder that is already on the panel rather than by rendering
@@ -8725,10 +8730,10 @@
      tab says it in. */
   var PACE_WORDS = { ahead: 'growthIsAhead', pace: 'growthIsPace', behind: 'growthIsBehind' };
 
-  function googleBlock(place, holder) {
+  function googleBlock(place, top, holder) {
     var row = googleFor[place.id];
     if (row === ASKING || row === null) return;
-    if (row) { fillGoogle(holder, place, row); return; }
+    if (row) { fillGoogle(top, holder, place, row); return; }
 
     googleFor[place.id] = ASKING;
     getJSON('/api/venues?map=' + encodeURIComponent(place.id)).then(function (rows) {
@@ -8740,12 +8745,12 @@
          while this was out; a holder that is no longer on the page is dropped,
          and the render that replaced it has asked for the same row. */
       if (googleFor[place.id] && holder.parentNode && state.selected === place.id) {
-        fillGoogle(holder, place, googleFor[place.id]);
+        fillGoogle(top, holder, place, googleFor[place.id]);
       }
     });
   }
 
-  function fillGoogle(holder, place, row) {
+  function fillGoogle(top, holder, place, row) {
     var kids = [];
 
     /* The Directions button above was drawn before the key was known, so
@@ -8759,10 +8764,11 @@
     paintDirections();
 
     /* The score, where the weighing puts it and how fast the count is
-       growing — googleNumbers() — under the heading that says whose they
-       are. */
+       growing — googleNumbers() — under the write-up, in a section of their
+       own under the heading that says whose they are. */
     var numbers = googleNumbers(row);
-    if (numbers) kids.push(numbers);
+    clear(top);
+    if (numbers) top.appendChild(section('googleSays', numbers));
 
     /* Google's word on the door, which is not mine: a place I have closed is
        flagged at the top of the panel, and a place Google calls temporarily
@@ -8938,6 +8944,13 @@
       }, blurbKids(place, blurb)));
     }
 
+    /* Google's numbers about the same door, straight after what I wrote and
+       under Google's name — googleBlock() fills it, and the rest of Google's
+       half stays at the foot. Empty until the answer lands, and for good on
+       a place Google has nothing on. */
+    var googleTop = el('div', { className: 'google-holder' });
+    dom.detail.appendChild(googleTop);
+
     /* The reel first and the photos after it, and a place with neither says
        so in that same slot under its own heading rather than leaving you to
        reach the bottom and work it out.
@@ -9038,11 +9051,12 @@
       ])
     ]));
 
-    /* Google's half, last and under its own name — see googleBlock(). Empty
-       until the answer lands, and for good on a place Google has nothing on. */
+    /* The rest of Google's half, last and under its own name — the hours,
+       the number and the listing; see googleBlock(). Empty until the answer
+       lands, and for good on a place Google has nothing on. */
     var google = el('div', { className: 'google-holder' });
     dom.detail.appendChild(google);
-    googleBlock(place, google);
+    googleBlock(place, googleTop, google);
 
     /* The way to change this place, for the two accounts ADMINS names and
        nobody else: their browsers carry ttb_owner (THE OWNER'S BROWSER in
