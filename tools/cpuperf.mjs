@@ -6,6 +6,9 @@
  *     node tools/cpuperf.mjs --only find        the routes whose name has "find"
  *     node tools/cpuperf.mjs --profile home     where one route's cold request
  *                                               spends its time, function by function
+ *     node tools/cpuperf.mjs --profile find --cached
+ *                                               the same, for a fresh isolate
+ *                                               with the colo's copy waiting
  *     node tools/cpuperf.mjs --json             the table as JSON, for comparing
  *     node tools/cpuperf.mjs --runs 5           five isolates a state, not three
  *     node tools/cpuperf.mjs --answers          a fingerprint of every route's
@@ -164,7 +167,13 @@ async function parent() {
   try {
     for (const s of chosen) {
       const colo = join(scratch, s.name + '.json');
-      if (profile) { console.log(run(s.name, colo, 'profile').report); return; }
+      if (profile) {
+        /* --cached: the request a fresh isolate makes with the colo's copy
+           waiting, which needs a cold request first to have put it there. */
+        if (flag('--cached')) run(s.name, colo, 'cold');
+        console.log(run(s.name, colo, flag('--cached') ? 'profile-colo' : 'profile').report);
+        return;
+      }
       if (flag('--answers')) {
         const a = run(s.name, colo, 'cold');
         const b = run(s.name, colo, 'colo');
@@ -235,7 +244,7 @@ function offTheBill(fn) {
 async function child(name, coloFile, phase) {
   const scenario = SCENARIOS.find((s) => s.name === name);
   const env = makeEnv();
-  installCaches(phase === 'colo' && existsSync(coloFile) ? JSON.parse(readFileSync(coloFile, 'utf8')) : {});
+  installCaches((phase === 'colo' || phase === 'profile-colo') && existsSync(coloFile) ? JSON.parse(readFileSync(coloFile, 'utf8')) : {});
   installFetch();
 
   await warmNode();
@@ -246,7 +255,7 @@ async function child(name, coloFile, phase) {
   const ask = () => serve(routes, env, scenario);
 
   let session = null;
-  if (phase === 'profile') {
+  if (phase.startsWith('profile')) {
     const inspector = await import('node:inspector/promises');
     session = new inspector.Session();
     session.connect();
@@ -453,6 +462,12 @@ function makeD1() {
       for (const stmt of sql.split(/;\s*\n/)) { try { db.exec(stmt); } catch (e2) { /* a statement this SQLite cannot take */ } }
     }
   }
+  /* db/google-venues.sql stamps Google's two marks with the moment it was
+     loaded, which here is a new moment for every isolate; in production
+     every isolate reads the same marks. So they are pinned, or nothing kept
+     in the colo under them — the roll /api/v1/find keeps — could ever be
+     found by the next isolate. */
+  db.exec("UPDATE meta SET value = '1' WHERE key IN ('venues_at', 'venues_all_at')");
   const clean = (a) => a.map((v) => (v === undefined ? null : typeof v === 'boolean' ? Number(v) : v));
   const statement = (sql, bound = []) => ({
     bind: (...a) => statement(sql, clean(a)),
@@ -527,7 +542,7 @@ function report(profile, first) {
     total += ms;
   }
   const top = [...self].sort((a, b) => b[1] - a[1]).slice(0, 25);
-  return 'Cold request: ' + first.cpu.toFixed(1) + ' ms of CPU on the bill, status ' + first.status +
+  return 'The request: ' + first.cpu.toFixed(1) + ' ms of CPU on the bill, status ' + first.status +
     (first.error ? ', ' + first.error : '') + '.\nSampled self time (wall, the stand-ins included), top 25 of ' +
     total.toFixed(1) + ' ms:\n\n' +
     top.map(([label, ms]) => ms.toFixed(2).padStart(8) + ' ms  ' + label).join('\n');

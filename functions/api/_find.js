@@ -279,6 +279,25 @@ export function findIndex(roll, types, cuisines, mine) {
   });
 }
 
+/* The index as something the colo can keep, and back: every entry's folded
+   strings in the roll's order, without the row, which the reader already
+   holds — the same roll, filed under the same key. Building it folds every
+   string of eleven hundred rows, twelve milliseconds on a fresh isolate;
+   reading it back is a parse, two and a half (`node tools/cpuperf.mjs`,
+   2026-12-02). Null where the copy does not fit the roll it is handed, so a
+   reader builds it again rather than searching the wrong rows. */
+export function packIndex(index) {
+  return index.map((e) => [e.mine ? 1 : 0, e.closed ? 1 : 0, e.name, e.where, e.kind, e.hay, e.category]);
+}
+
+export function unpackIndex(roll, packed) {
+  const rows = roll.filter((row) => !row.closed);
+  if (!Array.isArray(packed) || packed.length !== rows.length) return null;
+  return packed.map(([mine, closed, name, where, kind, hay, category], i) => ({
+    row: rows[i], mine: !!mine, closed: !!closed, name, where, kind, hay, category, words: null
+  }));
+}
+
 /* How many of my own places open an answer ahead of the city's order. */
 const MINE_FIRST = 3;
 

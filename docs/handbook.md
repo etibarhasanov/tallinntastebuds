@@ -10334,6 +10334,24 @@ column and its index are applied by hand —
 `db/schema.sql` says so beside them — and until they are, the copy is read
 whole each time something changed.
 
+**The roll built once a colo, not once an isolate.** That ended the reads
+and left the CPU. Building the roll out of the copy — every row's kitchens
+out of forty-odd expressions, its tags, the merge with the map's own places
+and the sort — took a fresh isolate 35 to 55 ms in `node tools/cpuperf.mjs`
+on 2026-12-02, against the Free plan's ten a request, and nearly every
+request here lands on a fresh isolate. The roll changes a few times a week
+and is the same for everybody, so since that day the built roll is kept in
+the colo as well, as the bytes a bare GET answers, with the search index
+folded out of it beside them. Both are filed under the deployment's two
+files the roll is made of, Google's two marks and a shape number moved by
+hand when the code that builds a row changes — `rollKey()` in
+`functions/api/places.js` — for a day at the most. A bare GET from a fresh
+isolate went from 35 ms to under 3; a search from 55 to 26, most of what
+is left the search itself on its first run. A write that moves a mark
+files the next roll somewhere new in every colo at once, so nothing waits
+for the day: the marks are read once per isolate every fifteen minutes,
+four rows, and within the minute after a search that found nothing.
+
 **One search of the city.** `/api/v1/find?q=<words>` answers with the twenty
 rows of the roll the words reach best, from two letters typed, and it is the
 one search every client but the map's find bar asks: the iOS app, the picker
