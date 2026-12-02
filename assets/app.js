@@ -9027,6 +9027,7 @@
       var fits = function (row) {
         var other = row.place;
         if (!shares(other.types || [], rooms)) return false;
+        if (!pricedAlike(place, other)) return false;
         if (!strict || !cooks) return true;
         return shares(other.types || [], kinds) || shares(kitchensFor(other), kitchens);
       };
@@ -9044,6 +9045,19 @@
       if (room.length > same.length) same = room;
     }
     return same.sort(byMetres);
+  }
+
+  /* Within a band of each other on the map's four, where both have a price.
+     Like it is a room, a kitchen and a bill: Port Desina, a one-€ bistro
+     whose Google row names no kitchen, fell back to the room alone and was
+     offered 180°, a four-€ tasting menu, as more like it. A place with no
+     price is not held to one. */
+  var ALIKE_PRICE_BANDS = 1;
+
+  function pricedAlike(a, b) {
+    if (typeof a.price !== 'number' || typeof b.price !== 'number') return true;
+    if (!a.price || !b.price) return true;
+    return Math.abs(a.price - b.price) <= ALIKE_PRICE_BANDS;
   }
 
   /* A place's kitchens as ids: a Google row's own — a row of the roll or a

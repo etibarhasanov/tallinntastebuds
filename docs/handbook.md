@@ -3023,6 +3023,10 @@ offered a kebab shop in Lasnamäe: mine within 3 km, Google's within 1 km —
 and out to 1.5 km before the kitchen is given up for the room, since the
 same food a few streets further is nearer what was asked than a different
 one next door. `ALIKE_MINE_M`, `ALIKE_GOOGLE_M` and `ALIKE_GOOGLE_FAR`.
+And a price: within one band of the place's on the map's four, where both
+have one, so Port Desina — a one-€ bistro whose Google row names no kitchen,
+and so matched on the room alone — is no longer offered 180°'s tasting menu.
+`pricedAlike()`.
 
 So each row holds up to three of mine — within a kilometre for Near here —
 and Google's fill the rest, up to five; More like it takes two of Google's at
