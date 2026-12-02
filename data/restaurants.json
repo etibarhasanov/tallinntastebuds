@@ -2316,6 +2316,43 @@
     "closed": false
   },
   {
+    "id": "pohjala-tap-room",
+    "name": "Põhjala Brewery & Tap Room",
+    "address": "Peetri 5, 10415 Tallinn",
+    "lat": 59.45027,
+    "lng": 24.727208,
+    "price": 2,
+    "types": [
+      "pub",
+      "casual"
+    ],
+    "blurb": {
+      "az": "Põhjala pivəni elə burada, Noblessneri köhnə sualtı qayıq zavodunda dəmləyir, ona görə kranlardakı hər şey birbaşa çənlərdən gəlir. Arxada gizli sauna var, çoxu bilmir. Bazar günü brançı isə həftənin ən yaxşı səhəridir: donutlar, qəhvə və təzə pivə.",
+      "en": "Põhjala brews the beer right here in the old Noblessner submarine factory, so everything on tap comes straight from the tanks next door. There is a hidden sauna in the back that most people never find. And the Sunday brunch is the best morning of the week: doughnuts, coffee and fresh beer.",
+      "et": "Põhjala pruulib õlut otse siin, vanas Noblessneri allveelaevatehases, nii et kõik kraanidest tulev tuleb otse kõrvalasuvatest tankidest. Tagaosas on peidetud saun, mida enamik inimesi kunagi ei leia. Ja pühapäevane brunch on nädala parim hommik: sõõrikud, kohv ja värske õlu.",
+      "fi": "Põhjala panee oluensa juuri täällä, vanhassa Noblessnerin sukellusvenetehtaassa, joten kaikki hanoista tuleva tulee suoraan viereisistä tankeista. Takana on piilotettu sauna, jota useimmat eivät koskaan löydä. Ja sunnuntain brunssi on viikon paras aamu: munkkeja, kahvia ja tuoretta olutta.",
+      "pt": "A Põhjala faz a cerveja aqui mesmo, na antiga fábrica de submarinos de Noblessner, por isso tudo o que sai das torneiras vem direto dos tanques ao lado. Há uma sauna escondida lá atrás que quase ninguém encontra. E o brunch de domingo é a melhor manhã da semana: donuts, café e cerveja fresca.",
+      "ru": "Põhjala варит пиво прямо здесь, на старом заводе подводных лодок Noblessner, так что всё на кранах идёт прямо из соседних танков. Сзади спрятана сауна, которую большинство так и не находит. А воскресный бранч лучшее утро недели: пончики, кофе и свежее пиво.",
+      "es": "Põhjala elabora la cerveza aquí mismo, en la antigua fábrica de submarinos de Noblessner, así que todo lo que sale de los grifos viene directo de los tanques de al lado. Atrás hay una sauna escondida que casi nadie encuentra. Y el brunch del domingo es la mejor mañana de la semana: donuts, café y cerveza fresca.",
+      "tr": "Põhjala birasını tam burada, eski Noblessner denizaltı fabrikasında üretiyor, yani musluklardan akan her şey yan taraftaki tanklardan geliyor. Arkada çoğu kişinin hiç bulamadığı gizli bir sauna var. Pazar brunch'ı ise haftanın en iyi sabahı: donut, kahve ve taze bira.",
+      "uk": "Põhjala варить пиво просто тут, на старому заводі підводних човнів Noblessner, тож усе на кранах іде прямо з сусідніх танків. Позаду захована сауна, яку більшість так і не знаходить. А недільний бранч найкращий ранок тижня: пончики, кава і свіже пиво.",
+      "fr": "Põhjala brasse sa bière ici même, dans l'ancienne usine de sous-marins de Noblessner, donc tout ce qui sort des tireuses vient tout droit des cuves d'à côté. Il y a un sauna caché au fond que la plupart des gens ne trouvent jamais. Et le brunch du dimanche est le meilleur matin de la semaine : beignets, café et bière fraîche.",
+      "de": "Põhjala braut das Bier direkt hier, in der alten U-Boot-Fabrik von Noblessner, also kommt alles vom Hahn direkt aus den Tanks nebenan. Hinten gibt es eine versteckte Sauna, die die meisten nie finden. Und der Sonntagsbrunch ist der beste Morgen der Woche: Donuts, Kaffee und frisches Bier."
+    },
+    "mustOrder": [
+      "Sunday brunch"
+    ],
+    "reel": "https://www.instagram.com/p/CqGUu35oPB9/",
+    "photos": [
+      "01.webp"
+    ],
+    "website": "https://pohjalabeer.com/taproom",
+    "phone": "+372 5666 2800",
+    "added": "2026-12-02",
+    "visited": "2023-03",
+    "closed": false
+  },
+  {
     "id": "puhaste-taproom",
     "name": "Pühaste Taproom",
     "address": "Rotermanni 2, 10111 Tallinn",
