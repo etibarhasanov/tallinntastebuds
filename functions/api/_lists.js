@@ -7,9 +7,6 @@
  *   functions/api/lists.js     answers GET /api/v1/me/lists?id=<id> with it
  *   functions/list/[id].js     seeds it into the page it serves, so a shared
  *                              link draws without a second round trip
- *   functions/mcp.js           hands it to an assistant, through the lists
- *                              tool with an id, signed out, so an assistant
- *                              reads what a stranger does
  *
  * And the mark every copy of a list is kept under, with the week its counts
  * are from — WHEN A LIST LAST CHANGED below — which every route that keeps a
@@ -67,8 +64,8 @@ export async function readingMustOrder(env, make) {
 /* ------------------------------------------------ WHEN A LIST LAST CHANGED
  *
  * Every copy of a list kept anywhere — a list's page, the directory and the
- * directory's own API in the colo, Discover's shelves, the public API's and
- * an assistant's copy of every public list in an isolate — is filed under one
+ * directory's own API in the colo, Discover's shelves, the public API's copy
+ * of every public list in an isolate — is filed under one
  * mark and kept until the mark moves, rather than for one minute or five. The
  * mark is a row of `meta`, `lists_at`, a number that every write changing
  * what a list shows adds one to in the same batch as the write: making a

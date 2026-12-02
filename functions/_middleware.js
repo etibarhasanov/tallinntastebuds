@@ -39,8 +39,7 @@
  * flashcard.tallinntastebuds.ee is one more custom domain on this same Pages
  * project. There is no second project, no second database and no second build;
  * what makes it a different site is the FLASHCARDS block below, which serves
- * the flashcards page at its root, the flashcards' door for an AI assistant
- * at /mcp, and 301s every other address on it back to
+ * the flashcards page at its root and 301s every other address on it back to
  * tallinntastebuds.ee, so there is one copy of the map and one link to it.
  * Estonian on cards is not the map, and a person learning the language should
  * not have to walk through a restaurant to reach it. Everything below the
@@ -139,11 +138,18 @@ const OWNER_PAGES = '/admin/';
 const OWNER_API = '/api/admin/';
 
 /* Where the statistics and the directory were before they moved under
-   /admin/, and where the chess page was until the owner took it out
-   altogether on 2026-11-26. Nothing is served there now, and a bookmark to
-   /stats or /chess should say so rather than be handed whatever a static
-   file of that name might one day be. */
-const RETIRED = new Set(['/stats', '/stats.html', '/google', '/google.html', '/chess', '/chess.html']);
+   /admin/, where the chess page was until the owner took it out altogether
+   on 2026-11-26, and the two doors an AI assistant read the map and the
+   flashcards through over the Model Context Protocol, /mcp on either host
+   and /flashcard/mcp, until the owner took them out on 2026-12-02 — each
+   request built the city's Google rows on a fresh isolate, the dearest CPU
+   on the site after the search. Nothing is served there now, and a bookmark
+   or a connector still pointed there should say so rather than be handed
+   whatever a static file of that name might one day be. */
+const RETIRED = new Set([
+  '/stats', '/stats.html', '/google', '/google.html', '/chess', '/chess.html',
+  '/mcp', '/flashcard/mcp'
+]);
 
 /* ---------------------------------------------------------- NOT THE SITE */
 /* The build output directory is the repository root, because there is no
@@ -263,9 +269,6 @@ function gone(to) {
    that writes the deck's own words into it. Called rather than rewritten to —
    see the block inside onRequest(). */
 import { onRequest as flashPage } from './flashcard.js';
-/* And /mcp there is the flashcards' door for an assistant rather than the
-   map's, called for the same reason. */
-import { onRequest as flashDoor } from './flashcard/mcp.js';
 
 const FLASH_HOST = 'flashcard.' + CANONICAL_HOST;
 
@@ -327,7 +330,7 @@ async function route(context) {
      browsers and send none, and neither does the workflow that posts
      /api/refresh, so a request without one passes as it did. The reads are
      left alone: the public API and /embed are read from other sites on
-     purpose, and the two /mcp doors are not under /api/. */
+     purpose. */
   if (!SAFE.has(context.request.method) && url.pathname.startsWith(API_PREFIX)) {
     const origin = context.request.headers.get('Origin');
     if (origin && !ours(origin, url)) {
@@ -417,13 +420,6 @@ async function route(context) {
        address a search engine keeps. What the request carries that this route
        does need is ?d=. */
     if (url.pathname === '/') return flashPage(context);
-
-    /* An assistant handed this hostname as a connector means the flashcards.
-       Redirected like everything else below, /mcp would land on the map's
-       door — and a client that follows a 301 follows it with a GET, which
-       that door answers 405. So the flashcards' own door, which lives at
-       /flashcard/mcp on every host, answers here under the short name. */
-    if (url.pathname === '/mcp') return flashDoor(context);
 
     /* Everything that is not that feature belongs to the site, at the site's
        own address. Same argument and the same 301 as the pages.dev redirect

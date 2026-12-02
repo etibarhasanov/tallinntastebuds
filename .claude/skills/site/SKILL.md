@@ -276,7 +276,7 @@ browser cannot import from `tools/`; change one, change the other.
 ## What the validator holds a page change to
 
 `tools/validate.mjs`, and CI runs exactly it plus `functions-check.mjs`,
-`sqlcheck.mjs`, `qrperf --check`, `mcpcheck --check`,
+`sqlcheck.mjs`, `qrperf --check`,
 `apicheck --check`, `routecheck --check` and the write gate's `--check`:
 
 - **Parity in `ui.json`**: a key that is a non-empty string in some

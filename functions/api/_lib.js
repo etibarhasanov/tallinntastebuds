@@ -10,9 +10,9 @@
  * page routes a directory up reach in here too, for a session, for the
  * database check and for the map's places: functions/list/[id].js,
  * functions/u/[name].js, functions/lists/index.js and functions/index.js —
- * and functions/mcp.js, which is not a page but reads
- * the map's places, the box around Tallinn, the folding and the distance
- * from here rather than keeping copies. Four things at the bottom hold a
+ * and the public API, which is not a page but reads the map's places, the
+ * box around Tallinn, the folding and the distance from here rather than
+ * keeping copies. Four things at the bottom hold a
  * value between requests — which database this deployment is holding, the
  * places on the map, the catalogue a list draws from, and the data files
  * read as they are — and all four are caches of something that only a
@@ -476,7 +476,7 @@ export async function mapPlaces(context) {
  * because every reader says `blurb[lang] || blurb.en`. A language file that
  * cannot be read is a place with fewer write-ups, never an error. Kept per
  * isolate and language until the places or either file is read again. For
- * the map's page, the public API, /mcp and /api/v1/ask.
+ * the map's page, the public API and /api/v1/ask.
  */
 const blurbed = new Map();
 
@@ -516,7 +516,7 @@ export async function knownPlaces(context) {
  * that records one now is told `malformed` and lists it as not kept.
  *
  * It lives here rather than beside any of its users because there are
- * several: /api/v1/ask, /mcp and the public API refuse a point to measure from
+ * several: /api/v1/ask and the public API refuse a point to measure from
  * that is outside it, /api/v1/geocode asks Photon to look only inside it when
  * it is not told where the asker is, and it is the first of THE FOUR CITIES
  * below, which /api/v1/rides holds every point of a ride to.
@@ -549,7 +549,7 @@ export function nearTallinn(lat, lng) {
  *
  * No two boxes touch, so a point is in one city or in none, and cityOf()
  * says which. THE MAP IS STILL TALLINN'S: nearTallinn() is what /api/v1/ask,
- * /mcp, the public API and the places roll measure "near" against, because
+ * the public API and the places roll measure "near" against, because
  * the places are Tallinn's.
  *
  * THE CITIES ARE WHERE A RIDE IS COUNTED, AND ONLY THAT. nearCity() is
@@ -608,7 +608,8 @@ export function inEstonia(lat, lng) {
 
 /* Kilometres between two points as the crow flies, which is what a visitor
    is told they are: a rail yard or the bay can double the walk. /api/v1/ask
-   measures a question's "near" with it and /mcp orders a search by it. */
+   measures a question's "near" with it and the public API orders a search
+   by it. */
 export function km(a, b) {
   const rad = Math.PI / 180;
   const dLat = (b.lat - a.lat) * rad;
@@ -625,7 +626,8 @@ export function km(a, b) {
  * names are one place; this has to leave words as words so a question can
  * land on one. The map's find bar folds the same way (fold() in
  * assets/app.js), and a Function cannot import from assets/, so this is the
- * server's copy: /api/v1/ask reads a question through it and /mcp a search.
+ * server's copy: /api/v1/ask reads a question through it and the public API
+ * a search.
  */
 export function foldWords(value) {
   return String(value == null ? '' : value)
@@ -1034,8 +1036,8 @@ export async function eatOnly(env) {
  * google_venues, kept in the isolate and the colo, for everything that reads
  * it whole.
  *
- * Four things read the table whole: the roll /api/v1/find searches, the two
- * slices the chat picks from, and the one /mcp dresses a place with. Each
+ * Three things read the table whole: the roll /api/v1/find searches and the
+ * two slices the chat picks from. Each
  * used to keep a copy of its own and read it again on a clock — five
  * minutes for the roll and the chat's thousand rows, one minute for the
  * chat's linked rows — though the table changes a few times a week. Every

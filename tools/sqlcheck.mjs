@@ -155,7 +155,7 @@ const ROWS = [
   { file: 'api/lists.js', has: 'FROM added_places WHERE owner = ?', why: 'every place one account added, MAX_ADDED a hundred', fix: 'another session: added_places by owner, paginated' },
 
   /* To fix, and nobody has them: over a hundred, and not on the owner's list. */
-  { file: '_public.js', has: 'WHERE l.public = 1 ORDER BY l.id, i.pos LIMIT ?', why: "publicLists(): LIMIT READ_CAP, two thousand, every public list's places for /mcp and /api/v1, once per isolate per edit to a list", fix: SESSION },
+  { file: '_public.js', has: 'WHERE l.public = 1 ORDER BY l.id, i.pos LIMIT ?', why: "publicLists(): LIMIT READ_CAP, two thousand, every public list's places for /api/v1, once per isolate per edit to a list", fix: SESSION },
   { file: 'blog/sitemap.js', has: "SELECT id, updated_at FROM posts WHERE status = 'published'", why: 'LIMIT MOST, five thousand: every published post, an hour at the edge', fix: SESSION },
   { file: 'blog.js', has: 'SELECT list_id, name FROM list_items WHERE list_id IN', why: "a post's lists' places: MAX_LISTS ten lists of MAX_ITEMS fifty, five hundred", fix: SESSION },
   { file: 'api/flashcard.js', has: 'SELECT id, front, back FROM flashcard_cards WHERE deck_id = ?', why: 'LIMIT MAX_CARDS, two hundred cards of one deck', fix: SESSION },

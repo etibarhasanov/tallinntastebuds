@@ -51,8 +51,9 @@ import { readingPins, pinSelect, pinsOf } from './_pins.js';
    a stranger's first sight of the feature should be, and a page of
    half-filled lists recommends nothing.
 
-   Exported because functions/mcp.js holds the lists an assistant can find
-   to the same floor, so a list too thin for this page is too thin there. */
+   Exported because the public API holds the lists it offers to the same
+   floor, publicLists() in ../_public.js, so a list too thin for this page is
+   too thin there. */
 export const MIN_ITEMS = 4;
 
 /* One page of /lists. Long enough to be worth scrolling, short enough that

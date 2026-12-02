@@ -30,20 +30,6 @@ of contents, and the code comments point into it by section name.
 - **The owner's pages** under `/admin/` — which places get opened, who comes,
   how they found the site.
 
-## Ask your AI assistant
-
-The map and the public lists can be read by Claude, ChatGPT or any assistant
-that takes an MCP connector. Add this as a custom connector — no key, no
-sign-in:
-
-```
-https://tallinntastebuds.ee/mcp
-```
-
-The flashcards have their own at `https://flashcard.tallinntastebuds.ee/mcp`.
-Both read and never write. **Read by an assistant** in the handbook has the
-details.
-
 ## Build on it
 
 The map and the public lists are a public API too — `GET`, JSON, no key, any
@@ -60,7 +46,7 @@ ever gains fields; a break is `/api/v2`, beside it. **The public API** and
 
 ## How it is built
 
-Static files, fifty-six Cloudflare Functions, a Cloudflare D1 database and a
+Static files, fifty-four Cloudflare Functions, a Cloudflare D1 database and a
 Workers AI binding for the chat. **No build step and no `npm install`**: the
 files in the repo are the files that get served, and every tool in `tools/` is
 zero-dependency Node.
@@ -71,7 +57,7 @@ zero-dependency Node.
 | `assets/` | browser JavaScript (ES5, served raw) and CSS |
 | `data/` | the places, languages, discounts, stories and decks, as JSON |
 | `photos/`, `stories/`, `clips/` | media |
-| `functions/` | the Cloudflare Functions behind `/api/`, `/api/v1/`, `/mcp` and the pages that are written on the server |
+| `functions/` | the Cloudflare Functions behind `/api/`, `/api/v1/` and the pages that are written on the server |
 | `db/` | `schema.sql` and the generated loads for D1 |
 | `tools/` | generators and the validator |
 | `exports/` | the Google Places export |
@@ -122,7 +108,7 @@ Or use `/admin.html`, which does the same and lands it on its own.
 per-language files, the sitemap, the SQL loads). Then the checks CI runs:
 
 ```bash
-node tools/validate.mjs && node tools/functions-check.mjs && node tools/sqlcheck.mjs && node tools/qrperf.mjs --check && node tools/mcpcheck.mjs --check && node tools/apicheck.mjs --check && node tools/routecheck.mjs --check && node .claude/hooks/d1-write-gate.mjs --check
+node tools/validate.mjs && node tools/functions-check.mjs && node tools/sqlcheck.mjs && node tools/qrperf.mjs --check && node tools/apicheck.mjs --check && node tools/routecheck.mjs --check && node .claude/hooks/d1-write-gate.mjs --check
 ```
 
 All need Node 22 or newer and nothing else — 22 for `node:sqlite`, which

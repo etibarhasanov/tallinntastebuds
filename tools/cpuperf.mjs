@@ -140,11 +140,7 @@ const SCENARIOS = [
   { name: 'flashcard-deck', url: SITE + '/flashcard?d=' + encodeURIComponent(A_DECK.id || '') },
   { name: 'flashcard-api', url: SITE + '/api/v1/flashcard?lang=en' },
   { name: 'flashcard-api-deck', url: SITE + '/api/v1/flashcard?lang=en&deck=' + encodeURIComponent(A_DECK.id || '') },
-  { name: 'mcp', url: SITE + '/mcp', init: json({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'places', arguments: { query: 'coffee' } } }) },
-  { name: 'mcp-et', url: SITE + '/mcp', init: json({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'places', arguments: { query: 'burger', language: 'et' } } }) },
-  { name: 'mcp-fetch', url: SITE + '/mcp', init: json({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'fetch', arguments: { id: OPEN.id } } }) },
   { name: 'ask', url: SITE + '/api/v1/ask', init: json({ q: 'somewhere for coffee', lang: 'fi' }) },
-  { name: 'flashcard-mcp', url: SITE + '/flashcard/mcp', init: json({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'words', arguments: { query: 'tere' } } }) },
   { name: 'gone-410', url: SITE + '/api/places' },
   { name: 'not-the-site', url: SITE + '/docs/handbook.md' }
 ];
@@ -446,7 +442,7 @@ function makeAssets() {
 
 /* D1 over a copy of db/schema.sql holding the Google directory and its lists
    as db/google-venues.sql and db/google-lists.sql have them — the 1,113
-   venues /api/v1/find and /mcp search — and no member's rows. The SQL runs
+   venues /api/v1/find searches — and no member's rows. The SQL runs
    here, but its CPU is D1's in production and is taken off the bill. */
 function makeD1() {
   const { DatabaseSync } = process.getBuiltinModule('node:sqlite');

@@ -55,8 +55,8 @@
  * WHAT IS NOT HERE, ON PURPOSE
  *
  * Google's half. /api/v1/find, the site's own search, merges about eleven
- * hundred rows out of the Google Places export into the roll, and /mcp
- * lends an assistant Google's opening hours; this hands out neither. They
+ * hundred rows out of the Google Places export into the roll, and the chat
+ * lends a place Google's opening hours; this hands out neither. They
  * are Google's data under Google's terms, which allow showing them on this
  * site and not handing them on to anybody who asks. A place here is a place
  * on the map, in the map's own words, with the phone and website the map
