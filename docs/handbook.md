@@ -3004,8 +3004,8 @@ pages under this site's name, and none of them is somewhere it vouches for.
 
 ### Near here, and more like it
 
-The foot of every place's panel, under Google's half — which keeps its place
-— says where to go next, in two rows of pills: **Near here**, the nearest
+Every place's panel, straight under Google's numbers — moved up from the
+foot on 2026-12-02, where nobody scrolled to it — says where to go next, in two rows of pills: **Near here**, the nearest
 open places whatever they are, and **More like it**, the nearest of the same
 kind of room — restaurant, bakery, coffee, tea, pub — and the same kitchen.
 The kitchen is Asian, Caucasian or Vegan where the place's kinds name one,
@@ -3034,7 +3034,8 @@ most. A Google place is offered only open, somewhere to eat or drink, rated
 4.3 or better by Google, and for Near here within 500 metres, since a place
 of mine is the reason to cross the street and Google's is the one on the way.
 Mine are ringed in the accent; Google's are dashed and carry Google's stars,
-and a line under the rows says so in words. Each pill is a link to the
+which say whose they are — the line under the rows that said it in words
+came out with the move. Each pill is a link to the
 place's own `/?spot=` address and opens it the way a pick in the find bar
 does. Pressing one reports `place_near`.
 

@@ -3006,7 +3006,6 @@ body.panel-detail .panel {
 .near-pill.is-google { border-color: var(--hairline); border-style: dashed; }
 .near-pill:hover, .near-pill:focus-visible { background: var(--wash); }
 .near-far { margin-left: .3em; color: var(--muted); }
-.nearby-key { margin: -4px 0 16px; font-size: 12.5px; }
 /* Google's sentence sits under the line that says whose it is, which has no
    margin of its own below it. */
 .google-sentence { margin: 10px 0 14px; }

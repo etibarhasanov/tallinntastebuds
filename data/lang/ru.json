@@ -1454,7 +1454,6 @@
   "nearHere": "Рядом",
   "nearAlike": "Похожие места",
   "nearOnMap": "Рядом, на карте",
-  "nearKey": "Пунктиром — места из Google, а не с карты, и звёзды тоже от Google.",
   "nearBack": "Назад к {name}",
   "googleSentence": "{kinds}, адрес: {street}.",
   "googlePrice1": "Из недорогих.",
