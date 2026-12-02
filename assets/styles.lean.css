@@ -1915,6 +1915,20 @@ body.panel-detail .panel {
   color: var(--muted);
 }
 
+.near-pill {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-decoration: none;
+  border-color: var(--accent);
+}
+.near-pill.is-google { border-color: var(--hairline); border-style: dashed; }
+.near-pill:hover, .near-pill:focus-visible { background: var(--wash); }
+.near-far { margin-left: .3em; color: var(--muted); }
+.nearby-key { margin: -4px 0 16px; font-size: 12.5px; }
+
+.google-sentence { margin: 10px 0 14px; }
+
 .dish-list li {
   position: relative;
   padding-left: 18px;

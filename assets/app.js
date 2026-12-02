@@ -8462,6 +8462,10 @@
       el('p', { className: 'muted-note', textContent: t('googleNoRating') }));
     var source = sourceLine(place, true);
     if (source) dom.detail.appendChild(source);
+    var about = googleSentence(place);
+    if (about) dom.detail.appendChild(about);
+    var mine = place.google ? nearMine(place) : [];
+    if (mine.length) dom.detail.appendChild(section('nearOnMap', nearPills(place, mine, 'card')));
 
     /* Under what Google says and above the address: the offer is part of
        deciding whether to go, and on a phone the button is on screen when
@@ -8865,6 +8869,169 @@
     return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
 
+  /* ------------------------------------------------- near here, and like it
+   * Where else to go from a place, at the foot of its panel: Near here, the
+   * nearest open places whatever they are, and More like it, the nearest of
+   * the same kind of room and kitchen wherever they are. Both mix my places
+   * with Google's, the owner's ask on 2026-12-02, and say which is which:
+   * mine a solid pill in the accent, Google's a dashed one carrying Google's
+   * stars, and a line under them saying so. **Near here, and more like it**
+   * under **Sharing a place** in docs/handbook.md.
+   *
+   * Out of two rolls the page already has: state.places, and the find bar's
+   * roll of Google's rows, which findLoad() asks /api/v1/find for once a page
+   * — kept at the edge and built out of memory there, so a panel reads no
+   * row of the database. The block waits for the roll rather than drawing
+   * my half and shuffling Google's in among it a moment later; a roll that
+   * failed is an empty one, and the block is then mine alone.
+   *
+   * Google's half is held to what is worth the walk: open, somewhere to eat
+   * or drink, and GOOGLE_FLOOR or better — and nearer, NEAR_GOOGLE_M, since
+   * a place of mine is the reason to cross the street and Google's is the one
+   * on the way. My half takes the first NEAR_MINE_MOST of either section and
+   * Google's fills the rest, so a place in a quiet street is not offered five
+   * of somebody else's. */
+  var NEAR_MOST = 5;
+  var NEAR_MINE_MOST = 3;
+  var NEAR_MINE_M = 1000;
+  var NEAR_GOOGLE_M = 500;
+  var ALIKE_GOOGLE_MOST = 2;
+  var GOOGLE_FLOOR = 4.3;
+  /* What a place is, as the two halves of the question "like it": the room,
+     and the kitchen where its kinds name one. The rest of the taxonomy is a
+     verdict about a place I have eaten at — see VENUE_TYPES in
+     functions/api/_lib.js — and Google's rows never carry it. */
+  var ROOMS = ['restaurant', 'bakery', 'coffee', 'tea', 'pub'];
+  var KITCHEN_KINDS = ['asian', 'caucasian', 'vegan'];
+
+  function nearbyBlock(place, holder) {
+    findLoad().then(function () {
+      if (!holder.parentNode || state.selected !== place.id) return;
+      var near = nearbyOf(place, findRoll || []);
+      clear(holder);
+      if (near.here.length) holder.appendChild(section('nearHere', nearPills(place, near.here, 'near')));
+      if (near.alike.length) holder.appendChild(section('nearAlike', nearPills(place, near.alike, 'alike')));
+      if (near.here.concat(near.alike).some(function (row) { return row.google; })) {
+        holder.appendChild(el('p', { className: 'muted-note nearby-key', textContent: t('nearKey') }));
+      }
+    });
+  }
+
+  /* The two sections for one place of mine, each nearest first. */
+  function nearbyOf(place, roll) {
+    var mine = nearestOf(place, state.places.filter(function (p) { return !p.closed; }), false);
+    var theirs = nearestOf(place, roll.filter(function (row) {
+      return !row.closed && !row.kind && typeof row.rating === 'number' && row.rating >= GOOGLE_FLOOR;
+    }), true);
+
+    var here = mine.filter(function (row) { return row.m <= NEAR_MINE_M; }).slice(0, NEAR_MINE_MOST);
+    here = here.concat(theirs.filter(function (row) { return row.m <= NEAR_GOOGLE_M; })
+      .slice(0, NEAR_MOST - here.length)).sort(byMetres);
+
+    /* Not twice: a place already near here is not offered again as alike. */
+    var taken = {};
+    here.forEach(function (row) { taken[row.place.id] = true; });
+    var rooms = kindsOf(place, ROOMS);
+    var kitchens = kindsOf(place, KITCHEN_KINDS);
+    /* The kitchen as well as the room, unless that leaves fewer than three:
+       nothing on Google is a vegan bakery, and Kringel is better offered the
+       city's bakeries than one other place. */
+    function alike(strict) {
+      var fits = function (row) {
+        var kinds = row.place.types || [];
+        return !taken[row.place.id] && shares(kinds, rooms) && (!strict || !kitchens.length || shares(kinds, kitchens));
+      };
+      return mine.filter(fits).slice(0, NEAR_MINE_MOST)
+        .concat(theirs.filter(fits).slice(0, ALIKE_GOOGLE_MOST));
+    }
+    var same = rooms.length ? alike(true) : [];
+    if (rooms.length && same.length < 3) same = alike(false);
+    return { here: here, alike: same.sort(byMetres) };
+  }
+
+  /* On one of Google's cards, my places within NEAR_MINE_M of it, four at
+     most — a row with nothing of Google's to make room for: the ones with
+     something written about them, which is what a visitor looking at a
+     place nobody here has been to is offered instead. */
+  function nearMine(place) {
+    return nearestOf(place, state.places.filter(function (p) { return !p.closed; }), false)
+      .filter(function (row) { return row.m <= NEAR_MINE_M; })
+      .slice(0, NEAR_MOST - 1);
+  }
+
+  function nearestOf(place, places, google) {
+    return places.filter(function (p) {
+      return p.id !== place.id && typeof p.lat === 'number' && typeof p.lng === 'number';
+    }).map(function (p) {
+      return { place: p, google: google, m: L.latLng(place.lat, place.lng).distanceTo(L.latLng(p.lat, p.lng)) };
+    }).sort(byMetres);
+  }
+
+  function byMetres(a, b) { return a.m - b.m; }
+
+  function kindsOf(place, ids) {
+    return (place.types || []).filter(function (id) { return ids.indexOf(id) !== -1; });
+  }
+
+  function shares(kinds, ids) {
+    return ids.some(function (id) { return kinds.indexOf(id) !== -1; });
+  }
+
+  /* A row of pills, each a link to the place's own address — so a crawler and
+     a middle click both find a page — that opens it here the way a pick from
+     the find bar does: one of mine as its pin does, one of Google's seated
+     first. `from` is the section, for the count. */
+  function nearPills(place, rows, from) {
+    return el('div', { className: 'tag-row' }, rows.map(function (row) {
+      var to = row.place;
+      var link = el('a', {
+        className: 'tag near-pill' + (row.google ? ' is-google' : ''),
+        href: '/?spot=' + encodeURIComponent(to.id)
+      }, [
+        el('span', { textContent: to.name }),
+        el('span', {
+          className: 'near-far',
+          textContent: '\u00b7 ' + (row.google ? '\u2605 ' + formatDecimal(to.rating, 1) + ' \u00b7 ' : '') + farWords(row.m / 1000)
+        })
+      ]);
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        if (row.google) {
+          selectPlace(seatFound(to).id, { fly: true });
+        } else {
+          forgetFound({ redraw: false });
+          selectPlace(to.id, { fly: true });
+        }
+      });
+      return TTBTrack.click(link, 'place_near', { place: place.name, section: from, google: row.google ? 'yes' : 'no' });
+    }));
+  }
+
+  /* What Google's listing says about one of its places, as a sentence rather
+     than a row of labels: its kinds and its street, its price band in words,
+     and whether the door is open this minute — openingNow(), the line a
+     place of mine has under Google's numbers. It stands under the line that
+     says it is Google's, and says nothing Google did not: no dish, no
+     verdict, no number the strip above already carries. Built out of what
+     the card already has, so the hours arrive with dressFound() and the
+     sentence grows its last clause then. */
+  /* Google's four bands in words, by the band — the gauge's own numbers. */
+  var PRICE_WORDS = ['', 'googlePrice1', 'googlePrice2', 'googlePrice3', 'googlePrice4'];
+
+  function googleSentence(place) {
+    if (!place.google) return null;
+    var parts = [];
+    var kinds = googleKinds(place).join(' \u00b7 ');
+    var street = String(place.address || '').split(',')[0].trim();
+    if (kinds && street) parts.push(t('googleSentence', { kinds: kinds, street: street }));
+    var band = PRICE_WORDS[Math.round(place.price || 0)];
+    if (band) parts.push(t(band));
+    var now = place.closed ? null : openingNow(place.hours);
+    if (now) parts.push(now.text + '.');
+    return parts.length ? el('p', { className: 'blurb google-sentence', textContent: parts.join(' ') }) : null;
+  }
+
 
   function renderDetail(place) {
     clear(dom.detail);
@@ -9057,6 +9224,12 @@
     var google = el('div', { className: 'google-holder' });
     dom.detail.appendChild(google);
     googleBlock(place, googleTop, google);
+
+    /* Where else to go from here, under Google's half, which keeps its
+       place — nearbyBlock(). Empty until the roll is in. */
+    var nearby = el('div', { className: 'nearby-holder' });
+    dom.detail.appendChild(nearby);
+    nearbyBlock(place, nearby);
 
     /* The way to change this place, for the two accounts ADMINS names and
        nobody else: their browsers carry ttb_owner (THE OWNER'S BROWSER in

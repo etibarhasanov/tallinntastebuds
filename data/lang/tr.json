@@ -1450,7 +1450,16 @@
   "routeTomorrow": "Yarın",
   "routeNoBusAt": "O saatlerde otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
   "routeNoBusBy": "O saate kadar oraya varan otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
-  "wayBack": "Geri"
+  "wayBack": "Geri",
+  "nearHere": "Yakınlarda",
+  "nearAlike": "Benzer yerler",
+  "nearOnMap": "Yakınlarda, haritada",
+  "nearKey": "Kesik çizgili olanlar haritada değil Google’da; yıldızlar da Google’ın.",
+  "googleSentence": "{kinds}, adres: {street}.",
+  "googlePrice1": "Ucuz yerlerden.",
+  "googlePrice2": "Fiyatları orta.",
+  "googlePrice3": "Pahalıca.",
+  "googlePrice4": "En pahalılardan."
  },
  "blurbs": {
   "180-degrees": "Baltıklardaki tek iki Michelin yıldızlı restoran. Noblessner sahilinde gerçekten güzel, deneysel bir mekân; tadım menüsü sizi tabak tabak şaşırtmak üzere kurulmuş.",

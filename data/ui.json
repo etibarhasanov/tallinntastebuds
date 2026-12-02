@@ -1450,7 +1450,16 @@
     "routeTomorrow": "Sabah",
     "routeNoBusAt": "O vaxt avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin.",
     "routeNoBusBy": "O vaxta qədər oraya çatan avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin.",
-    "wayBack": "Geri"
+    "wayBack": "Geri",
+    "nearHere": "Yaxınlıqda",
+    "nearAlike": "Buna bənzər",
+    "nearOnMap": "Yaxınlıqda, xəritədə",
+    "nearKey": "Qırıq xətlilər xəritədə deyil, Google-dadır; ulduzlar da Google-undur.",
+    "googleSentence": "{kinds}, ünvan: {street}.",
+    "googlePrice1": "Ucuz yerlərdəndir.",
+    "googlePrice2": "Qiymətləri ortadır.",
+    "googlePrice3": "Bahalı tərəfdədir.",
+    "googlePrice4": "Ən bahalı yerlərdəndir."
   },
   "en": {
     "langName": "English",
@@ -2903,7 +2912,16 @@
     "routeTomorrow": "Tomorrow",
     "routeNoBusAt": "No bus or tram around that time. Try another time, or walk.",
     "routeNoBusBy": "No bus or tram gets there by then. Try another time, or walk.",
-    "wayBack": "Back"
+    "wayBack": "Back",
+    "nearHere": "Near here",
+    "nearAlike": "More like it",
+    "nearOnMap": "Near here, on the map",
+    "nearKey": "Dashed ones are on Google rather than on the map, and the stars are Google’s.",
+    "googleSentence": "{kinds}, on {street}.",
+    "googlePrice1": "Among the cheaper places.",
+    "googlePrice2": "Moderately priced.",
+    "googlePrice3": "On the pricier side.",
+    "googlePrice4": "Among the most expensive."
   },
   "et": {
     "langName": "Eesti",
@@ -4356,7 +4374,16 @@
     "routeTomorrow": "Homme",
     "routeNoBusAt": "Sel ajal ei sõida bussi ega trammi. Proovi muud aega või mine jala.",
     "routeNoBusBy": "Ükski buss ega tramm ei jõua selleks ajaks kohale. Proovi muud aega või mine jala.",
-    "wayBack": "Tagasi"
+    "wayBack": "Tagasi",
+    "nearHere": "Siin lähedal",
+    "nearAlike": "Sarnased kohad",
+    "nearOnMap": "Lähedal, kaardil",
+    "nearKey": "Katkendjoonega kohad on Google’ist, mitte kaardilt, ja tärnid on Google’i omad.",
+    "googleSentence": "{kinds}, aadressil {street}.",
+    "googlePrice1": "Odavamate kohtade seas.",
+    "googlePrice2": "Mõõdukate hindadega.",
+    "googlePrice3": "Pigem kallis.",
+    "googlePrice4": "Kõige kallimate seas."
   },
   "fi": {
     "langName": "Suomi",
@@ -5809,7 +5836,16 @@
     "routeTomorrow": "Huomenna",
     "routeNoBusAt": "Siihen aikaan ei kulje bussia eikä raitiovaunua. Kokeile toista aikaa tai kävele.",
     "routeNoBusBy": "Mikään bussi tai raitiovaunu ei ehdi perille siihen mennessä. Kokeile toista aikaa tai kävele.",
-    "wayBack": "Takaisin"
+    "wayBack": "Takaisin",
+    "nearHere": "Lähellä",
+    "nearAlike": "Samanlaisia paikkoja",
+    "nearOnMap": "Lähellä, kartalla",
+    "nearKey": "Katkoviivalla merkityt ovat Googlesta eivätkä kartalta, ja tähdet ovat Googlen.",
+    "googleSentence": "{kinds}, osoitteessa {street}.",
+    "googlePrice1": "Edullisimpia paikkoja.",
+    "googlePrice2": "Kohtuuhintainen.",
+    "googlePrice3": "Hintavammasta päästä.",
+    "googlePrice4": "Kalleimpia paikkoja."
   },
   "pt": {
     "langName": "Português",
@@ -7262,7 +7298,16 @@
     "routeTomorrow": "Amanhã",
     "routeNoBusAt": "Não há autocarro nem elétrico por volta dessa hora. Experimente outra hora, ou vá a pé.",
     "routeNoBusBy": "Nenhum autocarro ou elétrico chega lá a essa hora. Experimente outra hora, ou vá a pé.",
-    "wayBack": "Voltar"
+    "wayBack": "Voltar",
+    "nearHere": "Aqui perto",
+    "nearAlike": "Parecidos",
+    "nearOnMap": "Aqui perto, no mapa",
+    "nearKey": "Os tracejados são do Google e não do mapa, e as estrelas são do Google.",
+    "googleSentence": "{kinds}, em {street}.",
+    "googlePrice1": "Dos mais baratos.",
+    "googlePrice2": "Preços moderados.",
+    "googlePrice3": "Puxado para o caro.",
+    "googlePrice4": "Dos mais caros."
   },
   "ru": {
     "langName": "Русский",
@@ -8715,7 +8760,16 @@
     "routeTomorrow": "Завтра",
     "routeNoBusAt": "В это время нет ни автобуса, ни трамвая. Выберите другое время или идите пешком.",
     "routeNoBusBy": "Ни автобус, ни трамвай не успевают к этому времени. Выберите другое время или идите пешком.",
-    "wayBack": "Назад"
+    "wayBack": "Назад",
+    "nearHere": "Рядом",
+    "nearAlike": "Похожие места",
+    "nearOnMap": "Рядом, на карте",
+    "nearKey": "Пунктиром — места из Google, а не с карты, и звёзды тоже от Google.",
+    "googleSentence": "{kinds}, адрес: {street}.",
+    "googlePrice1": "Из недорогих.",
+    "googlePrice2": "Цены умеренные.",
+    "googlePrice3": "Скорее дорого.",
+    "googlePrice4": "Из самых дорогих."
   },
   "es": {
     "langName": "Español",
@@ -10168,7 +10222,16 @@
     "routeTomorrow": "Mañana",
     "routeNoBusAt": "No hay autobús ni tranvía a esa hora. Prueba otra hora o ve a pie.",
     "routeNoBusBy": "Ningún autobús ni tranvía llega para entonces. Prueba otra hora o ve a pie.",
-    "wayBack": "Atrás"
+    "wayBack": "Atrás",
+    "nearHere": "Cerca de aquí",
+    "nearAlike": "Parecidos",
+    "nearOnMap": "Cerca, en el mapa",
+    "nearKey": "Los de línea discontinua son de Google y no del mapa, y las estrellas son de Google.",
+    "googleSentence": "{kinds}, en {street}.",
+    "googlePrice1": "De los más baratos.",
+    "googlePrice2": "Precios moderados.",
+    "googlePrice3": "Tirando a caro.",
+    "googlePrice4": "De los más caros."
   },
   "tr": {
     "langName": "Türkçe",
@@ -11621,7 +11684,16 @@
     "routeTomorrow": "Yarın",
     "routeNoBusAt": "O saatlerde otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
     "routeNoBusBy": "O saate kadar oraya varan otobüs ya da tramvay yok. Başka bir saat deneyin ya da yürüyün.",
-    "wayBack": "Geri"
+    "wayBack": "Geri",
+    "nearHere": "Yakınlarda",
+    "nearAlike": "Benzer yerler",
+    "nearOnMap": "Yakınlarda, haritada",
+    "nearKey": "Kesik çizgili olanlar haritada değil Google’da; yıldızlar da Google’ın.",
+    "googleSentence": "{kinds}, adres: {street}.",
+    "googlePrice1": "Ucuz yerlerden.",
+    "googlePrice2": "Fiyatları orta.",
+    "googlePrice3": "Pahalıca.",
+    "googlePrice4": "En pahalılardan."
   },
   "uk": {
     "langName": "Українська",
@@ -13074,7 +13146,16 @@
     "routeTomorrow": "Завтра",
     "routeNoBusAt": "У цей час немає ні автобуса, ні трамвая. Оберіть інший час або йдіть пішки.",
     "routeNoBusBy": "Жоден автобус чи трамвай не встигає до цього часу. Оберіть інший час або йдіть пішки.",
-    "wayBack": "Назад"
+    "wayBack": "Назад",
+    "nearHere": "Поруч",
+    "nearAlike": "Схожі місця",
+    "nearOnMap": "Поруч, на мапі",
+    "nearKey": "Пунктиром — місця з Google, а не з мапи, і зірки теж від Google.",
+    "googleSentence": "{kinds}, адреса: {street}.",
+    "googlePrice1": "Із недорогих.",
+    "googlePrice2": "Ціни помірні.",
+    "googlePrice3": "Радше дорого.",
+    "googlePrice4": "Із найдорожчих."
   },
   "fr": {
     "langName": "Français",
@@ -14527,7 +14608,16 @@
     "routeTomorrow": "Demain",
     "routeNoBusAt": "Pas de bus ni de tram vers cette heure-là. Essayez une autre heure, ou marchez.",
     "routeNoBusBy": "Aucun bus ni tram n’arrive à temps. Essayez une autre heure, ou marchez.",
-    "wayBack": "Retour"
+    "wayBack": "Retour",
+    "nearHere": "À proximité",
+    "nearAlike": "Dans le même genre",
+    "nearOnMap": "À proximité, sur la carte",
+    "nearKey": "Les pointillés viennent de Google et non de la carte, et les étoiles sont celles de Google.",
+    "googleSentence": "{kinds}, adresse : {street}.",
+    "googlePrice1": "Parmi les moins chers.",
+    "googlePrice2": "Prix modérés.",
+    "googlePrice3": "Plutôt cher.",
+    "googlePrice4": "Parmi les plus chers."
   },
   "de": {
     "langName": "Deutsch",
@@ -15980,6 +16070,15 @@
     "routeTomorrow": "Morgen",
     "routeNoBusAt": "Um diese Zeit fährt kein Bus und keine Tram. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
     "routeNoBusBy": "Kein Bus und keine Tram ist bis dahin dort. Versuchen Sie eine andere Uhrzeit oder gehen Sie zu Fuß.",
-    "wayBack": "Zurück"
+    "wayBack": "Zurück",
+    "nearHere": "In der Nähe",
+    "nearAlike": "Ähnliche Orte",
+    "nearOnMap": "In der Nähe, auf der Karte",
+    "nearKey": "Gestrichelte stammen von Google, nicht von der Karte, und die Sterne sind Googles.",
+    "googleSentence": "{kinds}, Adresse: {street}.",
+    "googlePrice1": "Eher günstig.",
+    "googlePrice2": "Mittlere Preise.",
+    "googlePrice3": "Eher teuer.",
+    "googlePrice4": "Unter den teuersten."
   }
 }

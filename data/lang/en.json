@@ -1450,7 +1450,16 @@
   "routeTomorrow": "Tomorrow",
   "routeNoBusAt": "No bus or tram around that time. Try another time, or walk.",
   "routeNoBusBy": "No bus or tram gets there by then. Try another time, or walk.",
-  "wayBack": "Back"
+  "wayBack": "Back",
+  "nearHere": "Near here",
+  "nearAlike": "More like it",
+  "nearOnMap": "Near here, on the map",
+  "nearKey": "Dashed ones are on Google rather than on the map, and the stars are Google’s.",
+  "googleSentence": "{kinds}, on {street}.",
+  "googlePrice1": "Among the cheaper places.",
+  "googlePrice2": "Moderately priced.",
+  "googlePrice3": "On the pricier side.",
+  "googlePrice4": "Among the most expensive."
  },
  "blurbs": {
   "180-degrees": "The only two Michelin star restaurant in the Baltics. A really nice experimental place on the Noblessner waterfront, where the tasting menu is built to surprise you course after course.",

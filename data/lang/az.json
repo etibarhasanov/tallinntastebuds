@@ -1450,7 +1450,16 @@
   "routeTomorrow": "Sabah",
   "routeNoBusAt": "O vaxt avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin.",
   "routeNoBusBy": "O vaxta qədər oraya çatan avtobus və ya tramvay yoxdur. Başqa vaxt seçin və ya piyada gedin.",
-  "wayBack": "Geri"
+  "wayBack": "Geri",
+  "nearHere": "Yaxınlıqda",
+  "nearAlike": "Buna bənzər",
+  "nearOnMap": "Yaxınlıqda, xəritədə",
+  "nearKey": "Qırıq xətlilər xəritədə deyil, Google-dadır; ulduzlar da Google-undur.",
+  "googleSentence": "{kinds}, ünvan: {street}.",
+  "googlePrice1": "Ucuz yerlərdəndir.",
+  "googlePrice2": "Qiymətləri ortadır.",
+  "googlePrice3": "Bahalı tərəfdədir.",
+  "googlePrice4": "Ən bahalı yerlərdəndir."
  },
  "blurbs": {
   "180-degrees": "Baltikyanı ölkələrdə yeganə iki Michelin ulduzlu restoran. Noblessner sahilində həqiqətən gözəl eksperimental yer. Dequstasiya menyusu elə qurulub ki, hər yeni yeməklə səni təəccübləndirsin.",
