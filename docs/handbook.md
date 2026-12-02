@@ -8187,7 +8187,11 @@ The third tab of `/admin/google`, **Growth**, is `google_scores` read as a
 table: one row for every place Google has answered about twice, saying where
 its review count started, what the last two answers were and the day each
 came, what it has gained, what it gathers in a month, what places its size
-usually gather, and where it would stand at the year's end at this pace. It
+usually gather, and where it would stand at the year's end at this pace.
+From the second of December that is the end of the year after, this one
+having under a month left to carry a pace across, and the column's heading,
+the line's last label and the note under it name the year — as every day on
+the page does that is not this year's. It
 came out of a question — which places are getting reviews faster than they
 should, and which have stopped — that was first answered by hand, as a CSV
 out of the database, and the table is that CSV kept current: nothing in it is
