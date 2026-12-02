@@ -625,15 +625,13 @@ export async function catalogue(context) {
  * because each builds something beside the file — a Set of ids, a Map by id —
  * and this is for the files that are wanted as they are.
  *
- * functions/index.js reads two through it: data/ui.json whole, for the title,
- * the description and the tagline in the language its address names and for
- * the word a shut place's card opens with, and data/taxonomy.json, for what
- * to call a kind of place in that language. It is the one reader left of the
- * whole strings file and may be: the map is rendered once per deployment per
- * colo and kept, and that file is one of the four the render is keyed on.
- * Every other Function that prints a string reads one language's file,
- * through languageIndex() and wordsIn() below, and every page reads the
- * same — One language at a time under Languages in docs/handbook.md.
+ * functions/index.js reads data/taxonomy.json through it, for what to call a
+ * kind of place in the language its address names. Nothing parses
+ * data/ui.json whole any more: the map was the last reader, until 2026-12-02,
+ * and paid for it on every fresh isolate — WHAT IT COSTS in its header. Every
+ * Function that prints a string reads one language's file, through
+ * languageIndex() and wordsIn() below, and every page reads the same — One
+ * language at a time under Languages in docs/handbook.md.
  */
 const files = new Map();
 

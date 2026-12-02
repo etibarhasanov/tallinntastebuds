@@ -397,6 +397,25 @@ before the table.
   fifty" — and a statement it cannot read is made readable, or priced by hand
   in `UNREAD`.
 
+## The price in CPU
+
+A request has a price in CPU as well as in rows. The $5 plan allows thirty
+seconds of it and the Free plan ten milliseconds, past which a request can be
+ended with error 1102. On 2026-12-02 a quarter of the site's requests were
+over that line, and Cloudflare keeps no per-route figure without logging
+switched on. `node tools/cpuperf.mjs` is the per-route figure: every route
+run through the middleware the way Pages runs it, over this checkout's files
+and the Google directory, cold, on a fresh isolate with the colo's copy
+waiting, and warm. `--profile <route>` says which functions the time went to.
+Run it before and after a change to anything a fresh isolate does on the way
+to its first answer — parsing a data file, building a roll, a sort, a loop of
+regular expressions — and put both tables' rows in the pull request. What
+costs the most is almost always work done again on every fresh isolate, or
+done before the colo's copy is asked for; the map's route did both until
+2026-12-02, **WHAT IT COSTS** in `functions/index.js`. The numbers are this
+machine's, not Cloudflare's. Compare routes with each other and a change
+with what was there before, never a figure with the ten milliseconds.
+
 ## The rules of a write
 
 Reading is free: `d1_database_query` answers a `SELECT` straight away, and

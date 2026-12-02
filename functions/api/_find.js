@@ -224,7 +224,20 @@ function labels(list, id) {
  * what I filed a place under outranks what Google calls it.
  */
 export function findIndex(roll, types, cuisines, mine) {
-  const kitchen = (id) => labels(cuisines, id) || labels(types, id);
+  /* What a kitchen or a kind is called, and a row's kitchens folded, asked
+     once each rather than once a row: a thousand rows share a few dozen of
+     either, and the scans of the two lists and the folding were most of a
+     fresh isolate's first search — `node tools/cpuperf.mjs --profile find-q`. */
+  const once = (fn) => {
+    const seen = new Map();
+    return (key) => {
+      if (!seen.has(key)) seen.set(key, fn(key));
+      return seen.get(key);
+    };
+  };
+  const kitchen = once((id) => labels(cuisines, id) || labels(types, id));
+  const kindOf = once((id) => labels(types, id));
+  const lentOf = once((ids) => fold(ids.split(',').map(kitchen).join(' ')));
   /* Less the rows Google calls temporarily closed, which the roll carries for
      the map's find bar alone — WHAT A SHUT ROW IS FOR in ./places.js. A place
      of mine never carries `closed` on the roll; its own comes off `mine`. */
@@ -234,12 +247,12 @@ export function findIndex(roll, types, cuisines, mine) {
     const where = fold(row.address || '');
     const tags = fold((row.tags || []).join(' '));
     const serves = (row.serves || []).join(' ');
-    const lent = fold((row.kitchens || []).map(kitchen).join(' '));
+    const lent = lentOf((row.kitchens || []).join(','));
     let kind;
     let hay;
     if (row.map && !row.google) {
       kind = fold([
-        ((own && own.types) || []).map((id) => labels(types, id)).join(' '),
+        ((own && own.types) || []).map(kindOf).join(' '),
         ((own && own.mustOrder) || []).join(' '),
         serves
       ].join(' '));
@@ -248,7 +261,7 @@ export function findIndex(roll, types, cuisines, mine) {
       kind = fold([
         row.category || '',
         serves,
-        (row.types || []).map((id) => (id === 'pub' ? '' : labels(types, id))).join(' ')
+        (row.types || []).map((id) => (id === 'pub' ? '' : kindOf(id))).join(' ')
       ].join(' ')) + ' ' + tags + ' ' + lent;
       hay = name + ' ' + where + ' ' + kind;
     }

@@ -203,17 +203,30 @@
  *
  * WHAT IT COSTS
  *
- * Nothing new per request. _routes.json already sends every request for a
+ * Nothing new per invocation. _routes.json already sends every request for a
  * page through functions/_middleware.js, so a Functions invocation was being
  * spent on / before this file existed; this is the same invocation doing
- * less. The three data files come out of the deployment through the ASSETS
+ * less. The data files come out of the deployment through the ASSETS
  * binding, a subrequest rather than a fetch across the internet, and are
  * kept for five minutes per isolate by dataFile() in functions/api/_lib.js,
- * the way the places are; the stamp reads the same three and the page once
- * more per isolate, for their ETags, and keeps the answer for good. What a
- * visitor pays is the JSON-LD and the list on the wire — some eighty-five
- * kilobytes before compression, twenty or so after, on a page that was ten
- * compressed — once, and the 304 after that.
+ * the way the places are; the stamp reads data/ui.json's ETag, the other
+ * files' and the page's once per isolate and keeps the answer for good.
+ * What a visitor pays is the JSON-LD and the list on the wire — some
+ * eighty-five kilobytes before compression, twenty or so after, on a page
+ * that was ten compressed — once, and the 304 after that.
+ *
+ * The CPU is the other cost, and the one the Free plan's ten milliseconds a
+ * request is drawn on. Until 2026-12-02 the route parsed data/ui.json whole —
+ * every string in eleven languages, 960 KB — on every fresh isolate before it
+ * asked the colo for its copy, so a hit paid for the render's ingredients
+ * and threw them away: 15 ms on the colo's copy and 20 cold, in
+ * `node tools/cpuperf.mjs`, the most of any route and the commonest request.
+ * Now the colo is asked with what the key needs and no more — the language
+ * index, the places, the stamp — and on a miss the page reads the one
+ * language it is rendered in, data/lang/<code>.json, which
+ * tools/languages.mjs writes out of data/ui.json. data/ui.json stays in
+ * RENDERED_FROM, read for its ETag alone, because every language file is
+ * written out of it and so it moves whenever any of them does.
  *
  * WHEN IT CANNOT
  *
@@ -224,7 +237,7 @@
  * page the asset server could not give is not a page to keep.
  */
 
-import { mapPlaces, dataFile, venueEntry, wrongDatabase } from './api/_lib.js';
+import { mapPlaces, dataFile, languageIndex, wordsIn, venueEntry, wrongDatabase } from './api/_lib.js';
 import {
   SITE, esc, seed, rehead, canonical, fill, EMPTY,
   REVALIDATE, deployStamp, coloKey, fromColo, keepInColo
@@ -249,9 +262,10 @@ const MAP_TTL = 86400;
 /* The four files a rendered page is made of, by the addresses the asset
    server knows them at — what deployStamp() reads. The page itself is asked
    for as "/" and not as "/index.html", for the reason the header gives under
-   THE PAGE COMES FROM context.next(). The same three data files dataFile()
-   and mapPlaces() read in onRequest(); a fourth file joining the render
-   joins this list. */
+   THE PAGE COMES FROM context.next(). data/ui.json stands for the language
+   files onRequest() reads, which are all written out of it — WHAT IT COSTS
+   in the header; the other two are the files dataFile() and mapPlaces()
+   read. A file joining the render joins this list. */
 const RENDERED_FROM = ['/', '/data/ui.json', '/data/taxonomy.json', '/data/restaurants.json'];
 
 /* How much of a write-up goes under the name on a card. The blurbs run to 370
@@ -536,20 +550,20 @@ function card(request, spot, ui, lang, self) {
 export async function onRequest(context) {
   const { request } = context;
 
-  /* The three files and the stamp first, because the key is read out of
-     them — the language has to be one the site speaks and the place one the
-     map knows before either is an address, and the deployment is the third
-     thing on it — and because without them there is nothing to render and
-     nothing to look up: the answer is then the page as the asset server
-     gives it, see WHEN IT CANNOT. */
+  /* What the key is read out of, first — the language has to be one the
+     site speaks and the place one the map knows before either is an
+     address, and the deployment is the third thing on it — and nothing
+     more, because a colo that holds the page needs nothing else: the words
+     and the kinds are read below, on a miss alone. WHAT IT COSTS in the
+     header. Without these there is nothing to render and nothing to look up,
+     and the answer is the page as the asset server gives it — WHEN IT
+     CANNOT. */
   let languages;
-  let taxonomy;
   let places;
   let stamp;
   try {
-    [languages, taxonomy, places, stamp] = await Promise.all([
-      dataFile(context, '/data/ui.json'),
-      dataFile(context, '/data/taxonomy.json'),
+    [languages, places, stamp] = await Promise.all([
+      languageIndex(context),
       mapPlaces(context),
       deployStamp(context, RENDERED_FROM)
     ]);
@@ -560,7 +574,6 @@ export async function onRequest(context) {
   const params = new URL(request.url).searchParams;
   const asked = params.get('lang');
   const lang = asked && Object.prototype.hasOwnProperty.call(languages, asked) ? asked : DEFAULT_LANG;
-  const ui = languages[lang];
   /* The place this address stands on, if it is one the map knows — and
      whether that makes it a page, which a closed place is not. */
   const wanted = params.get('spot');
@@ -574,6 +587,18 @@ export async function onRequest(context) {
   const key = mapKey(request, lang, spot || (google && { id: google }), stamp);
   const hit = await fromColo(request, key, REVALIDATE);
   if (hit) return hit;
+
+  /* A miss: the words in this one language and the names of the kinds. A
+     language file that cannot be read is wordsIn()'s empty block, and that
+     is WHEN IT CANNOT too, the same as a taxonomy that will not parse. */
+  let ui;
+  let taxonomy;
+  try {
+    [ui, taxonomy] = await Promise.all([wordsIn(context, lang), dataFile(context, '/data/taxonomy.json')]);
+  } catch (e) {
+    return context.next();
+  }
+  if (!ui.documentTitle) return context.next();
   const venue = google ? await googleSpot(context, google) : null;
   const shown = spot || venue;
 
