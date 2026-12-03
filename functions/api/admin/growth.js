@@ -98,11 +98,14 @@ const SHORTEST = DAY;
 
 const round = (n, places) => Math.round(n * 10 ** places) / 10 ** places;
 
-/* The day a forecast is for: the last of the year, or the last of the next
-   one when this one has less than a month left to forecast across. */
+/* The day a forecast is for: the last of this year, to its own last day.
+   It was the last of the next one from the second of December, this year
+   then having under a month left to forecast across — which made the column
+   thirteen months of one fortnight's pace overnight, 5,126 for a place
+   standing at 1,477, and the owner called the figures wrong (2026-12-03). A
+   forecast that says little in the last week of the year is the true one. */
 export function forecastDay(now) {
-  const year = new Date(now + 30 * DAY).getUTCFullYear();
-  return Date.UTC(year, 11, 31);
+  return Date.UTC(new Date(now).getUTCFullYear(), 11, 31);
 }
 
 /* One place's row, or null when it has too little to say. `lines` are its
