@@ -983,9 +983,8 @@
      year while the day is in this one: the lines it goes in are mostly about
      this week and the one before, and a year would be the longest word in
      the sentence. With one otherwise, because a bare day is read as this
-     year's — from the second of December Growth's forecast is for the last
-     day of the year after, and "By Dec 31" over 5,126 for a place standing
-     at 1,477 read as a sum gone wrong (2026-12-02). */
+     year's: in January a place's history that began on the third of
+     September has to say which September. */
   function dayOf(when) {
     var d = typeof when === 'number' ? new Date(when) : new Date(when + 'T00:00:00Z');
     var how = { day: 'numeric', month: 'short', timeZone: 'UTC' };
