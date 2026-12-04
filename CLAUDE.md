@@ -674,7 +674,7 @@ remove one** — and its door is `Rattatee/Core/API.swift`.
 - Its search for somewhere to ride to, Where to?: `GET /api/v1/find?q=` with
   `near` and `limit`, reading `id`, `name`, `address`, `category`, `lat`,
   `lng` and `map`; `GET /api/v1/geocode?q=` — which since 2026-11-20 takes
-  `near=lat,lng` too and searches all of Estonia, nearest that point
+  `near=lat,lng` too and searches the country that point is in, nearest it
   first, and Tallinn without it — reading `results` with `label`,
   `where`, `lat` and `lng`; `GET /api/v1/lookup` and `POST /api/v1/lookup` as the
   map app does, the button offered from five letters, hidden on `why:
@@ -853,6 +853,14 @@ remove one** — and its door is `Rattatee/Core/API.swift`.
 - Signing in, as above: `/api/v1/apple` has to accept its bundle id — `APP_IDS`
   in `functions/api/_apple.js` — and the Google trip ends at
   `tallinntastebuds://signin`, which it listens for under that name.
+- Its riders in Finland, Latvia and Lithuania, from 2026-12-04, which
+  asks nothing new and needs no release: `GET /api/v1/route` answers where
+  both ends are in one of four countries — `COUNTRIES` in
+  `functions/api/_lib.js` — and `GET /api/v1/geocode` searches the one its
+  `near` is in, where both were Estonia's alone. From one country to
+  another is `bad-points`, as a point outside always was; `trains` is
+  there and empty outside Estonia; a ride there is one outside the four
+  cities. **Ways and addresses in four countries** in `docs/handbook.md`.
 - Its own cut of a ride's ends, written on 2026-11-30 and in no release
   yet: a random 150–300 m off the start and the finish, drawn once a ride
   and kept with it, taken on the phone so the doors never leave it, and the

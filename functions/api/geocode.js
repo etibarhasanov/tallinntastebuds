@@ -11,13 +11,17 @@
  *   the other way round: what is at a point, one row or none. The map asks
  *   it when somebody long-presses or right-clicks the map for Directions
  *   from or to there, so the menu can say which street it is — openWayMenu()
- *   in assets/app.js. Estonia only; the point rounded to four decimals,
+ *   in assets/app.js. Inside COUNTRIES in ./_lib.js only — `400 far`
+ *   anywhere else; the point rounded to four decimals,
  *   eleven metres, so a pin dropped twice on one building is asked once.
  *
  * GET /api/v1/geocode?q=Riia&near=58.38,26.72
- *   the same, anywhere in Estonia, what is nearest that point first.
- *   Rattatee sends where its rider is. With no `near`, or one outside
- *   Estonia, the search is Tallinn's, as it was for everybody before
+ *   the same, anywhere in the country that point is in, what is nearest it
+ *   first. Rattatee sends where its rider is: in Estonia since 2026-11-20,
+ *   and in Finland, Latvia and Lithuania since 2026-12-04 — COUNTRIES in
+ *   ./_lib.js, which /api/v1/route answers inside too, so a street found
+ *   here is one a way can be asked to. With no `near`, or one outside all
+ *   four, the search is Tallinn's, as it was for everybody before
  *   2026-11-20.
  *
  * Three things ask. The "add a place" form on the lists page asks through
@@ -87,7 +91,7 @@
  * a change to ask() below and nothing else.
  */
 
-import { json, TALLINN, ESTONIA, nearTallinn, inEstonia } from './_lib.js';
+import { json, TALLINN, nearTallinn, countriesAt, inCountries, together } from './_lib.js';
 
 const ENDPOINT = 'https://photon.komoot.io/api';
 const REVERSE = 'https://photon.komoot.io/reverse';
@@ -110,11 +114,16 @@ const LIMIT = 5;
 const CACHE_SECONDS = 86400;
 
 /* What a search is biased towards and held inside. Tallinn's middle and
-   Tallinn's box by default. With a `near` in Estonia, that point and the
-   country — the point rounded to a tenth of a degree, eleven kilometres
-   north to south and six across, so everybody in one town sends Photon the
-   same address and the day's cache in ask() is theirs together, where a
-   rider's own five decimals would make every request the first. */
+   Tallinn's box by default. With a `near` in one of the countries, that
+   point and the country — the point rounded to a tenth of a degree, eleven
+   kilometres north to south and six across, so everybody in one town sends
+   Photon the same address and the day's cache in ask() is theirs together,
+   where a rider's own five decimals would make every request the first.
+
+   Photon takes one rectangle, so it is asked inside the one round all of
+   the country's — both countries' where the point is in two, as Valga is —
+   and holds() then drops what is in that rectangle and not in the
+   country: St Petersburg, which is inside the one round Finland's five. */
 const HERE = {
   lat: TALLINN.lat, lng: TALLINN.lng,
   south: TALLINN.lat - TALLINN.degLat, north: TALLINN.lat + TALLINN.degLat,
@@ -124,10 +133,16 @@ const HERE = {
 
 function where(near) {
   const [lat, lng] = String(near || '').split(',').map(Number);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !inEstonia(lat, lng)) return HERE;
-  return Object.assign({}, ESTONIA, {
-    lat: Math.round(lat * 10) / 10, lng: Math.round(lng * 10) / 10, holds: inEstonia
-  });
+  const boxes = Number.isFinite(lat) && Number.isFinite(lng)
+    ? countriesAt(lat, lng).flatMap((country) => country.boxes)
+    : [];
+  if (!boxes.length) return HERE;
+  return {
+    lat: Math.round(lat * 10) / 10, lng: Math.round(lng * 10) / 10,
+    south: Math.min(...boxes.map((box) => box.south)), north: Math.max(...boxes.map((box) => box.north)),
+    west: Math.min(...boxes.map((box) => box.west)), east: Math.max(...boxes.map((box) => box.east)),
+    holds: (atLat, atLng) => together({ lat: lat, lng: lng }, { lat: atLat, lng: atLng })
+  };
 }
 
 /* The upstream call and the shape it comes back in — the only part of this
@@ -141,7 +156,7 @@ async function ask(q, around) {
      puts a Tallinn Pärnu maantee above the one in Pärnu, and the box is
      what stops a query that matches nothing here from answering with
      somewhere it does match. For somebody who said where they are it is
-     their own point, rounded by where() below, and the country. */
+     their own point, rounded by where() above, and the country. */
   url.searchParams.set('lat', String(around.lat));
   url.searchParams.set('lon', String(around.lng));
   url.searchParams.set('bbox', [around.west, around.south, around.east, around.north]
@@ -215,7 +230,7 @@ function shape(feature, around) {
 
    `near` is "lat,lng", where whoever is typing is: the search is the
    country's, nearest that point first. Without one, or with one outside
-   Estonia, it is Tallinn's — what every caller asked before 2026-11-20 and
+   the four countries, it is Tallinn's — what every caller asked before 2026-11-20 and
    what the map, the chat and an installed app still ask. */
 export async function suggest(raw, near) {
   const q = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, MAX_Q);
@@ -251,7 +266,7 @@ export async function suggest(raw, near) {
    of where it is. */
 export async function whatIsAt(at) {
   const [rawLat, rawLng] = String(at || '').split(',').map(Number);
-  if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng) || !inEstonia(rawLat, rawLng)) return { far: true };
+  if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng) || !inCountries(rawLat, rawLng)) return { far: true };
   const lat = Math.round(rawLat * 1e4) / 1e4;
   const lng = Math.round(rawLng * 1e4) / 1e4;
 
@@ -269,7 +284,7 @@ export async function whatIsAt(at) {
 
   const body = await res.json();
   const feature = body && Array.isArray(body.features) ? body.features[0] : null;
-  const made = feature ? shape(feature, { holds: inEstonia }) : null;
+  const made = feature ? shape(feature, { holds: inCountries }) : null;
   /* A building's own name — "Solaris" — says less to somebody choosing where
      to set off from than the street it is on, so the street leads here and
      the name goes under it, where a search lets the name lead. */

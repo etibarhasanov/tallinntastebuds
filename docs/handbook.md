@@ -4761,6 +4761,76 @@ the old answer offered a third way, 198.6 km, through the middle of the
 country, which a ride learning a middle for the pair later adds. A ride
 inside Tallinn gave the same answer, byte for byte.
 
+## Ways and addresses in four countries
+
+Until 2026-12-04 a way and an address could be asked for inside Estonia and
+nowhere else: one rectangle round the country, `inEstonia()`, which a rider
+in Helsinki or Riga was refused by before any router was asked. The owner
+asked for Rattatee to work in the whole of the Baltics and in Finland — the
+app in its four languages as it is, no way wanted from one country to
+another, but somebody there able to download it and use it.
+
+**What changed is the rectangle and nothing an app reads.** `COUNTRIES` in
+`functions/api/_lib.js` is Estonia, Latvia, Lithuania and Finland, each a
+few rectangles: one for Estonia, as it was, and for Latvia; two for
+Lithuania, so that most of Kaliningrad's region is outside; five for
+Finland, stepped up its east side so that Vyborg, St Petersburg and
+Sortavala are outside and up its west so that Umeå and Luleå are. A
+rectangle cannot follow a border, so each is drawn a little wide — Sovetsk,
+Haparanda and the north of Norway above Lapland are inside one — and what
+they are for is what the one rectangle was for: refusing everywhere
+further, so the route is no router for the world on somebody else's server.
+
+- **A way** — `GET /api/v1/route`, every mode — is answered where one
+  country's rectangles hold both ends, `together()`. Tallinn to Helsinki
+  and Riga to Vilnius are `400 bad-points`, the word a point outside always
+  got and the one the pages and the apps already have a sentence for. Where
+  two countries' rectangles lie over each other — Valga and Valka, Šiauliai
+  inside Latvia's — a way over that border is found.
+- **By bike** it is the same answer as in Tallinn: BRouter's ways under the
+  owner's rules and the rider's `avoid`, the router's with a `heading`, the
+  same fields and the same words of `turn`. What is Tallinn's stays in
+  Tallinn without being told to — the doors, the walls and the streets kept
+  off are places, and the ridden way is read out of squares nobody abroad
+  has ridden, so those keys are asked and no row is read.
+- **The timetable is Estonia's.** peatus.ee knows no train in Finland, so a
+  train by bike and a bus are asked for only where both ends are in
+  Estonia's rectangle: anywhere else `trains` is empty and a bus is `404
+  no-route`, with nobody asked.
+- **An address** — `GET /api/v1/geocode` with a `near` — is searched in the
+  country that point is in, nearest it first. Photon takes one rectangle,
+  so it is asked inside the one round all of that country's, and what comes
+  back in it and outside the country is dropped: St Petersburg is inside
+  the rectangle round Finland's five. `?at=` answers anywhere in the four.
+- **A pin on a list** — `POST /api/v1/me/lists` with `place` — is taken
+  anywhere in the four, since a street the search found is one a rider can
+  put on a list; and a walk's check-in says how far the nearest place is
+  only where the two are in one country together, as it did for Estonia.
+
+**What did not change.** A ride is still counted and kept in the four
+cities, `CITIES`, and one ridden in Helsinki is a ride outside them, as one
+in Haapsalu is: added to its rider's totals where they are signed in, kept
+on the phone where they are not. The places are Tallinn's, the map, the
+chat and Look for it on Google Maps with them, and the pin of where the
+site's own account was last seen moves only near Tallinn. The app's words
+are English, Estonian, Russian and Azerbaijani.
+
+**What it costs.** No row more for a way than a way in Estonia reads, and
+abroad fewer, there being nothing ridden to read. What grows is how many
+are asked: each is the router's or BRouter's, a day at the edge for the
+same two ends, and the session's two rows by key where the rider is signed
+in. Nothing was added to an answer and no new word to a refusal, so every
+installed build of Rattatee works there as it stands, from the deploy and
+without a release.
+
+Driven on 2026-12-04 against the real routers: Helsinki's centre to Kallio
+2.7 km, 14 steps, BRouter's; the same with a `heading`, the router's, with
+another way; Riga's old town to Āgenskalns 3.2 km; Vilnius's cathedral to
+Užupis 1.1 km; Tampere 3.0 km; Tallinn to Helsinki, Riga to Vilnius,
+Stockholm and St Petersburg `bad-points`; and Tallinn's own, as before.
+Photon could not be reached from the session, so the address search was
+driven with its answer stood in for: what it is asked, and what is kept.
+
 ## A new way sets off the way the rider is going
 
 Rattatee asks for a new way by itself once its rider has plainly left the
