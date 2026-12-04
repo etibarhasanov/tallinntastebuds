@@ -2489,16 +2489,20 @@ for (const list of GOOGLE_LISTS) {
 /* And what those lists say in eleven languages. assets/googlewords.js looks each
    list up by its id and each place's category by a key, and a list or a
    category it has no word for prints in English on every page — quietly, in
-   a site that is otherwise read in ten. The languages agreeing with each
+   a site that is otherwise read in ten. functions/_googlewords.js is the same
+   table for the page as served, written out a second time because a Function
+   cannot import a classic script, and a list it has no key for is a page
+   served in English at every address. The languages agreeing with each
    other is checked above; this is the words agreeing with the lists. */
 {
-  const words = existsSync(join(ROOT, 'assets', 'googlewords.js'))
-    ? readFileSync(join(ROOT, 'assets', 'googlewords.js'), 'utf8') : '';
   const en = isPlainObject(ui.en) ? ui.en : {};
-  for (const list of GOOGLE_LISTS) {
-    const m = words.match(new RegExp(`'${list.id}': '([A-Za-z]+)'`));
-    if (!m) fail('assets/googlewords.js', `has no title key for the list ${list.id}, so it prints in English on every page`);
-    else if (!(m[1] in en)) fail('assets/googlewords.js', `looks the title of ${list.id} up under "${m[1]}", which data/ui.json does not have`);
+  for (const file of ['assets/googlewords.js', 'functions/_googlewords.js']) {
+    const words = existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), 'utf8') : '';
+    for (const list of GOOGLE_LISTS) {
+      const m = words.match(new RegExp(`'${list.id}': '([A-Za-z]+)'`));
+      if (!m) fail(file, `has no title key for the list ${list.id}, so it prints in English on every page`);
+      else if (!(m[1] in en)) fail(file, `looks the title of ${list.id} up under "${m[1]}", which data/ui.json does not have`);
+    }
   }
   try {
     for (const list of buildGoogleLists().lists) {

@@ -6,10 +6,12 @@
  * data/restaurants.json, the decks out of data/decks.json, the posts out of
  * data/blog.json, Google's six lists out of tools/googlelists.mjs and the
  * faces out of assets/faces/, and writes sitemap.xml: the map at each of its
- * eleven addresses, every open place at its own, the directory, the blog and
- * every post on it, the privacy policy, Rattatee's page in each of the
- * eleven languages, the Azerbaijani corner in its four, the flashcards and
- * every deck of them, the six lists, and a profile for every face.
+ * eleven addresses, every open place at its own in the four languages people
+ * search this city in, the directory, the blog and every post on it in each
+ * language it is written in, the privacy policy, Rattatee's page in each of
+ * the eleven languages, the Azerbaijani corner in its four, the flashcards
+ * and every deck of them, the six lists in those same four languages, and a
+ * profile for every face.
  *
  *   node tools/sitemap.mjs           rewrite sitemap.xml
  *   node tools/sitemap.mjs --check   report that it is out of date, exit 1
@@ -36,17 +38,25 @@
  * the address assets/app.js writes into the address bar when somebody picks
  * that language, so nothing here is invented.
  *
- * Every open place, once: ?spot= on the bare page, carrying the same nine
- * alternates. functions/index.js serves that address with the place's own
- * head and the page's text led by the place — see A PLACE IS AN ADDRESS TOO
- * in its header — which is what makes it a page rather than a deep link.
- * Listed in English only, with the other nine named as alternates on each,
- * because listing all ten of every place would be a file ten times this
- * size saying nothing the alternates do not: a crawler that reads the
- * English entry is told where the Russian page is, and the Russian page
- * tells it again. A closed place is not a page and is not here. ?type=,
- * ?style= and ?list= are deep links into the page rather than pages of
- * their own, and the canonical tag on every one of them says so.
+ * Every open place, four times: ?spot= on the bare page and at ?lang=et,
+ * fi and ru, each carrying the alternates for all eleven. functions/index.js
+ * serves each address with the place's own head and the page's text led by
+ * the place — see A PLACE IS AN ADDRESS TOO in its header — which is what
+ * makes it a page rather than a deep link. It was listed in English only
+ * for a year, on the reasoning that a crawler which reads the English entry
+ * is told where the Russian page is. That holds for a crawler that follows
+ * alternates, and for nothing else that reads this file: tools/indexnow.mjs
+ * submits the addresses in a <loc> and no other, so Bing and Yandex — the
+ * one a search in Russian is likeliest to be typed into — were being told
+ * about every place in English and left to find the rest on their own time.
+ * So the four languages people search this city in are listed outright,
+ * SEARCHED below: English, and the three the handbook's **The words** names
+ * queries for — Estonian, Finnish and Russian. The other seven are still
+ * alternates on every entry and still not entries of their own, since eleven
+ * of every place would be a file three times this size for readers nobody
+ * has counted. A closed place is not a page and is not here. ?type=, ?style=
+ * and ?list= are deep links into the page rather than pages of their own,
+ * and the canonical tag on every one of them says so.
  *
  * /lists is here because it is the only page that links the lists together.
  * Every public list is indexable, but each was an island a crawler could
@@ -69,7 +79,11 @@
  * are listed by name: Google's five top tens and a top twenty, generated on
  * ids that never move, and pages that answer the questions people actually
  * type — the top ten restaurants by Google's own rating. They are as fixed as the map itself, and there is no
- * reason for a crawler to wait to meet them through the directory.
+ * reason for a crawler to wait to meet them through the directory. They are
+ * also the only lists with words in every language, so functions/list/[id].js
+ * serves each of the six at ?lang= with a head and a text of that language's
+ * own, and each is here in the same four languages a place is, naming all
+ * eleven as alternates.
  *
  * The Azerbaijani corner, /azeri, is here four times, because nothing on the
  * map links to it and it was for members until 2026-11-21: its home in
@@ -94,7 +108,13 @@
  * robots.txt says so where the Disallow lines are.
  *
  * And every post is listed too, one /blog?post=<id> each, in the order of
- * data/blog.json. For a while only the index was, on the reasoning that the
+ * data/blog.json — and one more for every other language a post is written
+ * in, /blog?post=<id>&lang=<code>, each naming the post's languages as
+ * alternates, since functions/blog.js serves a post in the language its
+ * address names where it has been written in it. Every one of them and not
+ * SEARCHED's four: a post is in a language because somebody wrote it in it,
+ * which is the whole case for its being found there. For a while only the
+ * index was, on the reasoning that the
  * index links every post — which was true for a reader that ran the script
  * and nobody else, because the index was drawn by assets/blog.js into an
  * empty <main>. functions/blog.js writes the posts into the page as text now,
@@ -141,6 +161,11 @@ const SITE = 'https://tallinntastebuds.ee';
    the language index.html is written in. The same constant is DEFAULT_LANG
    in assets/app.js and in functions/index.js. */
 const DEFAULT_LANG = 'en';
+/* The languages a place and one of Google's six lists are listed in, beside
+   being named as alternates in all eleven — WHAT IS IN IT in the header.
+   Narrowed to what data/ui.json speaks, so a language that left the site
+   leaves this file without a second edit. */
+const SEARCHED = ['en', 'et', 'fi', 'ru'];
 /* The four languages the corner is written in, sorted by code — GUIDE_LANGS
    in functions/api/azeri.js and LANGS in functions/azeri.js, in another
    order — and the one at its bare address, DEFAULT_LANG there. Change one,
@@ -186,20 +211,40 @@ function faceNames() {
     .sort();
 }
 
-export function render(langs, placeIds, shelfIds, faces, postIds) {
+/* How many languages a place and a list are listed in: SEARCHED, less any
+   the site has stopped speaking. */
+function searched(langs) {
+  return SEARCHED.filter((code) => langs.includes(code));
+}
+
+export function render(langs, placeIds, shelfIds, faces, posts) {
   /* Sorted by code, the way the switcher lists them and functions/index.js
      writes them into the head. */
   const codes = langs.slice().sort();
-  /* Every language's address, on every language's entry, itself included —
-     a search engine only trusts the set when each page returns it whole. */
-  const alternates = (spot) => [{ lang: 'x-default', href: mapAt(DEFAULT_LANG, spot) }]
-    .concat(codes.map((code) => ({ lang: code, href: mapAt(code, spot) })));
+  const listed = searched(langs);
+  /* One page's address in every language it has, on every language's entry,
+     itself included — a search engine only trusts the set when each page
+     returns it whole — with the English twice, once as itself and once as
+     where a reader of none of them lands. `at` is the page's address in a
+     language. */
+  const inEach = (at, among) => [{ lang: 'x-default', href: at(DEFAULT_LANG) }]
+    .concat((among || codes).map((code) => ({ lang: code, href: at(code) })));
+  const alternates = (spot) => inEach((code) => mapAt(code, spot));
 
   const entries = [];
   for (const code of codes) entries.push(entry(mapAt(code), alternates()));
   entries.push(entry(SITE + '/lists'));
   entries.push(entry(SITE + '/blog'));
-  for (const id of postIds || []) entries.push(entry(SITE + '/blog?post=' + id));
+  /* A post, at its address in each language it is written in — the English
+     first, the way the file has always listed it — and no alternates for one
+     written in English alone. postPath() in functions/blog.js spells the
+     same address. */
+  for (const post of posts || []) {
+    const postAt = (code) => SITE + '/blog?post=' + post.id + (code === DEFAULT_LANG ? '' : '&lang=' + code);
+    const others = post.langs.filter((code) => code !== DEFAULT_LANG).sort();
+    const set = others.length ? inEach(postAt, [DEFAULT_LANG].concat(others).sort()) : [];
+    for (const code of [DEFAULT_LANG].concat(others)) entries.push(entry(postAt(code), set));
+  }
   /* The privacy policy, in English — the version that counts; the nine
      translations are the same page at ?lang= and say so at the top. */
   entries.push(entry(SITE + '/privacy'));
@@ -208,9 +253,7 @@ export function render(langs, placeIds, shelfIds, faces, postIds) {
      it is the one that counts, and it is written to be found by a rider
      searching in any of them — functions/rattatee.js. */
   const appAt = (code) => SITE + '/rattatee' + (code === DEFAULT_LANG ? '' : '?lang=' + code);
-  const app = [{ lang: 'x-default', href: appAt(DEFAULT_LANG) }]
-    .concat(codes.map((code) => ({ lang: code, href: appAt(code) })));
-  for (const code of codes) entries.push(entry(appAt(code), app));
+  for (const code of codes) entries.push(entry(appAt(code), inEach(appAt)));
   const cornerAt = (code) => SITE + '/azeri' + (code === CORNER_HOME ? '' : '?lang=' + code);
   const corner = [{ lang: 'x-default', href: cornerAt(CORNER_HOME) }]
     .concat(CORNER_LANGS.map((code) => ({ lang: code, href: cornerAt(code) })));
@@ -225,15 +268,23 @@ export function render(langs, placeIds, shelfIds, faces, postIds) {
      is no tenth translation of them to point at. */
   entries.push(entry(SITE + '/flashcard'));
   for (const id of shelfIds) entries.push(entry(SITE + '/flashcard?d=' + id));
-  for (const list of GOOGLE_LISTS) entries.push(entry(SITE + '/list/' + list.id));
-  for (const id of placeIds) entries.push(entry(mapAt(DEFAULT_LANG, id), alternates(id)));
+  /* Google's six, and then every open place, each in the languages SEARCHED
+     names and each naming all eleven — pathOf() in functions/list/[id].js
+     and addressOf() in functions/index.js spell the same addresses. */
+  for (const list of GOOGLE_LISTS) {
+    const listAt = (code) => SITE + '/list/' + list.id + (code === DEFAULT_LANG ? '' : '?lang=' + code);
+    for (const code of listed) entries.push(entry(listAt(code), inEach(listAt)));
+  }
+  for (const id of placeIds) {
+    for (const code of listed) entries.push(entry(mapAt(code, id), alternates(id)));
+  }
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<!-- GENERATED by tools/sitemap.mjs from data/ui.json, data/restaurants.json,',
-    '     data/taxonomy.json and tools/googlelists.mjs. Do not edit by hand: the',
-    '     header of that tool says what is here, what is deliberately not, and',
-    '     why nothing carries a date. -->',
+    '     data/decks.json, data/blog.json, tools/googlelists.mjs and assets/faces/.',
+    '     Do not edit by hand: the header of that tool says what is here, what is',
+    '     deliberately not, and why nothing carries a date. -->',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
     '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...entries,
@@ -262,10 +313,13 @@ function shelfIds() {
   return [...decks, ...list('lessons'), ...list('songs'), ...list('talks')].map((one) => one.id);
 }
 
-/* Every post on the blog, by id, in the order of the file. */
-function postIds() {
+/* Every post on the blog, in the order of the file: its id and the languages
+   it is written in, which tools/validate.mjs holds its title, its standfirst
+   and its body to alike. */
+function posts() {
   if (!existsSync(POSTS)) return [];
-  return JSON.parse(readFileSync(POSTS, 'utf8')).map((post) => post.id);
+  return JSON.parse(readFileSync(POSTS, 'utf8'))
+    .map((post) => ({ id: post.id, langs: Object.keys(post.title || {}) }));
 }
 
 /* Every open place, by id, in the order of the file — which is the order a
@@ -279,7 +333,7 @@ function placeIds() {
 
 export function stale() {
   try {
-    const want = render(languages(), placeIds(), shelfIds(), faceNames(), postIds());
+    const want = render(languages(), placeIds(), shelfIds(), faceNames(), posts());
     const got = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
     return want !== got;
   } catch (e) {
@@ -293,10 +347,14 @@ function main() {
   const ids = placeIds();
   const shelf = shelfIds();
   const faces = faceNames();
-  const posts = postIds();
-  const next = render(langs, ids, shelf, faces, posts);
+  const written = posts();
+  const next = render(langs, ids, shelf, faces, written);
   const now = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
-  const count = langs.length * 2 + 4 + CORNER_LANGS.length + GOOGLE_LISTS.length + ids.length + shelf.length + faces.length + posts.length;
+  /* Counted off the file rather than added up beside it: a sum here was one
+     more thing to change whenever render() listed something new. */
+  const count = (next.match(/<loc>/g) || []).length;
+  const listed = searched(langs).length;
+  const versions = written.reduce((n, post) => n + new Set(post.langs.concat(DEFAULT_LANG)).size, 0);
 
   if (check) {
     if (now === next) {
@@ -309,10 +367,10 @@ function main() {
 
   writeFileSync(OUT, next);
   console.log(
-    `${OUT} — ${count} addresses: the map in ${langs.length} languages, ${ids.length} places, ` +
-    `/lists, /blog and ${posts.length} posts, /privacy, /rattatee in ${langs.length} languages, the Azerbaijani corner in ${CORNER_LANGS.length} languages, ` +
+    `${OUT} — ${count} addresses: the map in ${langs.length} languages, ${ids.length} places in ${listed}, ` +
+    `/lists, /blog and ${written.length} posts at ${versions} addresses, /privacy, /rattatee in ${langs.length} languages, the Azerbaijani corner in ${CORNER_LANGS.length} languages, ` +
     `/flashcard and ${shelf.length} decks, lessons, songs and conversations, ` +
-    `${GOOGLE_LISTS.length} Google lists, and ${faces.length} ${faces.length === 1 ? 'profile' : 'profiles'} with a face.`
+    `${GOOGLE_LISTS.length} Google lists in ${listed} languages, and ${faces.length} ${faces.length === 1 ? 'profile' : 'profiles'} with a face.`
   );
 }
 

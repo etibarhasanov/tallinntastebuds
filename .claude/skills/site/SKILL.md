@@ -303,7 +303,9 @@ browser cannot import from `tools/`; change one, change the other.
   Every list id in `tools/googlelists.mjs` needs a title key there and in
   `data/ui.json`, and every Google category the lists carry needs a
   `gcat<Category>` key in all eleven languages — built out of the category, so
-  the scanner for `t()` calls cannot see them. The script is loaded by
+  the scanner for `t()` calls cannot see them. `functions/_googlewords.js` is
+  the same table for the page as served at `/list/<id>?lang=`, and is held to
+  the same ids. The script is loaded by
   `index.html`, `lists.html` and `account.html`, before their own. **In eleven
   languages, in the browser** under **The six lists Google wrote** in
   `docs/handbook.md`.

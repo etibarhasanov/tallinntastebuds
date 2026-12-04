@@ -48,6 +48,38 @@
  * page's own answer should not depend on nobody having made a mistake
  * somewhere else.
  *
+ * IN THE LANGUAGE OF THE ADDRESS, FOR THE SIX GOOGLE WROTE
+ *
+ * A list is one row with one title in whatever language its author wrote it,
+ * so its page has one address and one head, and ?lang= changes what the
+ * script draws around it and nothing a crawler files. Six lists are not like
+ * that: the top tens tools/googlelists.mjs writes have a title, an intro and
+ * a line under each place in every language the site speaks, which
+ * assets/googlewords.js has always drawn in the browser. They are also the
+ * pages here that answer what people type in the words they type it — the
+ * top ten restaurants in Tallinn, *Tallinnan kymmenen parasta ravintolaa*,
+ * *десять лучших ресторанов Таллинна* — and for as long as the head and the
+ * text were English at every address, only one of those could find them.
+ *
+ * So for those six, and no other list, /list/<id>?lang=fi is a page: the
+ * title, the description and the card in Finnish, a canonical naming that
+ * address, an hreflang link to every language's and an x-default at the bare
+ * English one, <html lang>, and the text for the reader that runs no script
+ * in Finnish with each place linked to its Finnish address on the map —
+ * googleList() in functions/_googlewords.js. The card speaks the language
+ * the link carries for the reason a place's does in functions/index.js:
+ * somebody who shares ?lang=fi has chosen it for the person they are
+ * sending it to. The list seeded for the script stays as the database gave
+ * it, because the script translates that one itself, so what a person sees
+ * is what it always was. A language the site does not speak, and ?lang= on
+ * anybody else's list, is the bare address and says so in its canonical.
+ *
+ * It reads no row more than the English page does. The language index and
+ * that language's strings come out of the deployment, on a colo miss alone;
+ * the copy is kept under the address with its language on it, so eleven
+ * languages are eleven copies of six pages, each rendered once per colo for
+ * as long as the lists mark stands.
+ *
  * TWO THINGS THIS DOES NOT CHANGE
  *
  * `/lists.html` stays noindex — it is your own lists, and signed out there is
@@ -68,7 +100,7 @@
  * can only ever be of a page anybody could have opened.
  */
 
-import { sessionUser, wrongDatabase } from '../api/_lib.js';
+import { sessionUser, wrongDatabase, languageIndex, wordsIn } from '../api/_lib.js';
 import { readList, LIST_ID, listsMark } from '../api/_lists.js';
 /* The page out of the deployment, the head, the head swap and the seeding are
    shared with the two other routes that serve this same document —
@@ -79,6 +111,38 @@ import {
   canonical, esc, head, shell, sow, rehead, fill, unscripted, EMPTY, page,
   PRIVATELY, MARKED_TTL, deployStamp, coloKey, fromColo, keepInColo, signedIn
 } from '../_shell.js';
+import { isGoogleList, googleList } from '../_googlewords.js';
+
+/* The language a list's page is in with no ?lang= on its address, and the
+   only one anybody's own list is served in — DEFAULT_LANG in
+   functions/index.js. */
+const DEFAULT_LANG = 'en';
+
+/* The files a copy in the colo is stamped with: the page, and for one of the
+   six in another language data/ui.json as well, standing for the language
+   file tools/languages.mjs writes out of it — RENDERED_FROM in
+   functions/index.js makes the same substitution. */
+const PAGE = ['/lists.html'];
+const PAGE_AND_WORDS = ['/lists.html', '/data/ui.json'];
+
+/* A list's address in a language — &lang= for any but English, the way
+   addressOf() in functions/index.js spells the map's. */
+function pathOf(id, lang) {
+  return '/list/' + id + (lang === DEFAULT_LANG ? '' : '?lang=' + lang);
+}
+
+/* The languages a list's page is served in, by code and sorted: every one
+   the site speaks for the six Google wrote, and none for any other list —
+   IN THE LANGUAGE OF THE ADDRESS in the header. None too where the index
+   cannot be read, which is the English page as it always was. */
+async function spoken(context, id) {
+  if (!isGoogleList(id)) return [];
+  try {
+    return Object.keys(await languageIndex(context)).sort();
+  } catch (e) {
+    return [];
+  }
+}
 
 /* The line under the title in a preview card. Their own if they wrote one,
    and otherwise a plain statement of what the link holds.
@@ -87,7 +151,9 @@ import {
  * string here that has no reader to ask: a crawler's Accept-Language is
  * whatever its operator set, and the card it builds is shown to everybody the
  * link is forwarded to rather than to the person who fetched it. The page
- * underneath follows the reader's own language as usual. */
+ * underneath follows the reader's own language as usual. One of Google's six
+ * never reaches the English here: it has an intro, in the address's language
+ * by the time it is asked. */
 function describe(list) {
   if (list.intro) return list.intro;
   const n = list.items.length;
@@ -100,12 +166,14 @@ function describe(list) {
 /* The page as text, for the reader that runs no script — see fill() in
    functions/_shell.js. The title, the line under it, whose it is, and every
    place with its street and its sentence. A place that is also on the map
-   links to its own address there, the way the row does; one off Google's
-   roll or added by hand names itself and nothing more. */
-function prose(list) {
+   links to its own address there, in the page's language, the way the row
+   does; one off Google's roll or added by hand names itself and nothing
+   more. */
+function prose(list, lang) {
+  const inLang = lang === DEFAULT_LANG ? '' : '&lang=' + lang;
   const rows = list.items.map((item) => {
     const name = item.map
-      ? '<a href="/?spot=' + esc(encodeURIComponent(item.mapId || item.place)) + '">' + esc(item.name) + '</a>'
+      ? '<a href="' + esc('/?spot=' + encodeURIComponent(item.mapId || item.place) + inLang) + '">' + esc(item.name) + '</a>'
       : esc(item.name);
     return '<li><h3>' + name + '</h3>' +
       (item.address ? '<address>' + esc(item.address) + '</address>' : '') +
@@ -127,6 +195,12 @@ export async function onRequest(context) {
   const { request, env, params } = context;
 
   const id = String(params.id || '');
+  /* The language this address is a page in — the one it names, for one of
+     the six Google wrote, and English for everything else. */
+  const langs = await spoken(context, id);
+  const asked = new URL(request.url).searchParams.get('lang');
+  const lang = langs.includes(asked) ? asked : DEFAULT_LANG;
+  const self = canonical(request, pathOf(id, lang));
 
   /* The copy this colo holds for whoever is not signed in — see the header.
      Asked only for an id shaped like a list, so a stranger's typo is not a
@@ -136,8 +210,11 @@ export async function onRequest(context) {
   let key = null;
   if (LIST_ID.test(id) && id !== DRAFT && !signedIn(request) && env.DB && !(await wrongDatabase(env))) {
     try {
-      const [stamp, mark] = await Promise.all([deployStamp(context, ['/lists.html']), listsMark(env, true)]);
-      key = coloKey(canonical(request, '/list/' + id), stamp + '.' + mark);
+      const [stamp, mark] = await Promise.all([
+        deployStamp(context, lang === DEFAULT_LANG ? PAGE : PAGE_AND_WORDS),
+        listsMark(env, true)
+      ]);
+      key = coloKey(self, stamp + '.' + mark);
       const hit = await fromColo(request, key, PRIVATELY);
       if (hit) return hit;
     } catch (e) {
@@ -180,15 +257,36 @@ export async function onRequest(context) {
      and offers the map. */
   if (!list) return page(html, 404);
 
+  /* The list as this address says it: Google's words in the address's
+     language, anybody else's as they wrote them. Strings that cannot be read
+     are the untouched page, which a crawler is told not to file — an English
+     list under a Finnish canonical would be worse than none. */
+  let shown = list;
+  if (lang !== DEFAULT_LANG) {
+    const ui = await wordsIn(context, lang);
+    if (!ui.googleSay) return page(html, 200);
+    shown = googleList(list, ui, lang);
+    html = html.replace('<html lang="' + DEFAULT_LANG + '">', '<html lang="' + esc(lang) + '">');
+  }
+
+  /* Every language's address for this list, on every language's page, and
+     the English twice — once as itself and once as where a reader of none
+     of them lands. Nothing for a list that has one language. */
+  const alternates = langs.length
+    ? [['x-default', DEFAULT_LANG]].concat(langs.map((code) => [code, code]))
+      .map(([hreflang, code]) =>
+        '\n<link rel="alternate" hreflang="' + hreflang + '" href="' + esc(canonical(request, pathOf(id, code))) + '">')
+    : [];
+
   html = rehead(html, head({
-    title: list.title,
-    description: describe(list),
+    title: shown.title,
+    description: describe(shown),
     /* A public list is indexed, so it has to say which address it is: the
        same page answers at the live domain and at every preview deployment,
        and a crawler that found two copies would have to pick one. */
-    url: canonical(request, '/list/' + list.id),
+    url: self,
     type: 'article'
-  }));
+  }) + alternates.join(''));
 
   /* The list, into the document, so the page draws on the first paint instead
      of after a round trip it has all the answers for. assets/lists.js reads
@@ -198,7 +296,7 @@ export async function onRequest(context) {
     user: user ? user.username : null,
     list: list
   });
-  html = fill(html, EMPTY['lists.html'], unscripted(prose(list)));
+  html = fill(html, EMPTY['lists.html'], unscripted(prose(shown, lang)));
 
   /* Indexable only if it is public. A private list reaches this line only
      when its own owner asked for it, and their session is not a crawler —

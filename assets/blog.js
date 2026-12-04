@@ -325,7 +325,20 @@
     return t('blogDate', { day: day, month: names[index] || m[2], year: year });
   }
 
-  function postHref(post) { return PAGE + '?post=' + encodeURIComponent(post.id); }
+  /* A post's address — and in the language the address bar names, where the
+     post is written in it: /blog?post=<id>&lang=fi is the Finnish post's own
+     page, served with a Finnish head and a canonical naming itself — IN THE
+     LANGUAGE OF THE ADDRESS in functions/blog.js. render() writes this into
+     the canonical on every draw, so without the language here a crawler that
+     runs the script would be told the Finnish post is the English one, and
+     the row for a post on an index read at ?lang=fi would lead to its
+     English address. A language picked any other way — a stored choice, the
+     browser's — changes what is drawn and not which page this is. */
+  function postHref(post) {
+    var asked = new URLSearchParams(window.location.search).get('lang');
+    var own = asked && asked !== DEFAULT_LANG && Object.prototype.hasOwnProperty.call(post.title, asked);
+    return PAGE + '?post=' + encodeURIComponent(post.id) + (own ? '&lang=' + asked : '');
+  }
 
   /* The clip for a post, or nothing when it has none: a <picture> holding the
      looping version and, for anybody who asked for less motion, the first
