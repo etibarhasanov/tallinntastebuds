@@ -2983,10 +2983,10 @@
   var WAY_ROWS = 6;     // places at most, then streets — FIND_CITY's half is a directory, this is a choice
   var WAY_HOLD = 550;   // how long a finger holds still on the map before the menu opens
   var WAY_SLIP = 10;    // and how far it may wander, in pixels, and still be holding
-  /* What the panel searches inside: the country, which is what
-     /api/v1/route answers inside — inEstonia() in functions/api/_lib.js —
-     handed to findHits() so the zoom of the map does not narrow it the way
-     it narrows the find bar. */
+  /* What the panel searches inside: the country the map is of, the first
+     of those /api/v1/route answers inside — COUNTRIES in
+     functions/api/_lib.js — handed to findHits() so the zoom of the map
+     does not narrow it the way it narrows the find bar. */
   var WAY_BOUNDS = [[57.5, 21.6], [59.9, 28.3]];
 
   var wayEnds = { from: null, to: null }; // { lat, lng, name, address, id, google } or { me: true }

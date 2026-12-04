@@ -556,8 +556,8 @@ export function nearTallinn(lat, lng) {
  * /api/v1/rides' alone: a ride is some 320 rows written into ride_sections
  * down streets nobody has ridden, out of 100,000 a day, and four cities
  * fill their squares where a country would not. Finding a way and finding
- * an address write nothing, so those are held to the whole country —
- * ESTONIA and inEstonia() below.
+ * an address write nothing, so those are held to whole countries —
+ * COUNTRIES below.
  *
  * Rattatee restates the boxes, to drop a point outside them before it is
  * sent. Change one here, change it there.
@@ -586,24 +586,92 @@ export function nearCity(lat, lng) {
 }
 
 /* ------------------------------------------------------------------ Estonia
- * Where a way may be asked for and an address searched for, since
- * 2026-11-20: /api/v1/route, /api/v1/geocode with a `near`, a pin put on a list
- * and a walk's check-in. None of them writes a row for being asked, which
- * is why they may have the country when a counted ride may not.
+ * Where a way may be asked with a train or a bus in it, since the timetable
+ * is Estonia's — functions/api/route.js — and the first of COUNTRIES below.
+ * Until 2026-12-04 it was also the whole of where a way or an address could
+ * be asked for.
  *
  * One rectangle, from the south of Võrumaa to the islands off the north
  * coast and from the west of Saaremaa to the Narva river. A country is not
  * a rectangle, so a strip of northern Latvia and of Russia east of Lake
  * Peipus is inside it, and a way asked for there is answered like any
- * other. What it is for is refusing Helsinki, Riga and everywhere further,
- * so the route is no use as a router for the world on somebody else's
- * server.
+ * other.
  */
 export const ESTONIA = { south: 57.5, north: 59.7, west: 21.7, east: 28.21 };
 
 export function inEstonia(lat, lng) {
   return lat >= ESTONIA.south && lat <= ESTONIA.north &&
     lng >= ESTONIA.west && lng <= ESTONIA.east;
+}
+
+/* ---------------------------------------------------------------- Countries
+ * Where a way may be asked for and an address searched for: /api/v1/route,
+ * /api/v1/geocode, a pin put on a list and a walk's check-in. Estonia since
+ * 2026-11-20, and Finland, Latvia and Lithuania beside it since 2026-12-04,
+ * when the owner asked for Rattatee to work there. A way and an address
+ * write no row, a check-in writes none for where it was, and a pin is one
+ * row under its account's own cap, which is why these may have four
+ * countries when a counted ride has four cities.
+ *
+ * A COUNTRY IS A FEW RECTANGLES. One does for Estonia and for Latvia.
+ * Lithuania is two, so that most of Kaliningrad's region, south of the
+ * Nemunas, is outside it; Finland is five, stepped up its east side so
+ * that Vyborg, St Petersburg and Sortavala are outside, and up its west so
+ * that Umeå and Luleå are. Each is drawn a little wide of the border, which
+ * a rectangle cannot follow: Sovetsk across the river from Panemunė,
+ * Haparanda across the bridge from Tornio and the north of Norway above
+ * Lapland are inside one, and a way asked for there is answered like any
+ * other. What they are for is refusing Stockholm, Warsaw, Minsk, St
+ * Petersburg and everywhere further, so the route is no use as a router
+ * for the world on somebody else's server.
+ *
+ * NOT FROM ONE TO ANOTHER. A way is found inside one country: together()
+ * is true of two points only where one country's rectangles hold both, so
+ * Tallinn to Helsinki and Riga to Vilnius are refused as a point outside
+ * always was. There is a sea or a day's ride between them, and no train or
+ * ferry here to carry a bike across. Where two countries' rectangles lie
+ * over each other — Valga and Valka, Šiauliai inside Latvia's — a way over
+ * that border is found, since both ends are in one of them.
+ *
+ * The app restates none of this: it asks, and is answered or refused.
+ */
+export const COUNTRIES = [
+  { id: 'ee', boxes: [ESTONIA] },
+  { id: 'lv', boxes: [{ south: 55.67, north: 58.09, west: 20.9, east: 28.25 }] },
+  {
+    id: 'lt',
+    boxes: [
+      { south: 55.05, north: 56.46, west: 20.93, east: 26.85 },
+      { south: 53.89, north: 55.05, west: 22.7, east: 26.1 }
+    ]
+  },
+  {
+    id: 'fi',
+    boxes: [
+      { south: 59.75, north: 61.0, west: 19.0, east: 27.9 },
+      { south: 61.0, north: 62.0, west: 20.9, east: 30.2 },
+      { south: 62.0, north: 64.0, west: 20.9, east: 31.6 },
+      { south: 64.0, north: 68.0, west: 23.3, east: 30.6 },
+      { south: 68.0, north: 70.1, west: 20.5, east: 29.4 }
+    ]
+  }
+];
+
+const inBox = (box, lat, lng) => lat >= box.south && lat <= box.north && lng >= box.west && lng <= box.east;
+
+/* The countries whose rectangles hold a point: none, one, or two where
+   they lie over each other. */
+export function countriesAt(lat, lng) {
+  return COUNTRIES.filter((country) => country.boxes.some((box) => inBox(box, lat, lng)));
+}
+
+export function inCountries(lat, lng) {
+  return countriesAt(lat, lng).length > 0;
+}
+
+/* Whether two points, each { lat, lng }, are in one country together. */
+export function together(a, b) {
+  return countriesAt(a.lat, a.lng).some((country) => country.boxes.some((box) => inBox(box, b.lat, b.lng)));
 }
 
 /* Kilometres between two points as the crow flies, which is what a visitor

@@ -256,9 +256,9 @@
  *
  * The same reasons /api/v1/geocode is one. The upstreams are free public
  * infrastructure and a worker can keep an answer in Cloudflare's cache where a
- * page cannot. Both ends are held to Estonia's box and rounded before they go
- * upstream: the start to four decimals, about eleven metres, and the end to
- * five, so the hundred people who press the arrow on one restaurant from one
+ * page cannot. Both ends are held to one country's boxes and rounded before
+ * they go upstream: the start to four decimals, about eleven metres, and the
+ * end to five, so the hundred people who press the arrow on one restaurant from one
  * street are one upstream request and a route that starts on the wrong side of
  * the road by a metre is not a different one. A walk, a ride or a drive is cached a
  * day, since streets do not move; a bus journey a minute, since it leaves at
@@ -268,17 +268,24 @@
  * NO SESSION, AND WHY THAT IS FINE
  *
  * Nothing here is private: both ends are the caller's own and a place's own.
- * The route is bounded the other way instead — two points inside the box
- * `inEstonia()` in ./_lib.js draws round the country, a walk of at most MAX_WALK, and
- * an answer cached — so it is no use as an open routing proxy for anywhere
- * else. The location the browser sends is read, answered and forgotten; it is
- * never stored and never counted.
+ * The route is bounded the other way instead — two points inside the boxes
+ * COUNTRIES in ./_lib.js draws round one country, a walk of at most MAX_WALK,
+ * and an answer cached — so it is no use as an open routing proxy for
+ * anywhere else. The countries are Estonia, Finland, Latvia and Lithuania,
+ * the last three since 2026-12-04 for Rattatee's riders there, and a way is
+ * found inside one and never from one to another — NOT FROM ONE TO ANOTHER
+ * in ./_lib.js. The timetable is Estonia's alone, so a bus and a train by
+ * bike are asked for only where both ends are in its box: anywhere else a
+ * bus is `no-route` and a bike's `trains` is empty, with nobody asked. The
+ * location the browser sends is read, answered and forgotten; it is never
+ * stored and never counted.
  *
  * WHEN IT FAILS
  *
  * Every refusal is one word: 400 `bad-points` for an end that is not two
- * numbers inside the box, 400 `bad-mode`, 404 `no-route` where the upstream
- * found none — for a bus, none with a ride in it — 422 `too-far` for a walk
+ * numbers inside a country's boxes, or two ends no one country holds — a
+ * word the pages and the apps already had a sentence for — 400 `bad-mode`,
+ * 404 `no-route` where the upstream found none — for a bus, none with a ride in it — 422 `too-far` for a walk
  * past MAX_WALK, 429 `busy` when an upstream says it is, and 502 `upstream`
  * for anything else it answered, or failed to.
  *
@@ -299,7 +306,7 @@
  * field stays on every answer, refusals included.
  */
 
-import { json, inEstonia, cityOf, km, dataFile, wrongDatabase } from './_lib.js';
+import { json, inEstonia, inCountries, together, cityOf, km, dataFile, wrongDatabase } from './_lib.js';
 import { riddenShare, riddenPlace } from './_sections.js';
 import { brouterWays, preference, rough, grounded } from './_brouter.js';
 import { VERSION } from '../_public.js';
@@ -432,9 +439,13 @@ function point(raw, places) {
   const lat = Number(a);
   const lng = Number(b);
   if (!a || !b || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-  if (!inEstonia(lat, lng)) return null;
+  if (!inCountries(lat, lng)) return null;
   return { lat: Number(lat.toFixed(places)), lng: Number(lng.toFixed(places)) };
 }
+
+/* Whether peatus.ee, Estonia's timetable, could know a bus or a train
+   between two points. */
+const timetabled = (from, to) => inEstonia(from.lat, from.lng) && inEstonia(to.lat, to.lng);
 
 /* [lat, lng] pairs at five decimals, about a metre, thinned evenly to `max`
    and always keeping the last point so the line reaches the door. */
@@ -2508,6 +2519,7 @@ function way(route) {
 }
 
 async function transit(from, to, at) {
+  if (!timetabled(from, to)) return json({ error: 'no-route' }, 404);
   const query = '{ plan(from: {lat: ' + from.lat + ', lon: ' + from.lng + '}, ' +
     'to: {lat: ' + to.lat + ', lon: ' + to.lng + '}, numItineraries: ' + (TRIPS + 2) + planWhen(at) +
     ') { itineraries { startTime duration ' +
@@ -2646,6 +2658,7 @@ const TRAIN_WAIT = 3600;
    where it is going, the stations, as names and points, when it leaves and
    arrives, and the rail between. */
 async function departures(from, to, at) {
+  if (!timetabled(from, to)) return [];
   const place = 'name lat lon';
   const query = '{ plan(from: {lat: ' + from.lat + ', lon: ' + from.lng + '}, ' +
     'to: {lat: ' + to.lat + ', lon: ' + to.lng + '}, numItineraries: ' + TRAIN_ASK + planWhen(at) + ', ' +
@@ -2776,7 +2789,7 @@ async function niceRide(context, a, b) {
 function unversioned(context, q) {
   const from = point(q.get('from'), 4);
   const to = point(q.get('to'), 5);
-  if (!from || !to) return json({ error: 'bad-points' }, 400);
+  if (!from || !to || !together(from, to)) return json({ error: 'bad-points' }, 400);
   const mode = q.get('mode') || 'foot';
   const at = mode === 'bus' || mode === 'bike' ? when(q) : null;
   if (at && at.bad) return json({ error: 'bad-time' }, 400);
