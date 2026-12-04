@@ -730,6 +730,16 @@ remove one** — and its door is `Rattatee/Core/API.swift`.
   last twenty seconds — and standing or paused with none, as before a
   ride, so its ways are BRouter's and the rides are read. One request a
   place picked, as before; now the dearer kind, up to six hundred keys.
+- Its quieter new way, written on 2026-12-04 and in no release yet, which
+  asks nothing new and asks less often. A street beside the way asks no
+  new way, and neither do the last 300 m to the place; each new way its
+  rider does not ride doubles the wait for the next, from thirty seconds
+  to four minutes, so a rider who never rides the way they are given asks
+  seventeen times a ridden hour where it was 120, and never sooner than
+  thirty seconds after the last, as before. And a button on its row, *New
+  way*, asks once a press: with `heading` from a rider who is going, and
+  with none from one who has stopped — the dearer question, BRouter's ways
+  and up to `SCORE_ROWS` rows, as a place picked standing is.
 - Its new way after a train, written on 2026-11-25 and in no release yet:
   the same question with no `heading`, from where its rider got off. On a
   train or in a car — the phone measuring itself past 40 km/h — it asks
