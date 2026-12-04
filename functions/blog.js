@@ -26,14 +26,31 @@
  * where to eat, which are the pages on this site most likely to be what
  * somebody typed; see **Found as text** under **The blog** in docs/handbook.md.
  *
- * IN ENGLISH, WHATEVER THE LINK ASKED FOR
+ * IN THE LANGUAGE OF THE ADDRESS, WHERE THE POST IS WRITTEN IN IT
  *
- * A post is required in English and welcome in anything else, and one address
- * is one page: the head, the text and the JSON-LD are the English, for the
- * argument functions/list/[id].js makes at length — what is written in here
- * is for the reader that runs no script, which is a crawler asking for the
- * page rather than for a language. The script still draws a post in the
- * reader's own language where it has been written in it.
+ * A post is required in English and welcome in anything else. For a long
+ * time one address was one page whatever it was written in: the head, the
+ * text and the JSON-LD were the English at every address, and the script
+ * drew the reader's own language over it where the post had one. That was
+ * right while no post had one. It stopped being right when the posts about
+ * where to eat were written in Estonian, Finnish and Russian as well — the
+ * pages here most likely to be what somebody typed, in the three languages
+ * besides English that people type it in — because a crawler that runs no
+ * script read the English under ?lang=fi, and one that does was told by the
+ * canonical that the Finnish post was the English one.
+ *
+ * So /blog?post=<id>&lang=fi is a page where the post is written in Finnish:
+ * its Finnish title, standfirst and paragraphs in the head, the text and the
+ * BlogPosting, a canonical naming that address, <html lang>, and an hreflang
+ * link to every language the post is written in with the English as the
+ * x-default. Its links to the map and to Google's six lists carry the
+ * language too, since those are the pages here served in one, and the other
+ * posts are linked at their own address in it where they have one. A ?lang=
+ * the post is not written in is the English post and says so in its
+ * canonical; so is the index, and so is a member's post, which is served in
+ * the language it was first written in. assets/blog.js keeps the same
+ * address in the canonical it rewrites — postHref() there — so a crawler
+ * that runs the script is told what this file told it.
  *
  * LINKS INSIDE A POST
  *
@@ -65,8 +82,8 @@
  * session, a draft is nobody's to read here and a member's post is read in
  * the language it was written in whoever is asking — so one copy of each
  * address answers everybody, signed in or not, for PAGE_TTL, a minute, and
- * is stamped with the deployment. The key is the address with ?post= or ?by=
- * on it and nothing else. KEPT IN THE COLO in functions/_shell.js is the
+ * is stamped with the deployment. The key is the address with ?post= and
+ * the post's ?lang=, or ?by=, on it and nothing else. KEPT IN THE COLO in functions/_shell.js is the
  * mechanism; what is this file's is the files the copy is stamped with —
  * the page, the house's posts, and data/map.json, which names the places a
  * member's cards point at — and that a copy is kept for everybody. The
@@ -89,6 +106,7 @@ import {
   PRIVATELY, PAGE_TTL, deployStamp, coloKey, fromColo, keepInColo
 } from './_shell.js';
 import { dataFile, wrongDatabase, venuesByIds } from './api/_lib.js';
+import { isGoogleList } from './_googlewords.js';
 import { POST_ID, readPage, readPost, postsReady, pickText, bodyHtml, plainText } from './api/_posts.js';
 import { asUsername } from './api/_account.js';
 
@@ -113,25 +131,56 @@ const DESCRIPTION =
    else is nothing, and is not looked up. */
 const WRITTEN = /^[a-z0-9][a-z0-9-]{0,95}$/;
 
+/* A language code as data/ui.json spells one — LANG_TAG in ./api/_lib.js. */
+const LANG_TAG = /^[a-z]{2,3}$/;
+
 /* The one piece of markup a post carries — see LINKS INSIDE A POST. The path
    must start with a single slash: "//host" is a link to somebody else's site
    dressed as one to this one. assets/blog.js carries the same pattern. */
 const LINK = /\[([^\]]+)\]\((\/(?!\/)[^)\s]*)\)/g;
 
-function inEnglish(pack) {
-  return (pack && pack[DEFAULT_LANG]) || '';
+/* One field of a house post in a language, or in English where it is not
+   written in that one — which only a title in a list of other posts ever
+   reaches, since a post is served in a language only where readIn() found it
+   whole in it. */
+function say(pack, lang) {
+  return (pack && (pack[lang] || pack[DEFAULT_LANG])) || '';
+}
+
+/* The language a house post is a page in at an address: the one ?lang=
+   names where the post is written in it, and English otherwise — IN THE
+   LANGUAGE OF THE ADDRESS in the header. The validator holds a post's
+   title, standfirst and body to the same languages; the body is asked here
+   as well, since it is what is read. */
+function readIn(post, asked) {
+  return asked && Object.prototype.hasOwnProperty.call(post.title, asked) && Array.isArray(post.body && post.body[asked])
+    ? asked
+    : DEFAULT_LANG;
+}
+
+/* Where a link in a post leads, in the post's language where the address it
+   names is served in one: the map, and the six lists Google wrote. Anything
+   else, a link that already says its language, and every link in an English
+   post, is the path as it was written. */
+function hrefIn(href, lang) {
+  if (lang === DEFAULT_LANG) return href;
+  const url = new URL(href, SITE);
+  const list = url.pathname.match(/^\/list\/([^/]+)$/);
+  if (url.searchParams.has('lang') || (url.pathname !== '/' && !(list && isGoogleList(list[1])))) return href;
+  url.searchParams.set('lang', lang);
+  return url.pathname + url.search + url.hash;
 }
 
 /* A paragraph, escaped, with its links made links. Pieced together rather
    than run through String.replace, for the reason sow() in ./_shell.js gives:
    a dollar sign in a paragraph is a dollar sign. The validator holds every
    paragraph to a string. */
-function prose(text) {
+function prose(text, lang) {
   const out = [];
   let at = 0;
   for (const m of String(text).matchAll(LINK)) {
     out.push(esc(text.slice(at, m.index)));
-    out.push('<a href="' + esc(m[2]) + '">' + esc(m[1]) + '</a>');
+    out.push('<a href="' + esc(hrefIn(m[2], lang)) + '">' + esc(m[1]) + '</a>');
     at = m.index + m[0].length;
   }
   out.push(esc(text.slice(at)));
@@ -150,15 +199,17 @@ async function postsOf(context) {
   try {
     const file = await dataFile(context, POSTS_FILE);
     return (Array.isArray(file) ? file : [])
-      .filter((p) => p && WRITTEN.test(p.id || '') && inEnglish(p.title))
+      .filter((p) => p && WRITTEN.test(p.id || '') && say(p.title, DEFAULT_LANG))
       .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   } catch (e) {
     return [];
   }
 }
 
-function postPath(post) {
-  return PATH + '?post=' + post.id;
+/* A post's address, and in a language — &lang= for any but English, the way
+   the map spells its own. */
+function postPath(post, lang) {
+  return PATH + '?post=' + post.id + (lang && lang !== DEFAULT_LANG ? '&lang=' + lang : '');
 }
 
 /* Whose the house's posts are. They are written by whoever keeps the map,
@@ -174,9 +225,9 @@ function byWhom(name) {
 /* One row of the index as text: the title as a link, the date, who wrote it,
    and the line under it. */
 function row(post) {
-  return '<li><h2><a href="' + esc(postPath(post)) + '">' + esc(inEnglish(post.title)) + '</a></h2>' +
+  return '<li><h2><a href="' + esc(postPath(post)) + '">' + esc(say(post.title, DEFAULT_LANG)) + '</a></h2>' +
     '<p><time datetime="' + esc(post.date) + '">' + esc(post.date) + '</time> · ' + byWhom(HOUSE) + ' · ' +
-    esc(inEnglish(post.standfirst)) + '</p></li>';
+    esc(say(post.standfirst, DEFAULT_LANG)) + '</p></li>';
 }
 
 /* One list, members' newest page first and the house's after it, as the page
@@ -369,23 +420,30 @@ async function authorPage(context, html, db, by) {
   return page(fill(rehead(html, tags), EMPTY[FILE.slice(1)], unscripted(authorWords(shown, list.posts))), 200, list.posts.length > 0);
 }
 
-/* One post as text, and then every other post as a link — so a crawler that
+/* A post's paragraphs in a language, or none. */
+function bodyOf(post, lang) {
+  return Array.isArray(post.body && post.body[lang]) ? post.body[lang] : [];
+}
+
+/* One post as text, in the language it is being served in, and then every
+   other post as a link — at its own address in that language where it is
+   written in it, and its English one where it is not — so a crawler that
    arrived on one post walks to the rest rather than treating it as a leaf,
-   the bargain the map's text strikes with its places. */
-function postWords(post, posts) {
-  const body = Array.isArray(post.body && post.body.en) ? post.body.en : [];
+   the bargain the map's text strikes with its places. The few words that are
+   the page's rather than the post's stay English: nobody is shown them. */
+function postWords(post, posts, lang) {
   const others = posts.filter((p) => p !== post);
-  return '<article>' +
-    '<h1>' + esc(inEnglish(post.title)) + '</h1>' +
+  return '<article lang="' + esc(lang) + '">' +
+    '<h1>' + esc(say(post.title, lang)) + '</h1>' +
     '<p><time datetime="' + esc(post.date) + '">' + esc(post.date) + '</time> · ' + byWhom(HOUSE) + '</p>' +
-    '<p>' + esc(inEnglish(post.standfirst)) + '</p>' +
-    body.map((para) => '<p>' + prose(para) + '</p>').join('') +
-    (post.link ? '<p><a href="' + esc(post.link) + '">Go and see it on the site</a></p>' : '') +
+    '<p>' + esc(say(post.standfirst, lang)) + '</p>' +
+    bodyOf(post, lang).map((para) => '<p>' + prose(para, lang) + '</p>').join('') +
+    (post.link ? '<p><a href="' + esc(hrefIn(post.link, lang)) + '">Go and see it on the site</a></p>' : '') +
     '</article>' +
     (others.length ? '<h2>More notes</h2><ul>' +
-      others.map((p) => '<li><a href="' + esc(postPath(p)) + '">' + esc(inEnglish(p.title)) + '</a></li>').join('') +
+      others.map((p) => '<li><a href="' + esc(postPath(p, readIn(p, lang))) + '">' + esc(say(p.title, lang)) + '</a></li>').join('') +
       '</ul>' : '') +
-    '<p><a href="' + PATH + '">' + esc(TITLE) + '</a> · <a href="/">The map of Tallinn</a></p>';
+    '<p><a href="' + PATH + '">' + esc(TITLE) + '</a> · <a href="' + esc(hrefIn('/', lang)) + '">The map of Tallinn</a></p>';
 }
 
 /* ------------------------------------------------------- what it is, in JSON
@@ -404,27 +462,26 @@ const PUBLISHER = {
   logo: { '@type': 'ImageObject', url: SITE + '/assets/logo/icon-192.png' }
 };
 
-function posting(request, post) {
-  const self = canonical(request, postPath(post));
-  const body = Array.isArray(post.body && post.body.en) ? post.body.en : [];
+function posting(request, post, lang) {
+  const self = canonical(request, postPath(post, lang));
   return {
     '@type': 'BlogPosting',
     '@id': self + '#post',
     url: self,
     mainEntityOfPage: self,
-    headline: inEnglish(post.title),
-    description: inEnglish(post.standfirst),
+    headline: say(post.title, lang),
+    description: say(post.standfirst, lang),
     datePublished: post.date,
-    inLanguage: DEFAULT_LANG,
+    inLanguage: lang,
     image: SITE + (post.clip ? '/clips/' + post.id + '-still.png' : '/assets/logo/og.jpg'),
     author: { '@id': SITE + '#org' },
     publisher: { '@id': SITE + '#org' },
     isPartOf: { '@id': canonical(request, PATH) + '#blog' },
-    wordCount: body.map(plain).join(' ').split(/\s+/).filter(Boolean).length
+    wordCount: bodyOf(post, lang).map(plain).join(' ').split(/\s+/).filter(Boolean).length
   };
 }
 
-function structuredData(request, posts, post) {
+function structuredData(request, posts, post, lang) {
   const blog = canonical(request, PATH);
   const site = { '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'Tallinn Tastebuds' };
   const shelf = {
@@ -442,13 +499,13 @@ function structuredData(request, posts, post) {
     return {
       '@context': 'https://schema.org',
       '@graph': [
-        site, PUBLISHER, shelf, posting(request, post),
+        site, PUBLISHER, shelf, posting(request, post, lang),
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Tallinn Tastebuds', item: SITE + '/' },
             { '@type': 'ListItem', position: 2, name: TITLE, item: blog },
-            { '@type': 'ListItem', position: 3, name: inEnglish(post.title) }
+            { '@type': 'ListItem', position: 3, name: say(post.title, lang) }
           ]
         }
       ]
@@ -459,17 +516,24 @@ function structuredData(request, posts, post) {
     '@context': 'https://schema.org',
     '@graph': [
       site, PUBLISHER,
-      { ...shelf, blogPost: posts.map((p) => posting(request, p)) }
+      { ...shelf, blogPost: posts.map((p) => posting(request, p, DEFAULT_LANG)) }
     ]
   };
 }
 
 /* The copy's address: the blog, or one post, or one person's posts — the
-   three things this route answers with — and nothing else off the query. */
+   three things this route answers with — and a post's language, which is the
+   one other thing off the query a render depends on. The code as it was
+   asked, where it is shaped like one: the colo is asked before the posts are
+   read, so a language no post is written in keeps a copy of the English
+   under its own key for a minute, which costs one render and files nothing —
+   the copy's canonical is the English address. */
 function blogKey(request, query, stamp) {
   const url = new URL(canonical(request, PATH));
-  if (query.get('post')) url.searchParams.set('post', query.get('post'));
-  else if (query.get('by')) url.searchParams.set('by', query.get('by'));
+  if (query.get('post')) {
+    url.searchParams.set('post', query.get('post'));
+    if (LANG_TAG.test(query.get('lang') || '')) url.searchParams.set('lang', query.get('lang'));
+  } else if (query.get('by')) url.searchParams.set('by', query.get('by'));
   return coloKey(url.toString(), stamp);
 }
 
@@ -515,16 +579,29 @@ export async function onRequest(context) {
      worth filing under this address — nor one worth keeping a copy of. */
   if (asked && !post) return page(html, 200, false);
 
+  /* The language this address is a page in, and every address the same
+     post has — its other languages, on every one of them, and the English
+     twice, once as itself and once as where a reader of none of them lands.
+     Nothing for a post written in English alone. */
+  const lang = post ? readIn(post, query.get('lang')) : DEFAULT_LANG;
+  const langs = post ? Object.keys(post.title).filter((code) => readIn(post, code) === code).sort() : [];
+  const alternates = langs.length > 1
+    ? [['x-default', DEFAULT_LANG]].concat(langs.map((code) => [code, code]))
+      .map(([hreflang, code]) =>
+        '\n<link rel="alternate" hreflang="' + hreflang + '" href="' + esc(canonical(request, postPath(post, code))) + '">')
+    : [];
+  if (lang !== DEFAULT_LANG) html = html.replace('<html lang="' + DEFAULT_LANG + '">', '<html lang="' + esc(lang) + '">');
+
   const tags = post
     ? head({
-        title: inEnglish(post.title),
-        description: plain(inEnglish(post.standfirst)),
-        url: canonical(request, postPath(post)),
+        title: say(post.title, lang),
+        description: plain(say(post.standfirst, lang)),
+        url: canonical(request, postPath(post, lang)),
         /* The site's card rather than the clip's still: head() tells an
            unfurler the picture is 1200 by 630, which the card is and a
            960 by 540 clip is not, and a wrong hint is worse than none. */
         type: 'article'
-      }) +
+      }) + alternates.join('') +
       '\n<meta property="article:published_time" content="' + esc(post.date) + '">'
     : head({
         title: TITLE,
@@ -534,8 +611,8 @@ export async function onRequest(context) {
       });
 
   const said = tags + '\n<script type="application/ld+json">' +
-    seed(structuredData(request, posts, post)) + '</script>';
+    seed(structuredData(request, posts, post, lang)) + '</script>';
 
   const newest = !post && db ? (await readPage(db, "p.status = 'published'", [], null).catch(() => ({ posts: [] }))).posts : [];
-  return keep(page(fill(rehead(html, said), EMPTY[FILE.slice(1)], unscripted(post ? postWords(post, posts) : indexWords(posts, newest))), 200, true));
+  return keep(page(fill(rehead(html, said), EMPTY[FILE.slice(1)], unscripted(post ? postWords(post, posts, lang) : indexWords(posts, newest))), 200, true));
 }

@@ -222,10 +222,16 @@
     "date": "2026-09-30",
     "link": "/",
     "title": {
-      "en": "Where to eat in Tallinn, from somebody who has eaten there"
+      "en": "Where to eat in Tallinn, from somebody who has eaten there",
+      "et": "Kus Tallinnas süüa: soovitab inimene, kes on seal ise söömas käinud",
+      "fi": "Missä syödä Tallinnassa – kertojana joku, joka on syönyt siellä itse",
+      "ru": "Где поесть в Таллинне: рассказывает человек, который сам там ел"
     },
     "standfirst": {
-      "en": "Every place on one map is somewhere I have eaten. How to use it, neighbourhood by neighbourhood, and where the lists come in."
+      "en": "Every place on one map is somewhere I have eaten. How to use it, neighbourhood by neighbourhood, and where the lists come in.",
+      "et": "Üks kaart, mille igas kohas olen ise söönud. Kuidas seda kasutada, linnaosade kaupa, ja kus tulevad mängu nimekirjad.",
+      "fi": "Yhdellä kartalla on vain paikkoja, joissa olen itse syönyt. Miten sitä käytetään, kaupunginosa kerrallaan, ja missä kohtaa listat tulevat mukaan.",
+      "ru": "Одна карта, и в каждом месте на ней я ел сам. Как ей пользоваться, район за районом, и при чём тут списки."
     },
     "body": {
       "en": [
@@ -236,6 +242,33 @@
         "Some of the best cooking in the city is fifteen minutes from any postcard. [Annön](/?spot=annon) does Soviet Korean comfort food in Lasnamäe, [Varkizana](/?spot=varkizana) is a Greek tavern out there too, [DVIN](/?spot=dvin) makes khinkali in Kopli at prices you will not believe, and [Crustum Bakery](/?spot=crustum-bakery) has been feeding Mustamäe for years.",
         "The chips along the top of the map narrow it down: [bakeries](/?type=bakery), [beer](/?type=pub), [cheap eats](/?type=cheap-eats), [hidden gems](/?type=hidden-gem), [somewhere to bring a laptop](/?type=laptop). Every place opens on what to order, which is the question you actually have once you are through the door.",
         "The map is one person's. For everybody else's there are [lists](/lists): [Google's top ten restaurants in Tallinn](/list/top-ten-restaurants-by-google-pt7mwk), worked out from its reviews, and lists people wrote under their own names, like [the tallinneats top thirty](/list/top-30-places-in-tallinn-zdmz94). The posts after this one go through them kind by kind: [Google's top tens](/blog?post=top-restaurants-in-tallinn-by-google), [bakeries and coffee](/blog?post=bakeries-and-coffee-in-tallinn), [craft beer](/blog?post=craft-beer-in-tallinn), [cheap eats](/blog?post=cheap-eats-in-tallinn) and [Georgian and Azerbaijani food](/blog?post=georgian-and-azerbaijani-food-in-tallinn)."
+      ],
+      "et": [
+        "Otsi, kus Tallinnas süüa, ja saad ikka needsamad kakskümmend kohta, järjestatud nendesamade tärnide järgi. See sait teeb vastupidi: siin on [kaart](/) kohtadest, kus olen ise söönud ja kuhu saadaksin ka sõbra, ning ühelgi neist pole hinnet. Kaardil olemine ongi hinnang, ja sellest, [miks hindeid ei ole](/blog?post=no-scores-on-this-map), on omaette postitus.",
+        "Vanalinna müüride taga on peidus muudki kui turistimenüüd. [Pulla Bakery](/?spot=pulla-bakery) küpsetab juuretisesaiu ruumis, mis on nagu elutuba, [Koht](/?spot=koht) hoiab Laial tänaval väikese ukse taga üle 800 õlle, [Izakaya Taro](/?spot=izakaya-taro) pakub Müürivahe tänaval Jaapani väikeseid roogi ja [MIX Resto](/?spot=mix-resto) kolmekäigulist lõunat kahekümne euro eest. [Vegan Restoran V](/?spot=vegan-restoran-v) on Rataskaevu tänaval olnud juba aastaid ning paar maja edasi on [Veino](/?spot=veino), väike veinibaar, mida peavad inimesed, kes tunnevad iga riiulil olevat pudelit.",
+        "Telliskivil ja Kalamajas möödub suurem osa tavalisest nädalast. [F-Hoone](/?spot=f-hoone) on hommikusöögi või pelmeenide jaoks, [Põhja Konn](/?spot=pohja-konn) selleks, et juua rõdul Põhjala õlut, [The Brick Coffee Roastery](/?spot=the-brick-coffee) kohtinguks, [Kartul](/?spot=kartul) trammipeatuse kõrval täiesti vegan täidetud kartuli pärast ja [Xinhai 1911](/?spot=xinhai-1911) Balti jaama juures biang biang nuudlite pärast: üks meetreid pikk nuudel tšilliõlis.",
+        "Kadriorus on [Radio](/?spot=radio-restoran) koht, kus jagada omavahel kõike, mis menüüs on, [Faehlmanni kohvik](/?spot=faehlmanni-kohvik) on brunch selle kandi ühel kenamal nurgal ja [Magussoolane](/?spot=magussoolane) on pagariäri, mille leidsin üles ainult lõhna järgi. Noblessneri rannapromenaadil on [180° by Matthias Diether](/?spot=180-degrees) ainus kahe Michelini tärniga restoran Baltikumis ja [KotKot](/?spot=kotkot) kanaburger kõigiks ülejäänud õhtuteks.",
+        "Osa linna parimast toidust tehakse veerand tunni kaugusel igast postkaardivaatest. [Annön](/?spot=annon) teeb Lasnamäel nõukogude korea mugavustoitu, [Varkizana](/?spot=varkizana) on Kreeka kõrts sealsamas kandis, [DVIN](/?spot=dvin) teeb Koplis hinkaleid hindadega, mida sa ei usu, ja [Crustum Bakery](/?spot=crustum-bakery) on Mustamäed toitnud juba aastaid.",
+        "Kaardi ülaservas olevad filtrinupud aitavad valikut kitsendada: [pagariärid](/?type=bakery), [õlu](/?type=pub), [soodne söök](/?type=cheap-eats), [peidetud pärlid](/?type=hidden-gem), [sülearvutisõbralikud kohad](/?type=laptop). Iga koha juures on kõigepealt kirjas, mida tellida, sest just see küsimus sul tegelikult on, kui oled uksest sisse astunud.",
+        "Kaart on ühe inimese oma. Kõigi teiste valikute jaoks on [nimekirjad](/lists): [Tallinna kümme parimat restorani Google’i järgi](/list/top-ten-restaurants-by-google-pt7mwk), mis on välja arvutatud Google’i arvustuste põhjal, ja nimekirjad, mille inimesed on koostanud oma nime all, näiteks [tallinneatsi esikolmkümmend](/list/top-30-places-in-tallinn-zdmz94). Järgmised postitused käivad need teemade kaupa läbi: [Google’i esikümned](/blog?post=top-restaurants-in-tallinn-by-google), [pagariärid ja kohv](/blog?post=bakeries-and-coffee-in-tallinn), [käsitööõlu](/blog?post=craft-beer-in-tallinn), [soodne söök](/blog?post=cheap-eats-in-tallinn) ning [Gruusia ja Aserbaidžaani köök](/blog?post=georgian-and-azerbaijani-food-in-tallinn)."
+      ],
+      "fi": [
+        "Kun haet netistä, missä Tallinnassa kannattaa syödä, saat samat kaksikymmentä paikkaa samojen tähtien mukaan järjestettyinä. Tämä sivusto toimii toisin päin: se on [kartta](/) paikoista, joissa olen itse syönyt ja joihin lähettäisin ystäväni, eikä yhdelläkään niistä ole arvosanaa. Kartalle pääsy on jo arvio, ja siitä, [miksi arvosanoja ei ole](/blog?post=no-scores-on-this-map), on oma tekstinsä.",
+        "Vanhassakaupungissa muurit kätkevät sisäänsä muutakin kuin turistimenuja. [Pulla Bakery](/?spot=pulla-bakery) leipoo hapanjuuripullia huoneessa, joka tuntuu olohuoneelta, [Koht](/?spot=koht) pitää Lai-kadulla pienen oven takana yli 800 olutta, [Izakaya Taro](/?spot=izakaya-taro) tekee japanilaisia pieniä annoksia Müürivahe-kadulla, ja [MIX Resto](/?spot=mix-resto) tarjoaa kolmen ruokalajin lounaan kahdellakymmenellä eurolla. [Vegan Restoran V](/?spot=vegan-restoran-v) on ollut Rataskaevu-kadulla jo vuosia, ja [Veino](/?spot=veino) on pieni viinibaari muutaman oven päässä; sitä pyörittävät ihmiset, jotka tuntevat hyllyn jokaisen pullon.",
+        "Telliskivessä ja Kalamajassa kuluu suurin osa tavallisesta viikosta. [F-Hoone](/?spot=f-hoone) aamiaiselle tai pelmeneille, [Põhja Konn](/?spot=pohja-konn) Põhjalan oluelle parvekkeelle, [The Brick Coffee Roastery](/?spot=the-brick-coffee) treffeille, [Kartul](/?spot=kartul) raitiovaunupysäkin vieressä täysin vegaaniselle täytetylle perunalle ja [Xinhai 1911](/?spot=xinhai-1911) Balti jaaman kupeessa biang biang -nuudeleille – yksi metrien mittainen nuudeli chiliöljyssä.",
+        "Kadriorgissa [Radio](/?spot=radio-restoran) on paikka, jossa jaetaan kaikki, mitä menusta löytyy, [Faehlmanni kohvik](/?spot=faehlmanni-kohvik) on brunssi kulmassa, joka on kaupunginosan hienoimpia, ja [Magussoolane](/?spot=magussoolane) on leipomo, jonka löysin vain tuoksun ansiosta. Noblessnerin rannassa [180° by Matthias Diether](/?spot=180-degrees) on Baltian ainoa kahden Michelin-tähden ravintola, ja [KotKot](/?spot=kotkot) on kanaburgeri kaikkia muita iltoja varten.",
+        "Osa kaupungin parhaasta ruoasta löytyy vartin päästä postikorttimaisemista. [Annön](/?spot=annon) tekee Lasnamäellä neuvostoajan korealaista kotiruokaa, [Varkizana](/?spot=varkizana) on kreikkalainen taverna samalla suunnalla, [DVIN](/?spot=dvin) tekee Koplissa hinkaleja hinnoilla, joita et usko, ja [Crustum Bakery](/?spot=crustum-bakery) on ruokkinut Mustamäkeä jo vuosia.",
+        "Kartan yläreunan suodattimilla valikoimaa voi rajata: [leipomot](/?type=bakery), [olut](/?type=pub), [edullinen ruoka](/?type=cheap-eats), [piilohelmet](/?type=hidden-gem), [läppärille sopivat paikat](/?type=laptop). Jokainen paikka aukeaa siitä, mitä kannattaa tilata, ja sehän on se kysymys, joka mielessä oikeasti on, kun on päässyt ovesta sisään.",
+        "Kartta on yhden ihmisen. Kaikkien muiden näkemyksille on [listat](/lists): [Tallinnan kymmenen parasta ravintolaa Googlen mukaan](/list/top-ten-restaurants-by-google-pt7mwk), joka on laskettu Googlen arvosteluista, ja listat, jotka ihmiset ovat kirjoittaneet omalla nimellään, kuten [tallinneatsin top 30](/list/top-30-places-in-tallinn-zdmz94). Tätä seuraavat tekstit käyvät ne läpi laji kerrallaan: [Googlen top 10 -listat](/blog?post=top-restaurants-in-tallinn-by-google), [leipomot ja kahvilat](/blog?post=bakeries-and-coffee-in-tallinn), [käsityöolut](/blog?post=craft-beer-in-tallinn), [edullinen ruoka](/blog?post=cheap-eats-in-tallinn) sekä [georgialainen ja azerbaidžanilainen ruoka](/blog?post=georgian-and-azerbaijani-food-in-tallinn)."
+      ],
+      "ru": [
+        "Наберите в поиске «где поесть в Таллинне» — и получите одни и те же двадцать мест, расставленные по одним и тем же звёздочкам. Этот сайт устроен наоборот: это [карта](/) мест, где я ел сам и куда отправил бы друга, и ни у одного из них нет оценки. Попасть на карту — это и есть вердикт, а о том, [почему здесь нет оценок](/blog?post=no-scores-on-this-map), есть отдельный пост.",
+        "В Старом городе за стенами прячутся не только туристические меню. В пекарне [Pulla Bakery](/?spot=pulla-bakery) пекут булочки на закваске в зале, похожем на гостиную; в баре [Koht](/?spot=koht) за маленькой дверью на улице Лай держат больше 800 сортов пива; в [Izakaya Taro](/?spot=izakaya-taro) на Мюйривахе подают японскую еду на маленьких тарелках, а в [MIX Resto](/?spot=mix-resto) — обед из трёх блюд за двадцать евро. Ресторан [Vegan Restoran V](/?spot=vegan-restoran-v) уже много лет работает на Ратаскаэву, а через несколько домов от него — маленький винный бар [Veino](/?spot=veino), где работают люди, знающие каждую бутылку на полке.",
+        "В Теллискиви и Каламая проходит большая часть обычной недели. [F-Hoone](/?spot=f-hoone) — на завтрак или за пельменями, [Põhja Konn](/?spot=pohja-konn) — за пивом Põhjala на балконе, [The Brick Coffee Roastery](/?spot=the-brick-coffee) — на свидание, [Kartul](/?spot=kartul) у трамвайной остановки — за полностью веганской фаршированной картошкой, а [Xinhai 1911](/?spot=xinhai-1911) у Балтийского вокзала — за лапшой бян бян: это одна лапшина длиной в несколько метров в чили-масле.",
+        "В Кадриорге [Radio](/?spot=radio-restoran) — место, где всё, что есть в меню, берут на компанию и делят; [Faehlmanni kohvik](/?spot=faehlmanni-kohvik) — это бранч на одном из самых приятных углов района, а пекарню [Magussoolane](/?spot=magussoolane) я нашёл только по запаху. На набережной Ноблесснера [180° by Matthias Diether](/?spot=180-degrees) — единственный в Балтии ресторан с двумя звёздами Мишлен, а [KotKot](/?spot=kotkot) — это куриный бургер на все остальные вечера.",
+        "Некоторые из самых вкусных мест города — в пятнадцати минутах от любого открыточного вида. В Ласнамяэ [Annön](/?spot=annon) готовит советско-корейскую домашнюю еду, там же — греческая таверна [Varkizana](/?spot=varkizana); в Копли [DVIN](/?spot=dvin) лепит хинкали по ценам, в которые не поверишь, а пекарня [Crustum Bakery](/?spot=crustum-bakery) уже много лет кормит Мустамяэ.",
+        "Фильтры над картой помогают сузить выбор: [пекарни](/?type=bakery), [пиво](/?type=pub), [недорого](/?type=cheap-eats), [находки](/?type=hidden-gem), [куда прийти с ноутбуком](/?type=laptop). У каждого места первым делом написано, что заказать, — а именно этот вопрос у вас и возникает, как только вы переступили порог.",
+        "Карта — выбор одного человека. Выбор всех остальных — в [списках](/lists): это список «[Десять лучших ресторанов Таллинна по версии Google](/list/top-ten-restaurants-by-google-pt7mwk)», составленный по его отзывам, и списки, которые люди написали под своим именем, — например, [тридцатка от tallinneats](/list/top-30-places-in-tallinn-zdmz94). Следующие посты разбирают их по темам: [десятки Google](/blog?post=top-restaurants-in-tallinn-by-google), [пекарни и кофе](/blog?post=bakeries-and-coffee-in-tallinn), [крафтовое пиво](/blog?post=craft-beer-in-tallinn), [где поесть недорого](/blog?post=cheap-eats-in-tallinn) и [грузинская и азербайджанская кухня](/blog?post=georgian-and-azerbaijani-food-in-tallinn)."
       ]
     }
   },
@@ -244,10 +277,16 @@
     "date": "2026-09-30",
     "link": "/lists",
     "title": {
-      "en": "The top restaurants in Tallinn, by Google, and how the ranking works"
+      "en": "The top restaurants in Tallinn, by Google, and how the ranking works",
+      "et": "Parimad restoranid Tallinnas Google’i järgi – ja kuidas pingerida kokku pannakse",
+      "fi": "Tallinnan parhaat ravintolat Googlen mukaan – ja miten järjestys lasketaan",
+      "ru": "Лучшие рестораны Таллинна по версии Google — и как устроен этот рейтинг"
     },
     "standfirst": {
-      "en": "Six lists worked out from Google’s own reviews: restaurants, bakeries, cafés, bars, pizzerias, and twenty places over all of them."
+      "en": "Six lists worked out from Google’s own reviews: restaurants, bakeries, cafés, bars, pizzerias, and twenty places over all of them.",
+      "et": "Kuus nimekirja, mis on välja arvutatud Google’i enda arvustuste põhjal: restoranid, pagariärid, kohvikud, baarid, pizzeriad ja kakskümmend kohta kõigi nende peale kokku.",
+      "fi": "Kuusi listaa, jotka on laskettu Googlen omista arvosteluista: ravintolat, leipomot, kahvilat, baarit, pizzeriat ja kaksikymmentä paikkaa näistä kaikista.",
+      "ru": "Шесть списков, составленных по отзывам самого Google: рестораны, пекарни, кафе, бары, пиццерии и двадцать мест по всем категориям сразу."
     },
     "body": {
       "en": [
@@ -258,6 +297,33 @@
         "The bakeries list is the one I argue with least. [Pulla Bakery](/?spot=pulla-bakery) is at the top, then [Crustum](/?spot=crustum-bakery), RØST, [Bruto Bakehouse](/?spot=bruto-bakehouse) and [Buxhöwden](/?spot=buxhowden-pagar), with [Magussoolane](/?spot=magussoolane) and [La Boulangerie](/?spot=la-boulangerie) further down. [The post about bakeries](/blog?post=bakeries-and-coffee-in-tallinn) goes through them.",
         "The bars list leans towards cocktails and wine (Toro, Whisper Sister, Botaanik, Vixen Vinoteek), with [Koht](/?spot=koht) the one beer bar in its top five. For beer on its own terms, [the post about craft beer](/blog?post=craft-beer-in-tallinn) is the other half.",
         "The lists are worked out again whenever the site's copy of Google's places is refreshed, so the order moves. The address does not: every one of them is a page you can send somebody, with a line under each place saying what Google's rating was and how many people gave it."
+      ],
+      "et": [
+        "Üks sõna, mida see kaart ei ütle, on „parim“. Google ütleb küll, ja tal on selle ütlemiseks terve linna jagu arvustusi, nii et saidil on kuus nimekirja, mis on Google’i, mitte minu hinnang, igaüks Google’i nime all: [kümme parimat restorani](/list/top-ten-restaurants-by-google-pt7mwk), [kümme parimat pagariärit](/list/top-ten-bakeries-by-google-65nfrf), [kümme parimat kohvikut](/list/top-ten-cafes-by-google-jz7c2b), [kümme parimat baari](/list/top-ten-bars-by-google-8y6grz), [kümme parimat pizzeriat](/list/top-ten-pizzerias-by-google-k83p93) ja [20 parimat kohta kõigi peale kokku](/list/top-twenty-places-by-google-kwb7l5).",
+        "Hinnet kaalutakse selle järgi, kui palju inimesi on selle andnud. Hinne 4,5 viie tuhande arvustuse pealt edestab hinnet 4,7 kuuekümne arvustuse pealt, ja alla saja arvustusega kohta ei arvestata üldse, sest tosina sõbra antud täiuslik hinne ei ütle sama mis terve linna antud 4,8.",
+        "Selle kirjutamise ajal on restoranide seas esimene Restaurant Rataskaevu 16, mille tallinneatsi nimekiri võtab kokku nii: keskaegne ruum ja köök, mis võtab põdraliha tõsiselt. Järgnevad [Vegan Restoran V](/?spot=vegan-restoran-v), [Saffron](/?spot=saffron), Väike-Rataskaevu, Restoran Mimosa, The Kurze, [Ramen Taro](/?spot=ramen-taro), Pizzeria Santa Lucia, Osteria Moderna ja [MIX](/?spot=mix-resto).",
+        "Mitu neist on ka minu kaardil – umbes nii suurt kattuvust linna keskmise ja ühe inimese nädala vahel võibki oodata. Kus need kaks ühte meelt on, sinna mine. Kus ei ole, on põhjus enamasti selles, et Google’i nimekiri on täis kohti, kus paljud käivad ühe korra, ja minu oma kohti, kuhu ma tagasi lähen.",
+        "Pagariäride nimekirjaga vaidlen ma kõige vähem. Esimene on [Pulla Bakery](/?spot=pulla-bakery), siis tulevad [Crustum](/?spot=crustum-bakery), RØST, [Bruto Bakehouse](/?spot=bruto-bakehouse) ja [Buxhöwden](/?spot=buxhowden-pagar), tagapool on [Magussoolane](/?spot=magussoolane) ja [La Boulangerie](/?spot=la-boulangerie). [Pagariäride postitus](/blog?post=bakeries-and-coffee-in-tallinn) käib need läbi.",
+        "Baaride nimekiri kaldub kokteilide ja veini poole (Toro, Whisper Sister, Botaanik, Vixen Vinoteek) ning [Koht](/?spot=koht) on selle esiviisikus ainus õllebaar. Õllest endast räägib [käsitööõlle postitus](/blog?post=craft-beer-in-tallinn), mis on selle loo teine pool.",
+        "Nimekirjad arvutatakse uuesti iga kord, kui saidi koopiat Google’i kohtadest värskendatakse, nii et järjekord muutub. Aadress ei muutu: igaüks neist on leht, mille saad kellelegi saata, ja iga koha all on rida, mis ütleb, milline oli Google’i hinne ja kui paljud selle andsid."
+      ],
+      "fi": [
+        "Yhtä sanaa tämä kartta ei sano: paras. Google sanoo, ja sillä on sanojensa tueksi kokonaisen kaupungin verran arvosteluja, joten sivustolla on kuusi listaa, jotka ovat Googlen arvio eivätkä minun, kukin Googlen nimissä: [kymmenen parasta ravintolaa](/list/top-ten-restaurants-by-google-pt7mwk), [kymmenen parasta leipomoa](/list/top-ten-bakeries-by-google-65nfrf), [kymmenen parasta kahvilaa](/list/top-ten-cafes-by-google-jz7c2b), [kymmenen parasta baaria](/list/top-ten-bars-by-google-8y6grz), [kymmenen parasta pizzeriaa](/list/top-ten-pizzerias-by-google-k83p93) ja [20 parasta paikkaa](/list/top-twenty-places-by-google-kwb7l5) näistä kaikista.",
+        "Arvosanaa painotetaan sillä, kuinka moni sen on antanut. Viidentuhannen arvostelun 4,5 menee kuudenkymmenen arvostelun 4,7:n edelle, eikä paikkaa, jolla on alle sata arvostelua, lasketa mukaan lainkaan, sillä tusinan ystävän antamat täydet pisteet eivät ole sama väite kuin kokonaisen kaupungin antama 4,8.",
+        "Tätä kirjoitettaessa ravintoloiden kärjessä on Restaurant Rataskaevu 16, jonka tallinneatsin lista tiivistää näin: keskiaikainen sali ja keittiö, joka ottaa hirven vakavasti. Sen jälkeen tulevat [Vegan Restoran V](/?spot=vegan-restoran-v), [Saffron](/?spot=saffron), Väike-Rataskaevu, Restoran Mimosa, The Kurze, [Ramen Taro](/?spot=ramen-taro), Pizzeria Santa Lucia, Osteria Moderna ja [MIX](/?spot=mix-resto).",
+        "Useat niistä ovat myös minun kartallani, ja suunnilleen sen verran päällekkäisyyttä kaupungin keskiarvon ja yhden ihmisen viikon välillä sopii odottaakin. Kun nämä kaksi ovat samaa mieltä, mene. Kun eivät ole, syy on yleensä se, että Googlen lista on täynnä paikkoja, joissa moni käy kerran, ja minun karttani täynnä paikkoja, joihin palaan.",
+        "Leipomolistan kanssa olen vähiten eri mieltä. Kärjessä on [Pulla Bakery](/?spot=pulla-bakery), sen jälkeen tulevat [Crustum](/?spot=crustum-bakery), RØST, [Bruto Bakehouse](/?spot=bruto-bakehouse) ja [Buxhöwden](/?spot=buxhowden-pagar), ja alempaa löytyvät [Magussoolane](/?spot=magussoolane) ja [La Boulangerie](/?spot=la-boulangerie). [Leipomoista kertova teksti](/blog?post=bakeries-and-coffee-in-tallinn) käy ne läpi.",
+        "Baarilista kallistuu cocktaileihin ja viiniin (Toro, Whisper Sister, Botaanik, Vixen Vinoteek), ja [Koht](/?spot=koht) on sen viiden kärjen ainoa olutbaari. Oluesta sen omilla ehdoilla kertoo toinen puolikas, [teksti käsityöoluesta](/blog?post=craft-beer-in-tallinn).",
+        "Listat lasketaan uudelleen aina, kun sivuston kopio Googlen paikoista päivitetään, joten järjestys elää. Osoite ei: jokainen lista on sivu, jonka voi lähettää jollekulle, ja jokaisen paikan alla on rivi, joka kertoo, mikä Googlen arvosana oli ja kuinka moni sen antoi."
+      ],
+      "ru": [
+        "Единственное слово, которого эта карта не произносит, — «лучший». Google его произносит, и за ним отзывы целого города, поэтому на сайте есть шесть списков, в которых вердикт выносит Google, а не я, и каждый подписан его именем: [десять лучших ресторанов](/list/top-ten-restaurants-by-google-pt7mwk), [десять лучших пекарен](/list/top-ten-bakeries-by-google-65nfrf), [десять лучших кафе](/list/top-ten-cafes-by-google-jz7c2b), [десять лучших баров](/list/top-ten-bars-by-google-8y6grz), [десять лучших пиццерий](/list/top-ten-pizzerias-by-google-k83p93) и [двадцать лучших мест по всем категориям сразу](/list/top-twenty-places-by-google-kwb7l5).",
+        "Оценка берётся с учётом того, сколько людей её поставили. 4,5 по пяти тысячам отзывов стоит выше, чем 4,7 по шестидесяти, а место, у которого меньше ста отзывов, не учитывается вовсе: высший балл от десятка друзей — совсем не то же самое, что 4,8 от целого города.",
+        "На первом месте среди ресторанов сейчас, когда я это пишу, — Restaurant Rataskaevu 16; в списке tallinneats о нём сказано коротко: средневековый зал и кухня, которая всерьёз относится к лосятине. Дальше идут [Vegan Restoran V](/?spot=vegan-restoran-v), [Saffron](/?spot=saffron), Väike-Rataskaevu, Restoran Mimosa, The Kurze, [Ramen Taro](/?spot=ramen-taro), Pizzeria Santa Lucia, Osteria Moderna и [MIX](/?spot=mix-resto).",
+        "Несколько из них есть и на моей карте — примерно такого совпадения и стоит ждать между средним по городу и неделей одного человека. Где оба списка сходятся — идите. Где расходятся — обычно дело в том, что в списке Google полно мест, куда многие заходят один раз, а в моём — мест, куда я возвращаюсь.",
+        "Со списком пекарен я спорю меньше всего. На первом месте — [Pulla Bakery](/?spot=pulla-bakery), за ней [Crustum](/?spot=crustum-bakery), RØST, [Bruto Bakehouse](/?spot=bruto-bakehouse) и [Buxhöwden](/?spot=buxhowden-pagar), а ниже — [Magussoolane](/?spot=magussoolane) и [La Boulangerie](/?spot=la-boulangerie). Подробно о них — в [посте о пекарнях](/blog?post=bakeries-and-coffee-in-tallinn).",
+        "Список баров склоняется к коктейлям и вину (Toro, Whisper Sister, Botaanik, Vixen Vinoteek), и единственный пивной бар в его первой пятёрке — [Koht](/?spot=koht). А пиву как таковому посвящена вторая половина — [пост о крафтовом пиве](/blog?post=craft-beer-in-tallinn).",
+        "Списки пересчитываются каждый раз, когда обновляется копия мест Google, которая хранится на сайте, поэтому порядок меняется. Адрес — нет: каждый список — это страница, которую можно кому-нибудь отправить, и под каждым местом там строка о том, какая у него была оценка в Google и сколько людей её поставили."
       ]
     }
   },
@@ -266,10 +332,16 @@
     "date": "2026-09-30",
     "link": "/?type=bakery",
     "title": {
-      "en": "Bakeries and coffee in Tallinn: cinnamon buns, kringel and a Saturday croissant"
+      "en": "Bakeries and coffee in Tallinn: cinnamon buns, kringel and a Saturday croissant",
+      "et": "Pagariärid ja kohvikud Tallinnas: kaneelisaiad, kringel ja laupäevane croissant",
+      "fi": "Leipomot ja kahvilat Tallinnassa: kanelipullia, kringeliä ja lauantain croissant",
+      "ru": "Пекарни и кофейни Таллинна: булочки с корицей, крингель и субботний круассан"
     },
     "standfirst": {
-      "en": "The bakeries on the map, the two lists that argue with it, and where to sit with a coffee for a morning."
+      "en": "The bakeries on the map, the two lists that argue with it, and where to sit with a coffee for a morning.",
+      "et": "Kaardil olevad pagariärid, kaks nimekirja, mis kaardiga vaidlevad, ja kohad, kus terve hommik kohvitassi taga istuda.",
+      "fi": "Kartan leipomot, kaksi listaa, jotka ovat sen kanssa eri mieltä, ja paikat, joissa voi istua kahvin ääressä koko aamun.",
+      "ru": "Пекарни на карте, два списка, которые с ней спорят, и где просидеть утро за чашкой кофе."
     },
     "body": {
       "en": [
@@ -280,6 +352,33 @@
         "For coffee, [Paper Mill Coffee](/?spot=paper-mill-coffee) is in a fire station built in 1912 and counts among the top thirty speciality coffee shops in Europe, and [its second shop in Volta](/?spot=paper-mill-coffee-volta) is where the monkey bread is. [The Brick](/?spot=the-brick-coffee) roasts its own in Telliskivi, [Kokomo](/?spot=kokomo) on Ankru is the cosiest room going, and [Värav](/?spot=varav-coffee-toast) is a little white house under the Old Town bastion. For tea rather than coffee, [Chamber Tea](/?spot=chamber-tea) and [Morii Tea House](/?spot=morii-tea-house).",
         "Then the two lists that do not quite agree with me. [Google's top ten bakeries](/list/top-ten-bakeries-by-google-65nfrf) puts Pulla at the top as well, and adds RØST, Mathilda on the Hill and Kalamaja Bakery, which are not on the map yet. [The top ten coffee, tea and bakery](/list/top-10-bakery-bwvp2x) by [etibar](/u/etibar) is one person's Saturday morning instead: François first, then Pulla, The Brick, Fotografiska's café, Paper Mill Volta and Porgandipomm, with Põhjala's taproom slipped in because a list is allowed its opinions.",
         "And for somewhere to stay with a book, [the best places to read a book](/list/best-places-to-read-book-7t76c8) by [qarın_qulu](/u/qar%C4%B1n_qulu) picks by the chairs: Chamber Tea, Kokomo, a chocolate shop and a bookshop café in Telliskivi."
+      ],
+      "et": [
+        "Tallinn on pagariäride linn ja kaardilt on see näha: vajuta ülaservas nuppu [Pagariäri](/?type=bakery) ja vaata, kui suur osa kaardist alles jääb.",
+        "Vanalinnas, Voorimehe tänaval, on [Pulla Bakery](/?spot=pulla-bakery): käsitsi tehtud juuretisesaiad, mida küpsetavad ema ja tütar, ja tellida tuleb kaneelisai. Samal tänaval teeb [Karu Talu Šokolaad](/?spot=karu-talu-sokolaad) päevadel, mil ta lahti on, kolmsada peresuuruses küpsist, ja kui need on otsas, siis on otsas. Ka [Bruto Bakehouse](/?spot=bruto-bakehouse) Suur-Karja tänaval elab küpsiste nimel ja lemmik on pistaatsiaküpsis.",
+        "[François Boulangerie](/?spot=francois-boulangerie) on see, mille jaoks tuleb plaan teha: ainult laupäeviti, ette tellides, ja kätte saab Härjapea tänaval maja ees järjekorras seistes. [La Boulangerie](/?spot=la-boulangerie) on selle igapäevane variant, kus on pistaatsiatäidisega sai, mille pärast tasub teise linna otsa sõita, ja [Crustum](/?spot=crustum-bakery) Mustamäel on koht, kust sama tiim alustas.",
+        "Kringel on eestlaste punutud sai, ja kaks kohta teevad seda nii, et tasub kohale minna: [Bekker Pagariäri](/?spot=bekker-pagariari) Koplis, vana pagariäri, mis varustab leiva ja kringliga paljusid kohti linnas ja kus soolakaramelliga kringel on uskumatult hea, ning [Kringel](/?spot=kringel) Uues Maailmas, mis on vegan ja ülipopulaarne, ja seda põhjusega.",
+        "Kohvi jaoks: [Paper Mill Coffee](/?spot=paper-mill-coffee) asub 1912. aastal ehitatud tuletõrjedepoos ja kuulub Euroopa kolmekümne parima eriskohviku hulka, ning [selle teises kohvikus Volta kvartalis](/?spot=paper-mill-coffee-volta) saab ahvisaia. [The Brick](/?spot=the-brick-coffee) röstib oma kohvi ise Telliskivil, [Kokomo](/?spot=kokomo) Ankru tänaval on kõige hubasem ruum, mis üldse leida on, ja [Värav](/?spot=varav-coffee-toast) on väike valge maja vanalinna bastioni all. Kui tahad kohvi asemel teed, siis [Chamber Tea](/?spot=chamber-tea) ja [Morii Tea House](/?spot=morii-tea-house).",
+        "Ja siis kaks nimekirja, mis minuga päris ühel meelel ei ole. [Tallinna kümme parimat pagariärit Google’i järgi](/list/top-ten-bakeries-by-google-65nfrf) paneb samuti esikohale Pulla ning lisab kolm kohta, mida kaardil veel ei ole: RØST, Mathilda on the Hill ja Kalamaja Bakery. [Kohvi, tee ja pagariäride esikümme](/list/top-10-bakery-bwvp2x), mille koostas [etibar](/u/etibar), on seevastu ühe inimese laupäevahommik: kõigepealt François, siis Pulla, The Brick, Fotografiska kohvik, Paper Mill Volta ja Porgandipomm, ning vahele on lipsanud Põhjala taproom, sest nimekirjal võib oma arvamus olla.",
+        "Ja kui otsid kohta, kuhu raamatuga pikemaks jääda, siis nimekiri [parimad kohad raamatu lugemiseks](/list/best-places-to-read-book-7t76c8), mille koostas [qarın_qulu](/u/qar%C4%B1n_qulu), valib toolide järgi: Chamber Tea, Kokomo, üks šokolaadipood ja raamatupoekohvik Telliskivil."
+      ],
+      "fi": [
+        "Tallinna on leipomokaupunki, ja sen näkee kartasta: paina yläreunasta [Leipomo](/?type=bakery) ja katso, kuinka suuri osa kartasta jää jäljelle.",
+        "Vanhassakaupungissa Voorimehe-kadulla [Pulla Bakery](/?spot=pulla-bakery) tarkoittaa käsintehtyjä hapanjuuripullia, joita leipovat äiti ja tytär, ja kanelipulla on se, mikä kannattaa tilata. Samalla kadulla [Karu Talu Šokolaad](/?spot=karu-talu-sokolaad) tekee aukiolopäivinään kolmesataa perheenkokoista keksiä, ja kun ne loppuvat, ne loppuvat. Myös [Bruto Bakehouse](/?spot=bruto-bakehouse) Suur-Karja-kadulla elää keksejä varten, ja pistaasikeksi on suosikki.",
+        "[François Boulangerie](/?spot=francois-boulangerie) on se, jota varten tehdään suunnitelma: vain lauantaisin, tilaus etukäteen ja nouto jonosta talon edestä Härjapea-kadulla. [La Boulangerie](/?spot=la-boulangerie) on arkiversio, jonka pistaasirullan takia kannattaa kulkea kaupungin halki, ja [Crustum](/?spot=crustum-bakery) Mustamäellä on paikka, josta sama tiimi aloitti.",
+        "Kringel on virolainen kierretty pitko, ja kahdessa paikassa sitä tehdään niin, että sen perässä kannattaa lähteä: Koplissa on [Bekker Pagariäri](/?spot=bekker-pagariari), vanha leipomo, joka toimittaa leipää ja kringeliä moniin kaupungin paikkoihin ja jonka suolakaramellikringel on älytön, ja Uus Maailm -kaupunginosassa [Kringel](/?spot=kringel), joka on vegaaninen ja valtavan suosittu, eikä syyttä.",
+        "Kahvin puolella [Paper Mill Coffee](/?spot=paper-mill-coffee) toimii vuonna 1912 rakennetulla paloasemalla ja on yksi Euroopan 30 parhaasta erikoiskahvilasta, ja [sen toisesta kahvilasta Voltassa](/?spot=paper-mill-coffee-volta) saa monkey breadia. [The Brick](/?spot=the-brick-coffee) paahtaa omat kahvinsa Telliskivessä, [Kokomo](/?spot=kokomo) Ankru-kadulla on kodikkain huone, mitä löytyy, ja [Värav](/?spot=varav-coffee-toast) on pieni valkoinen talo vanhankaupungin bastionin alla. Teetä kahvin sijaan: [Chamber Tea](/?spot=chamber-tea) ja [Morii Tea House](/?spot=morii-tea-house).",
+        "Sitten ne kaksi listaa, jotka eivät ole kanssani aivan samaa mieltä. [Tallinnan kymmenen parasta leipomoa Googlen mukaan](/list/top-ten-bakeries-by-google-65nfrf) nostaa sekin Pullan kärkeen ja lisää mukaan RØSTin, Mathilda on the Hillin ja Kalamaja Bakeryn, joita kartalla ei vielä ole. [Kahvin, teen ja leipomoiden top 10](/list/top-10-bakery-bwvp2x), jonka on luonut [etibar](/u/etibar), on sen sijaan yhden ihmisen lauantaiaamu: ensin François, sitten Pulla, The Brick, Fotografiskan kahvila, Paper Mill Volta ja Porgandipomm, ja joukkoon on ujutettu Põhjalan taproom, koska listalla saa olla mielipiteitä.",
+        "Ja kun etsit paikkaa, johon jäädä kirjan kanssa, lista [parhaat paikat lukea kirjaa](/list/best-places-to-read-book-7t76c8), jonka on luonut [qarın_qulu](/u/qar%C4%B1n_qulu), valitsee tuolien perusteella: Chamber Tea, Kokomo, suklaakauppa ja kirjakauppakahvila Telliskivessä."
+      ],
+      "ru": [
+        "Таллинн — город пекарен, и по карте это видно: нажмите наверху «[Пекарня](/?type=bakery)» и посмотрите, как много на карте останется.",
+        "В Старом городе, на улице Вооримехе, в пекарне [Pulla Bakery](/?spot=pulla-bakery) мама с дочкой вручную делают и пекут булочки на закваске, и заказывать здесь надо булочку с корицей. На той же улице [Karu Talu Šokolaad](/?spot=karu-talu-sokolaad) в те дни, когда открыто, выпекает триста штук печенья размером на всю семью — и когда оно кончается, значит, кончилось. [Bruto Bakehouse](/?spot=bruto-bakehouse) на Суур-Карья тоже живёт ради печенья, и любимое там — фисташковое.",
+        "Поход в [François Boulangerie](/?spot=francois-boulangerie) приходится планировать: только по субботам, заказ заранее, а забирать — отстояв очередь перед домом на улице Хярьяпеа. [La Boulangerie](/?spot=la-boulangerie) — вариант на каждый день, с фисташковым рулетом, ради которого стоит проехать через весь город, а [Crustum](/?spot=crustum-bakery) в Мустамяэ — место, с которого та же команда начинала.",
+        "Крингель — это эстонская сдобная плетёнка, и есть два места, ради которых его стоит поискать: [Bekker Pagariäri](/?spot=bekker-pagariari) в Копли — старая пекарня, которая снабжает хлебом и крингелями множество заведений в городе и где крингель с солёной карамелью просто невероятный, — и [Kringel](/?spot=kringel) в районе Уус-Мааильм, веганское и очень популярное место, причём заслуженно.",
+        "Теперь о кофе. [Paper Mill Coffee](/?spot=paper-mill-coffee) находится в пожарной части, построенной в 1912 году, и входит в тридцатку лучших спешелти-кофеен Европы, а за monkey bread надо идти в [его вторую кофейню в квартале Вольта](/?spot=paper-mill-coffee-volta). В [The Brick](/?spot=the-brick-coffee) в Теллискиви зерно обжаривают сами, [Kokomo](/?spot=kokomo) на улице Анкру — самый уютный зал, какой только бывает, а [Värav](/?spot=varav-coffee-toast) — маленький белый домик под бастионом Старого города. А если хочется не кофе, а чая — [Chamber Tea](/?spot=chamber-tea) и [Morii Tea House](/?spot=morii-tea-house).",
+        "И два списка, которые согласны со мной не во всём. Список «[Десять лучших пекарен Таллинна по версии Google](/list/top-ten-bakeries-by-google-65nfrf)» тоже ставит Pulla на первое место и добавляет RØST, Mathilda on the Hill и Kalamaja Bakery, которых на карте пока нет. А [десятка кофеен, чайных и пекарен](/list/top-10-bakery-bwvp2x) от [etibar](/u/etibar) — это субботнее утро одного человека: сначала François, потом Pulla, The Brick, кафе в Fotografiska, Paper Mill Volta и Porgandipomm, а ещё туда затесался тэпрум Põhjala — потому что список имеет право на своё мнение.",
+        "А если хочется где-нибудь засесть с книгой, список «[Лучшие места, чтобы почитать книгу](/list/best-places-to-read-book-7t76c8)» от [qarın_qulu](/u/qar%C4%B1n_qulu) выбирает по креслам: Chamber Tea, Kokomo, шоколадная лавка и кафе при книжном магазине в Теллискиви."
       ]
     }
   },
@@ -288,10 +387,16 @@
     "date": "2026-09-30",
     "link": "/?type=pub",
     "title": {
-      "en": "Craft beer in Tallinn: taprooms, 800 bottles and the cheapest pint in the centre"
+      "en": "Craft beer in Tallinn: taprooms, 800 bottles and the cheapest pint in the centre",
+      "et": "Käsitööõlu Tallinnas: pruulikodade baarid, 800 pudelit ja kesklinna odavaim õlu",
+      "fi": "Käsityöolut Tallinnassa: taproomit, 800 pulloa ja keskustan halvin tuoppi",
+      "ru": "Крафтовое пиво в Таллинне: тэпрумы, 800 бутылок и самая дешёвая кружка в центре"
     },
     "standfirst": {
-      "en": "Where the beer is good, from Põhjala’s own bar to a sauna in the city wall."
+      "en": "Where the beer is good, from Põhjala’s own bar to a sauna in the city wall.",
+      "et": "Kus õlu on hea: Põhjala oma baarist kuni saunani linnamüüris.",
+      "fi": "Missä olut on hyvää, Põhjalan omasta baarista kaupunginmuurin saunaan.",
+      "ru": "Где пиво хорошее: от собственного бара Põhjala до сауны в городской стене."
     },
     "body": {
       "en": [
@@ -301,6 +406,30 @@
         "[Pühaste Taproom](/?spot=puhaste-taproom) in Rotermann is a Tartu brewery whose double IPAs are the reason to come. [Vaat](/?spot=vaat-brewery) is a brewery and taproom well out in Paljassaare, reachable by bus or by bike. And [Laboratooriumi 23](/?spot=laboratooriumi-23) is foosball, sandwiches, craft beer and a sauna in one place by the city wall; finding it is half of it.",
         "For the cheaper end, [Uba ja Humal](/?spot=uba-ja-humal) has the cheapest beer in the centre, over twenty taps and a kebab from next door. [Vana Villem](/?spot=vana-villem) is a cozy local pub, open late every day. [Pilsneri baar](/?spot=pilsneri-baar) pours Pilsner Urquell three different ways in a garden, and [Pudel](/?spot=pudel) in Telliskivi is where to take a group for the evening.",
         "[Best beer bars](/list/top-bars-hxzz7m), the list this site keeps under [its own name](/u/tallinntastebuds), puts eight of those in an order with a line on each: Põhjala Brewery's taproom for its American barbecue, Koht for the 800, Uba ja Humal for the prices. [Google's top ten bars](/list/top-ten-bars-by-google-8y6grz) is a different city altogether, cocktails and wine, with Koht the one beer bar near the top."
+      ],
+      "et": [
+        "Eesti käsitööõlu on palju kõvem tegija, kui nii väikeselt riigilt oodata võiks, ja Tallinn on koht, kus seda juua. Vajuta kaardil nuppu [Õlu/pubi](/?type=pub) ja alles jäävad need kohad.",
+        "[Põhja Konn](/?spot=pohja-konn) on Põhjala oma baar Telliskivil, kus nende õllede kõrval on kraanis ka palju muud käsitööõlut; kui rõdu on vaba, istu sinna. [Tuletorn](/?spot=tuletorn) Ankru tänaval on Põhjalast tulnud pruulijate koht: nad võtsid nõuks teha midagi paremat ja see läks täppi.",
+        "[Koht](/?spot=koht) Laial tänaval pakub üle 800 õllesordi: alusta kergemast, liigu IPA-de kaudu edasi ja lõpeta stout’iga. [Mikkeller](/?spot=mikkeller-old-town) Kullassepa tänaval paneb kokku käsitööõlle ühe suurima nime ja köögi, mida peab Viljandi Burger. [Hell Hunt](/?spot=hell-hunt) Pikal tänaval valab Humalakoja õlut ning ka fish and chips on korralik.",
+        "[Pühaste Taproom](/?spot=puhaste-taproom) Rotermanni kvartalis on Tartu pruulikoja taproom, kuhu tasub tulla nende topelt-IPA-de pärast. [Vaat](/?spot=vaat-brewery) on pruulikoda ja taproom kaugel Paljassaares, kuhu saab bussi või rattaga. Ja [Laboratooriumi 23](/?spot=laboratooriumi-23) on lauajalgpall, võileivad, käsitööõlu ja saun ühes kohas linnamüüri ääres; selle ülesleidmine on juba pool asja.",
+        "Kui otsid odavamat otsa, siis baaris [Uba ja Humal](/?spot=uba-ja-humal) on kesklinna kõige odavam õlu, üle kahekümne kraani ja kõrvalt saab kebabi. [Vana Villem](/?spot=vana-villem) on hubane kohalik pubi, mis on iga päev hilja õhtuni lahti. [Pilsneri baar](/?spot=pilsneri-baar) valab aias Pilsner Urquelli kolmel eri moel ja [Pudel](/?spot=pudel) Telliskivil on koht, kuhu minna seltskonnaga terveks õhtuks.",
+        "[Parimad õllebaarid](/list/top-bars-hxzz7m), nimekiri, mida see sait peab [oma nime all](/u/tallinntastebuds), seab neist kaheksa järjekorda ja ütleb igaühe kohta ühe rea: Põhjala pruulikoja taproom Ameerika barbecue pärast, Koht oma 800 õlle pärast, Uba ja Humal hindade pärast. [Tallinna kümme parimat baari Google’i järgi](/list/top-ten-bars-by-google-8y6grz) on hoopis teine linn, kokteilid ja vein, ning Koht on seal tipu lähedal ainus õllebaar."
+      ],
+      "fi": [
+        "Virolainen käsityöolut painii selvästi maan kokoa isommassa sarjassa, ja Tallinnassa sitä kannattaa juoda. Paina kartalla [Olut/pubi](/?type=pub), niin jäljelle jäävät nämä paikat.",
+        "[Põhja Konn](/?spot=pohja-konn) on Põhjalan oma baari Telliskivessä, ja sen hanoista lasketaan Põhjalan oluita monen muun pienpanimon oluiden rinnalla; ota parveke, jos se on vapaa. [Tuletorn](/?spot=tuletorn) Ankru-kadulla syntyi, kun Põhjalan panimomestarit päättivät tehdä jotain parempaa, ja se onnistui nappiin.",
+        "[Koht](/?spot=koht) on Lai-kadulla, ja siellä on yli 800 olutlaatua: aloita kevyestä, etene IPA-oluiden kautta ja lopeta stoutiin. [Mikkeller](/?spot=mikkeller-old-town) Kullassepa-kadulla yhdistää yhden käsityöoluen suurimmista nimistä keittiöön, jota pyörittää Viljandi Burger. [Hell Hunt](/?spot=hell-hunt) Pikk-kadulla laskee hanoistaan Humalakodan oluita, ja fish and chips pitää pintansa.",
+        "[Pühaste Taproom](/?spot=puhaste-taproom) Rotermannissa on tarttolaisen panimon taproom, ja panimon double IPA -oluet ovat syy tulla. [Vaat](/?spot=vaat-brewery) on panimo ja taproom kaukana Paljassaaressa, ja sinne pääsee bussilla tai pyörällä. Ja [Laboratooriumi 23](/?spot=laboratooriumi-23) on pöytäjalkapalloa, voileipiä, käsityöolutta ja sauna samassa paikassa kaupunginmuurin vieressä; sen löytäminen on jo puolet koko jutusta.",
+        "Edullisemmasta päästä: [Uba ja Humal](/?spot=uba-ja-humal) myy keskustan halvinta olutta, ja siellä on yli kaksikymmentä hanaa ja kebab naapurista. [Vana Villem](/?spot=vana-villem) on kodikas korttelipubi, joka on auki myöhään joka päivä. [Pilsneri baar](/?spot=pilsneri-baar) laskee pihallaan Pilsner Urquellia kolmella eri tavalla, ja [Pudel](/?spot=pudel) Telliskivessä on paikka, johon viedä porukka illaksi.",
+        "[Parhaat olutbaarit](/list/top-bars-hxzz7m), lista, jota tämä sivusto pitää [omalla nimellään](/u/tallinntastebuds), panee kahdeksan näistä järjestykseen ja kertoo jokaisesta rivin verran: Põhjalan panimon taproom amerikkalaisen barbecuensa takia, Koht niiden 800:n takia, Uba ja Humal hintojen takia. [Tallinnan kymmenen parasta baaria Googlen mukaan](/list/top-ten-bars-by-google-8y6grz) on kokonaan toinen kaupunki, cocktaileja ja viiniä, ja Koht on ainoa olutbaari lähellä kärkeä."
+      ],
+      "ru": [
+        "Эстонское крафтовое пиво гораздо сильнее, чем можно ждать от страны такого размера, и пить его надо в Таллинне. Нажмите на карте «[Пиво/паб](/?type=pub)» — и останутся вот эти места.",
+        "[Põhja Konn](/?spot=pohja-konn) — собственный бар Põhjala в Теллискиви, где их пиво наливают рядом с множеством другого крафта; если балкон свободен, садитесь там. [Tuletorn](/?spot=tuletorn) на улице Анкру — это пивовары из Põhjala, которые решили сделать что-то лучше, и у них получилось.",
+        "В баре [Koht](/?spot=koht) на улице Лай больше 800 сортов пива: начните с лёгкого, пройдите через IPA и закончите стаутом. В [Mikkeller](/?spot=mikkeller-old-town) на Кулласепа одно из самых громких имён в крафтовом пиве соединили с кухней, которой заведует Viljandi Burger. В пабе [Hell Hunt](/?spot=hell-hunt) на улице Пикк наливают пиво Humalakoda, и fish and chips там не подводят.",
+        "[Pühaste Taproom](/?spot=puhaste-taproom) в Ротерманни — тэпрум тартуской пивоварни, и приходить сюда стоит ради её двойных IPA. [Vaat](/?spot=vaat-brewery) — пивоварня с тэпрумом далеко от центра, в Пальяссааре, куда можно добраться на автобусе или на велосипеде. А [Laboratooriumi 23](/?spot=laboratooriumi-23) — это настольный футбол, сэндвичи, крафтовое пиво и сауна в одном месте у городской стены; найти его — уже полдела.",
+        "Если нужно подешевле: в [Uba ja Humal](/?spot=uba-ja-humal) — самое дешёвое пиво в центре, больше двадцати кранов и кебаб из соседнего заведения. [Vana Villem](/?spot=vana-villem) — уютный местный паб, открытый допоздна каждый день. В [Pilsneri baar](/?spot=pilsneri-baar) Pilsner Urquell наливают тремя разными способами, и пьют его в саду, а в [Pudel](/?spot=pudel) в Теллискиви стоит идти компанией на весь вечер.",
+        "«[Лучшие пивные бары](/list/top-bars-hxzz7m)» — список, который сайт ведёт под [собственным именем](/u/tallinntastebuds), — расставляет восемь из них по порядку и о каждом говорит одной строкой: тэпрум пивоварни Põhjala — за американское барбекю, Koht — за те самые 800, Uba ja Humal — за цены. А «[Десять лучших баров Таллинна по версии Google](/list/top-ten-bars-by-google-8y6grz)» — это совсем другой город: коктейли и вино, а единственный пивной бар ближе к началу списка — Koht."
       ]
     }
   },
@@ -309,10 +438,16 @@
     "date": "2026-09-30",
     "link": "/?type=cheap-eats",
     "title": {
-      "en": "Cheap eats in Tallinn that are not a compromise"
+      "en": "Cheap eats in Tallinn that are not a compromise",
+      "et": "Soodne söök Tallinnas, mis ei ole kompromiss",
+      "fi": "Edullista ruokaa Tallinnassa – ilman kompromisseja",
+      "ru": "Где недорого поесть в Таллинне без компромиссов"
     },
     "standfirst": {
-      "en": "Khinkali, a stuffed potato, a twenty-euro lunch menu, and a kebab worth the ride out."
+      "en": "Khinkali, a stuffed potato, a twenty-euro lunch menu, and a kebab worth the ride out.",
+      "et": "Hinkalid, täidetud kartul, kahekümneeurone lõunamenüü ja kebab, mille pärast tasub kaugemale sõita.",
+      "fi": "Hinkaleja, täytetty peruna, kahdenkymmenen euron lounasmenu ja kebab, joka on matkan arvoinen.",
+      "ru": "Хинкали, фаршированная картошка, обеденное меню за двадцать евро и кебаб, ради которого стоит проехаться."
     },
     "body": {
       "en": [
@@ -321,6 +456,27 @@
         "[Kartul](/?spot=kartul) by the Telliskivi tram stop is fully vegan and built entirely around the potato: stuffed baked potatoes and homemade dumplings. [Burger Box](/?spot=burger-box) on Kopli started as a small burger window and kept its street-food soul, with kimchi fries, cheese balls and laksa. [KotKot](/?spot=kotkot) at Noblessner is the chicken burger.",
         "[MIX Resto](/?spot=mix-resto) is the one that sounds wrong: fine dining in the Old Town, at a three-course lunch menu for twenty euro that changes with the seasons. [Pulla Bakery](/?spot=pulla-bakery) is a cinnamon bun and a coffee for very little.",
         "[Shaurma Kebab Linnamäe](/?spot=shaurma-kebab-linnamae) is a Turkish kebab counter out in Linnamäe, and worth every penny. For drinks, [Uba ja Humal](/?spot=uba-ja-humal) has the cheapest beer in the centre, [Vana Villem](/?spot=vana-villem) big portions and cheap beer until late, and [Vabrik](/?spot=vabrik) the cheapest wine in town, with a bottle shop to take one home from."
+      ],
+      "et": [
+        "Väljas söömine ei ole Tallinnas enam odav ja sellepärast on kaardil nupp [Soodne](/?type=cheap-eats). Kõigis kohtades, mis selle alt leiab, käiksin ma ka siis, kui need maksaksid rohkem.",
+        "[DVIN](/?spot=dvin) Koplis on aus Gruusia toit hindadega, mida sa ei usuks: hinkalid, šašlõkk ja lõpetuseks napoleonikook. [Annön](/?spot=annon) Lasnamäel teeb nõukogude korea mugavustoitu (veisesüdamesalat, lambasupp) põhimõttel, et toit peab kehale kasulik olema.",
+        "[Kartul](/?spot=kartul) Telliskivi trammipeatuse kõrval on täiesti vegan ja üleni kartuli ümber ehitatud: täidetud ahjukartulid ja kodused pelmeenid. [Burger Box](/?spot=burger-box) Kopli tänaval alustas väikese burgeriaknana ja on oma tänavatoidu hinge alles hoidnud: kimchi-friikartulid, juustupallid ja laksa. [KotKot](/?spot=kotkot) Noblessneris tähendab kanaburgerit.",
+        "[MIX Resto](/?spot=mix-resto) on see, mis kõlab nagu eksitus: kõrgköök vanalinnas, kolmekäigulise lõunamenüüga, mis maksab kakskümmend eurot ja vahetub hooaja kaupa. [Pulla Bakery](/?spot=pulla-bakery) on kaneelisai ja kohv väga väikese raha eest.",
+        "[Shaurma Kebab Linnamäe](/?spot=shaurma-kebab-linnamae) on Türgi kebabilett kaugel Linnamäel ja on iga senti väärt. Joogipoolest: baaris [Uba ja Humal](/?spot=uba-ja-humal) on kesklinna kõige odavam õlu, pubis [Vana Villem](/?spot=vana-villem) suured portsjonid ja odav õlu hilja õhtuni ning veinibaaris [Vabrik](/?spot=vabrik) linna odavaim vein ja pudelipood, kust saab pudeli koju kaasa võtta."
+      ],
+      "fi": [
+        "Ulkona syöminen ei ole Tallinnassa enää halpaa, ja siksi kartalla on suodatin [Edullinen](/?type=cheap-eats). Jokaiseen sen alla olevaan paikkaan menisin, vaikka se maksaisi enemmän.",
+        "[DVIN](/?spot=dvin) Koplissa on rehellistä georgialaista ruokaa hinnoilla, joita ei uskoisi: hinkaleja, šašlikia ja lopuksi napoleonkakkua. [Annön](/?spot=annon) Lasnamäellä tekee neuvostoajan korealaista kotiruokaa (naudansydänsalaattia, lammaskeittoa) sillä periaatteella, että ruoan pitää olla hyödyksi keholle.",
+        "[Kartul](/?spot=kartul) Telliskiven raitiovaunupysäkin vieressä on täysin vegaaninen ja rakennettu kokonaan perunan ympärille: täytettyjä uuniperunoita ja kotitekoisia nyyttejä. [Burger Box](/?spot=burger-box) Kopli-kadulla aloitti pienenä hampurilaisluukkuna ja on säilyttänyt katuruokasielunsa: kimchiranskalaisia, juustopalloja ja laksaa. [KotKot](/?spot=kotkot) Noblessnerissa on se kanaburgeri.",
+        "[MIX Resto](/?spot=mix-resto) on se, joka kuulostaa virheeltä: fine diningia vanhassakaupungissa, kolmen ruokalajin lounasmenu kahdellakymmenellä eurolla, ja menu vaihtuu vuodenaikojen mukaan. [Pulla Bakery](/?spot=pulla-bakery) on kanelipulla ja kahvi pikkurahalla.",
+        "[Shaurma Kebab Linnamäe](/?spot=shaurma-kebab-linnamae) on turkkilainen kebabtiski kaukana Linnamäellä, ja se on jokaisen sentin arvoinen. Juomapuolella [Uba ja Humal](/?spot=uba-ja-humal) myy keskustan halvinta olutta, [Vana Villem](/?spot=vana-villem) tarjoaa isot annokset ja halpaa olutta myöhään asti, ja [Vabrik](/?spot=vabrik) kaupungin halvinta viiniä – ja siellä on myös pullokauppa, josta yhden voi viedä kotiin."
+      ],
+      "ru": [
+        "Ходить по кафе и ресторанам в Таллинне теперь недёшево — поэтому на карте есть фильтр «[Недорого](/?type=cheap-eats)». В каждое место под ним я ходил бы, даже если бы там было дороже.",
+        "[DVIN](/?spot=dvin) в Копли — честная грузинская еда по ценам, в которые не верится: хинкали, шашлык, а на десерт — торт «Наполеон». [Annön](/?spot=annon) в Ласнамяэ готовит советско-корейскую домашнюю еду (салат из говяжьего сердца, суп из баранины) по принципу «еда должна быть полезна для тела».",
+        "[Kartul](/?spot=kartul) у трамвайной остановки в Теллискиви — полностью веганское место, целиком построенное вокруг картошки: фаршированный запечённый картофель и домашние пельмени. [Burger Box](/?spot=burger-box) на улице Копли начинался как маленькое бургерное окошко и сохранил дух уличной еды: картошка фри с кимчи, сырные шарики и лакса. [KotKot](/?spot=kotkot) в Ноблесснере — это куриный бургер.",
+        "[MIX Resto](/?spot=mix-resto) в этом ряду звучит как ошибка: высокая кухня в Старом городе — но с обеденным меню из трёх блюд за двадцать евро, которое меняется по сезонам. [Pulla Bakery](/?spot=pulla-bakery) — это булочка с корицей и кофе за совсем небольшие деньги.",
+        "[Shaurma Kebab Linnamäe](/?spot=shaurma-kebab-linnamae) — турецкая кебабная далеко от центра, в Линнамяэ, и она стоит каждого цента. Что касается напитков, в [Uba ja Humal](/?spot=uba-ja-humal) — самое дешёвое пиво в центре, в [Vana Villem](/?spot=vana-villem) — большие порции и дешёвое пиво допоздна, а в [Vabrik](/?spot=vabrik) — самое дешёвое вино в городе и винный магазин, где можно взять бутылку домой."
       ]
     }
   },
@@ -329,10 +485,16 @@
     "date": "2026-09-30",
     "link": "/?type=caucasian",
     "title": {
-      "en": "Georgian and Azerbaijani food in Tallinn: khinkali, plov and qutab"
+      "en": "Georgian and Azerbaijani food in Tallinn: khinkali, plov and qutab",
+      "et": "Gruusia ja Aserbaidžaani köök Tallinnas: hinkalid, plov ja qutab",
+      "fi": "Georgialaista ja azerbaidžanilaista ruokaa Tallinnassa: hinkaleja, plovia ja qutabia",
+      "ru": "Грузинская и азербайджанская кухня в Таллинне: хинкали, плов и кутаб"
     },
     "standfirst": {
-      "en": "The Caucasian kitchens on the map, from somebody who grew up on the food."
+      "en": "The Caucasian kitchens on the map, from somebody who grew up on the food.",
+      "et": "Kaardil olevad Kaukaasia köögid inimeselt, kes on selle toiduga üles kasvanud.",
+      "fi": "Kartan kaukasialaiset keittiöt, kertojana joku, joka on kasvanut tällä ruoalla.",
+      "ru": "Кавказская кухня на карте — от человека, который на этой еде вырос."
     },
     "body": {
       "en": [
@@ -341,6 +503,27 @@
         "For Georgian, [Gobi](/?spot=gobi) in Rotermann is the modern version, and the adjaruli khachapuri and the khinkali are why you go back. [Pirosmani](/?spot=pirosmani) on Tartu maantee is big on flavour and generous in size, made for sharing: chashushuli, adjarian khachapuri, khinkali. [DVIN](/?spot=dvin) in Kopli is the honest, cheap one, with a napoleon cake to finish.",
         "Two more for the grill: [Baklažaan](/?spot=baklazaan), out on the way to the Nõmme bike route, for shashlik, and [Telliskivi Šašlõkk](/?spot=telliskivi-saslokk), which is really Turkish, bakes its own bread, and does a lahmajun worth ordering.",
         "And if the menu in front of you is in Estonian rather than Georgian, [the flashcards](/flashcard) have a deck for [at the table](/flashcard?d=table)."
+      ],
+      "et": [
+        "Olen pärit Aserbaidžaanist, nii et selles kaardi osas on mulle kõige raskem meele järele olla. Vajuta nuppu [Kaukaasia](/?type=caucasian) ja näed neid, mis sõelale jäid.",
+        "[Badam](/?spot=badam) bussijaama kõrval on kõige ehedam Aserbaidžaani köök Tallinnas: küftə, dolma, xangal, piti ja plov, sealhulgas lambaplov. Faeton Köleri tänaval, kus pakuti korralikku Aserbaidžaani kööki, mis ei piirdunud šašlõkiga, ning ürtide ja mozzarellaga täidetud qutabit, on jäädavalt kinni.",
+        "Gruusia köögi moodne variant on [Gobi](/?spot=gobi) Rotermannis ning adžaruli hatšapuri ja hinkalid on põhjus, miks sinna tagasi lähed. [Pirosmani](/?spot=pirosmani) Tartu maanteel pakub palju maitset ja heldelt suuri portsjoneid, mis on jagamiseks loodud: tšašušuli, Adžaaria hatšapuri, hinkalid. [DVIN](/?spot=dvin) Koplis on see aus ja odav koht, lõpetuseks napoleonikook.",
+        "Grilli jaoks veel kaks: [Baklažaan](/?spot=baklazaan), mis jääb Nõmme rattamarsruudi teele, šašlõki pärast, ja [Telliskivi Šašlõkk](/?spot=telliskivi-saslokk), mis on tegelikult Türgi koht, küpsetab oma leiva ise ja teeb lahmadžuuni, mida tasub tellida.",
+        "Ja kui menüü su ees on gruusia keele asemel eesti keeles, siis on [sõnakaartide](/flashcard) seas kaardipakk [„Lauas“](/flashcard?d=table)."
+      ],
+      "fi": [
+        "Olen kotoisin Azerbaidžanista, joten tässä osassa karttaa minua on vaikeinta miellyttää. Paina [Kaukasia](/?type=caucasian), niin näet ne, jotka pääsivät läpi.",
+        "[Badam](/?spot=badam) linja-autoaseman vieressä on Tallinnan aidointa azerbaidžanilaista ruokaa: küftə, dolma, xangal, piti ja plov, myös lammasplov. Köleri-kadun Faeton, jossa sai kunnon azerbaidžanilaista ruokaa, muutakin kuin šašlikia, ja yrteillä ja mozzarellalla täytettyä qutabia, on suljettu lopullisesti.",
+        "Georgialaisen ruoan puolella [Gobi](/?spot=gobi) Rotermannissa on moderni versio, ja adžaruli-hatšapuri ja hinkalit ovat syy palata. [Pirosmani](/?spot=pirosmani) Tartu maanteellä tarjoaa vahvoja makuja ja reiluja annoksia, jotka on tehty jaettaviksi: tšašušuli, adžarialainen hatšapuri, hinkalit. [DVIN](/?spot=dvin) Koplissa on se rehellinen ja edullinen, ja lopuksi saa napoleonkakkua.",
+        "Vielä kaksi grillipaikkaa: [Baklažaan](/?spot=baklazaan) Nõmmen pyöräreitille vievän matkan varrella on šašlikia varten, ja [Telliskivi Šašlõkk](/?spot=telliskivi-saslokk) on oikeastaan turkkilainen, leipoo leipänsä itse ja tekee lahmacunin, joka kannattaa tilata.",
+        "Ja jos edessäsi oleva menu on viroksi eikä georgiaksi, [sanakorteissa](/flashcard) on oma pakkansa [pöydässä](/flashcard?d=table) tarvittaville sanoille."
+      ],
+      "ru": [
+        "Я из Азербайджана, поэтому к этой части карты я придирчивее всего. Нажмите «[Кавказская](/?type=caucasian)» — и увидите тех, кто прошёл отбор.",
+        "[Badam](/?spot=badam) рядом с автовокзалом — самая аутентичная азербайджанская кухня в Таллинне: кюфта, долма, хангал, пити и плов, в том числе плов с бараниной. Faeton на улице Кёлери, где подавали настоящую азербайджанскую кухню, не сводившуюся к шашлыку, и кутаб с зеленью и моцареллой, закрылся навсегда.",
+        "Из грузинских мест [Gobi](/?spot=gobi) в Ротерманни — современный вариант, и возвращаются сюда ради хачапури по-аджарски и хинкали. [Pirosmani](/?spot=pirosmani) на Тартуском шоссе — это много вкуса и щедрые порции, которые хорошо делить на всех: чашушули, хачапури по-аджарски, хинкали. [DVIN](/?spot=dvin) в Копли — честный и недорогой вариант, с тортом «Наполеон» на десерт.",
+        "И ещё два места, куда идут за мясом с мангала: [Baklažaan](/?spot=baklazaan) по дороге к велосипедному маршруту в Нымме — за шашлыком, и [Telliskivi Šašlõkk](/?spot=telliskivi-saslokk): кухня там на самом деле турецкая, хлеб пекут сами, а лахмаджун стоит заказать.",
+        "А если меню перед вами не на грузинском, а на эстонском, в [карточках](/flashcard) есть колода «[За столом](/flashcard?d=table)»."
       ]
     }
   },

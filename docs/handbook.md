@@ -8639,8 +8639,26 @@ the profile, and the account page's kept lists. Anything it has no word for
 stays Google's English rather than printing a key, and `tools/validate.mjs`
 fails the build for a list with no title key and for any category the lists
 carry that has no `gcat` key — so a refresh that brings a new category is
-caught before the page shows it in English. What it does not reach is the head
-`functions/list/[id].js` writes for crawlers, which stays English.
+caught before the page shows it in English.
+
+**And in the page as served.** For a year that was where it stopped: the head
+and the text `functions/list/[id].js` writes for crawlers were English at every
+address, so the six pages here most likely to be what somebody typed were
+findable in one language. Now `/list/<id>?lang=fi` is a page for these six —
+the title, the description and the card in Finnish, a canonical naming that
+address, an `hreflang` link to all eleven and an `x-default` at the bare
+English one, `<html lang>`, and the text for the reader that runs no script in
+Finnish, each place linked to its Finnish address on the map.
+`functions/_googlewords.js` is the same table of ids and the same line taken
+apart, written a third time because a Function can import neither a classic
+script nor the tool, and the validator holds both copies to the tool's ids.
+The list seeded for the script stays as the database gave it, since the
+script translates that one itself. Anybody else's list has the one language
+its author wrote it in, and `?lang=` on it changes nothing a crawler files.
+It reads no row more than the English page: the strings come out of the
+deployment on a colo miss, and each language's copy is kept under its own
+address for as long as the lists mark stands. **Getting found** has the words
+each is written for.
 
 **Loading it** is the venues file's process, one file later:
 
@@ -16212,12 +16230,22 @@ title "Notes on the map" at every address, and Google was getting the post's
 words under the index's title. **Getting found** has the other pages that
 are served this way and why.
 
-The head and the text are the English whatever `?lang=` asks for: one address
-is one page, and what is written in there is for a reader asking for the page
-rather than for a language — the argument `functions/list/[id].js` makes. The
-script still draws a post in the reader's own language where it has one.
+The head and the text were the English whatever `?lang=` asked for, while no
+post was written in anything else. Now a post is a page at `&lang=` in each
+language it is written in: `/blog?post=<id>&lang=fi` is served with the
+Finnish title, standfirst and paragraphs in its head, its text and its
+`BlogPosting`, a canonical naming that address, `<html lang>`, and an
+`hreflang` link to every language the post has with the English as the
+`x-default`. Its links to the map and to Google's six lists carry the
+language, since those are the pages served in one. A `?lang=` the post is not
+written in is the English post and says so in its canonical, and so is the
+index. `postHref()` in `assets/blog.js` keeps the address's language in the
+canonical the script rewrites, so a crawler that runs the script is told
+what the route told it; a language picked any other way — a stored choice,
+the browser's — changes what is drawn and not which page it is.
 
-**Every post is in `sitemap.xml`**, one `/blog?post=<id>` each, alongside the
+**Every post is in `sitemap.xml`**, one `/blog?post=<id>` each and one more
+for each other language it is written in, alongside the
 index. Only the index was, on the reasoning that it links every post; it did,
 for a reader that ran the script and for nobody else.
 
@@ -16329,7 +16357,11 @@ translations before a post can go up, or ten machine translations of an
 argument about why there are no ratings on a map.
 
 So: **English is required**, because it is what every language falls back to,
-and anything else is welcome. A reader whose language a post has not been
+and anything else is welcome. The six posts about where to eat are the ones
+that have it: they are written in Estonian, Finnish and Russian too, since
+they are the posts written to be found and those are the languages this city
+is searched in — translated on 2026-12-04, and a native reader's corrections
+are edits to `data/blog.json` like any other. A reader whose language a post has not been
 written in gets the English **and a line above the first paragraph, in their
 own language, saying so** — which is the one place on this site that admits to
 a fallback, and it admits to it in the reader's words rather than in silence.
@@ -20008,6 +20040,8 @@ assets/back.js             a swipe to the right, from anywhere on the glass,
                            is Back
 assets/country.js          a country's name by its two letters, in the page's
                            language, out of the browser's own Intl
+functions/_googlewords.js  the same six in the language of an address, for
+                           the page as served — functions/list/[id].js
 assets/googlewords.js      the six lists Google wrote, put into the reader's
                            language in the browser
 assets/flashcard-first.js  the flashcards' first request, started before the
@@ -22807,6 +22841,12 @@ ends:
 | `/?lang=ru` | где поесть в Таллинне · рестораны, кафе, пекарни, пабы и пивные бары Таллинна |
 | `/?spot=<id>` | the place's name · what it is · the street · every dish in its `mustOrder` |
 | `/list/top-ten-…-by-google-…` | top ten restaurants, bakeries, cafés, bars, pizzerias in Tallinn |
+| `/list/top-ten-…-by-google-…?lang=et` | Tallinna kümme parimat restorani, pagariäri, kohvikut, baari, pitsakohta Google’i järgi |
+| `/list/top-ten-…-by-google-…?lang=fi` | Tallinnan kymmenen parasta ravintolaa, leipomoa, kahvilaa, baaria, pizzeriaa Googlen mukaan |
+| `/list/top-ten-…-by-google-…?lang=ru` | десять лучших ресторанов, пекарен, кафе, баров, пиццерий Таллинна по версии Google |
+| `/blog?post=<id>&lang=et` | kus Tallinnas süüa · pagariärid ja kohvikud Tallinnas · käsitööõlu Tallinnas · soodne söök Tallinnas · Gruusia ja Aserbaidžaani köök Tallinnas |
+| `/blog?post=<id>&lang=fi` | missä syödä Tallinnassa · leipomot ja kahvilat Tallinnassa · käsityöolut Tallinnassa · edullista ruokaa Tallinnassa · georgialaista ja azerbaidžanilaista ruokaa Tallinnassa |
+| `/blog?post=<id>&lang=ru` | где поесть в Таллинне · пекарни и кофейни Таллинна · крафтовое пиво в Таллинне · где недорого поесть в Таллинне · грузинская и азербайджанская кухня в Таллинне |
 
 Two words are deliberately not there. "Best" — *parimad*, *parhaat*,
 *лучшие* — is the head of every one of those queries, and the map does not
@@ -22836,7 +22876,9 @@ directory's first page of lists; a person's name, line and
 lists — and `render()` empties it before drawing. `fill()` in
 `functions/_shell.js` is the one mechanism for the map and the lists both,
 and the validator holds both pages to the exact spelling of the element it
-fills.
+fills. A list is served in the one language it was written in — but for the
+six Google wrote, which have words in all eleven and are a page at each
+`?lang=`: **And in the page as served** under **The six lists Google wrote**.
 
 "Empties it before drawing" was meant to mean nobody sees the plain version,
 and on a phone it did not: `lists.js` is deferred behind a dozen other
@@ -22856,7 +22898,11 @@ its links into the page, and every post is in the sitemap. The posts about
 where to eat — the neighbourhoods, bakeries, craft beer, cheap eats, the
 Caucasian kitchens, Google's top tens — are written for the questions under
 **The words** that a map cannot answer in a title: *bakeries in Tallinn*,
-*craft beer Tallinn*, *cheap eats Tallinn*, *Georgian food Tallinn*. **Found
+*craft beer Tallinn*, *cheap eats Tallinn*, *Georgian food Tallinn*. Those six
+are written in Estonian, Finnish and Russian as well, and each is a page at
+`&lang=` in the language it names — *leipomot ja kahvilat Tallinnassa*,
+*крафтовое пиво в Таллинне* — with a head, a text and a `BlogPosting` of
+that language's own and the post's languages as alternates. **Found
 as text** under [The blog](#the-blog).
 
 **The app, as text.** Until 2026-12-01 a search for Rattatee by name found
@@ -22953,10 +22999,17 @@ here, because nobody has shown that any assistant reads one.
 
 **The sitemap is generated.** `tools/sitemap.mjs` writes `sitemap.xml` from
 the languages in `data/ui.json`, the places in `data/restaurants.json`, the
-Google's six lists in
-`tools/googlelists.mjs`: the map at each of its ten addresses, each carrying
-the full set of alternates; every open place at its English address, carrying
-the same; then `/lists`, `/blog` and every post on it, and the six lists. The six are
+posts in `data/blog.json` and Google's six lists in
+`tools/googlelists.mjs`: the map at each of its eleven addresses, each carrying
+the full set of alternates; every open place at its address in English,
+Estonian, Finnish and Russian, carrying the same; then `/lists`, `/blog` and
+every post on it in each language it is written in, and the six lists in
+those same four languages. The four are `SEARCHED` in the tool — the
+languages a search for this city is typed in — and they are listed outright
+rather than left to the alternates because `tools/indexnow.mjs` submits the
+addresses the file lists and no others: for a year Bing and Yandex were told
+about every place in English and nothing else. The other seven languages are
+alternates on each entry and not entries of their own. The six are
 listed by name because they are the pages that answer what people actually
 type — the top ten restaurants by Google's rating — and their ids never move; people's own
 lists stay out, since the directory is where a crawler finds them. Nothing
